@@ -4,7 +4,7 @@
 --   Corse-form model      : uses Elvaan model 2203 (0x089B) until the Corse model id is found in the client DAT
 --   mob positions         : arena area 1 of bcnm 512; run !checknav before trusting
 --   family 74 (Ullegore)  : taken from Topaz, not DSP-verified
---   item 3728 flags       : row did not exist in DSP item_basic; stack/flags guessed 1/0 (retail is Rare/Ex)
+--   item 3728 flags       : Rare/Ex (49152); capture 473: 1 player obtained, other 5 statues 'do not meet the requirements...lost'
 --   mob_skills 3868-3874  : NEW ids; client animation ids come from capture 473 actionview
 -- Run: py -3 tools/check_sql_id_collisions.py --file <this file> --db   (from the dsp-branches tree)
 
@@ -16,20 +16,25 @@ REPLACE INTO `bcnm_battlefield` VALUES (534,1,17621561,2);
 -- Mumor is NOT a battlefield mob: the bcnm Lua spawns her as an ally via battlefield:insertAlly(18814) (allegiance 1)
 
 -- loot: 6x Ullegore Statue ----------------------------------------------------
-REPLACE INTO `item_basic` VALUES (3728,0,'ullegore_statue','ullegore_statue',1,0,0,0,0);
+REPLACE INTO `item_basic` VALUES (3728,0,'ullegore_statue','ullegore_statue',1,49152,0,0,0);
 REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,1);
+REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,2);
+REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,3);
+REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,4);
+REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,5);
+REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,6);
 
 -- pools 7201-7203 -------------------------------------------------------------
-REPLACE INTO `mob_pools` VALUES (7201,'Ullegore_Corse','Ullegore',74,0x00009B0800000000000000000000000000000000,4,5,3,240,100,0,0,0,0,0,0,32,0,537,8,0,459,0,0,9008);
-REPLACE INTO `mob_pools` VALUES (7202,'Ullegore_Elvaan','Ullegore',74,0x00009B0800000000000000000000000000000000,4,5,3,240,100,0,0,0,0,0,0,32,0,537,8,0,460,0,0,9009);
-REPLACE INTO `mob_pools` VALUES (7203,'Mumor_Encore','Mumor',149,0x0000990800000000000000000000000000000000,19,1,3,240,100,0,0,0,0,0,0,32,0,537,8,0,461,0,0,9010);
+REPLACE INTO `mob_pools` VALUES (7201,'Ullegore_Corse','Ullegore',74,0x0000540500000000000000000000000000000000,4,5,3,240,100,0,0,0,0,0,0,32,0,537,8,0,459,0,0,9008);
+REPLACE INTO `mob_pools` VALUES (7202,'Ullegore_Elvaan','Ullegore',74,0x0000FA0D00000000000000000000000000000000,4,5,3,240,100,0,0,0,0,0,0,32,0,537,8,0,460,0,0,9009);
+REPLACE INTO `mob_pools` VALUES (7203,'Mumor_Encore','Mumor',149,0x0000200C00000000000000000000000000000000,19,1,3,240,100,0,0,0,0,0,0,32,0,537,8,0,461,0,0,9010);
 -- groups 18812-18814: HP from capture 473 hptrack (A ~76.0k, B ~186.5k); Mumor reuses HH value
 REPLACE INTO `mob_groups` VALUES (18812,7201,206,0,128,0,76000,0,99,99,0);
 REPLACE INTO `mob_groups` VALUES (18813,7202,206,0,128,0,186500,0,99,99,0);
 REPLACE INTO `mob_groups` VALUES (18814,7203,206,0,128,0,90000,0,99,99,1);
 -- spawn points: capture 473 entity ids; coordinates are arena area 1 placeholders
-REPLACE INTO `mob_spawn_points` VALUES (17621560,'Ullegore_Corse','Ullegore',18812,-400.0,-201.625,390.0,0);
-REPLACE INTO `mob_spawn_points` VALUES (17621561,'Ullegore_Elvaan','Ullegore',18813,-400.0,-201.625,391.0,0);
+REPLACE INTO `mob_spawn_points` VALUES (17621560,'Ullegore_Corse','Ullegore',18812,-400.0,-202.125,394.5,192);
+REPLACE INTO `mob_spawn_points` VALUES (17621561,'Ullegore_Elvaan','Ullegore',18813,-399.989,-202.125,397.197,192);
 
 -- mob skills: anim ids from capture 473, row ids new --------------------------
 REPLACE INTO `mob_skills` VALUES (3868,250,'ullegores_dullness',0,7.0,2000,1500,4,0,0,0,0,0,0);

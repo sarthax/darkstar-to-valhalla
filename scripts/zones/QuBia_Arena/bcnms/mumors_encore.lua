@@ -13,7 +13,7 @@ require("scripts/globals/keyitems");
 require("scripts/zones/QuBia_Arena/TextIDs");
 
 local MUMOR_ENCORE_GROUP = 18814
-local MUMOR_SPAWN = {-395.0, -201.625, 386.0, 0} -- placeholder, !checknav before trusting
+local MUMOR_SPAWN = {-400.0, -202.125, 415.5, 64} -- capture 473 entity 17621562; !checknav before trusting
 
 function onBcnmRegister(player,instance)
 end;

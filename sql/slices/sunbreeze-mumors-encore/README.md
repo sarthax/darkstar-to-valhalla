@@ -5,10 +5,9 @@ Branch `feature/sunbreeze-mumors-encore`. Research: `docs/sunbreeze-event/` (cap
 Flow: Domenic (Lower Jeuno) option 5 (already present, 1000 gil) -> Qu'Bia Burning Circle -> bcnm 534 -> Ullegore Corse (P1, dies) -> Elvaan (P2, at 66% HP P3 opener Eternal Vana Dullness) -> Mumor casts Shining Epilogue and dies (scripted) -> kill Elvaan = win -> 6x Ullegore Statue (bcnm_loot 181).
 
 ## Placeholders / unverified (do not treat as retail)
-- bcnmId 534; battlefield area/mob positions (copied from bcnm 512 area 1, run `!checknav`).
-- Corse-form model (uses Elvaan 0x089B); Ullegore family 74.
+- bcnmId 534. Spawn positions, models: from capture 473 (Corse 0x0554, Elvaan 0x0DFA, Mumor 0x0C20 at offset 2 of the look blob; Corse (-400,-202.125,394.5), Elvaan (-399.989,-202.125,397.197), Mumor (-400,-202.125,415.5)). Still run `!checknav`; player entry positions not checked. Ullegore family 74 unverified.
 - After-party Pass = key item 3153 (client-verified); required for entry and consumed on entry. Grant for testing: `!addkeyitem 3153` (or AFTER_PARTY_PASS).
-- Item 3728 row created (did not exist); flags/stack guessed. Statue drop-restriction ("do not meet the requirements") not implemented.
+- Item 3728 row created (did not exist), flagged Rare/Ex (49152): capture 473 shows 6 statues dropped, 1 player obtained, the rest "do not meet the requirements...lost" (Rare duplicates). bcnm_loot has 6 single-roll groups. Stack size still guessed.
 - Phase-3 trigger 66% HP derived from capture timing; aura values, Gloom damage cap (1-2), Smash/Hand/Firesday damage are flat placeholders.
 - Mob skill ids 3868-3874 are new; anim ids from capture 473; FourCC mapping still pending ProcMon trace.
 - Win/lose csid args (0x7d01 ... 22) unverified; exit event 32001 not special-cased; Zeid/Trion post-win not built.
