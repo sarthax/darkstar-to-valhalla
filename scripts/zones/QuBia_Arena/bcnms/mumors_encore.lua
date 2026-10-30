@@ -9,6 +9,7 @@ package.loaded["scripts/zones/QuBia_Arena/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/status");
+require("scripts/globals/keyitems");
 require("scripts/zones/QuBia_Arena/TextIDs");
 
 local MUMOR_ENCORE_GROUP = 18814
@@ -18,6 +19,7 @@ function onBcnmRegister(player,instance)
 end;
 
 function onBcnmEnter(player,instance)
+    player:delKeyItem(AFTER_PARTY_PASS) -- client: "Lost key item: After-party pass" on entry
     local bf = player:getBattlefield()
     local mumor = bf:insertAlly(MUMOR_ENCORE_GROUP)
     if (mumor ~= nil) then

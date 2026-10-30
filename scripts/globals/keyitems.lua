@@ -2535,6 +2535,8 @@ BUTTERFLYSHAPED_KEY                      = 2596;
 STURDY_HIDE_POUCH                        = 2597;
 SUFFERING_SACCHARIFEROUS                 = 2598;
 SEPULCHER_ENSIGN                         = 2599;
+-- Mumor's Encore entry pass (client id 3153, verified in ROM/175/35.DAT). Also added by feature/keyitem-sweep; identical value.
+AFTER_PARTY_PASS                         = 3153;
 CONSUMMATE_SIMULACRUM                    = 2600;
 BROKEN_FUSE                              = 2601;
 RALA_EUDAEMON                            = 2602;
