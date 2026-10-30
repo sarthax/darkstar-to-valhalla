@@ -95,7 +95,7 @@ battlefield_bitmask_map =
     [201] = {416,417,418,419,420},
     [202] = {448,449,450,451,452},
     [203] = {480,481,482,483,484},
-    [206] = {512,513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533},
+    [206] = {512,513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534},
     [207] = {544,545,546,547},
     [209] = {576,577,578,579,580},
     [211] = {608,609,610,611},
@@ -576,6 +576,9 @@ function checkNonTradeBCNM(player, npc, mode)
         [206] = {
                     [512] = function() return (player:getCurrentMission(player:getNation()) == 14 and player:getVar("MissionStatus") == 11)  end, -- Mission 5-1
                     [516] = function() return (player:getCurrentMission(SANDORIA) == THE_HEIR_TO_THE_LIGHT and player:getVar("MissionStatus") == 3)  end, -- sando 9-2
+                    -- Mumor's Encore (bcnmId 534 PLACEHOLDER). After-party Pass KI is NOT in DSP keyitems.lua (Topaz 3153 unverified for DSP);
+                    -- until the DSP id is verified, entry is gated on the char var EncorePass==1 (set via GM) or the KI constant if it ever exists.
+                    [534] = function() return ((AFTER_PARTY_PASS ~= nil and player:hasKeyItem(AFTER_PARTY_PASS)) or player:getVar("EncorePass") == 1) end,
                 --[[ 
                     Temp disabled pending BCNM mob fixes
                     [532] = function() return (player:getCurrentMission(ACP) >= THOSE_WHO_LURK_IN_SHADOWS_III and player:hasKeyItem(MARK_OF_SEED))  end, -- ACP Mission 7
