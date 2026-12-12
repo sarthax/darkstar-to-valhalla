@@ -10,11 +10,13 @@ publication, PR or merge occurred. The issue branch is unpublished.
 
 - Main: `f1b568a47d21e45942e701f164b2566d379e20d5`.
 - MariaDB-qualified candidate commit: `bc7849b4193d46cc0e9cd1029246e449356c0e78`; parent `2df891eef890f14966b08426c892d019e27c641f`.
+- Candidate source commit: `d0cb6b17b668ea60fee4d851ee36657b53347e3c`, tree `ef5dc26af7de7739cb0bdb7eb02eb0658604322f`.
+- Predecessor merge: `813ade59ceed072cb3f20eb2983735bd36dd1d79`, parents exact main `f1b568a47d21e45942e701f164b2566d379e20d5` and predecessor `bc7849b4193d46cc0e9cd1029246e449356c0e78`.
 - Final candidate bundle SHA-256: `ed3348583d01fd8fb1af236acd4c107485e3541c09e8be95dfca66439add1f7d`.
 - Final MariaDB qualification receipt: `mariadb-qualification-final.log`; 9 abrupt-exit edges, two-worker fencing, deadlock victim, revision/cache validation, two 86,400-tick campaigns, 96 results each, digest `674030142`; restart campaign had six exits and 98 simulations, with all 98 fields matching.
 - Cleanup receipt: schema `qualification_chocobo_racing_bc6cd487834e` and worker `cqrq_071a40b4d244@127.0.0.1` removed; pre-cleanup counts configuration=1, clock=88, race=1,015. `dspdb_fresh` gameplay rows were not read or modified.
 - Merge commit `813ade59ce` has first parent exact main and second parent the candidate. All predecessor refs remain intact.
-- Before transfer, the dirty diff and 18-file untracked inventory were captured in `docs/slices/chocobo-racing-dsp-integration-1/pre-transfer-*.txt` and `.patch`; patch SHA-256 `BDC683948AC77C5E68EB74F6B8D929DBEE300A60E529D52EE92DD1C235AB5739`, inventory SHA-256 `A371ECF731CD0111CABA4D6E612EC733762787444163E6972A8571C59709FB53`. The complete original draft remains preserved in the local stash `preserve pre-issue-87 chocobo racing integration drafts and inventory`.
+- Before transfer, the dirty diff and 18-file untracked inventory are captured in `docs/slices/chocobo-racing-dsp-integration-1/pre-transfer-status.txt`, `pre-transfer-untracked.txt`, and `pre-transfer-diff.patch`; patch SHA-256 `BDC683948AC77C5E68EB74F6B8D929DBEE300A60E529D52EE92DD1C235AB5739`, inventory SHA-256 `FA728FE7C82D65CE184A9B6148F794D86F09CFD604B7CBEF2AFA47162E834648`. The complete original draft remains preserved in the local stash `preserve pre-issue-87 chocobo racing integration drafts and inventory`.
 
 ## Work and verification
 
