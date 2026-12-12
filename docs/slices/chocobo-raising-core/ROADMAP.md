@@ -1,5 +1,7 @@
 # Chocobo Raising roadmap (audit 2026-10-25)
 
+> **Current reconciliation (2026-12-11):** Read the dated slice updates below in chronological order; earlier NPC and 'Not ported' lists are historical, not current blockers. Raising and Mounts heads are integrated. Remaining: six guild-shop Lost Chick owners; real-client appearance and menu/cutscene verification; LSB-derived mechanics; full regression; full Chocobo Racing/Chocobucks (distinct from competing care action). The [repository roadmap](../../ROADMAP.md) tracks the proposed closeout and racing research. Local recovery is pending.
+
 Compared against landsandboat-latest `hobbies/chocobo_raising`, `quests/hiddenQuests`, and the zone NPC scripts.
 
 ## Done and live-tested

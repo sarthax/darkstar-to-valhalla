@@ -1,4 +1,6 @@
-# Slice: survival-guides (v2)
+# Slice: survival-guides (v2; historical slice notes)
+
+> **Current reconciliation (2026-12-11):** Retained branch/tag `feature/survival-guides-v5` / `slice/survival-guides-v5` (`ba712d6`) includes `feature/textids-256plus-survival-guides`. Main `f1b568a` contains identical Lua engine, map and guide SQL import files, including the King Ranperre coordinate correction. The exact v5 head is one commit ahead; reconcile its npc_list delta (including unrelated Voidwatch changes) separately. The ten blocked NPC slots below are historical and need current DB confirmation. Do not apply the legacy 98-row import blindly. New collaboration should begin from current main after checking portability needs. Server-side payment comparisons allow equality; client-menu behavior requires reproduction. See [repository roadmap](../../ROADMAP.md).
 
 Survival Guide teleport network: `scripts/globals/survival_guide.lua`, `survival_guide_map.lua`, a `Survival_Guide.lua` npc script for 98 zones, and a `COMMON_SENSE_SURVIVAL` registration text id in each zone's TextIDs (values client-DAT verified in the old branch; Eastern Adoulin from ROM9/5/102.DAT dialog 13845).
 Design notes / capture findings from the old branch: `NOTES.md`.

@@ -1,5 +1,7 @@
 # Mog Tablets + Super Kupowers (framework slice)
 
+> **Current source reconciliation (2026-12-11):** At main `f1b568a`, the Survival Guide Thrifty Transit fee/flag hook exists; this does not prove live behavior. Jugner uses `17203900`. Current spawn data has 16 populated zones (18 spots) and 13 empty zones; scatter excludes empty zones. Explorer Moogle 10109 poll/list replies and the duplicate-reward placeholder remain in source. The table below is the 2026-10-12 implementation snapshot; its build/runtime statements are historical, not a current test verdict. No new build, client or server test was run. See the repository roadmap for next steps.
+
 Branch `feature/mog-tablets-super-kupowers`, cut from `master-dsp`. No SQL import needed: the 29 `Mog-Tablet` npc_list rows and the Ru'Lude Explorer Moogle row (17772773) already exist in `sql/npc_list.sql`.
 
 ## What is built
