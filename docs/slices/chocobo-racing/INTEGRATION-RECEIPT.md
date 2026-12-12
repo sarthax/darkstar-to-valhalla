@@ -30,7 +30,8 @@ publication, PR or merge occurred. The issue branch is unpublished.
 - Release x64 map build command:
   `MSBuild.exe win32/vcxproj/DSGame-server.vcxproj /p:Configuration=Release /p:Platform=x64 /m /nologo /verbosity:minimal`
   Result: PASS. Existing warning classes included D9025 option override, C4267/C4996 and fmt allocator deprecation, C4005 FD_SETSIZE, assorted conversion/deprecation warnings, and LNK4075/LTCG performance notices. No build error.
-- Artifact: `DSGame-server_64.exe`, 1,645,568 bytes, SHA-256 `25074FD7ECAFFC0BCD2C3D3F5B4D39B23CACB94A18652E188B8609DF667747F7`. It remains local and unlaunched.
+- Artifact: `DSGame-server_64.exe`, 1,645,568 bytes, SHA-256 `719B6D6A0FCEB5CF72DB06E2C7C82A9F37A912895AF154781FFCC3F6CEAB6ADF`. It remains local and unlaunched; this is a build of source commit `d0cb6b17b668ea60fee4d851ee36657b53347e3c`.
+- Final incremental build warnings: D9025 option override, C4005 `FD_SETSIZE`, fmt allocator deprecation STL4010, and LNK4075 `/EDITANDCONTINUE` ignored under `/OPT:ICF`.
 - The build generated `GIT_VER`; it was removed explicitly. Build outputs remain in the project worktree and are not staged or committed.
 
 ## Remaining acceptance gap
