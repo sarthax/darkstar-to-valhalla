@@ -2689,6 +2689,10 @@ void SmallPacket0x05B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 {
     uint16 EventID = RBUFW(data, (0x12));
     uint32 Result = RBUFL(data, (0x08));
+    if (chocobo_playback::HandleEventCallback(*PChar, EventID, RBUFW(data, (0x0E)), Result))
+    {
+        return;
+    }
 
     if (PChar->m_event.EventID == EventID)
     {
@@ -2722,6 +2726,10 @@ void SmallPacket0x05B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 void SmallPacket0x05C(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
     uint16 EventID = RBUFW(data, (0x1A));
+    if (chocobo_playback::IgnoreAlternateCallback(*PChar, 0x05C, EventID, RBUFB(data, (0x1E))))
+    {
+        return;
+    }
 
     if (PChar->m_event.EventID == EventID)
     {
@@ -2916,6 +2924,11 @@ void SmallPacket0x05E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
 void SmallPacket0x060(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
+    if (chocobo_playback::IgnoreAlternateCallback(*PChar, 0x060, 0, 0))
+    {
+        return;
+    }
+
     uint32 charid = RBUFL(data, 0x04);
     int8* string = data[12];
     luautils::OnEventUpdate(PChar, string);
