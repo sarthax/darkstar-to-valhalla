@@ -42,6 +42,8 @@
 #include "../ability.h"
 #include "../entities/baseentity.h"
 #include "../utils/battleutils.h"
+#include "../utils/chocoboracingutils.h"
+#include <ctime>
 #include "../entities/charentity.h"
 #include "../conquest_system.h"
 #include "../map.h"
@@ -89,6 +91,116 @@ namespace luautils
 
     bool contentRestrictionEnabled;
     std::unordered_map<std::string, bool> contentEnabledMap;
+    int chocoboRacingServiceRef = LUA_NOREF;
+
+    bool InitializeChocoboRacing(const ChocoboRacingConfig& config)
+    {
+        if (!LuaHandle)
+        {
+            return false;
+        }
+        const int top = lua_gettop(LuaHandle);
+        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/codec.lua") != 0)
+        {
+            ShowError("Chocobo racing codec load failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_settop(LuaHandle, top);
+            return false;
+        }
+        lua_getfield(LuaHandle, -1, "encode");
+        lua_setglobal(LuaHandle, "chocoboRacingEncode");
+        lua_getfield(LuaHandle, -1, "decode");
+        lua_setglobal(LuaHandle, "chocoboRacingDecode");
+        lua_pop(LuaHandle, 1);
+
+        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/service.lua") != 0)
+        {
+            ShowError("Chocobo racing service load failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_settop(LuaHandle, top);
+            return false;
+        }
+        lua_getfield(LuaHandle, -1, "new");
+        lua_newtable(LuaHandle);
+        lua_pushboolean(LuaHandle, config.enabled);
+        lua_setfield(LuaHandle, -2, "enabled");
+        lua_pushinteger(LuaHandle, config.period);
+        lua_setfield(LuaHandle, -2, "period");
+        lua_pushinteger(LuaHandle, config.epochOffset);
+        lua_setfield(LuaHandle, -2, "epochOffset");
+        lua_pushinteger(LuaHandle, config.registrationOpen);
+        lua_setfield(LuaHandle, -2, "registrationOpen");
+        lua_pushinteger(LuaHandle, config.registrationClose);
+        lua_setfield(LuaHandle, -2, "registrationClose");
+        lua_pushinteger(LuaHandle, config.bettingClose);
+        lua_setfield(LuaHandle, -2, "bettingClose");
+        lua_pushinteger(LuaHandle, config.bettingCloseNotice);
+        lua_setfield(LuaHandle, -2, "bettingCloseNotice");
+        lua_pushinteger(LuaHandle, config.start);
+        lua_setfield(LuaHandle, -2, "start");
+        lua_pushinteger(LuaHandle, config.finish);
+        lua_setfield(LuaHandle, -2, "finish");
+        lua_pushinteger(LuaHandle, config.fieldSeed);
+        lua_setfield(LuaHandle, -2, "fieldSeed");
+        lua_pushinteger(LuaHandle, config.simulatorSeed);
+        lua_setfield(LuaHandle, -2, "simulatorSeed");
+
+        lua_newtable(LuaHandle); // repository is provided by native SQL bindings in production.
+        lua_pushcfunction(LuaHandle, [](lua_State* L) -> int
+        {
+            lua_pushinteger(L, static_cast<lua_Integer>(std::time(nullptr)));
+            return 1;
+        });
+        lua_setfield(LuaHandle, -2, "clock");
+        if (lua_pcall(LuaHandle, 3, 1, 0) != 0)
+        {
+            ShowError("Chocobo racing service initialization failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_settop(LuaHandle, top);
+            return false;
+        }
+        chocoboRacingServiceRef = luaL_ref(LuaHandle, LUA_REGISTRYINDEX);
+        lua_settop(LuaHandle, top);
+        return true;
+    }
+
+    void TickChocoboRacing(int64_t unixSeconds)
+    {
+        if (chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        lua_rawgeti(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        lua_getfield(LuaHandle, -1, "tick");
+        lua_pushvalue(LuaHandle, -2);
+        lua_pushinteger(LuaHandle, static_cast<lua_Integer>(unixSeconds));
+        if (lua_pcall(LuaHandle, 2, 1, 0) != 0)
+        {
+            ShowError("Chocobo racing tick failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_pop(LuaHandle, 1);
+        }
+        else
+        {
+            lua_pop(LuaHandle, 1);
+        }
+        lua_pop(LuaHandle, 1);
+    }
+
+    void ShutdownChocoboRacing()
+    {
+        if (!LuaHandle || chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        lua_rawgeti(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        lua_getfield(LuaHandle, -1, "close");
+        lua_pushvalue(LuaHandle, -2);
+        if (lua_pcall(LuaHandle, 1, 0, 0) != 0)
+        {
+            ShowError("Chocobo racing shutdown failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_pop(LuaHandle, 1);
+        }
+        lua_pop(LuaHandle, 1);
+        luaL_unref(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        chocoboRacingServiceRef = LUA_NOREF;
+    }
 
     /************************************************************************
     *                                                                       *

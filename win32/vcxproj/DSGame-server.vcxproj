@@ -455,6 +455,7 @@
     <ClInclude Include="..\..\src\map\utils\blacklistutils.h" />
     <ClInclude Include="..\..\src\map\utils\blueutils.h" />
     <ClInclude Include="..\..\src\map\utils\charutils.h" />
+    <ClInclude Include="..\..\src\map\utils\chocoboracingutils.h" />
     <ClInclude Include="..\..\src\map\utils\fishingutils.h" />
     <ClInclude Include="..\..\src\map\utils\gardenutils.h" />
     <ClInclude Include="..\..\src\map\utils\guildutils.h" />
@@ -700,6 +701,7 @@
     <ClCompile Include="..\..\src\map\utils\blacklistutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\blueutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\charutils.cpp" />
+    <ClCompile Include="..\..\src\map\utils\chocoboracingutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\fishingutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\gardenutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\guildutils.cpp" />
