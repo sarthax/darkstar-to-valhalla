@@ -1,5 +1,7 @@
 # Chocobo Raising roadmap (audit 2026-10-25)
 
+> **Current reconciliation (2026-12-11):** Read the dated slice updates below in chronological order; earlier NPC and 'Not ported' lists are historical, not current blockers. Raising and Mounts heads are integrated. Remaining: six guild-shop Lost Chick owners; real-client appearance and menu/cutscene verification; LSB-derived mechanics; full regression; full Chocobo Racing/Chocobucks (distinct from competing care action). The [repository roadmap](../../ROADMAP.md) tracks the proposed closeout and racing research. Initial local recovery reported; see dated closeout below.
+
 Compared against landsandboat-latest `hobbies/chocobo_raising`, `quests/hiddenQuests`, and the zone NPC scripts.
 
 ## Done and live-tested
@@ -73,3 +75,12 @@ Live probe 2026-10-27 (`guild_probe` scenario, headless client, seeded chick): t
 
 ## Stable clerks: complete (2026-10-26)
 LSB's three clerks only start the review event (846/534/761) with the dig-skill and clue params; they have no onEventUpdate/onEventFinish, so the client handles the menu itself. DSP matches that. Server-side tests pass for all three; real-client check of Gonija is pending.
+
+
+## Upstream reference update (2026-12-11)
+
+See [pinned LSB review](../../research/LSB_UPSTREAM_REVIEW_2026-12-11.md) for October raising corrections, decoded guild-shop Lost Chick leads, riding and Silks, and [racing roadmap](../../research/CHOCOBO_RACING_ROADMAP.md) for the separate Circuit work. None of these are newly ported or qualified; recover the exact local reference and compare before implementation.
+
+## Local closeout receipt (2026-12-12)
+
+CHOCOBO-RAISING-CLOSEOUT-2: RESEARCH COMPLETE (reported local candidate `f4c538ef4e9eed8570de147d286a56f3c900f42a`, documentation only). Malformed Finbarr trades, rival once and later-stage Lost Chick already handled. Nine upstream changes reviewed; none of six guild owner paths has complete verified target-build event contract. All six unchanged; existing unpublished Abd-al-Raziq diagnostic probe preserved in original checkout. Reported 27 Lua syntax checks and 3 capture-backed card tests passed. Toolkit metadata check passed on audit revision, historical runner revision failed due to missing qualification evidence references; no new live results. First proposed runtime follow-up: capture Abd-al-Raziq absolute Yes/No/cancel, verify enrollment and ASA behavior, ordinary shopping and owner/non-owner cases. Separate runtime authorization and exclusive test environment required. Racing Silks and Mounts dependency audit preserved; no new gameplay implementation. See [repository roadmap](../../ROADMAP.md).

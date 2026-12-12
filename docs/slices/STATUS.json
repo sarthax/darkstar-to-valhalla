@@ -1,6 +1,6 @@
 {
-  "_readme": "Slice status manifest. status: active (still being worked), final (finished, merged to main, branch kept as the slice's record), review (not merged to main). Seeded 2026-10-14 from the branch inventory; update status here when a slice is done. finalTag is the newest slice/* tag. Branch deletions and renames are recorded in docs/project-memory.",
-  "generated": "2026-10-17",
+  "_readme": "Tagged feature-slice catalog. status describes work disposition: active (ongoing), review (requires reconciliation or qualification, regardless of merge), final (historically closed; not proof of deployment or full testing). mergedToMain describes integration of slice functionality, not exact retained-head ancestry; any discrepancy is recorded in integrationNote. finalTag is the latest recorded immutable slice tag, not a gameplay acceptance or release authorization. Preserve tags and branches; see docs/ROADMAP.md for untagged work and follow-ups.",
+  "generated": "2026-12-11",
   "slices": {
     "abyssea-lights-pyxis": {
       "status": "active",
@@ -198,7 +198,8 @@
       "finalDate": "2026-10-16",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is one commit behind the v1 tag (0 ahead); use the tag for that frozen snapshot, not the branch tip."
     },
     "heroines-holdfast": {
       "status": "active",
@@ -232,7 +233,8 @@
       "finalDate": "2026-10-06",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is three commits ahead of v1, including packet_system.cpp and zone_in.cpp changes; qualify the later tip separately."
     },
     "mog-tablets-jugner-fix": {
       "status": "active",
@@ -241,7 +243,9 @@
       "finalDate": "2026-10-13",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "integrationNote": "Retained head is an ancestor of audit main; current data contains corrected Jugner NPC ID.",
+      "qualification": "source verified; runtime pending"
     },
     "mog-tablets-super-kupowers": {
       "status": "active",
@@ -253,7 +257,9 @@
       "supersededTags": [
         "slice/mog-tablets-super-kupowers-v1",
         "slice/mog-tablets-super-kupowers-v2"
-      ]
+      ],
+      "integrationNote": "v3 head is an ancestor of audit main. Stacked on caskets and moghancement; NPC realignment affects IDs.",
+      "qualification": "pending"
     },
     "moghancement": {
       "status": "final",
@@ -331,7 +337,8 @@
       "finalDate": "2026-10-16",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is one commit ahead of v1, changing geo_luopan_pet.sql; review the later fix separately for portable use."
     },
     "salvage-arrapago": {
       "status": "review",
@@ -411,16 +418,19 @@
       ]
     },
     "survival-guides": {
-      "status": "final",
-      "branch": "feature/survival-guides-v3",
-      "finalTag": "slice/survival-guides-v4",
+      "status": "review",
+      "branch": "feature/survival-guides-v5",
+      "finalTag": "slice/survival-guides-v5",
       "finalDate": "2026-10-14",
       "mergedToMain": true,
-      "versions": 3,
+      "versions": 4,
       "supersededTags": [
         "slice/survival-guides-v2",
-        "slice/survival-guides-v3"
-      ]
+        "slice/survival-guides-v3",
+        "slice/survival-guides-v4"
+      ],
+      "integrationNote": "Core Lua and both import SQL files match main; exact retained head is one commit ahead, with npc_list.sql delta still to reconcile. Gameplay/portability not qualified.",
+      "qualification": "pending"
     },
     "symphonic-curator": {
       "status": "final",
@@ -497,7 +507,8 @@
         "slice/voidwatch-officers-v3",
         "slice/voidwatch-officers-v4",
         "slice/voidwatch-officers-v5"
-      ]
+      ],
+      "portabilityNote": "Retained v2 branch is 430 commits ahead of v6 tag by ancestry, including broad integration history. Isolate a scoped distribution before use."
     },
     "voidwatch-vwnm": {
       "status": "review",
@@ -545,9 +556,13 @@
       "branch": "feature/chocobo-raising-core",
       "finalTag": "slice/chocobo-raising-core-v1",
       "finalDate": "2026-10-24",
-      "mergedToMain": false,
+      "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "integrationNote": "Retained branch be9e866 is an ancestor of audit main; v1 tag is Phase 0 only (d45c6f5). Later raising work is integrated but not represented by a newer tag.",
+      "qualification": "partial historical runtime evidence",
+      "portabilityNote": "Retained branch is 81 commits ahead of annotated v1 tag (109 compare files); v1 covers Phase 0 only. Later raising functionality requires a separately qualified distribution."
     }
-  }
+  },
+  "auditMain": "f1b568a47d21e45942e701f164b2566d379e20d5"
 }

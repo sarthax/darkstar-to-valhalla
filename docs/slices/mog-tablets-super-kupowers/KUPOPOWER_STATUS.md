@@ -1,5 +1,7 @@
 # Mog Tablets + Super Kupowers (framework slice)
 
+> **Current source reconciliation (2026-12-11):** At main `f1b568a`, the Survival Guide Thrifty Transit fee/flag hook exists; this does not prove live behavior. Jugner uses `17203900`. Current spawn data has 16 populated zones (18 spots) and 13 empty zones; scatter excludes empty zones. Explorer Moogle 10109 poll/list replies and the duplicate-reward placeholder remain in source. The table below is the 2026-10-12 implementation snapshot; its build/runtime statements are historical, not a current test verdict. No new build, client or server test was run. See the repository roadmap for next steps.
+
 Branch `feature/mog-tablets-super-kupowers`, cut from `master-dsp`. No SQL import needed: the 29 `Mog-Tablet` npc_list rows and the Ru'Lude Explorer Moogle row (17772773) already exist in `sql/npc_list.sql`.
 
 ## What is built
@@ -43,3 +45,12 @@ New mods 869-874 in `modifier.h` and `status.lua`: confirm no clash with Valhall
 3. Ru'Lude Explorer Moogle: csid 10111 plays, receive Kupofried's Ring + reward. Repeat while holding the reward: blocked.
 4. After 11 found: powers announced, zone-in lists 3 powers, Moogle option 1 shows them.
 5. `MOG_TABLET.gmForcePowers(522, 1)` to test expiry/rescatter.
+
+
+## Upstream reference update (2026-12-11)
+
+The [pinned LSB review](../../research/LSB_UPSTREAM_REVIEW_2026-12-11.md) found the primary upstream Mog Tablet script unchanged since October 1 and still mostly scaffold. Preserve the DSP implementation; review LSB messaging/reveal/IPC ideas and Dec 11 Level Sync Quickening removal as reference only. No new runtime evidence.
+
+## Local evidence recovery (2026-12-12)
+
+Historical local audit located additional Mog Tablet captures, Veralice discovery log, Raguza capture logs and Toolkit Super Kupopower model. No coordinate-level extraction performed. Proposed MOG-TABLETS-CAPTURE-MINING-1: identify capture provenance and version, map zone and NPC ID to target-client/DSP identities, distinguish tablet entity position from player position, verify coordinate units/axis and evidence confidence, deduplicate against 18 current spots and report per-zone gaps. Do not fabricate missing locations or treat an approximate player position as a verified tablet spawn. No runtime/SQL changes or new positions authorized by this record. See [repository roadmap](../../ROADMAP.md).
