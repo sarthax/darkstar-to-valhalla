@@ -62,7 +62,39 @@ def test_disabled_service_and_invalid_config_are_closed():
         raise AssertionError("invalid schedule configuration accepted")
 
 
+def test_enabled_service_requires_every_durable_repository_capability():
+    lua = runtime()
+    lua.globals().service_path = (ROOT / "scripts/globals/chocobo_racing/service.lua").as_posix()
+    service = lua.eval("dofile(service_path)")
+    config = lua.table_from({
+        "enabled": True, "period": 900, "epochOffset": 1848287,
+        "registrationOpen": 23, "registrationClose": 29, "bettingClose": 47,
+        "bettingCloseNotice": 53, "start": 359, "finish": 555,
+        "fieldSeed": 7531, "simulatorSeed": 23197,
+    })
+    clock = lua.eval("function() return 0 end")
+    partial = lua.table_from({"load": lambda key: None})
+    try:
+        service.new(config, partial, clock, None)
+    except Exception:
+        pass
+    else:
+        raise AssertionError("enabled scheduler accepted an incomplete repository")
+
+    repository = lua.eval("""function()
+        return {
+            load=function() end, publish=function() end, claim=function() end,
+            commit=function() end, finish=function() end, due=function() end,
+            watermark=function() end, observe=function() end, checkpoint=function() end
+        }
+    end""")()
+    instance = service.new(config, repository, clock, None)
+    assert instance.enabled is True
+    instance.close()
+
+
 if __name__ == "__main__":
     test_codec_roundtrip_and_rejects_corruption()
     test_disabled_service_and_invalid_config_are_closed()
-    print("PASS Lua codec and disabled/config service checks")
+    test_enabled_service_requires_every_durable_repository_capability()
+    print("PASS Lua codec, disabled/config, and repository-capability checks")

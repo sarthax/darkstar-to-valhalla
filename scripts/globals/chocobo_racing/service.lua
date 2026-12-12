@@ -5,6 +5,10 @@ local scheduleModule = dofile(dir .. 'recurring/schedule.lua')
 local lifecycle = dofile(dir .. 'recurring/lifecycle.lua')
 
 local service = {}
+local repositoryMethods = {
+    'load', 'publish', 'claim', 'commit', 'finish', 'due',
+    'watermark', 'observe', 'checkpoint',
+}
 
 local function integer(value, minimum, maximum, name)
     assert(type(value) == 'number' and value % 1 == 0
@@ -30,6 +34,14 @@ function service.validate(config)
     return schedule, fieldSeed, simulatorSeed
 end
 
+function service.hasRepositoryCapabilities(repository)
+    if type(repository) ~= 'table' then return false end
+    for _, name in ipairs(repositoryMethods) do
+        if type(repository[name]) ~= 'function' then return false end
+    end
+    return true
+end
+
 function service.new(config, repository, clock, simulate)
     local schedule, fieldSeed, simulatorSeed = service.validate(config)
     if not config.enabled then
@@ -42,7 +54,8 @@ function service.new(config, repository, clock, simulate)
         }
     end
     assert(type(clock) == 'function', 'clock function required')
-    assert(type(repository) == 'table', 'racing repository required')
+    assert(service.hasRepositoryCapabilities(repository),
+        'durable racing repository capabilities are incomplete')
     local engine = lifecycle.new({
         schedule = schedule,
         repository = repository,

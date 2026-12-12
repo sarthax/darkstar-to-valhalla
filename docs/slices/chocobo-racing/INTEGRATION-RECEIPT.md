@@ -45,6 +45,26 @@ integrated-runtime GO is asserted. The standalone MariaDB evidence does not
 qualify the DSP adapter. Continue with HOLD until a complete native adapter,
 injectable C++/Lua test harness, and full required offline matrix are present.
 
+## Continuation 1R
+
+- Added a Lua capability gate: an enabled service now requires all nine durable
+  repository methods (`load`, `publish`, `claim`, `commit`, `finish`, `due`,
+  `watermark`, `observe`, `checkpoint`). Disabled mode still returns before
+  requiring a clock or repository. Offline tests prove incomplete repositories
+  are rejected and interface shape is admitted. The test doubles here do not
+  establish that any method performs correct storage operations.
+- `py -3.11 -B tools/tests/chocobo-racing-integration/test_service.py`: PASS
+  (codec corruption/bounds, disabled/no-access, invalid config, capability
+  admission).
+- Re-ran inherited recurring suite: 18 groups and 86,400-tick campaign passed,
+  digest `674030142`; simulator regression: 11 groups passed.
+- Re-ran Release x64 MSBuild. It was up to date and succeeded. Artifact remains
+  `DSGame-server_64.exe`, SHA-256
+  `719B6D6A0FCEB5CF72DB06E2C7C82A9F37A912895AF154781FFCC3F6CEAB6ADF`.
+- **Not completed:** native durable callbacks and the offline SQL-double
+  matrix. The production SQL path still fails closed before scheduler
+  registration. Therefore disposition remains HOLD, not GO.
+
 ## Resource accounting and closeout
 
 - Expected: existing project worktree; local source/build/test operations only;
