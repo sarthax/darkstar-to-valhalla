@@ -43,12 +43,18 @@ These are proposed planning items; reuse existing cards and issue numbers where 
 | 4 | SURVIVAL-GUIDES-COLLAB-1 | [#40](https://github.com/sarthax/darkstar-to-valhalla/issues/40), [#42](https://github.com/sarthax/darkstar-to-valhalla/issues/42), [slice](slices/survival-guides/README.md) | Core integrated; retain historical closed issues, track new collaboration and qualification separately. Obtain contributor's exact base, three arrival fixes, payment fix and 98-destination evidence |
 | 5 | MOG-TABLETS-CLOSEOUT-1 | [#24](https://github.com/sarthax/darkstar-to-valhalla/issues/24), [#25](https://github.com/sarthax/darkstar-to-valhalla/issues/25), [status](slices/mog-tablets-super-kupowers/KUPOPOWER_STATUS.md) | Integrated; recover coordinates and captures, qualify all powers and tablet cycle |
 | 6 | CHOCOBO-RAISING-CLOSEOUT-1 | [#55](https://github.com/sarthax/darkstar-to-valhalla/issues/55), [#83](https://github.com/sarthax/darkstar-to-valhalla/issues/83), [roadmap](slices/chocobo-raising-core/ROADMAP.md) | Integrated; partial historical runtime evidence; close remaining trainer/client gaps and mount regression |
-| 7 | CHOCOBO-RACING-PREP-1 | No dedicated published racing branch located | Recover local research first; scope full racing separately from raising competition, including Chocobucks and vendors; no implementation authorization |
+| 7 | CHOCOBO-RACING-PREP-1 | No dedicated published racing branch located | Recover local research first; [phased LSB-based racing roadmap](research/CHOCOBO_RACING_ROADMAP.md), including Chocobucks and vendors; no implementation authorization |
 | 8 | FURNISHING-ACQUISITION-1 | feature/furnishing-acquisition-audit | Preserve drafts; review missing items/recipes and source gaps before applying any SQL |
 | 9 | DSP-TRUST-RECON-1 | #61–75, #57–59, #76–84 (see [issues](https://github.com/sarthax/darkstar-to-valhalla/issues)) | Reconcile with newer Toolkit and XIHeadless work; keep research and gameplay backports separate |
 | Deferred | WARDROBE5-8 | feature/wardrobe5-8-v1 | Owner-paused client work; server-side historical tests are not permission to merge/deploy |
 
 Other integrated feature families (Assault, Salvage, Nyzul, Voidwatch/Voidwalker, RUN/GEO, Mog House, events, NPC realignment, Home Points, Abyssea) retain their catalog statuses and existing issues. Their gameplay qualification was not exhaustively reviewed in this pass.
+
+## Upstream opportunities (2026-12-11)
+
+- [Pinned LandSandBoat upstream research](research/LSB_UPSTREAM_REVIEW_2026-12-11.md): Chocobo Raising, Mounts, Mog Tablets and newer selected gameplay, networking, navigation and operational candidates.
+- [Chocobo Racing phased roadmap](research/CHOCOBO_RACING_ROADMAP.md): offline simulation through player participation and rewards, with explicit qualification gates. LSB's October racing work is substantial but incomplete; exact local reference revision unknown. Owner requested research preservation and later resumption, not implementation.
+- Additional candidates stay in research backlog pending local recovery and owner prioritization: furnishing quests, transport recovery, zone lifecycle, navigation, Assault tutorial/messages, Besieged donations, fishing and A.M.A.N. Trove. No new ready labels or agent assignments.
 
 ## Immediate feature findings
 

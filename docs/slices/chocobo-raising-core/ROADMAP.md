@@ -75,3 +75,8 @@ Live probe 2026-10-27 (`guild_probe` scenario, headless client, seeded chick): t
 
 ## Stable clerks: complete (2026-10-26)
 LSB's three clerks only start the review event (846/534/761) with the dig-skill and clue params; they have no onEventUpdate/onEventFinish, so the client handles the menu itself. DSP matches that. Server-side tests pass for all three; real-client check of Gonija is pending.
+
+
+## Upstream reference update (2026-12-11)
+
+See [pinned LSB review](../../research/LSB_UPSTREAM_REVIEW_2026-12-11.md) for October raising corrections, decoded guild-shop Lost Chick leads, riding and Silks, and [racing roadmap](../../research/CHOCOBO_RACING_ROADMAP.md) for the separate Circuit work. None of these are newly ported or qualified; recover the exact local reference and compare before implementation.

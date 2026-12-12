@@ -45,3 +45,8 @@ New mods 869-874 in `modifier.h` and `status.lua`: confirm no clash with Valhall
 3. Ru'Lude Explorer Moogle: csid 10111 plays, receive Kupofried's Ring + reward. Repeat while holding the reward: blocked.
 4. After 11 found: powers announced, zone-in lists 3 powers, Moogle option 1 shows them.
 5. `MOG_TABLET.gmForcePowers(522, 1)` to test expiry/rescatter.
+
+
+## Upstream reference update (2026-12-11)
+
+The [pinned LSB review](../../research/LSB_UPSTREAM_REVIEW_2026-12-11.md) found the primary upstream Mog Tablet script unchanged since October 1 and still mostly scaffold. Preserve the DSP implementation; review LSB messaging/reveal/IPC ideas and Dec 11 Level Sync Quickening removal as reference only. No new runtime evidence.
