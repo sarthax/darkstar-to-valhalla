@@ -2223,10 +2223,103 @@ static bool IsPartiallyUsedChargedItem(CItem* PItem)
     return false;
 }
 
+static void SendAuctionDisplayRows(CCharEntity* PChar, uint8 action)
+{
+    for (size_t slot = 0; slot < auction_display::NativeSlots; ++slot)
+        PChar->pushPacket(auction_display::parcel(action, slot, 1, PChar->m_ahDisplayPage));
+}
+
+static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request request, uint8 action, uint8 slot)
+{
+    auto& page = PChar->m_ahDisplayPage;
+    switch (request)
+    {
+        case auction_display::Request::Open:
+        {
+            const uint32 now = gettick();
+            if (now - PChar->m_AHHistoryTimestamp <= 5000)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
+                return;
+            }
+            PChar->m_AHHistoryTimestamp = now;
+
+            if (Sql_Query(SqlHandle, "SELECT id, itemid, price, stack FROM auction_house WHERE seller = %u AND sale = 0", PChar->id) == SQL_ERROR)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
+                return;
+            }
+
+            std::vector<auction_display::Listing> listings;
+            int32 row;
+            while ((row = Sql_NextRow(SqlHandle)) == SQL_SUCCESS)
+            {
+                listings.push_back({ Sql_GetUIntData(SqlHandle, 0),
+                    static_cast<uint16>(Sql_GetUIntData(SqlHandle, 1)),
+                    Sql_GetUIntData(SqlHandle, 2),
+                    static_cast<uint8>(Sql_GetUIntData(SqlHandle, 3)) });
+            }
+            if (row != SQL_NO_DATA)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
+                return;
+            }
+
+            page.refresh(listings);
+            PChar->pushPacket(new CAuctionHousePacket(action));
+            SendAuctionDisplayRows(PChar, 0x0C);
+
+            std::string notice = "Auction House (read-only): No active listings.";
+            if (page.total != 0)
+            {
+                const size_t offset = page.index * auction_display::PageSize;
+                notice = "Auction House (read-only): Page " + std::to_string(page.index + 1) +
+                    " of " + std::to_string(page.count) + " - Showing listings " +
+                    std::to_string(offset + 1) + "-" +
+                    std::to_string(std::min<size_t>(offset + auction_display::PageSize, page.total)) +
+                    " of " + std::to_string(page.total) + ".";
+            }
+            PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1, notice));
+            return;
+        }
+        case auction_display::Request::Replay:
+            if (page.ready)
+                SendAuctionDisplayRows(PChar, 0x0C);
+            return;
+        case auction_display::Request::Probe:
+            PChar->pushPacket(auction_display::parcel(action, slot, 1, page));
+            return;
+        case auction_display::Request::Refuse:
+            if (action == 0x0C && slot < auction_display::NativeSlots)
+                PChar->pushPacket(auction_display::parcel(action, slot, 0xE5, page, PChar->GetName()));
+            else if (action == 0x04 || action == 0x0B || action == 0x0E)
+                PChar->pushPacket(new CAuctionHousePacket(action, action == 0x0E ? 0xC5 : 197, 0, 0));
+            PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
+                "Auction House: This experiment only displays listings."));
+            return;
+        case auction_display::Request::Legacy:
+            return;
+    }
+}
+
 void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
     uint8  action = RBUFB(data, (0x04));
     uint8  slotid = RBUFB(data, (0x05));
+
+    if (map_config.ah_trace)
+    {
+        ShowInfo("AH trace rx actor=%u sub=%u previous=%u server=%u action=%02X slot=%02X\n",
+            PChar->id, data.sequence(), session->client_packet_id, session->server_packet_id, action, slotid);
+    }
+
+    const auto request = auction_display::classify(map_config.ah_readonly_pages, action, slotid);
+    if (request != auction_display::Request::Legacy)
+    {
+        HandleAuctionDisplay(PChar, request, action, slotid);
+        return;
+    }
+
     uint32 price = RBUFL(data, (0x08));
     uint8  slot = RBUFB(data, (0x0C));
     uint16 itemid = RBUFW(data, (0x0E));
@@ -3924,6 +4017,22 @@ void SmallPacket0x0AD(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
 void SmallPacket0x0B5(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
+    if (map_config.ah_readonly_pages && data.length() >= 16)
+    {
+        const char* text = reinterpret_cast<const char*>(data[6]);
+        auto& page = PChar->m_ahDisplayPage;
+        if (memcmp(text, "!ahnext", sizeof("!ahnext")) == 0 ||
+            memcmp(text, "!ahprev", sizeof("!ahprev")) == 0)
+        {
+            if (page.ready)
+                page.pending = text[3] == 'n' ? auction_display::Navigation::Next : auction_display::Navigation::Previous;
+            PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
+                page.ready ? "Auction House: Reopen Sales Status to display the requested page." :
+                "Auction House: Open Sales Status once before requesting another page."));
+            return;
+        }
+    }
+
     if (RBUFB(data, (0x06)) == '!' && CmdHandler.call(PChar, (const int8*)data[7]) == 0)
     {
         //this makes sure a command isn't sent to chat
