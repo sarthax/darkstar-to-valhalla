@@ -198,7 +198,8 @@
       "finalDate": "2026-10-16",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is one commit behind the v1 tag (0 ahead); use the tag for that frozen snapshot, not the branch tip."
     },
     "heroines-holdfast": {
       "status": "active",
@@ -232,7 +233,8 @@
       "finalDate": "2026-10-06",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is three commits ahead of v1, including packet_system.cpp and zone_in.cpp changes; qualify the later tip separately."
     },
     "mog-tablets-jugner-fix": {
       "status": "active",
@@ -335,7 +337,8 @@
       "finalDate": "2026-10-16",
       "mergedToMain": true,
       "versions": 1,
-      "supersededTags": []
+      "supersededTags": [],
+      "portabilityNote": "Retained branch is one commit ahead of v1, changing geo_luopan_pet.sql; review the later fix separately for portable use."
     },
     "salvage-arrapago": {
       "status": "review",
@@ -504,7 +507,8 @@
         "slice/voidwatch-officers-v3",
         "slice/voidwatch-officers-v4",
         "slice/voidwatch-officers-v5"
-      ]
+      ],
+      "portabilityNote": "Retained v2 branch is 430 commits ahead of v6 tag by ancestry, including broad integration history. Isolate a scoped distribution before use."
     },
     "voidwatch-vwnm": {
       "status": "review",
@@ -556,7 +560,8 @@
       "versions": 1,
       "supersededTags": [],
       "integrationNote": "Retained branch be9e866 is an ancestor of audit main; v1 tag is Phase 0 only (d45c6f5). Later raising work is integrated but not represented by a newer tag.",
-      "qualification": "partial historical runtime evidence"
+      "qualification": "partial historical runtime evidence",
+      "portabilityNote": "Retained branch is 81 commits ahead of annotated v1 tag (109 compare files); v1 covers Phase 0 only. Later raising functionality requires a separately qualified distribution."
     }
   },
   "auditMain": "f1b568a47d21e45942e701f164b2566d379e20d5"

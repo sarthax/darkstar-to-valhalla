@@ -58,6 +58,31 @@ Other integrated feature families (Assault, Salvage, Nyzul, Voidwatch/Voidwalker
 - The furnishing audit documents 389 furnishings, 188 without an identified acquisition source and 17 draft recipes; no draft application is authorized.
 - Existing Wardrobe 5–8 work is deferred; preserve both server-side and client research.
 
+## Issue and reference reconciliation (2026-12-11)
+
+All 51 catalog entries map to existing repository issues. Before metadata correction, 48 match the proposed manifest's branch/tag/status/integration text; discrepancies: #40 (Survival Guides, historically closed), #47 (VWNM, old v3/v4 references) and #55 (Raising, Phase 0 only). Preserve existing closed state, labels and history; no automatic reclassification as qualified. #24/#25 also need explicit distinction between integrated work and runtime qualification. Board state is still unverified.
+
+Every catalog branch (including aliases), latest tag and recorded superseded tag exists remotely. Five latest tags do not identify the same commit as their retained branch:
+
+| Slice | Branch relative to latest tag | Portability implication |
+|---|---|---|
+| geo-run-stat-grades | 0 ahead / 1 behind | Use frozen v1 tag rather than branch tip for that snapshot |
+| mog-house-2f-patio | 3 ahead / 0 behind | Later tip includes engine packet/zone changes and documentation; qualify separately |
+| run-geo-unlock-quests | 1 ahead / 0 behind | Later Luopan SQL change not in v1 |
+| voidwatch-officers | 430 ahead / 0 behind | Broad integrated history; do not equate ancestor delta with a portable patch |
+| chocobo-raising-core | 81 ahead / 0 behind | v1 annotated tag resolves to d45c6f5 (Phase 0); later raising needs its own qualified distribution |
+
+### Priority portability checks
+
+| Feature | Verified ancestry or packaging evidence | Next gate |
+|---|---|---|
+| Survival Guides | v5 is 3 commits ahead of TextIDs branch, changing six files; the earlier branch already contains the guide engine. Historical guide README records NPC realignment prerequisites. | Extract full feature scope against agreed target, verify 10 historical slot conflicts; do not cherry-pick only the v5 tail or blindly import all 98 rows |
+| Mog Tablets | v3 is 368 commits ahead of master-dsp; compare reaches 300-file listing limit. Jugner fix is 2 commits ahead of v3, one file. Historical slice notes specify Caskets and Moghancement plus realigned NPC IDs. | Verify exact dependency tags, engine/modifier and SQL compatibility and test isolated apply; v3 is not a standalone diff |
+| Chocobo Raising | Branch is 702 commits ahead of master-dsp; compare reaches 300-file listing limit. v1 is Phase 0 only; later branch is 81 commits ahead with 109 compare files. | Identify exact pre-feature base and isolate engine, persistence, migration, Lua and NPC changes; separate mount prerequisites |
+| Chocobo Mounts | Branch is 727 commits ahead of master-dsp; compare reaches 300-file listing limit. No dedicated mount tag found. | Identify integration dependencies, verify packet/client compatibility, then prepare a separately reviewed distribution |
+
+Ahead/behind figures are ancestry comparisons, not feature-only commit counts. No standalone apply/build was performed. Do not publish new slice tags or alter existing ones until the exact scope, target base and qualification are reviewed.
+
 ## Board synchronization checklist
 
 1. Read Project #1 item list, field definitions, views and existing priorities using an authorized project-capable client; save a read-only snapshot.
