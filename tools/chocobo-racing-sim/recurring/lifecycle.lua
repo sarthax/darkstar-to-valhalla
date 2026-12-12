@@ -30,13 +30,16 @@ function lifecycle.new(options)
     local clock = options.clock
     assert(type(clock) == 'function', 'clock is required')
     local repository = options.repository or lifecycle.memoryRepository()
+    local durable = repository.claim ~= nil
+    local version = schedule.race(schedule.raceNoAt(0)).scheduleVersion
     local simulate = options.simulate or simulator.run
     local fieldRoot = common.integer(options.fieldSeed, 1, common.seedMax, 'field seed')
     local simRoot = common.integer(options.simulatorSeed, 1, common.seedMax, 'simulator seed')
     assert(fieldRoot ~= simRoot, 'field and simulator seed roots must differ')
 
     local active = {}
-    local highWater
+    local highWater = durable and repository.watermark(version) or nil
+    local sampled = false
     local ticking = false
     local engine = {}
 
@@ -56,6 +59,9 @@ function lifecycle.new(options)
             simulatorSeed = raceSeed(simRoot, race.raceNo),
             simulatorVersion = simulatorVersion,
         }
+        if durable then
+            return repository.publish(record)
+        end
         repository.save(record)
         active[race.raceNo] = race
         return record, true
@@ -66,6 +72,38 @@ function lifecycle.new(options)
         local current = schedule.raceNoAt(now)
         local events = {}
         if highWater and now <= highWater then
+            return events
+        end
+        local from = highWater and math.max(highWater + 1, now - 60) or now
+        local overdue = durable and repository.due(version, from - 1)
+        local interrupted
+        if durable then
+            local race = schedule.race(current)
+            if now > race.startsAt and now <= race.startsAt + 60 and now < race.endsAt then
+                local record = repository.load(race.key)
+                if record and record.status == 'started' and now >= record.leaseUntil then
+                    interrupted = record
+                end
+            end
+
+            -- Only decision ticks need a durable cursor. A consecutive tick
+            -- with no edge or recovery work cannot change a race or emit news.
+            -- First observations after restart and all jumps are decisions.
+            if sampled and now == highWater + 1 and #overdue == 0 and not interrupted then
+                local hasEdge = false
+                for _, event in ipairs(schedule.eventsInSlot(current)) do
+                    if event.at == now then
+                        hasEdge = true
+                        break
+                    end
+                end
+                if not hasEdge then
+                    highWater = now
+                    return events
+                end
+            end
+        end
+        if durable and not repository.observe(version, now) then
             return events
         end
 
@@ -88,19 +126,30 @@ function lifecycle.new(options)
             return record
         end
 
-        local function start(race, at)
+        local function start(race, at, interrupted)
             if now >= race.endsAt then
                 return
             end
-            local record = post(race, at, true)
-            if record.status ~= 'posted' then
+            local record = interrupted or post(race, at, true)
+            if record.status ~= 'posted' and not interrupted then
                 return
             end
 
-            record.status = 'started'
-            record.startedAt = now
-            repository.save(record)
-            emit('race_started', race, at)
+            local claim
+            if durable then
+                record, claim = repository.claim(race.key, simulatorVersion, now, interrupted ~= nil)
+                if not claim then
+                    if record and record.status == 'unavailable' then
+                        emit('race_unavailable', race, at)
+                    end
+                    return
+                end
+            else
+                record.status = 'started'
+                record.startedAt = now
+                repository.save(record)
+            end
+            emit('race_started', race, at, interrupted ~= nil)
 
             local ok, result = pcall(simulate, {
                 raceId = race.raceNo % 0x100000000,
@@ -108,7 +157,12 @@ function lifecycle.new(options)
                 weather = record.field.weather,
                 chocobos = common.copy(record.field.chocobos),
             })
-            if ok and type(result) == 'table' then
+            if durable then
+                local outcome = ok and type(result) == 'table' and result or nil
+                if repository.commit(race.key, claim, outcome, now) then
+                    emit(outcome and 'result_generated' or 'simulation_failed', race, at)
+                end
+            elseif ok and type(result) == 'table' then
                 record.status = 'result_generated'
                 record.result = result
                 repository.save(record)
@@ -123,6 +177,13 @@ function lifecycle.new(options)
         end
 
         local function finish(race)
+            if durable then
+                local status = repository.finish(race, now)
+                if status then
+                    emit('race_' .. status, race, race.endsAt)
+                end
+                return
+            end
             local record = repository.load(race.key) or { race = race }
             if record.status == 'result_generated' then
                 record.status = 'completed'
@@ -137,7 +198,6 @@ function lifecycle.new(options)
             active[race.raceNo] = nil
         end
 
-        local from = highWater and math.max(highWater + 1, now - 60) or now
         -- Finalize already-tracked races even if their end edge fell outside the
         -- replay window. Never look up historical slots to run their simulations.
         local expired = {}
@@ -149,6 +209,11 @@ function lifecycle.new(options)
         table.sort(expired)
         for _, raceNo in ipairs(expired) do
             finish(active[raceNo])
+        end
+        if durable then
+            for _, race in ipairs(overdue) do
+                finish(race)
+            end
         end
 
         for slot = schedule.raceNoAt(from), current do
@@ -175,6 +240,10 @@ function lifecycle.new(options)
             end
         end
 
+        if interrupted then
+            start(interrupted.race, interrupted.race.startsAt, interrupted)
+        end
+
         -- Bootstrap or restore only the currently open fields. Publication here
         -- does not fabricate a betting-open event for a missed timetable edge.
         for raceNo = current, current + 2 do
@@ -182,6 +251,10 @@ function lifecycle.new(options)
             if now >= race.bettingOpensAt and now < race.bettingClosesAt then
                 post(race, now, true)
             end
+        end
+        if durable then
+            repository.checkpoint(version, now)
+            sampled = true
         end
         highWater = now
         return events
@@ -209,8 +282,9 @@ function lifecycle.new(options)
         end
 
         return {
-            race = record.race,
-            status = record.status,
+            race = record.race or race,
+            status = durable and record.status == 'started' and highWater and highWater >= record.leaseUntil
+                and 'interrupted' or record.status,
             field = record.field,
             postedAt = record.postedAt,
             startedAt = record.startedAt,
