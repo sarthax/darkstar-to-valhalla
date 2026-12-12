@@ -50,3 +50,7 @@ New mods 869-874 in `modifier.h` and `status.lua`: confirm no clash with Valhall
 ## Upstream reference update (2026-12-11)
 
 The [pinned LSB review](../../research/LSB_UPSTREAM_REVIEW_2026-12-11.md) found the primary upstream Mog Tablet script unchanged since October 1 and still mostly scaffold. Preserve the DSP implementation; review LSB messaging/reveal/IPC ideas and Dec 11 Level Sync Quickening removal as reference only. No new runtime evidence.
+
+## Local evidence recovery (2026-12-12)
+
+Historical local audit located additional Mog Tablet captures, Veralice discovery log, Raguza capture logs and Toolkit Super Kupopower model. No coordinate-level extraction performed. Proposed MOG-TABLETS-CAPTURE-MINING-1: identify capture provenance and version, map zone and NPC ID to target-client/DSP identities, distinguish tablet entity position from player position, verify coordinate units/axis and evidence confidence, deduplicate against 18 current spots and report per-zone gaps. Do not fabricate missing locations or treat an approximate player position as a verified tablet spawn. No runtime/SQL changes or new positions authorized by this record. See [repository roadmap](../../ROADMAP.md).

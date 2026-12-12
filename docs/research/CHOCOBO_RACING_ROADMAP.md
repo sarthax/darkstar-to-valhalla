@@ -1,6 +1,6 @@
 # Chocobo Circuit / Racing backport roadmap
 
-Status: PROPOSED / PAUSED. No implementation started or authorized. Linked to [repository roadmap](../ROADMAP.md), [upstream research](LSB_UPSTREAM_REVIEW_2026-12-11.md), DSP Raising #55, PR #86. Baselines: DSP f1b568a47d21e45942e701f164b2566d379e20d5; LSB 0e8e276fd77cb84387d2706c7b8729290aa57edc. Client 30191204_1 must be confirmed locally. Racing is distinct from the raising care-action competition. Recover any local racing work and exact previous LSB revision first.
+Status: LOCAL OFFLINE POC / PARTIAL PACKET CONTRACT (2026-12-12). No racing implementation has been published or integrated. Linked to [repository roadmap](../ROADMAP.md), [upstream research](LSB_UPSTREAM_REVIEW_2026-12-11.md), DSP Raising #55, PR #86. Baselines: DSP f1b568a47d21e45942e701f164b2566d379e20d5; LSB 0e8e276fd77cb84387d2706c7b8729290aa57edc. Client 30191204_1 must be confirmed locally. Racing is distinct from the raising care-action competition. Historical local audit found no prior racing implementation in the inspected locations; per-feature upstream reference and omitted directories still need reconciliation.
 
 ## Upstream implementation and evidence
 
@@ -16,6 +16,15 @@ Status: PROPOSED / PAUSED. No implementation started or authorized. Linked to [r
 | 2026-10-15 | [#11767](https://github.com/LandSandBoat/server/pull/11767) (7c569917) | Chocobet ticket purchase/redemption, bindings/storage; NPC betting not included |
 
 Pinned [racing directory](https://github.com/LandSandBoat/server/tree/0e8e276fd77cb84387d2706c7b8729290aa57edc/scripts/globals/hobbies/chocobo_racing) contains simulator.lua, simulator_rules.lua, field.lua, race.lua, schedule.lua, broadcast.lua, betting.lua, toteboard.lua, announcements.lua, stands.lua, pads.lua, chocobucks.lua. [Packet implementation](https://github.com/LandSandBoat/server/blob/0e8e276fd77cb84387d2706c7b8729290aa57edc/src/map/packets/s2c/0x069_chocobo_racing.cpp); [Circuit tests](https://github.com/LandSandBoat/server/blob/0e8e276fd77cb84387d2706c7b8729290aa57edc/scripts/tests/systems/chocobo_circuit.lua); [simulator tests](https://github.com/LandSandBoat/server/blob/0e8e276fd77cb84387d2706c7b8729290aa57edc/scripts/tests/systems/chocobo_racing.lua); [Circuit NPCs](https://github.com/LandSandBoat/server/tree/0e8e276fd77cb84387d2706c7b8729290aa57edc/scripts/zones/Chocobo_Circuit/npcs). Schedule period is 900 seconds; posted field persists before result is calculated. field.lua explicitly TODOs player insertion. chocobucks.lua update/finish empty. Upstream uncertainties include saddle effects, double Gallop, Shadow Apple and possible player bonuses. Do not claim full retail racing.
+
+## Local progress receipts (2026-12-12)
+
+- Simulator candidate `97037d1edcf4c4c2474442ed843bcdafa8bae83c` (parent DSP audit main): OFFLINE SIMULATOR GO, standalone LuaJIT, upstream tuning unchanged. 11 focused groups and 5 Lua syntax checks passed; 100 seeded races produced 25,600 lane samples without reported invariant violations; 0.402 s total. Preserve exact candidate and evidence; no retail accuracy claim.
+- Packet preparation candidate `b290288550f355fa19b61fd7601c9e38c4390f0f` (parent simulator candidate): PARTIAL, 6 synthetic decoder tests pass, covering 1–8 entrants, five modes/six-frame sequence, malformed/truncated packets, nibble/stat decode, unknown preservation and consistency. Installed Circuit DAT has substantive event 210 with -5 readiness. No target-client playback capture, serializer or hook implemented in that receipt. Event-start flags, presentation fields and normal exit remain open.
+- Proposed successor CHOCOBO-RACING-PLAYBACK-POC-1: bounded offline experimental serializer and disabled-by-default GM-restricted one-shot hook, independent byte fixtures and timeout/abort gates. Not reported complete. No live execution until explicit runtime authorization and shared test environment released. Synthetic DSP trace is not a retail capture. No persistent results, registration, rewards, currency, betting or recurring races in playback POC.
+- The owner authorized reuse of existing DSP test environment for AH qualification; future racing runtime must be separately admitted and authorized, with exact executable/client identity, exclusive lease, state reconciliation and rollback. Partial client file provenance is not full stock-client authentication.
+
+All evidence here is agent-reported; no local commit or test independently reproduced by this PR.
 
 ## Architecture and phased acceptance
 
@@ -39,4 +48,4 @@ Separate targeted LSB-CHOCOBO-DELTA-1, CHOCOBO-LOST-CHICK-2 and CHOCOBO-RIDING-S
 
 ## Deferred/unknown
 
-Exact pre-feature portable base; prior local racing work; 2019 packet playback and event compatibility; race classes/entry/progression/reward tables; capture licensing/provenance; DSP storage and transactional semantics; race recovery across process restart; current Valhalla deployment. Upstream tests are reference only. Preserve all current branches and release tags. New slices require explicit prerequisites and clean apply/build checks; no new tags now.
+Exact pre-feature portable base; any prior local racing work outside audited locations; 2019 packet playback and event compatibility; race classes/entry/progression/reward tables; capture licensing/provenance; DSP storage and transactional semantics; race recovery across process restart; current Valhalla deployment. Upstream tests are reference only. Preserve all current branches and release tags. New slices require explicit prerequisites and clean apply/build checks; no new tags now.

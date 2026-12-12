@@ -13,7 +13,7 @@ Track integration (ancestry or verified equivalent content), development disposi
 
 ## Remote reconciliation snapshot
 
-84 branches including main: 71 non-main branch heads reachable from main; 11 development branches with unique commits; historical upstream master separately divergent. Eight open PRs and 51 open non-PR issues before this reconciliation issue/PR. Local checkouts, stashes, commits, test assets and DB/deployment state unknown.
+84 branches including main: 71 non-main branch heads reachable from main; 11 development branches with unique commits; historical upstream master separately divergent. Eight open PRs and 51 open non-PR issues before this reconciliation issue/PR. At this remote snapshot local checkouts and evidence were unknown; see the dated local recovery update below. Deployed DB/build state remains unverified.
 
 | Unique development branch | Ahead of audit main | Disposition |
 |---|---:|---|
@@ -37,13 +37,13 @@ These are proposed planning items; reuse existing cards and issue numbers where 
 
 | Order | Work package | Existing records | Proposed disposition / exit condition |
 |---:|---|---|---|
-| 1 | DSP-VALHALLA-RECON-1 | Local agent inventory | Pending: recover all worktrees, uncommitted work, stashes and local evidence without mutations |
+| 1 | DSP-VALHALLA-RECON-1 | Local agent inventory | Initial inventory reported; preservation/reconciliation and remaining audit gaps pending (see dated update) |
 | 2 | DSP-SLICE-RECON-1 | [#85](https://github.com/sarthax/darkstar-to-valhalla/issues/85) | Documentation review: align catalog, README, feature status and board |
 | 3 | DSP-SAFETY-FIX-1 | [#51](https://github.com/sarthax/darkstar-to-valhalla/pull/51), [#60](https://github.com/sarthax/darkstar-to-valhalla/issues/60) | Review inventory sort guard and ambiguous two-safe garden mutation separately; offline/build gates before runtime |
-| 4 | SURVIVAL-GUIDES-COLLAB-1 | [#40](https://github.com/sarthax/darkstar-to-valhalla/issues/40), [#42](https://github.com/sarthax/darkstar-to-valhalla/issues/42), [slice](slices/survival-guides/README.md) | Core integrated; retain historical closed issues, track new collaboration and qualification separately. Obtain contributor's exact base, three arrival fixes, payment fix and 98-destination evidence |
-| 5 | MOG-TABLETS-CLOSEOUT-1 | [#24](https://github.com/sarthax/darkstar-to-valhalla/issues/24), [#25](https://github.com/sarthax/darkstar-to-valhalla/issues/25), [status](slices/mog-tablets-super-kupowers/KUPOPOWER_STATUS.md) | Integrated; recover coordinates and captures, qualify all powers and tablet cycle |
+| 4 | SURVIVAL-GUIDES-COLLAB-1 | [#40](https://github.com/sarthax/darkstar-to-valhalla/issues/40), [#42](https://github.com/sarthax/darkstar-to-valhalla/issues/42), [slice](slices/survival-guides/README.md) | Core integrated; retain historical closed issues, track new collaboration and qualification separately. Reconcile local test/server-sync fixes first; obtain contributor's exact base, three arrival fixes, payment fix and 98-destination evidence |
+| 5 | MOG-TABLETS-CLOSEOUT-1 | [#24](https://github.com/sarthax/darkstar-to-valhalla/issues/24), [#25](https://github.com/sarthax/darkstar-to-valhalla/issues/25), [status](slices/mog-tablets-super-kupowers/KUPOPOWER_STATUS.md) | Integrated; additional historical captures located, coordinate mining and qualification pending |
 | 6 | CHOCOBO-RAISING-CLOSEOUT-1 | [#55](https://github.com/sarthax/darkstar-to-valhalla/issues/55), [#83](https://github.com/sarthax/darkstar-to-valhalla/issues/83), [roadmap](slices/chocobo-raising-core/ROADMAP.md) | Integrated; partial historical runtime evidence; close remaining trainer/client gaps and mount regression |
-| 7 | CHOCOBO-RACING-PREP-1 | No dedicated published racing branch located | Recover local research first; [phased LSB-based racing roadmap](research/CHOCOBO_RACING_ROADMAP.md), including Chocobucks and vendors; no implementation authorization |
+| 7 | CHOCOBO-RACING-PREP-1 | No dedicated published racing branch located | Local simulator offline GO and packet prep PARTIAL; [phased roadmap](research/CHOCOBO_RACING_ROADMAP.md); native playback and subsequent gameplay gates remain |
 | 8 | FURNISHING-ACQUISITION-1 | feature/furnishing-acquisition-audit | Preserve drafts; review missing items/recipes and source gaps before applying any SQL |
 | 9 | DSP-TRUST-RECON-1 | #61–75, #57–59, #76–84 (see [issues](https://github.com/sarthax/darkstar-to-valhalla/issues)) | Reconcile with newer Toolkit and XIHeadless work; keep research and gameplay backports separate |
 | Deferred | WARDROBE5-8 | feature/wardrobe5-8-v1 | Owner-paused client work; server-side historical tests are not permission to merge/deploy |
@@ -53,7 +53,7 @@ Other integrated feature families (Assault, Salvage, Nyzul, Voidwatch/Voidwalker
 ## Upstream opportunities (2026-12-11)
 
 - [Pinned LandSandBoat upstream research](research/LSB_UPSTREAM_REVIEW_2026-12-11.md): Chocobo Raising, Mounts, Mog Tablets and newer selected gameplay, networking, navigation and operational candidates.
-- [Chocobo Racing phased roadmap](research/CHOCOBO_RACING_ROADMAP.md): offline simulation through player participation and rewards, with explicit qualification gates. LSB's October racing work is substantial but incomplete; exact local reference revision unknown. Owner requested research preservation and later resumption, not implementation.
+- [Chocobo Racing phased roadmap](research/CHOCOBO_RACING_ROADMAP.md): offline simulation through player participation and rewards, with explicit qualification gates. LSB's October racing work is substantial but incomplete; historical local reference identities recovered; exact per-feature source baseline still unknown. See dated local POC dispositions.
 - Additional candidates stay in research backlog pending local recovery and owner prioritization: furnishing quests, transport recovery, zone lifecycle, navigation, Assault tutorial/messages, Besieged donations, fishing and A.M.A.N. Trove. No new ready labels or agent assignments.
 
 ## Immediate feature findings
@@ -88,6 +88,38 @@ Every catalog branch (including aliases), latest tag and recorded superseded tag
 | Chocobo Mounts | Branch is 727 commits ahead of master-dsp; compare reaches 300-file listing limit. No dedicated mount tag found. | Identify integration dependencies, verify packet/client compatibility, then prepare a separately reviewed distribution |
 
 Ahead/behind figures are ancestry comparisons, not feature-only commit counts. No standalone apply/build was performed. Do not publish new slice tags or alter existing ones until the exact scope, target base and qualification are reviewed.
+
+## Local recovery and current POC dispositions (2026-12-12)
+
+The owner-supplied DSP-VALHALLA-RECON-1 report is a historical local inventory, not a current exhaustive scan. It confirmed local main and the live remote main matched the audit baseline; the primary checkout tracked a stale local reference. It reported 22 clean registered feature worktrees at that time, but newer local candidates now exist. Some Toolkit worktrees, archived repositories and capture contents were not fully inspected. Local commits and test results below are reported by the agents, not independently fetched or reproduced by this documentation PR. Do not publish private machine paths, credentials, raw client assets or capture archives.
+
+### Preservation and recovered work
+
+| Priority | Work package / recovered item | Disposition / next gate |
+|---|---|---|
+| P0 | DSP-VALHALLA-RECOVERY-1 | Verify backups before cleanup: local-only Topaz-Assault-Backport (reported 86 commits, 79 modified files, 41 untracked paths), DSP local refs and probe, Toolkit stashes and unpublished branch, non-Git research/evidence, configuration and retired snapshot. Full working-tree backup plus Git history, integrity check; preservation assignment proposed, completion not reported. |
+| P1 | SURVIVAL-GUIDES-RECON-1 | Local test/server-sync ea404e7bd (four reported unpublished commits: TextID drift and three SG changes); compare against main, TextIDs foundation and SG v5, then contributor's three arrival fixes and payment evidence. No duplicate integration or bulk merge. |
+| P1 | MOG-TABLETS-CAPTURE-MINING-1 | Historical Mog Tablet/Veralice/Raguza capture assets and Toolkit model located; mine coordinates with zone, NPC identity, provenance and position evidence. No coordinates newly verified. |
+| P2 | KEYITEM-SWEEP-REVIEW-1 | Local feature/keyitem-sweep 5f35288d9f, reported 232 added KI definitions. Verify target DATs, collisions, aliases, dependency consumers before publication. |
+| P2 | SUNBREEZE-ENCORE-RECOVERY-1 | Local feature/sunbreeze-mumors-encore 2179f98498, three commits stacked on KI sweep. Reported BCNM 534 scaffold, After-party Pass gating, Mumor/Ullegore, movement captures and rewards. Review scope, SQL, IDs and existing evidence before implementation or publication. |
+| P2 | TOPAZ-ASSAULT-RECOVERY-1 | Compare preserved Heroines' Holdfast and Nyzul packages against DSP and Toolkit; distinguish semantic changes from line-ending churn. Separate Topaz repository, not a blanket DSP merge. |
+| P2 | Toolkit recovery | Local Scenario Developer c9273e8c9 and historical Survival Guide stash (~650 added lines). Separate Toolkit review; inspect without applying/dropping stashes. |
+| Later | Historical refs and archives | test/integration 0d33a4ce66, tmp/assault-rename b5068b2f17, reference/dsp-master-main 3a43646889, retired DSP snapshot 1a508afc02 and two dirty archive repos. Verify unique content and backups before any retirement. |
+
+### Current local development (not merged or published)
+
+| Work package | Reported candidate / evidence | Remaining gate |
+|---|---|---|
+| AH-PAGINATION-POC-1B/1C | ee83312b654ae59fa56c331daf9622c58969e2a8; opt-in read-only six-item display, next/prev commands, explicit empty parcels; 11 focused groups passed, Release x64 map build passed (993 warnings; baseline comparison unavailable). | Native display unverified. Reopening refreshes current page; no distinct close/open signal established. Experimental mode refuses cancel/post/bid. Reused slot identity, mixed MyISAM/InnoDB inventory/auction transaction and expiration race remain HOLD. |
+| AH-PAGINATION-POC-1D | Owner authorized reuse of existing DSP test server/database and installed client for scoped native display qualification. No successful runtime receipt yet. | Verify exclusive reservation, test DB identity, recoverable fixture and before/after state; test 25 listings (6/6/6/6/1), wraps, clearing, refusal and restore. No production access. |
+| CHOCOBO-RAISING-CLOSEOUT-2 | f4c538ef4e9eed8570de147d286a56f3c900f42a; documentation-only research, 27 Lua syntax checks and 3 capture-backed card tests. | Six guild NPC contracts incomplete; unchanged; first target Abd-al-Raziq. Historical runner evidence references incomplete. |
+| CHOCOBO-RACING-SIM-1 | 97037d1edcf4c4c2474442ed843bcdafa8bae83c; standalone LuaJIT simulator, 11 test groups, 100 races/25,600 lane samples with no reported invariant violations, 0.402 s total. | Offline only; no retail accuracy or client playback acceptance. |
+| CHOCOBO-RACING-PACKET-PREP-1 | b290288550f355fa19b61fd7601c9e38c4390f0f; 6 synthetic decoder tests, five modes/six-frame sequence; installed Circuit DAT event 210 and -5 readiness corroborated. | PARTIAL: no target-build playback capture, start flags/presentation/normal exit unresolved. Experimental serializer and gated one-shot hook proposed; no completion receipt. |
+| DSP-QUALIFICATION-ENV-PREP-1 | Design ready; reuse DBtool, Toolkit fixtures/evidence and XIHeadless lease/preflight. Owner subsequently approved reuse of existing test environment for AH experiment. | Shared runtime serialized; installed DLL and seven checked DATs matched archived copies but whole-installation stock provenance unverified. Each runtime operation needs its own admission and authorization. |
+
+AH follow-ups remain separate: AH-TRANSACTION-SAFETY-1 (engine/rollback and cross-path correctness), AH-EXPIRATION-SAFETY-1 (atomic claim and return). Do not enable mutation through paginated slots until safety is established. Existing ordinary AH behavior must remain available when the prototype is disabled.
+
+Recommended sequence: protect recovered work first; continue the already authorized local assignments within their scopes; reconcile SG fixes and mine tablet captures offline; serialize native tests on the shared environment; review each candidate independently before any publication or integration. The board remains unverified. This documentation update does not authorize agent dispatch, new runtime work, implementation, cleanup or merges.
 
 ## Board synchronization checklist
 
