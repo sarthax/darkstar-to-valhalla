@@ -97,6 +97,11 @@ int main()
             const auto wireAction = static_cast<uint8>(action);
             const auto wireSlot = static_cast<uint8>(slot);
             assert(classify(false, wireAction, wireSlot) == Request::Legacy);
+            assert(!experimentalMutation(false, false, wireAction));
+            assert(!experimentalMutation(false, true, wireAction));
+            assert(!experimentalMutation(true, false, wireAction));
+            assert(experimentalMutation(true, true, wireAction) ==
+                (action == 0x04 || action == 0x0B || action == 0x0C || action == 0x0E));
             Request expected = Request::Refuse;
             if (action == 5)
                 expected = Request::Open;
@@ -108,5 +113,32 @@ int main()
         }
     }
     std::puts("PASS: exhaustive enabled/disabled action and slot routing, including cancel, post and bid");
+
+    const auto parse = [](const char* text) { return parsePageCommand(text, strlen(text) + 1); };
+    assert(parse("!ahpage 5") == 5);
+    assert(parse("!ahpage  12 ") == 12);
+    assert(parse("!ahpage 99999999999") == 9999);
+    assert(parse("!ahpage") == 0);
+    assert(parse("!ahpage 0") == 0);
+    assert(parse("!ahpage -1") == 0);
+    assert(parse("!ahpage two") == 0);
+    assert(parse("!ahpages 2") == NotPageCommand);
+    assert(parse("!ahnext") == NotPageCommand);
+    assert(parse("hello") == NotPageCommand);
+    assert(parsePageCommand("!ahpage 57", 9) == 5); // never reads past the packet
+
+    auto jumpRows = reversedListings(25);
+    Page jump;
+    jump.target = 3;
+    jump.pending = Navigation::Jump;
+    jump.refresh(jumpRows); // works before Sales Status was ever opened
+    assert(jump.index == 3 && jump.pending == Navigation::Stay);
+    jump.refresh(jumpRows);
+    assert(jump.index == 3);
+    jump.target = 98;
+    jump.pending = Navigation::Jump;
+    jump.refresh(jumpRows);
+    assert(jump.index == 4);
+    std::puts("PASS: !ahpage parsing, direct jump and clamping to the last page");
     return 0;
 }

@@ -968,6 +968,7 @@ int32 map_config_default()
     map_config.ah_tax_rate_stacks = 0.5;
     map_config.ah_max_fee = 10000;
     map_config.ah_readonly_pages = false;
+    map_config.ah_poc_writable = false;
     map_config.ah_trace = false;
     map_config.garden_day_matters       = false;
     map_config.garden_moonphase_matters = false;
@@ -1123,6 +1124,10 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmp(w1, "ah_readonly_pages") == 0)
         {
             map_config.ah_readonly_pages = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_poc_writable") == 0)
+        {
+            map_config.ah_poc_writable = config_switch(w2);
         }
         else if (strcmp(w1, "ah_trace") == 0)
         {

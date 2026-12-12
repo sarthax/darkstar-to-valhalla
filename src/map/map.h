@@ -82,6 +82,7 @@ struct map_config_t
     float  ah_tax_rate_stacks;        // Percent of listing price to tax stacks
     uint32 ah_max_fee;                // Maximum total AH fees/taxes
     bool   ah_readonly_pages;        // Test-only: intercept all map AH requests
+    bool   ah_poc_writable;          // Dangerous isolated experiment only; defaults off
     bool   ah_trace;                 // Test-only: log AH request metadata
 
     float  exp_rate;                  // множитель получаемого опыта

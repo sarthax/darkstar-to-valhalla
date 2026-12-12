@@ -2266,14 +2266,33 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             }
 
             page.refresh(listings);
+            if (map_config.ah_poc_writable)
+            {
+                // Experimental adapter only: the legacy cancellation handler
+                // consumes this slot-indexed tuple cache, not the page IDs.
+                PChar->m_ah_history.clear();
+                for (size_t slot = 0; slot < auction_display::PageSize; ++slot)
+                {
+                    const auto* listing = page.at(slot);
+                    if (!listing)
+                        break;
+                    AuctionHistory_t history{};
+                    history.itemid = listing->item;
+                    history.stack = listing->stack;
+                    history.price = listing->price;
+                    PChar->m_ah_history.push_back(history);
+                }
+            }
             PChar->pushPacket(new CAuctionHousePacket(action));
             SendAuctionDisplayRows(PChar, 0x0C);
 
-            std::string notice = "Auction House (read-only): No active listings.";
+            const std::string prefix = map_config.ah_poc_writable ?
+                "Auction House (EXPERIMENTAL WRITABLE): " : "Auction House (read-only): ";
+            std::string notice = prefix + "No active listings.";
             if (page.total != 0)
             {
                 const size_t offset = page.index * auction_display::PageSize;
-                notice = "Auction House (read-only): Page " + std::to_string(page.index + 1) +
+                notice = prefix + "Page " + std::to_string(page.index + 1) +
                     " of " + std::to_string(page.count) + " - Showing listings " +
                     std::to_string(offset + 1) + "-" +
                     std::to_string(std::min<size_t>(offset + auction_display::PageSize, page.total)) +
@@ -2314,7 +2333,9 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     }
 
     const auto request = auction_display::classify(map_config.ah_readonly_pages, action, slotid);
-    if (request != auction_display::Request::Legacy)
+    const bool experimentalMutation = auction_display::experimentalMutation(
+        map_config.ah_readonly_pages, map_config.ah_poc_writable, action);
+    if (request != auction_display::Request::Legacy && !experimentalMutation)
     {
         HandleAuctionDisplay(PChar, request, action, slotid);
         return;
@@ -4021,6 +4042,20 @@ void SmallPacket0x0B5(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     {
         const char* text = reinterpret_cast<const char*>(data[6]);
         auto& page = PChar->m_ahDisplayPage;
+        const int requested = auction_display::parsePageCommand(text, data.length() - 6);
+        if (requested != auction_display::NotPageCommand)
+        {
+            std::string reply = "Auction House: Use !ahpage followed by a page number, for example !ahpage 2.";
+            if (requested > 0)
+            {
+                page.target = requested - 1;
+                page.pending = auction_display::Navigation::Jump;
+                reply = "Auction House: Reopen Sales Status to display page " + std::to_string(requested) +
+                    " (the last page is shown if there are fewer).";
+            }
+            PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1, reply));
+            return;
+        }
         if (memcmp(text, "!ahnext", sizeof("!ahnext")) == 0 ||
             memcmp(text, "!ahprev", sizeof("!ahprev")) == 0)
         {

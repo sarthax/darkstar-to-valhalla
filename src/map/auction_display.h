@@ -23,6 +23,12 @@ struct Listing
 
 enum class Request { Legacy, Open, Replay, Probe, Refuse };
 
+inline bool experimentalMutation(bool pages, bool writable, uint8 action)
+{
+    return pages && writable &&
+        (action == 0x04 || action == 0x0B || action == 0x0C || action == 0x0E);
+}
+
 inline Request classify(bool enabled, uint8 action, uint8 slot)
 {
     if (!enabled)
@@ -37,7 +43,30 @@ inline Request classify(bool enabled, uint8 action, uint8 slot)
     }
 }
 
-enum class Navigation { Stay, Next, Previous };
+enum class Navigation { Stay, Next, Previous, Jump };
+
+constexpr int NotPageCommand = -1;
+
+// "!ahpage N": returns N (1-based, capped at 9999), 0 if N is missing or
+// invalid, or NotPageCommand if the text is some other chat line.
+inline int parsePageCommand(const char* text, size_t length)
+{
+    const std::string line(text, std::find(text, text + length, '\0'));
+    if (line.compare(0, 7, "!ahpage") != 0 || (line.size() > 7 && line[7] != ' '))
+        return NotPageCommand;
+
+    const size_t first = line.find_first_not_of(' ', 7);
+    if (first == std::string::npos)
+        return 0;
+    const std::string number = line.substr(first, line.find_last_not_of(' ') - first + 1);
+    if (number.find_first_not_of("0123456789") != std::string::npos)
+        return 0;
+
+    int page = 0;
+    for (const char digit : number)
+        page = std::min(page * 10 + (digit - '0'), 9999);
+    return page;
+}
 
 struct Page
 {
@@ -45,6 +74,7 @@ struct Page
     size_t count = 0;
     size_t total = 0;
     Navigation pending = Navigation::Stay;
+    size_t target = 0; // zero-based page requested by Navigation::Jump
     bool ready = false;
     std::array<Listing, PageSize> rows{};
 
@@ -53,7 +83,9 @@ struct Page
         std::sort(listings.begin(), listings.end(), [](const Listing& a, const Listing& b) { return a.id < b.id; });
         total = listings.size();
         count = total / PageSize + (total % PageSize != 0);
-        if (index >= count)
+        if (pending == Navigation::Jump && count != 0)
+            index = std::min(target, count - 1);
+        else if (index >= count)
             index = 0;
         else if (ready && pending == Navigation::Next)
             index = (index + 1) % count;
