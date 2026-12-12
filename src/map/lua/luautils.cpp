@@ -93,6 +93,32 @@ namespace luautils
     std::unordered_map<std::string, bool> contentEnabledMap;
     int chocoboRacingServiceRef = LUA_NOREF;
 
+    int32 ChocoboRacingSign(lua_State* L)
+    {
+        size_t payloadLength = 0;
+        const char* payload = lua_tolstring(L, 1, &payloadLength);
+        unsigned char signature[32] = {};
+        if (!payload || !chocoboracingutils::SignConfiguredPayload(payload, payloadLength, signature))
+        {
+            return luaL_error(L, "chocobo racing payload signing failed");
+        }
+        lua_pushlstring(L, reinterpret_cast<const char*>(signature), sizeof(signature));
+        SecureZeroMemory(signature, sizeof(signature));
+        return 1;
+    }
+
+    int32 ChocoboRacingVerify(lua_State* L)
+    {
+        size_t payloadLength = 0;
+        size_t signatureLength = 0;
+        const char* payload = lua_tolstring(L, 1, &payloadLength);
+        const char* signature = lua_tolstring(L, 2, &signatureLength);
+        lua_pushboolean(L, payload && signature
+            && chocoboracingutils::VerifyConfiguredPayload(
+                payload, payloadLength, reinterpret_cast<const unsigned char*>(signature), signatureLength));
+        return 1;
+    }
+
     bool InitializeChocoboRacing(const ChocoboRacingConfig& config)
     {
         if (!LuaHandle)
@@ -215,6 +241,8 @@ namespace luautils
         luaL_openlibs(LuaHandle);
 
         lua_register(LuaHandle, "print", luautils::print);
+        lua_register(LuaHandle, "chocoboRacingSign", luautils::ChocoboRacingSign);
+        lua_register(LuaHandle, "chocoboRacingVerify", luautils::ChocoboRacingVerify);
         lua_register(LuaHandle, "GetNPCByID", luautils::GetNPCByID);
         lua_register(LuaHandle, "GetMobByID", luautils::GetMobByID);
         lua_register(LuaHandle, "GetMobIDByJob", luautils::GetMobIDByJob);

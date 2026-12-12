@@ -65,6 +65,25 @@ injectable C++/Lua test harness, and full required offline matrix are present.
   matrix. The production SQL path still fails closed before scheduler
   registration. Therefore disposition remains HOLD, not GO.
 
+## Native codec continuation
+
+- Added native Windows CNG HMAC-SHA-256 using the qualified domain separator
+  `offline-circuit-record-v1\0`, 32-byte minimum key, constant-time signature
+  comparison, Lua length-delimited strings, and key clearing on shutdown.
+- Lua race payloads append a 32-byte authentication tag and verify it before
+  decoding. Configured keys are bounded to 32–4096 bytes; racing remains
+  default-off.
+- Focused probe compares native signatures to Python `hmac` vectors (empty,
+  embedded-NUL, and 8 KiB payloads), rejects tampering and short keys; Lua tests
+  cover signed codec round-trip and malformed input.
+- `py -3.11 -B tools/tests/chocobo-racing-integration/test_service.py`: PASS.
+- Release x64 map-server build: PASS. Artifact SHA-256
+  `A7472366B80DA2F9D3688B68BD81AAB2E5187D9EEDA29B246F29A3074D11C799`;
+  not launched.
+- This is only the codec/crypto capability. Durable SQL repository callbacks
+  and transaction/fencing/recovery tests remain incomplete; disposition stays
+  **HOLD**.
+
 ## Resource accounting and closeout
 
 - Expected: existing project worktree; local source/build/test operations only;

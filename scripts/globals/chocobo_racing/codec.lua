@@ -64,7 +64,10 @@ end
 function M.encode(value)
     local encoded = 'CQR1' .. encodeValue(value, {}, 0)
     assert(#encoded <= MAX_BYTES, 'codec payload limit exceeded')
-    return encoded
+    assert(type(chocoboRacingSign) == 'function', 'native racing signer unavailable')
+    local signature = chocoboRacingSign(encoded)
+    assert(type(signature) == 'string' and #signature == 32, 'invalid native racing signature')
+    return encoded .. signature
 end
 
 local function decodeValue(data, cursor, depth)
@@ -109,7 +112,14 @@ local function decodeValue(data, cursor, depth)
 end
 
 function M.decode(data)
-    assert(type(data) == 'string' and #data <= MAX_BYTES and data:sub(1, 4) == 'CQR1',
+    assert(type(data) == 'string' and #data > 32 and #data <= MAX_BYTES + 32,
+        'invalid racing payload length')
+    local payload = data:sub(1, -33)
+    local signature = data:sub(-32)
+    assert(type(chocoboRacingVerify) == 'function' and chocoboRacingVerify(payload, signature),
+        'racing payload authentication failed')
+    data = payload
+    assert(#data <= MAX_BYTES and data:sub(1, 4) == 'CQR1',
         'invalid racing payload header')
     local value, cursor = decodeValue(data, 5, 0)
     assert(cursor == #data + 1, 'trailing racing payload bytes')

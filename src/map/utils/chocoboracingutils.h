@@ -6,9 +6,10 @@
 #define _CHOCOBO_RACING_UTILS_H
 
 #include <cstdint>
+#include <cstddef>
 #include <string>
 
-#include "../../common/sql.h"
+struct Sql_t;
 
 struct ChocoboRacingConfig
 {
@@ -23,6 +24,7 @@ struct ChocoboRacingConfig
     uint32_t finish = 555;
     uint32_t fieldSeed = 7531;
     uint32_t simulatorSeed = 23197;
+    std::string integrityKey;
 };
 
 namespace chocoboracingutils
@@ -33,6 +35,9 @@ namespace chocoboracingutils
     void Shutdown();
     bool Enabled();
     int64_t Now();
+    bool SignConfiguredPayload(const char* payload, size_t payloadLength, unsigned char signature[32]);
+    bool VerifyConfiguredPayload(const char* payload, size_t payloadLength,
+                                 const unsigned char* signature, size_t signatureLength);
 }
 
 #endif

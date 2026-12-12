@@ -966,6 +966,7 @@ int32 map_config_default()
     map_config.mysql_password = "root";
     map_config.mysql_database = "dspdb";
     map_config.mysql_port = 3306;
+    map_config.chocobo_racing.integrityKey.clear();
     map_config.server_message = "";
     map_config.server_message_fr = "";
     map_config.buffer_size = 1800;
@@ -1340,6 +1341,10 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmpi(w1, "chocobo_racing_simulator_seed") == 0)
         {
             map_config.chocobo_racing.simulatorSeed = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_integrity_key") == 0)
+        {
+            map_config.chocobo_racing.integrityKey = w2;
         }
         else if (strcmpi(w1, "import") == 0)
         {
