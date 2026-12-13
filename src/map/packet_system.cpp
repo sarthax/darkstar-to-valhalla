@@ -31,6 +31,7 @@ This file is part of DarkStar-server source code.
 #include "../common/utils.h"
 
 #include <string.h>
+#include <algorithm>
 #include <tuple>
 #include <cmath>
 #include "alliance.h"
@@ -230,6 +231,9 @@ void SmallPacket0x00A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
     if (PChar->status == STATUS_DISAPPEAR)
     {
+        PChar->m_ahDisplayPage = auction_display::Page{};
+        PChar->m_ah_history.clear();
+        PChar->m_ahCancelListingId = 0;
         if (PChar->loc.zone != nullptr)
         {
             //remove the char from previous zone, and unset shuttingDown (already in next zone)
@@ -2237,40 +2241,85 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
         case auction_display::Request::Open:
         {
             const uint32 now = gettick();
-            if (now - PChar->m_AHHistoryTimestamp <= 5000)
+            if (PChar->m_AHHistoryTimestamp != 0 &&
+                now - PChar->m_AHHistoryTimestamp < auction_display::RefreshCooldownMs)
             {
                 PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
                 return;
             }
+
+            auto refresh = [&](size_t requestedPage, auction_display::PageResult& result) -> bool
+            {
+                for (unsigned attempt = 0; attempt < 3; ++attempt)
+                {
+                    if (Sql_Query(SqlHandle, "SELECT COUNT(*) FROM auction_house WHERE seller = %u AND sale = 0", PChar->id) == SQL_ERROR ||
+                        Sql_NextRow(SqlHandle) != SQL_SUCCESS)
+                        return false;
+
+                    result.total = Sql_GetUIntData(SqlHandle, 0);
+                    if (result.total == 0)
+                        requestedPage = 0;
+                    else if (requestedPage >= (result.total + auction_display::PageSize - 1) / auction_display::PageSize)
+                        requestedPage = (result.total - 1) / auction_display::PageSize;
+                    result.offset = requestedPage * auction_display::PageSize;
+                    if (Sql_Query(SqlHandle,
+                        "SELECT id, itemid, price, stack FROM auction_house "
+                        "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT 6 OFFSET %u",
+                        PChar->id, static_cast<uint32>(result.offset)) == SQL_ERROR)
+                        return false;
+                    result.rows = {};
+                    size_t rowIndex = 0;
+                    int32 row;
+                    while ((row = Sql_NextRow(SqlHandle)) == SQL_SUCCESS)
+                    {
+                        if (rowIndex >= auction_display::PageSize)
+                            return false;
+                        result.rows[rowIndex++] = { Sql_GetUIntData(SqlHandle, 0),
+                            static_cast<uint16>(Sql_GetUIntData(SqlHandle, 1)),
+                            Sql_GetUIntData(SqlHandle, 2),
+                            static_cast<uint8>(Sql_GetUIntData(SqlHandle, 3)) };
+                    }
+                    if (row != SQL_NO_DATA)
+                        return false;
+                    if (rowIndex != 0 || result.total == 0 || requestedPage == 0)
+                        return true;
+                }
+                return false;
+            };
+
+            const auto pending = page.pending;
+            size_t requested = pending == auction_display::Navigation::Jump ? page.target :
+                auction_display::navigationTarget(pending, page.ready ? page.index : 0,
+                    page.target, page.count);
+            const size_t currentPage = page.ready ? page.index : 0;
+            auction_display::PageResult result;
+            bool pageLoaded = false;
+            for (unsigned attempt = 0; attempt < 3; ++attempt)
+            {
+                if (!refresh(requested, result))
+                    break;
+                const size_t freshPageCount = result.total / auction_display::PageSize +
+                    (result.total % auction_display::PageSize != 0);
+                const size_t freshTarget = auction_display::navigationTarget(
+                    pending, currentPage, page.target, freshPageCount);
+                if (result.offset == freshTarget * auction_display::PageSize)
+                {
+                    pageLoaded = true;
+                    break;
+                }
+                requested = freshTarget;
+            }
+            if (!pageLoaded)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
+                return;
+            }
+            page.pending = pending;
+            page.refresh(result);
             PChar->m_AHHistoryTimestamp = now;
-
-            if (Sql_Query(SqlHandle, "SELECT id, itemid, price, stack FROM auction_house WHERE seller = %u AND sale = 0", PChar->id) == SQL_ERROR)
-            {
-                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
-                return;
-            }
-
-            std::vector<auction_display::Listing> listings;
-            int32 row;
-            while ((row = Sql_NextRow(SqlHandle)) == SQL_SUCCESS)
-            {
-                listings.push_back({ Sql_GetUIntData(SqlHandle, 0),
-                    static_cast<uint16>(Sql_GetUIntData(SqlHandle, 1)),
-                    Sql_GetUIntData(SqlHandle, 2),
-                    static_cast<uint8>(Sql_GetUIntData(SqlHandle, 3)) });
-            }
-            if (row != SQL_NO_DATA)
-            {
-                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
-                return;
-            }
-
-            page.refresh(listings);
+            PChar->m_ah_history.clear();
             if (map_config.ah_poc_writable)
             {
-                // Experimental adapter only: the legacy cancellation handler
-                // consumes this slot-indexed tuple cache, not the page IDs.
-                PChar->m_ah_history.clear();
                 for (size_t slot = 0; slot < auction_display::PageSize; ++slot)
                 {
                     const auto* listing = page.at(slot);
@@ -2287,7 +2336,7 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             SendAuctionDisplayRows(PChar, 0x0C);
 
             const std::string prefix = map_config.ah_poc_writable ?
-                "Auction House (EXPERIMENTAL WRITABLE): " : "Auction House (read-only): ";
+                "Auction House (EXPERIMENTAL WRITABLE): " : "Auction House: ";
             std::string notice = prefix + "No active listings.";
             if (page.total != 0)
             {
@@ -2302,11 +2351,32 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             return;
         }
         case auction_display::Request::Replay:
-            if (page.ready)
+            if (!page.ready)
+                HandleAuctionDisplay(PChar, auction_display::Request::Open, 0x05, 0);
+            else
                 SendAuctionDisplayRows(PChar, 0x0C);
             return;
         case auction_display::Request::Probe:
+            if (auction_display::armCancel(page, slot))
+            {
+                PChar->m_ahCancelListingId = page.armedListingId;
+            }
+            else
+            {
+                page.cancelArmed = false;
+                page.armedListingId = 0;
+                PChar->m_ahCancelListingId = 0;
+            }
             PChar->pushPacket(auction_display::parcel(action, slot, 1, page));
+            return;
+        case auction_display::Request::Cancel:
+            if (map_config.ah_poc_writable &&
+                auction_display::canCancel(page, slot) &&
+                PChar->m_ahCancelListingId == page.armedListingId)
+            {
+                return;
+            }
+            PChar->pushPacket(auction_display::parcel(action, slot, 0xE5, page, PChar->GetName()));
             return;
         case auction_display::Request::Refuse:
             if (action == 0x0C && slot < auction_display::NativeSlots)
@@ -2381,9 +2451,14 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     {
         uint32 curTick = gettick();
 
-        if (curTick - PChar->m_AHHistoryTimestamp > 5000)
+        const uint32 historyElapsed = curTick - PChar->m_AHHistoryTimestamp;
+        const bool historyCooldownElapsed = map_config.ah_readonly_pages ?
+            historyElapsed >= auction_display::RefreshCooldownMs : historyElapsed > 5000;
+        if (historyCooldownElapsed)
         {
             PChar->m_ah_history.clear();
+            if (!map_config.ah_readonly_pages)
+                PChar->m_ahDisplayPage = auction_display::Page{};
             PChar->m_AHHistoryTimestamp = curTick;
             PChar->pushPacket(new CAuctionHousePacket(action));
 
@@ -2418,7 +2493,10 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
         for (int8 slot = 0; slot < totalItemsOnAh; slot++)
         {
-            PChar->pushPacket(new CAuctionHousePacket(0x0C, slot, PChar));
+            if (map_config.ah_readonly_pages)
+                PChar->pushPacket(auction_display::parcel(0x0C, slot, 1, PChar->m_ahDisplayPage));
+            else
+                PChar->pushPacket(new CAuctionHousePacket(0x0C, slot, PChar));
         }
     }
     break;
@@ -2454,17 +2532,28 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
             auctionFee = dsp_cap(auctionFee, 0, map_config.ah_max_fee);
 
+            if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
+            {
+                if (Sql_Query(SqlHandle, "SELECT COUNT(*) FROM auction_house WHERE seller = %u AND sale = 0", PChar->id) == SQL_ERROR ||
+                    Sql_NextRow(SqlHandle) != SQL_SUCCESS ||
+                    !auction_display::allowListing(map_config.ah_unlimited_listings,
+                        Sql_GetUIntData(SqlHandle, 0), map_config.ah_listing_limit))
+                {
+                    PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0));
+                    return;
+                }
+            }
+            else if (!map_config.ah_unlimited_listings && map_config.ah_listing_limit != 0 &&
+                PChar->m_ah_history.size() >= map_config.ah_listing_limit)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0));
+                return;
+            }
+
             if (PChar->getStorage(LOC_INVENTORY)->GetItem(0)->getQuantity() < auctionFee)
             {
                 // ShowDebug(CL_CYAN"%s Can't afford the AH fee\n" CL_RESET,PChar->GetName());
                 PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Not enough gil to pay fee
-                return;
-            }
-
-            if (PChar->m_ah_history.size() >= 7)
-            {
-                // ShowDebug(CL_CYAN"%s already has 7 items on the AH\n" CL_RESET,PChar->GetName());
-                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
                 return;
             }
 
@@ -2483,11 +2572,13 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); //failed to place up
                 return;
             }
+            PChar->pushPacket(new CAuctionHousePacket(action, 1, 0, 0)); // Merchandise put up on auction msg
+            if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
+                PChar->m_ahDisplayPage.markDirty();
+            else
+                PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
             charutils::UpdateItem(PChar, LOC_INVENTORY, slot, -(int32)(quantity != 0 ? 1 : PItem->getStackSize()));
             charutils::UpdateItem(PChar, LOC_INVENTORY, 0, -auctionFee); // Deduct AH fee
-
-            PChar->pushPacket(new CAuctionHousePacket(action, 1, 0, 0)); // Merchandise put up on auction msg
-            PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
         }
     }
     break;
@@ -2542,6 +2633,8 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
                             PChar->pushPacket(new CAuctionHousePacket(action, 0x01, itemid, price));
                             PChar->pushPacket(new CInventoryFinishPacket());
+                            if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
+                                PChar->m_ahDisplayPage.markDirty();
                         }
                         return;
                     }
@@ -2553,6 +2646,96 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     break;
     case 0x0C: // Removing item from AH
     {
+        if (map_config.ah_readonly_pages && !map_config.ah_poc_writable)
+        {
+            PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5,
+                PChar->m_ahDisplayPage, PChar->GetName()));
+            break;
+        }
+        if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
+        {
+            auto& page = PChar->m_ahDisplayPage;
+            uint32 listingId = 0;
+            if (!auction_display::consumeCancel(page, slotid, listingId))
+            {
+                PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+                break;
+            }
+            const auto* displayed = page.at(slotid);
+            PChar->m_ahCancelListingId = 0;
+            if (displayed == nullptr || displayed->id != listingId)
+            {
+                PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+                break;
+            }
+            if (Sql_Query(SqlHandle,
+                "SELECT id, itemid, price, stack FROM auction_house "
+                "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT 6 OFFSET %u",
+                PChar->id, static_cast<uint32>(page.index * auction_display::PageSize)) == SQL_ERROR)
+            {
+                PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+                break;
+            }
+            bool listingStillDisplayed = false;
+            size_t rowIndex = 0;
+            int32 queryRow;
+            while ((queryRow = Sql_NextRow(SqlHandle)) == SQL_SUCCESS)
+            {
+                const uint32 currentId = Sql_GetUIntData(SqlHandle, 0);
+                const uint16 currentItem = static_cast<uint16>(Sql_GetUIntData(SqlHandle, 1));
+                const uint32 currentPrice = Sql_GetUIntData(SqlHandle, 2);
+                const uint8 currentStack = static_cast<uint8>(Sql_GetUIntData(SqlHandle, 3));
+                if (rowIndex == slotid && currentId == listingId &&
+                    currentId == displayed->id && currentItem == displayed->item &&
+                    currentPrice == displayed->price && currentStack == displayed->stack)
+                    listingStillDisplayed = true;
+                ++rowIndex;
+            }
+            if (queryRow != SQL_NO_DATA || !listingStillDisplayed)
+            {
+                page.cancelArmed = false;
+                page.armedListingId = 0;
+                PChar->m_ahCancelListingId = 0;
+                page.dirty = true;
+                PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+                break;
+            }
+            const uint16 itemId = displayed->item;
+            const uint8 stack = displayed->stack;
+            const uint32 price = displayed->price;
+            bool isAutoCommitOn = Sql_GetAutoCommit(SqlHandle);
+            if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
+            {
+                const int8* lockQuery = "SELECT id FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 FOR UPDATE";
+                if (Sql_Query(SqlHandle, lockQuery, listingId, PChar->id) != SQL_ERROR &&
+                    Sql_NextRow(SqlHandle) == SQL_SUCCESS && Sql_GetUIntData(SqlHandle, 0) == listingId)
+                {
+                    CItem* item = itemutils::GetItemPointer(itemId);
+                    uint8 inventorySlot = ERROR_SLOTID;
+                    if (item != nullptr)
+                        inventorySlot = charutils::AddItem(PChar, LOC_INVENTORY, itemId,
+                            stack ? item->getStackSize() : 1, true);
+                    if (inventorySlot != ERROR_SLOTID &&
+                        Sql_Query(SqlHandle,
+                            "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND price = %u LIMIT 1",
+                            listingId, PChar->id, price) != SQL_ERROR &&
+                        Sql_AffectedRows(SqlHandle) == 1 &&
+                        Sql_TransactionCommit(SqlHandle))
+                    {
+                        auction_display::cancellationSucceeded(page, slotid, listingId);
+                        page.dirty = true;
+                        PChar->pushPacket(auction_display::parcel(action, slotid, 1, page));
+                        PChar->pushPacket(new CInventoryFinishPacket());
+                        Sql_SetAutoCommit(SqlHandle, isAutoCommitOn);
+                        break;
+                    }
+                }
+                Sql_TransactionRollback(SqlHandle);
+                Sql_SetAutoCommit(SqlHandle, isAutoCommitOn);
+            }
+            PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+            break;
+        }
         if (slotid < PChar->m_ah_history.size())
         {
             bool isAutoCommitOn = Sql_GetAutoCommit(SqlHandle);
@@ -2587,7 +2770,11 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             }
         }
         // Let client know something went wrong
-        PChar->pushPacket(new CAuctionHousePacket(action, 0xE5, PChar, slotid, true)); // Inventory full, unable to remove msg
+        if (map_config.ah_readonly_pages)
+            PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5,
+                PChar->m_ahDisplayPage, PChar->GetName()));
+        else
+            PChar->pushPacket(new CAuctionHousePacket(action, 0xE5, PChar, slotid, true)); // Inventory full, unable to remove msg
     }
     break;
     case 0x0D:
@@ -4042,7 +4229,19 @@ void SmallPacket0x0B5(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     {
         const char* text = reinterpret_cast<const char*>(data[6]);
         auto& page = PChar->m_ahDisplayPage;
-        const int requested = auction_display::parsePageCommand(text, data.length() - 6);
+        const size_t textLength = data.length() - 6;
+        const size_t chatLength = static_cast<size_t>(std::find(text, text + textLength, '\0') - text);
+        const int requested = auction_display::parsePageCommand(text, textLength);
+        if (requested == 0 && chatLength > 0)
+        {
+            const size_t commandLength = std::min<size_t>(chatLength, 7);
+            if (memcmp(text, "!ahpage", commandLength) == 0)
+            {
+                PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
+                    "Auction House: Invalid page. Use !ahpage followed by a positive page number."));
+                return;
+            }
+        }
         if (requested != auction_display::NotPageCommand)
         {
             std::string reply = "Auction House: Use !ahpage followed by a page number, for example !ahpage 2.";
@@ -4052,15 +4251,24 @@ void SmallPacket0x0B5(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 page.pending = auction_display::Navigation::Jump;
                 reply = "Auction House: Reopen Sales Status to display page " + std::to_string(requested) +
                     " (the last page is shown if there are fewer).";
+                if (map_config.ah_poc_writable)
+                    page.markDirty();
             }
             PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1, reply));
             return;
         }
-        if (memcmp(text, "!ahnext", sizeof("!ahnext")) == 0 ||
-            memcmp(text, "!ahprev", sizeof("!ahprev")) == 0)
+        const bool nextCommand = chatLength >= sizeof("!ahnext") - 1 &&
+            memcmp(text, "!ahnext", sizeof("!ahnext") - 1) == 0 &&
+            (chatLength == sizeof("!ahnext") - 1 || text[sizeof("!ahnext") - 1] == ' ');
+        const bool previousCommand = chatLength >= sizeof("!ahprev") - 1 &&
+            memcmp(text, "!ahprev", sizeof("!ahprev") - 1) == 0 &&
+            (chatLength == sizeof("!ahprev") - 1 || text[sizeof("!ahprev") - 1] == ' ');
+        if (nextCommand || previousCommand)
         {
             if (page.ready)
                 page.pending = text[3] == 'n' ? auction_display::Navigation::Next : auction_display::Navigation::Previous;
+            if (page.ready && map_config.ah_poc_writable)
+                page.markDirty();
             PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
                 page.ready ? "Auction House: Reopen Sales Status to display the requested page." :
                 "Auction House: Open Sales Status once before requesting another page."));
