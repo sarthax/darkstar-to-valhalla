@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <limits>
 #include <string>
 
 #include "packets/auction_house.h"
@@ -29,8 +30,10 @@ struct PageResult
 
 enum class Request { Legacy, Open, Replay, Probe, Cancel, Refuse };
 
-inline bool experimentalMutation(bool pages, bool writable, uint8 action)
+inline bool experimentalMutation(bool pages, bool writable, uint8 action, uint8 slot = 0)
 {
+    if (action == 0x0C && slot >= NativeSlots)
+        return false;
     return pages && writable &&
         (action == 0x04 || action == 0x0B || action == 0x0C || action == 0x0E);
 }
@@ -69,9 +72,15 @@ inline size_t navigationTarget(Navigation pending, size_t current, size_t target
 
 constexpr int NotPageCommand = -1;
 constexpr uint32 RefreshCooldownMs = 1500;
+constexpr uint32 LegacyRefreshCooldownMs = 5000;
 
-// "!ahpage N": returns N (1-based, capped at 9999), 0 if N is missing or
-// invalid, or NotPageCommand if the text is some other chat line.
+inline bool refreshCooldownElapsed(bool pagination, uint32 elapsed)
+{
+    return pagination ? elapsed >= RefreshCooldownMs : elapsed > LegacyRefreshCooldownMs;
+}
+
+// "!ahpage N": returns N (1-based, saturating only at int max), 0 if N is
+// missing or invalid, or NotPageCommand if the text is some other chat line.
 inline int parsePageCommand(const char* text, size_t length)
 {
     if (text == nullptr)
@@ -80,21 +89,42 @@ inline int parsePageCommand(const char* text, size_t length)
     const std::string line(text, end);
     if (line.compare(0, 7, "!ahpage") != 0)
         return NotPageCommand;
-    if (line.size() > 7 && line[7] != ' ')
-        return line.compare(0, 8, "!ahpage ") == 0 ? 0 : NotPageCommand;
+    if (line.size() > 7 && line[7] != ' ' && line[7] != '\t')
+        return NotPageCommand;
 
-    const size_t first = line.find_first_not_of(' ', 7);
+    const size_t first = line.find_first_not_of(" \t", 7);
     if (first == std::string::npos)
         return 0;
-    const size_t last = line.find_last_not_of(' ');
+    const size_t last = line.find_last_not_of(" \t");
     const std::string number = line.substr(first, last - first + 1);
     if (number.find_first_not_of("0123456789") != std::string::npos)
         return 0;
 
     int page = 0;
     for (const char digit : number)
-        page = std::min(page * 10 + (digit - '0'), 9999);
+    {
+        const int value = digit - '0';
+        page = page > (std::numeric_limits<int>::max() - value) / 10 ?
+            std::numeric_limits<int>::max() : page * 10 + value;
+    }
     return page;
+}
+
+enum class NavigationCommand { None, Next, Previous };
+
+inline NavigationCommand parseNavigationCommand(const char* text, size_t length)
+{
+    if (text == nullptr)
+        return NavigationCommand::None;
+    const char* end = std::find(text, text + length, '\0');
+    std::string line(text, end);
+    while (!line.empty() && (line.back() == ' ' || line.back() == '\t'))
+        line.pop_back();
+    if (line == "!ahnext")
+        return NavigationCommand::Next;
+    if (line == "!ahprev")
+        return NavigationCommand::Previous;
+    return NavigationCommand::None;
 }
 
 struct Page
@@ -109,25 +139,49 @@ struct Page
     bool pageChanged = false;
     bool cancelArmed = false;
     uint32 armedListingId = 0;
+    uint32 refreshTimestamp = 0;
+    bool refreshAttempted = false;
     std::array<Listing, PageSize> rows{};
 
-    void refresh(const PageResult& result)
+    bool refreshAllowed(uint32 now) const
+    {
+        return !refreshAttempted ||
+            refreshCooldownElapsed(true, now - refreshTimestamp);
+    }
+
+    void recordRefreshAttempt(uint32 now)
+    {
+        refreshTimestamp = now;
+        refreshAttempted = true;
+    }
+
+    bool cacheValid() const
+    {
+        return ready && !dirty;
+    }
+
+    bool refresh(const PageResult& result)
     {
         const size_t oldIndex = index;
-        pageChanged = false;
         const Navigation action = pending;
-        total = result.total;
-        count = total / PageSize + (total % PageSize != 0);
-        index = navigationTarget(action, ready ? oldIndex : 0, target, count);
-        pageChanged = ready && oldIndex != index;
+        const size_t nextCount = result.total / PageSize + (result.total % PageSize != 0);
+        const size_t nextIndex = navigationTarget(action, ready ? oldIndex : 0, target, nextCount);
 
-        const size_t start = index * PageSize;
-        rows = result.offset == start ? result.rows : std::array<Listing, PageSize>{};
+        const size_t start = nextIndex * PageSize;
+        if (result.offset != start)
+            return false;
+
+        total = result.total;
+        count = nextCount;
+        index = nextIndex;
+        pageChanged = ready && oldIndex != index;
+        rows = result.rows;
         pending = Navigation::Stay;
         ready = true;
         dirty = false;
         cancelArmed = false;
         armedListingId = 0;
+        return true;
     }
 
     bool invalidate(size_t slot, uint32 listingId)
@@ -156,7 +210,7 @@ struct Page
 inline bool armCancel(Page& page, size_t slot)
 {
     const auto* listing = page.at(slot);
-    page.cancelArmed = listing != nullptr;
+    page.cancelArmed = page.cacheValid() && page.pending == Navigation::Stay && listing != nullptr;
     page.armedListingId = listing == nullptr ? 0 : listing->id;
     return page.cancelArmed;
 }
@@ -164,7 +218,8 @@ inline bool armCancel(Page& page, size_t slot)
 inline bool canCancel(const Page& page, size_t slot)
 {
     const auto* listing = page.at(slot);
-    return listing != nullptr && page.cancelArmed && page.armedListingId == listing->id;
+    return page.cacheValid() && page.pending == Navigation::Stay && listing != nullptr &&
+        page.cancelArmed && page.armedListingId == listing->id;
 }
 
 inline bool consumeCancel(Page& page, size_t slot, uint32& listingId)
@@ -184,12 +239,25 @@ inline bool consumeCancel(Page& page, size_t slot, uint32& listingId)
 
 inline bool allowListing(bool unlimited, size_t activeListings, uint32 configuredLimit)
 {
-    return unlimited || activeListings < configuredLimit;
+    return unlimited || configuredLimit == 0 || activeListings < configuredLimit;
+}
+
+inline bool listingAllowed(bool writablePagination, bool unlimited,
+    size_t activeListings, uint32 configuredLimit)
+{
+    return allowListing(writablePagination || unlimited, activeListings, configuredLimit);
 }
 
 inline bool cancellationSucceeded(Page& page, size_t slot, uint32 listingId)
 {
-    return page.invalidate(slot, listingId);
+    if (!page.invalidate(slot, listingId))
+        return false;
+    if (page.total != 0)
+        --page.total;
+    page.count = page.total / PageSize + (page.total % PageSize != 0);
+    if (page.count == 0)
+        page.index = 0;
+    return true;
 }
 
 // Match the native parcel in CAuctionHousePacket; listing ids never go on the wire.

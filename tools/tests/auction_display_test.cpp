@@ -95,10 +95,18 @@ int main()
     std::unique_ptr<CBasicPacket> refusal(parcel(0x0C, 0, 0xE5, page, "Seller"));
     assert(refusal->ref<uint8>(6) == 0xE5 && refusal->ref<uint16>(0x28) == 123);
     assert(strcmp((*refusal)[0x18], "Seller") == 0);
-    std::puts("PASS: native packet layout, refusal parcel and explicit partial-page clearing");
+    Page afterCancel = page;
+    assert(cancellationSucceeded(afterCancel, 0, 7));
+    std::unique_ptr<CBasicPacket> canceled(parcel(0x0C, 0, 0, afterCancel));
+    assert(canceled->ref<uint8>(4) == 0x0C && canceled->ref<uint8>(5) == 0);
+    assert(canceled->ref<uint8>(6) == 0);
+    for (size_t offset = 7; offset < canceled->length(); ++offset)
+        assert(canceled->ref<uint8>(offset) == 0);
+    std::puts("PASS: byte-level success result 0, refusal parcel and explicit partial-page clearing");
 
     assert(page.at(6) == nullptr && page.at(7) == nullptr && page.at(255) == nullptr);
     assert(parcel(0x0D, 7, 1, page) == nullptr && parcel(0x0C, 255, 1, page) == nullptr);
+    assert(parcel(0x0C, NativeSlots, 0xE5, page) == nullptr);
     rows.resize(6);
     page.pending = Navigation::Stay;
     page.refresh(databasePage(rows, 0));
@@ -115,8 +123,9 @@ int main()
             assert(!experimentalMutation(false, false, wireAction));
             assert(!experimentalMutation(false, true, wireAction));
             assert(!experimentalMutation(true, false, wireAction));
-            assert(experimentalMutation(true, true, wireAction) ==
-                (action == 0x04 || action == 0x0B || action == 0x0C || action == 0x0E));
+            const bool expectedMutation = action == 0x04 || action == 0x0B ||
+                (action == 0x0C && slot < NativeSlots) || action == 0x0E;
+            assert(experimentalMutation(true, true, wireAction, wireSlot) == expectedMutation);
             Request expected = Request::Refuse;
             if (action == 5)
                 expected = Request::Open;
@@ -129,12 +138,16 @@ int main()
             assert(classify(true, wireAction, wireSlot) == expected);
         }
     }
-    std::puts("PASS: exhaustive enabled/disabled action and slot routing, including cancel, post and bid");
+    assert(classify(true, 0x0C, NativeSlots) == Request::Refuse);
+    assert(!experimentalMutation(true, true, 0x0C, NativeSlots));
+    assert(parcel(0x0C, NativeSlots, 0xE5, page) == nullptr); // invalid slot never enqueued
+    std::puts("PASS: combined enabled/disabled action-slot routing and invalid cancel guard");
 
     const auto parse = [](const char* text) { return parsePageCommand(text, strlen(text) + 1); };
     assert(parse("!ahpage 5") == 5);
     assert(parse("!ahpage  12 ") == 12);
-    assert(parse("!ahpage 99999999999") == 9999);
+    assert(parse("!ahpage 12345") == 12345);
+    assert(parse("!ahpage 999999999999999999999999") == std::numeric_limits<int>::max());
     assert(parse("!ahpage") == 0);
     assert(parse("!ahpage 0") == 0);
     assert(parse("!ahpage -1") == 0);
@@ -143,6 +156,11 @@ int main()
     assert(parse("!ahnext") == NotPageCommand);
     assert(parse("hello") == NotPageCommand);
     assert(parsePageCommand("!ahpage 57", 9) == 5); // never reads past the packet
+    assert(parse("!ahpage\t12") == 12);
+    assert(parseNavigationCommand("!ahnext", 7) == NavigationCommand::Next);
+    assert(parseNavigationCommand("!ahprev \t", 9) == NavigationCommand::Previous);
+    assert(parseNavigationCommand("!ahnext 1", 9) == NavigationCommand::None);
+    assert(parseNavigationCommand("!ahnextish", 10) == NavigationCommand::None);
 
     auto jumpRows = reversedListings(25);
     Page jump;
@@ -172,11 +190,25 @@ int main()
     assert(duplicateTuples.at(0)->id == 901 && duplicateTuples.at(1) == nullptr);
     assert(!cancellationSucceeded(duplicateTuples, 1, 902));
     assert(!armCancel(duplicateTuples, 1));
-    assert(armCancel(duplicateTuples, 0));
-    duplicateTuples.pending = Navigation::Next;
+    assert(cancellationSucceeded(duplicateTuples, 0, 901));
+    assert(duplicateTuples.at(0) == nullptr && duplicateTuples.at(1) == nullptr);
+    duplicateRows.rows[0] = { 903, 77, 500, 0 };
+    duplicateRows.rows[1] = { 904, 77, 500, 0 };
     duplicateTuples.refresh(duplicateRows);
-    assert(!consumeCancel(duplicateTuples, 0, duplicateTuples.armedListingId));
-    std::puts("PASS: duplicate tuples, exact identity cancellation, repeated cancel and stable slots");
+    assert(armCancel(duplicateTuples, 0));
+    duplicateTuples.markDirty();
+    assert(!armCancel(duplicateTuples, 1) && !canCancel(duplicateTuples, 0));
+    duplicateTuples.refresh(duplicateRows);
+    duplicateTuples.pending = Navigation::Next;
+    assert(!armCancel(duplicateTuples, 0));
+    duplicateTuples.pending = Navigation::Stay;
+    assert(armCancel(duplicateTuples, 0));
+    assert(cancellationSucceeded(duplicateTuples, 0, 903));
+    assert(duplicateTuples.at(0) == nullptr && duplicateTuples.at(1)->id == 904);
+    assert(armCancel(duplicateTuples, 1));
+    assert(cancellationSucceeded(duplicateTuples, 1, 904));
+    assert(duplicateTuples.at(0) == nullptr && duplicateTuples.at(1) == nullptr);
+    std::puts("PASS: duplicate tuples, dirty-cache rearming and sequential cancellation");
 
     Page transitioned;
     auto transitionRows = reversedListings(37);
@@ -194,21 +226,36 @@ int main()
 
     transitionRows.resize(6);
     transitioned.pending = Navigation::Stay;
-    transitioned.refresh(databasePage(transitionRows, 1));
-    assert(transitioned.index == 0 && transitioned.count == 1 && transitioned.at(0) == nullptr);
+    assert(transitioned.refresh(databasePage(transitionRows, 0)));
+    assert(transitioned.index == 0 && transitioned.count == 1 && transitioned.at(0)->id == 1);
+    Page inconsistent;
+    PageResult badPage{};
+    badPage.total = 12;
+    badPage.offset = PageSize;
+    assert(!inconsistent.refresh(badPage) && !inconsistent.ready);
     std::puts("PASS: cancel context cleared on page transition and vanished pages clamp correctly");
 
     assert(allowListing(true, 500, 7));
     assert(!allowListing(false, 7, 7));
     assert(allowListing(false, 6, 7));
-    assert(!allowListing(false, 500, 0));
+    assert(allowListing(false, 500, 0));
+    assert(listingAllowed(true, false, 500, 7)); // writable pagination is unlimited by owner policy
+    assert(!listingAllowed(false, false, 7, 7)); // default-off legacy seven-listing cap
+    assert(listingAllowed(false, false, 500, 0)); // zero configured limit means unlimited
+    assert(listingAllowed(false, true, 500, 7));
     assert(RefreshCooldownMs == 1500);
-    assert(5000 > RefreshCooldownMs); // legacy path retains its five-second history interval
+    assert(LegacyRefreshCooldownMs == 5000);
+    assert(!refreshCooldownElapsed(true, 1499) && refreshCooldownElapsed(true, 1500));
+    assert(!refreshCooldownElapsed(false, 5000) && refreshCooldownElapsed(false, 5001));
+    Page cooldown;
+    assert(cooldown.refreshAllowed(100));
+    cooldown.recordRefreshAttempt(100);
+    assert(!cooldown.refreshAllowed(1599) && cooldown.refreshAllowed(1600));
     assert(navigationTarget(Navigation::Next, 4, 0, 5) == 0);
     assert(navigationTarget(Navigation::Previous, 0, 0, 5) == 4);
     assert(navigationTarget(Navigation::Jump, 1, 3, 5) == 3);
     assert(navigationTarget(Navigation::Jump, 1, 99, 5) == 4);
-    std::puts("PASS: listing-limit policy is independent of page-cache size");
+    std::puts("PASS: writable-unlimited policy, legacy cap and separate cooldowns");
 
     auto hugeRows = reversedListings(250000);
     std::sort(hugeRows.begin(), hugeRows.end(), [](const Listing& a, const Listing& b) { return a.id < b.id; });
@@ -221,7 +268,8 @@ int main()
     std::puts("PASS: large listing collection page metadata");
 
     assert(parse("!ahpage 2 extra") == 0);
-    assert(parse("!ahpage 2\t") == 0);
+    assert(parse("!ahpage 2\t") == 2);
+    assert(parse("!ahpage 2\tbad") == 0);
     assert(parse("!ahpage2") == NotPageCommand);
     std::puts("PASS: malformed navigation commands are rejected");
     return 0;
