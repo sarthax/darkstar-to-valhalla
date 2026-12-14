@@ -194,7 +194,23 @@ int main()
     assert(classify(true, 0x0C, NativeSlots) == Request::Refuse);
     assert(!experimentalMutation(true, true, 0x0C, NativeSlots));
     assert(parcel(0x0C, NativeSlots, 0xE5, page) == nullptr); // invalid slot never enqueued
+    assert(classify(true, 0x0A, 0) == Request::Replay);
+    assert(classify(true, 0x05, 0) == Request::Open);
+    assert(classify(true, 0x04, 0) == Request::Refuse);
+    assert(experimentalMutation(true, true, 0x04)); // Sell follows its native writable handler
+    Page replay;
+    assert(!replayCacheUsable(replay)); // uninitialized replay cannot open Sales Status
+    replay.refresh(databasePage(reversedListings(8), 0));
+    assert(replayCacheUsable(replay));
+    replay.markDirty();
+    assert(!replayCacheUsable(replay)); // dirty replay cannot implicitly refresh/open
+    replay.dirty = false;
+    replay.pending = Navigation::Next;
+    assert(!replayCacheUsable(replay)); // stale navigation context is not replayable
+    replay.pending = Navigation::Stay;
+    assert(replayCacheUsable(replay));
     std::puts("PASS: combined enabled/disabled action-slot routing and invalid cancel guard");
+    std::puts("PASS: explicit Sales Status open, non-opening replay cache guards, and native Sell routing");
 
     const auto parse = [](const char* text) { return parsePageCommand(text, strlen(text) + 1); };
     assert(parse("!ahpage 5") == 5);

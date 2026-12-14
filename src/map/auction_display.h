@@ -208,6 +208,11 @@ struct Page
     }
 };
 
+inline bool replayCacheUsable(const Page& page)
+{
+    return page.cacheValid() && page.pending == Navigation::Stay;
+}
+
 inline bool armCancel(Page& page, size_t slot)
 {
     const auto* listing = page.at(slot);

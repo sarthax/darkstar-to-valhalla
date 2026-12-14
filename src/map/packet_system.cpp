@@ -2390,11 +2390,13 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             return;
         }
         case auction_display::Request::Replay:
-            if ((!page.ready || page.dirty) && page.pending == auction_display::Navigation::Stay)
-                HandleAuctionDisplay(PChar, auction_display::Request::Open, 0x05, 0);
-            else if (!IsAuctionDisplayCacheCurrent(PChar, page))
+            if (!IsAuctionDisplayCacheCurrent(PChar, page))
             {
                 page.markDirty();
+                PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
+            }
+            else if (!auction_display::replayCacheUsable(page))
+            {
                 PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
             }
             else
