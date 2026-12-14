@@ -10,8 +10,8 @@
 
 namespace auction_display
 {
-constexpr size_t PageSize = 6;
 constexpr size_t NativeSlots = 7;
+constexpr size_t PageSize = NativeSlots;
 
 struct Listing
 {
@@ -137,8 +137,7 @@ struct Page
     bool ready = false;
     bool dirty = false;
     bool pageChanged = false;
-    bool cancelArmed = false;
-    uint32 armedListingId = 0;
+    std::array<uint32, PageSize> armedListingIds{};
     uint32 refreshTimestamp = 0;
     bool refreshAttempted = false;
     std::array<Listing, PageSize> rows{};
@@ -176,11 +175,15 @@ struct Page
         index = nextIndex;
         pageChanged = ready && oldIndex != index;
         rows = result.rows;
+        for (size_t slot = 0; slot < PageSize; ++slot)
+        {
+            if (start + slot >= total)
+                rows[slot] = {};
+        }
         pending = Navigation::Stay;
         ready = true;
         dirty = false;
-        cancelArmed = false;
-        armedListingId = 0;
+        armedListingIds = {};
         return true;
     }
 
@@ -189,16 +192,14 @@ struct Page
         if (slot >= PageSize || rows[slot].id == 0 || rows[slot].id != listingId)
             return false;
         rows[slot] = {};
-        cancelArmed = false;
-        armedListingId = 0;
+        armedListingIds[slot] = 0;
         return true;
     }
 
     void markDirty()
     {
         dirty = true;
-        cancelArmed = false;
-        armedListingId = 0;
+        armedListingIds = {};
     }
 
     const Listing* at(size_t slot) const
@@ -210,30 +211,31 @@ struct Page
 inline bool armCancel(Page& page, size_t slot)
 {
     const auto* listing = page.at(slot);
-    page.cancelArmed = page.cacheValid() && page.pending == Navigation::Stay && listing != nullptr;
-    page.armedListingId = listing == nullptr ? 0 : listing->id;
-    return page.cancelArmed;
+    if (slot >= PageSize)
+        return false;
+    page.armedListingIds[slot] = page.cacheValid() && page.pending == Navigation::Stay && listing != nullptr ?
+        listing->id : 0;
+    return page.armedListingIds[slot] != 0;
 }
 
 inline bool canCancel(const Page& page, size_t slot)
 {
     const auto* listing = page.at(slot);
     return page.cacheValid() && page.pending == Navigation::Stay && listing != nullptr &&
-        page.cancelArmed && page.armedListingId == listing->id;
+        slot < PageSize && page.armedListingIds[slot] != 0 && page.armedListingIds[slot] == listing->id;
 }
 
 inline bool consumeCancel(Page& page, size_t slot, uint32& listingId)
 {
     if (!canCancel(page, slot))
     {
-        page.cancelArmed = false;
-        page.armedListingId = 0;
+        if (slot < PageSize)
+            page.armedListingIds[slot] = 0;
         listingId = 0;
         return false;
     }
-    listingId = page.armedListingId;
-    page.cancelArmed = false;
-    page.armedListingId = 0;
+    listingId = page.armedListingIds[slot];
+    page.armedListingIds[slot] = 0;
     return true;
 }
 

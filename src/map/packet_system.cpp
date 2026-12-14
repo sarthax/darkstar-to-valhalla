@@ -235,7 +235,6 @@ void SmallPacket0x00A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             PChar->m_ahDisplayPage = auction_display::Page{};
             PChar->m_ah_history.clear();
-            PChar->m_ahCancelListingId = 0;
         }
         if (PChar->loc.zone != nullptr)
         {
@@ -2248,8 +2247,9 @@ static bool IsAuctionDisplayCacheCurrent(CCharEntity* PChar, const auction_displ
 
     if (Sql_Query(SqlHandle,
         "SELECT id, itemid, price, stack FROM auction_house "
-        "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT 6 OFFSET %u",
-        PChar->id, static_cast<uint32>(page.index * auction_display::PageSize)) == SQL_ERROR)
+        "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT %u OFFSET %u",
+        PChar->id, static_cast<uint32>(auction_display::PageSize),
+        static_cast<uint32>(page.index * auction_display::PageSize)) == SQL_ERROR)
         return false;
     for (size_t slot = 0; slot < auction_display::PageSize; ++slot)
     {
@@ -2299,8 +2299,9 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
                     result.offset = requestedPage * auction_display::PageSize;
                     if (Sql_Query(SqlHandle,
                         "SELECT id, itemid, price, stack FROM auction_house "
-                        "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT 6 OFFSET %u",
-                        PChar->id, static_cast<uint32>(result.offset)) == SQL_ERROR)
+                        "WHERE seller = %u AND sale = 0 ORDER BY id ASC LIMIT %u OFFSET %u",
+                        PChar->id, static_cast<uint32>(auction_display::PageSize),
+                        static_cast<uint32>(result.offset)) == SQL_ERROR)
                         return false;
                     result.rows = {};
                     size_t rowIndex = 0;
@@ -2355,11 +2356,10 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
                 PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
                 return;
             }
-            PChar->m_ahCancelListingId = 0;
             PChar->m_ah_history.clear();
             if (map_config.ah_poc_writable)
             {
-                for (size_t slot = 0; slot < auction_display::PageSize; ++slot)
+                for (size_t slot = 0; slot < auction_display::NativeSlots; ++slot)
                 {
                     const auto* listing = page.at(slot);
                     if (!listing)
@@ -2395,7 +2395,6 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             else if (!IsAuctionDisplayCacheCurrent(PChar, page))
             {
                 page.markDirty();
-                PChar->m_ahCancelListingId = 0;
                 PChar->pushPacket(new CAuctionHousePacket(action, 246, 0, 0));
             }
             else
@@ -2407,16 +2406,19 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
                 IsAuctionDisplayCacheCurrent(PChar, page);
             if (cacheCurrent && auction_display::armCancel(page, slot))
             {
-                PChar->m_ahCancelListingId = page.armedListingId;
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace probe actor=%u slot=%02X listing=%u result=armed\n",
+                        PChar->id, slot, page.armedListingIds[slot]);
                 PChar->pushPacket(auction_display::parcel(action, slot, 1, page));
             }
             else
             {
                 if (!cacheCurrent)
                     page.markDirty();
-                page.cancelArmed = false;
-                page.armedListingId = 0;
-                PChar->m_ahCancelListingId = 0;
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace probe actor=%u slot=%02X listing=%u result=refused reason=%s\n",
+                        PChar->id, slot, page.at(slot) ? page.at(slot)->id : 0,
+                        cacheCurrent ? "empty-slot" : "stale-cache");
                 auction_display::Page invalidPage;
                 PChar->pushPacket(auction_display::parcel(action, slot, 0xE5,
                     cacheCurrent ? page : invalidPage, PChar->GetName()));
@@ -2426,20 +2428,31 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
         case auction_display::Request::Cancel:
             if (!page.cacheValid() || page.pending != auction_display::Navigation::Stay)
             {
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=invalid-page\n",
+                        PChar->id, slot, page.at(slot) ? page.at(slot)->id : 0);
                 auction_display::Page invalidPage;
                 PChar->pushPacket(auction_display::parcel(action, slot, 0xE5,
                     invalidPage, PChar->GetName()));
                 return;
             }
             if (map_config.ah_poc_writable &&
-                auction_display::canCancel(page, slot) &&
-                PChar->m_ahCancelListingId == page.armedListingId)
+                auction_display::canCancel(page, slot))
             {
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=eligible\n",
+                        PChar->id, slot, page.armedListingIds[slot]);
                 return;
             }
+            if (map_config.ah_trace)
+                ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=not-armed\n",
+                    PChar->id, slot, page.at(slot) ? page.at(slot)->id : 0);
             PChar->pushPacket(auction_display::parcel(action, slot, 0xE5, page, PChar->GetName()));
             return;
         case auction_display::Request::Refuse:
+            if (map_config.ah_trace && (action == 0x0C || action == 0x0D))
+                ShowInfo("AH trace action actor=%u action=%02X slot=%02X listing=%u result=refused reason=invalid-slot-or-action\n",
+                    PChar->id, action, slot, page.at(slot) ? page.at(slot)->id : 0);
             if (action == 0x0C && slot < auction_display::NativeSlots)
                 PChar->pushPacket(auction_display::parcel(action, slot, 0xE5, page, PChar->GetName()));
             else if (action == 0x04 || action == 0x0B || action == 0x0E)
@@ -2467,6 +2480,9 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     if (map_config.ah_readonly_pages && action == 0x0C &&
         slotid >= auction_display::NativeSlots)
     {
+        if (map_config.ah_trace)
+            ShowInfo("AH trace cancel actor=%u slot=%02X listing=0 result=refused reason=invalid-slot\n",
+                PChar->id, slotid);
         PChar->pushPacket(new CAuctionHousePacket(action, 0xE5, 0, 0));
         return;
     }
@@ -2709,6 +2725,10 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     {
         if (map_config.ah_readonly_pages && !map_config.ah_poc_writable)
         {
+            if (map_config.ah_trace)
+                ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=read-only\n",
+                    PChar->id, slotid, PChar->m_ahDisplayPage.at(slotid) ?
+                        PChar->m_ahDisplayPage.at(slotid)->id : 0);
             PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5,
                 PChar->m_ahDisplayPage, PChar->GetName()));
             break;
@@ -2719,8 +2739,10 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             if (!IsAuctionDisplayCacheCurrent(PChar, page) ||
                 page.pending != auction_display::Navigation::Stay)
             {
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=stale-cache-or-navigation\n",
+                        PChar->id, slotid, page.at(slotid) ? page.at(slotid)->id : 0);
                 page.markDirty();
-                PChar->m_ahCancelListingId = 0;
                 auction_display::Page invalidPage;
                 PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5,
                     invalidPage, PChar->GetName()));
@@ -2729,7 +2751,9 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             uint32 listingId = 0;
             if (!auction_display::consumeCancel(page, slotid, listingId))
             {
-                PChar->m_ahCancelListingId = 0;
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=not-armed-or-empty\n",
+                        PChar->id, slotid, page.at(slotid) ? page.at(slotid)->id : 0);
                 const auction_display::Page responsePage =
                     page.cacheValid() ? page : auction_display::Page{};
                 PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5,
@@ -2737,9 +2761,11 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 break;
             }
             const auto* displayed = page.at(slotid);
-            PChar->m_ahCancelListingId = 0;
             if (displayed == nullptr || displayed->id != listingId)
             {
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=display-identity\n",
+                        PChar->id, slotid, listingId);
                 PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
                 break;
             }
@@ -2749,7 +2775,9 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 listingId, PChar->id) == SQL_ERROR)
             {
                 page.markDirty();
-                PChar->m_ahCancelListingId = 0;
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=identity-query-error\n",
+                        PChar->id, slotid, listingId);
                 PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
                 break;
             }
@@ -2767,7 +2795,9 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             if (!listingStillDisplayed)
             {
                 page.markDirty();
-                PChar->m_ahCancelListingId = 0;
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=listing-changed\n",
+                        PChar->id, slotid, listingId);
                 PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
                 break;
             }
@@ -2775,34 +2805,57 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             const uint8 stack = displayed->stack;
             const uint32 price = displayed->price;
             bool isAutoCommitOn = Sql_GetAutoCommit(SqlHandle);
+            const char* transactionFailure = "transaction-start-failed";
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
             {
                 const int8* lockQuery = "SELECT id FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 FOR UPDATE";
-                if (Sql_Query(SqlHandle, lockQuery, listingId, PChar->id) != SQL_ERROR &&
-                    Sql_NextRow(SqlHandle) == SQL_SUCCESS && Sql_GetUIntData(SqlHandle, 0) == listingId)
+                const int32 lockResult = Sql_Query(SqlHandle, lockQuery, listingId, PChar->id);
+                if (lockResult == SQL_ERROR)
+                    transactionFailure = "lock-query-error";
+                else if (Sql_NextRow(SqlHandle) != SQL_SUCCESS || Sql_GetUIntData(SqlHandle, 0) != listingId)
+                    transactionFailure = "listing-lock-mismatch";
+                else
                 {
                     CItem* item = itemutils::GetItemPointer(itemId);
-                    if (item != nullptr &&
-                        Sql_Query(SqlHandle,
-                            "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND price = %u LIMIT 1",
-                            listingId, PChar->id, price) != SQL_ERROR &&
-                        Sql_AffectedRows(SqlHandle) == 1)
+                    if (item == nullptr)
+                        transactionFailure = "item-template-missing";
+                    else
                     {
-                        const uint8 inventorySlot = charutils::AddItem(PChar, LOC_INVENTORY,
-                            itemId, stack ? item->getStackSize() : 1, true);
-                        if (inventorySlot != ERROR_SLOTID && Sql_TransactionCommit(SqlHandle))
+                        const int32 deleteResult = Sql_Query(SqlHandle,
+                            "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND price = %u LIMIT 1",
+                            listingId, PChar->id, price);
+                        if (deleteResult == SQL_ERROR)
+                            transactionFailure = "delete-query-error";
+                        else if (Sql_AffectedRows(SqlHandle) != 1)
+                            transactionFailure = "delete-count-mismatch";
+                        else
                         {
-                            auction_display::cancellationSucceeded(page, slotid, listingId);
-                            PChar->pushPacket(auction_display::parcel(action, slotid, 0, page));
-                            PChar->pushPacket(new CInventoryFinishPacket());
-                            Sql_SetAutoCommit(SqlHandle, isAutoCommitOn);
-                            break;
+                            const uint8 inventorySlot = charutils::AddItem(PChar, LOC_INVENTORY,
+                                itemId, stack ? item->getStackSize() : 1, true);
+                            if (inventorySlot == ERROR_SLOTID)
+                                transactionFailure = "inventory-add-failed";
+                            else if (!Sql_TransactionCommit(SqlHandle))
+                                transactionFailure = "commit-failed";
+                            else
+                            {
+                                auction_display::cancellationSucceeded(page, slotid, listingId);
+                                if (map_config.ah_trace)
+                                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=success\n",
+                                        PChar->id, slotid, listingId);
+                                PChar->pushPacket(auction_display::parcel(action, slotid, 0, page));
+                                PChar->pushPacket(new CInventoryFinishPacket());
+                                Sql_SetAutoCommit(SqlHandle, isAutoCommitOn);
+                                break;
+                            }
                         }
                     }
                 }
                 Sql_TransactionRollback(SqlHandle);
                 Sql_SetAutoCommit(SqlHandle, isAutoCommitOn);
             }
+            if (map_config.ah_trace)
+                ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=%s\n",
+                    PChar->id, slotid, listingId, transactionFailure);
             PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
             break;
         }
