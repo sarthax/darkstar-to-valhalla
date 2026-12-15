@@ -1,0 +1,21 @@
+bootstrap: creating accounts and characters
+PASS setup/characters_created {'xhl01': 21828, 'xhl02': 21829}
+waiting for the session cooldown before relogin
+PASS P0/page_notice_shows_two_pages [{'Kind': 6, 'Sender': 'Foufe', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 1 of 2 - Showing listings 1-7 of 10.', 'Ms': 52565}]
+PASS P1/listing_removed 
+PASS P1/ledger_state3_with_token (3, Decimal('17407356369219665019'), Decimal('8'))
+PASS P1/item_returned_once (0, 1)
+PASS P2/repeat_no_second_return 
+PASS P3/unarmed_cancel_refused 
+PASS P4/page2_displayed  (the last page is shown if there are fewer).', 'Ms': 72902}, {'Kind': 6, 'Sender': 'Foufe', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 2 of 2 - Sh
+PASS P4/page2_listing_cancelled_via_ledger (3, Decimal('13375289243204330643'), Decimal('9'))
+PASS P4/page2_item_returned_once (1, 2)
+PASS P4/other_listings_untouched 
+PASS P5/rare_refused_listing_stays 
+PASS P6/full_bag_refused_listing_stays 
+PASS P7/open_sweeps_owed_once ((3, Decimal('1001371095921883239'), Decimal('10')), 1)
+PASS P7/second_open_no_regrant 
+PASS final/no_duplicate_inventory_slots []
+PASS final/no_claimed_attempting_or_uncertain_rows []
+PASS final/ledger_rows_match_cancels 
+SUMMARY {'passed': 18, 'failed': 0, 'total': 18}
