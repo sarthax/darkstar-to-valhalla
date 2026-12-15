@@ -32,6 +32,7 @@ This file is part of DarkStar-server source code.
 #include <mutex>
 #include <bitset>
 
+#include "../auction_display.h"
 #include "battleentity.h"
 #include "petentity.h"
 
@@ -320,6 +321,7 @@ public:
     int32 addMP(int32 mp) override;
 
     std::vector<GearSetMod_t> m_GearSetMods;		// The list of gear set mods currently applied to the character.
+    auction_display::Page m_ahDisplayPage;
     std::vector<AuctionHistory_t> m_ah_history;		// AH history list (в будущем нужно использовать UContainer)
 
     void SetPlayTime(uint32 playTime);				// Set playtime

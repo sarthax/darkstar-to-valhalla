@@ -704,6 +704,19 @@ int32 send_parse(int8 *buff, size_t* buffsize, sockaddr_in* from, map_session_da
             }
         }
     } while (PacketSize == static_cast<uint32>(-1));
+    if (map_config.ah_trace)
+    {
+        for (size_t offset = FFXI_HEADER_SIZE; offset < *buffsize; offset += 2 * (RBUFB(buff, offset + 1) & 0xFE))
+        {
+            if ((RBUFW(buff, offset) & 0x1FF) == 0x04C)
+            {
+                ShowInfo("AH trace tx actor=%u sub=%u ack=%u action=%02X slot=%02X result=%02X item=%u\n",
+                    PChar->id, RBUFW(buff, offset + 2), map_session_data->client_packet_id,
+                    RBUFB(buff, offset + 4), RBUFB(buff, offset + 5), RBUFB(buff, offset + 6),
+                    RBUFW(buff, offset + 0x28));
+            }
+        }
+    }
     PChar->erasePackets(packets);
 
     //Запись размера данных без учета заголовка
@@ -954,6 +967,11 @@ int32 map_config_default()
     map_config.ah_tax_rate_single = 1.0;
     map_config.ah_tax_rate_stacks = 0.5;
     map_config.ah_max_fee = 10000;
+    map_config.ah_readonly_pages = false;
+    map_config.ah_poc_writable = false;
+    map_config.ah_trace = false;
+    map_config.ah_unlimited_listings = false;
+    map_config.ah_listing_limit = 7;
     map_config.garden_day_matters       = false;
     map_config.garden_moonphase_matters = false;
     map_config.garden_pot_matters       = false;
@@ -1104,6 +1122,27 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmp(w1, "ah_max_fee") == 0)
         {
             map_config.ah_max_fee = atoi(w2);
+        }
+        else if (strcmp(w1, "ah_readonly_pages") == 0)
+        {
+            map_config.ah_readonly_pages = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_poc_writable") == 0)
+        {
+            map_config.ah_poc_writable = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_trace") == 0)
+        {
+            map_config.ah_trace = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_unlimited_listings") == 0)
+        {
+            map_config.ah_unlimited_listings = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_listing_limit") == 0)
+        {
+            const int32 limit = atoi(w2);
+            map_config.ah_listing_limit = limit > 0 ? static_cast<uint32>(limit) : 0;
         }
         else if (strcmp(w1, "exp_rate") == 0)
         {
