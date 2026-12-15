@@ -1,0 +1,1 @@
+fail-closed check (delivery_box converted to MyISAM on the disposable DB): listing 8004 stayed (1 row), delivery_box empty, search log 'AH expiry skipped: auction_house and delivery_box must both be InnoDB' on 3 ticks
