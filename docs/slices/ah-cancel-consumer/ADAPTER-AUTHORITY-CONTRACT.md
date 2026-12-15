@@ -36,3 +36,18 @@ Consequences for the adapter contract:
 
 ## Proposed next slice (not started)
 `src/map/utils/ah_cancel_inventory_adapter.{h,cpp}`: server-only implementation of `InventoryAdapter` (precheck: online, container free slot, Rare via `HasItem`, template exists, quantity within stack size, main-thread assert; grant: repeat precheck, `AddItem(silence=false)`, map `ERROR_SLOTID` to `Unknown`, success to `Granted(slot)`; `verify()` returns `Unavailable`). It needs a headless-server or fake-character harness to test; the character and item dependencies cannot be built in the existing link-time-fake test seam. The cheapest honest test is a headless run of the existing XiHeadless-DSP environment on a disposable database, which requires owner approval for live-server testing.
+
+## Owner decisions (recorded in R2)
+1. **Offline or unavailable seller: deferred direct return is accepted.** The obligation stays in the ledger (state 0) and is granted when the seller is online and prechecks pass. The listing is already off the AH at that point (the cancel commit deletes it atomically), so during the wait the item exists only as a ledger row owed to the seller. In normal operation the seller is online at cancel time and the grant is immediate, as today.
+2. **No delivery-box fallback is built in this track.** The owner believes Valhalla already provides a delivery fallback for a full inventory. That is **not verified here**: this repository's current cancel path (`SmallPacket0x04E` case 0x0C) has no fallback. It rolls back and answers "inventory full" while the listing stays posted, and no repo document records a Valhalla fallback. Assumption to confirm against the Valhalla build before integration: if it exists, a bag-full precheck refusal may route to it; if not, the precheck refuses the cancel exactly like today, so no new behavior is needed.
+3. **No owner-review procedure for stranded state-4 rows now.** Concern (kept, not mitigated): a crash inside the one-statement window between the inventory INSERT and the ledger's state-3 write leaves one obligation in state 4 that the code will never grant again. The item then sits in the seller's inventory or not, with no automatic way to tell. Expected to be extremely rare; the failure mode is a stuck item, never a duplicate. Revisit if it is ever observed, or if a protected-file receipt change becomes acceptable. No admin tooling, no mutation API.
+4. **Live-server acceptance remains outside the standing authorization** and needs a separate owner approval.
+
+## Next slice: safe cancellation integration plan (design only, not started)
+Target the existing cancel case (`SmallPacket0x04E`, 0x0C) and nothing else:
+1. Precheck as today: character online, free inventory slot, Rare duplicate; on refusal answer `0xE5` and leave the listing (current behavior, no ledger row).
+2. `ah_cancel::Repository::cancel` atomically deletes the listing and inserts the ledger row (qualified 1B).
+3. `ah_cancel::Consumer::deliver` immediately with the server-only adapter (`AddItem`, `ERROR_SLOTID` after a passing precheck maps to `Unknown`).
+4. Granted: send the existing success packets. Anything else: send a neutral "being returned" outcome; a later login or periodic sweep calls `deliver` again for state 0 rows and `recover` for stale claims.
+5. Leave the legacy delete-then-`AddItem` path intact behind a configuration switch until live acceptance, so rollback is a one-line setting.
+Open before coding: the seller's online-or-zoning authority check (save path not audited) and the Valhalla delivery fallback question above.
