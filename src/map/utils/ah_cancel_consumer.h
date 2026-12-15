@@ -26,6 +26,7 @@ namespace ah_cancel
         uint16 itemId = 0;
         uint8  stack = 0;
         uint32 stackSize = 0;  // required when stack != 0; quantity = stack ? stackSize : 1 (legacy rule)
+        uint32 amount = 0;     // gil the grant must also debit (purchase obligations); 0 for cancel returns
     };
 
     struct GrantRequest
@@ -34,6 +35,7 @@ namespace ah_cancel
         uint32   charId = 0;
         uint16   itemId = 0;
         uint32   quantity = 0;
+        uint32   amount = 0;     // gil to debit together with the item (0 = none)
         uint64_t claimToken = 0; // identifies this operation; the adapter must not treat it as proof of anything
     };
 
@@ -141,7 +143,8 @@ namespace ah_cancel
         using TokenSource = std::function<uint64_t()>;
 
         // factory returns a NEW managed handle (Sql_MallocManaged + Sql_Connect) per call; ownership passes in.
-        Consumer(HandleFactory factory, InventoryAdapter* adapter, TokenSource tokens = TokenSource());
+        // table: the obligation table (same columns); default is the cancel-return table. Purchases use their own table.
+        Consumer(HandleFactory factory, InventoryAdapter* adapter, TokenSource tokens = TokenSource(), std::string table = std::string());
 
         DeliverResult deliver(const Delivery& delivery);
         // Never grants. Releases an aged state-1 claim; for an aged state-2 attempt asks the adapter for
@@ -159,6 +162,7 @@ namespace ah_cancel
         HandleFactory                 m_factory;
         InventoryAdapter*             m_adapter;
         TokenSource                   m_tokens;
+        std::string                   m_table;
         std::map<uint32, Pending>     m_pending; // adapter confirmed, record unconfirmed (process-local; durable state stays 2)
     };
 }

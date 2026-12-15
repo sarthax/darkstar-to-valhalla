@@ -81,6 +81,7 @@ struct map_config_t
     float  ah_tax_rate_single;        // Percent of listing price to tax single items
     float  ah_tax_rate_stacks;        // Percent of listing price to tax stacks
     uint32 ah_max_fee;                // Maximum total AH fees/taxes
+    uint8  ah_purchase_ledger;        // 1 = buy through the ah_purchase_return obligation (requires sql/slices/ah-buy-1); 0 = legacy path
     uint8  ah_cancel_ledger;          // 1 = cancel through the ah_cancel_return ledger (requires sql/slices/ah-cancel-consumer); 0 = legacy path
     uint32 ah_listing_limit;          // Maximum active listings per seller; 0 = unlimited
     bool   ah_readonly_pages;        // Test-only: intercept all map AH requests

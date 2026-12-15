@@ -46,6 +46,7 @@ This file is part of DarkStar-server source code.
 #include "utils/battleutils.h"
 #include "utils/blacklistutils.h"
 #include "utils/ah_cancel_inventory_adapter.h"
+#include "utils/ah_purchase_adapter.h"
 #include "utils/charutils.h"
 #include "utils/petutils.h"
 #include "utils/puppetutils.h"
@@ -2359,6 +2360,7 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
             }
             PChar->m_ah_history.clear();
             ah_cancel::sweepSeller(PChar); // grants returns still owed from earlier cancels (no-op unless ah_cancel_ledger=1)
+            ah_purchase::sweepBuyer(PChar); // finishes purchases still owed to this buyer (no-op unless ah_purchase_ledger=1)
             if (map_config.ah_poc_writable)
             {
                 for (size_t slot = 0; slot < auction_display::NativeSlots; ++slot)
@@ -2548,6 +2550,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 PChar->m_ahDisplayPage = auction_display::Page{};
             PChar->m_AHHistoryTimestamp = curTick;
             ah_cancel::sweepSeller(PChar); // grants returns still owed from earlier cancels (no-op unless ah_cancel_ledger=1)
+            ah_purchase::sweepBuyer(PChar); // finishes purchases still owed to this buyer (no-op unless ah_purchase_ledger=1)
             PChar->pushPacket(new CAuctionHousePacket(action));
 
             // A single SQL query for the player's AH history which is stored in a Char Entity struct + vector.
@@ -2675,6 +2678,28 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     case 0x0E:
     {
         itemid = RBUFW(data, (0x0C));
+
+        if (map_config.ah_purchase_ledger)
+        {
+            // Blind-auction semantics: the client's bid is the transaction price; the cheapest eligible listing at or below it
+            // is sold at the bid. The sale and its durable obligation commit together; the debit and item follow (AH-BUY-1).
+            const ah_purchase::BuyResult bought = ah_purchase::buyItem(PChar, itemid, quantity == 0 ? 1 : 0, price);
+            if (bought == ah_purchase::BuyResult::Bought)
+            {
+                PChar->pushPacket(new CAuctionHousePacket(action, 0x01, itemid, price));
+                PChar->pushPacket(new CInventoryFinishPacket());
+            }
+            else
+            {
+                if (bought == ah_purchase::BuyResult::Pending || bought == ah_purchase::BuyResult::Unresolved)
+                    PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
+                        "Auction House: your purchase was recorded but is not complete yet. It will finish the next time you open the Auction House."));
+                PChar->pushPacket(new CAuctionHousePacket(action, 0xC5, itemid, price));
+            }
+            if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
+                PChar->m_ahDisplayPage.markDirty();
+            break;
+        }
 
         if (PChar->getStorage(LOC_INVENTORY)->GetFreeSlotsCount() == 0)
         {
