@@ -1,0 +1,28 @@
+{
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3
+ },
+ "results": [
+  {
+   "scenario": "R1",
+   "check": "control_returned_once_listing_gone",
+   "pass": true,
+   "detail": "([], [(4096, 1)])"
+  },
+  {
+   "scenario": "R3",
+   "check": "UNFIXED_item_delivered_repeatedly_while_listing_stays",
+   "pass": true,
+   "detail": "(4, [(8003, None, 0)])"
+  },
+  {
+   "scenario": "R2",
+   "check": "UNFIXED_sold_listing_also_returned_to_seller",
+   "pass": true,
+   "detail": "(1, [(65535, 500)], [])"
+  }
+ ],
+ "mode": "bug"
+}

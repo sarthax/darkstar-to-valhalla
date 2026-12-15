@@ -1,0 +1,4 @@
+PASS R1/control_returned_once_listing_gone ([], [(4096, 1)])
+PASS R3/UNFIXED_item_delivered_repeatedly_while_listing_stays (4, [(8003, None, 0)])
+PASS R2/UNFIXED_sold_listing_also_returned_to_seller (1, [(65535, 500)], [])
+SUMMARY {'passed': 3, 'failed': 0, 'total': 3}

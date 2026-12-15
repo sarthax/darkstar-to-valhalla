@@ -1,0 +1,5 @@
+PASS R1/control_returned_once_listing_gone ([], [(4096, 1)])
+PASS R3/nothing_delivered_while_row_locked (0, [(8003, None, 0)])
+PASS R3/after_release_returned_exactly_once ([], [(4096, 1)])
+PASS R2/sold_listing_not_returned_only_proceeds (0, [(65535, 500)], [(8002, 'buyer', 500)])
+SUMMARY {'passed': 4, 'failed': 0, 'total': 4}
