@@ -207,7 +207,7 @@ SERVER = None
 
 
 def init_sql():
-    draft = open(SQL_DRAFT, encoding="utf8").read()
+    draft = "\n".join(l.split("--")[0] for l in open(SQL_DRAFT, encoding="utf8").read().splitlines())  # strip -- comments (init-file is flattened)
     ah = """CREATE TABLE `auction_house` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT, `itemid` smallint(5) unsigned NOT NULL DEFAULT 0,
   `stack` tinyint(1) unsigned NOT NULL DEFAULT 0, `seller` int(10) unsigned NOT NULL DEFAULT 0,
@@ -224,7 +224,7 @@ CREATE TABLE `delivery_box` (charid int unsigned NOT NULL, box tinyint unsigned 
 INSERT INTO delivery_box VALUES (1,1,8,65535,500),(2,1,8,65535,100);"""
     return "\n".join([
         "CREATE DATABASE %s; CREATE DATABASE %s;" % (DB, BAD),
-        "CREATE USER 'ahq'@'127.0.0.1' IDENTIFIED BY '%s'; CREATE USER 'ahq_obs'@'127.0.0.1' IDENTIFIED BY '%s';" % (PW, PW),
+        "CREATE USER 'ahq'@'127.0.0.1' IDENTIFIED VIA mysql_native_password USING PASSWORD('%s'); CREATE USER 'ahq_obs'@'127.0.0.1' IDENTIFIED VIA mysql_native_password USING PASSWORD('%s');" % (PW, PW),
         "GRANT SELECT,INSERT,UPDATE,DELETE ON %s.* TO 'ahq'@'127.0.0.1';" % DB,
         "GRANT SELECT,INSERT,UPDATE,DELETE ON %s.* TO 'ahq'@'127.0.0.1';" % BAD,
         "GRANT SELECT ON %s.* TO 'ahq_obs'@'127.0.0.1';" % DB,
@@ -241,7 +241,8 @@ def start_instance():
     subprocess.run([os.path.join(BIN, "mariadb-install-db.exe"), "--datadir=" + data, "--port=%d" % DB_PORT,
                     "--password=" + PW + "_root"], check=True, stdout=subprocess.DEVNULL)
     initf = os.path.join(INST, "init.sql")
-    open(initf, "w", encoding="utf8").write(init_sql())
+    stmts_ = [" ".join(s.split()) + ";" for s in init_sql().split(";") if s.strip()]
+    open(initf, "w", encoding="utf8").write("\n".join(stmts_) + "\n")  # init-file: one statement per line
     SERVER = subprocess.Popen([os.path.join(BIN, "mariadbd.exe"), "--no-defaults", "--datadir=" + data, "--port=%d" % DB_PORT,
                                "--bind-address=127.0.0.1", "--skip-name-resolve", "--init-file=" + initf,
                                "--default-storage-engine=InnoDB", "--innodb-lock-wait-timeout=%d" % LOCK_WAIT_S, "--console"],
@@ -259,6 +260,10 @@ def start_instance():
 
 def stop_and_clean():
     receipt = {}
+    try:  # keep the server log as evidence before the instance is deleted
+        shutil.copy(os.path.join(INST, "server.log"), os.path.join(OUT, "server.log"))
+    except OSError:
+        pass
     if SERVER:
         receipt["server_pid"] = SERVER.pid
         SERVER.terminate()
@@ -284,7 +289,8 @@ def stop_and_clean():
 
 # ------------------------------------------------------------------ helpers
 def conn(user, db=DB, autocommit=True):
-    return mysql.connector.connect(host="127.0.0.1", port=DB_PORT, user=user, password=PW, database=db, autocommit=autocommit)
+    return mysql.connector.connect(host="127.0.0.1", port=DB_PORT, user=user, password=PW, database=db, autocommit=autocommit,
+                                   auth_plugin="mysql_native_password", use_pure=True)
 
 
 SEED = [  # id, seller, itemid, stack, price, sale, date
