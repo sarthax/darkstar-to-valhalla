@@ -11,6 +11,7 @@
 #include "../../common/sql.h"
 
 #include <functional>
+#include <map>
 #include <set>
 #include <string>
 
@@ -49,7 +50,9 @@ namespace ah_cancel
         NotCommitted,           // reconciliation proved the old session did not commit
         PriorOutcomeUnresolved, // an earlier attempt for this listing is still Unknown
         PriorInconsistent,      // this listing was quarantined earlier
-        ReconcileBlocked        // fresh session could not get a definitive answer (locks/connection)
+        ReconcileBlocked,       // fresh session could not get a definitive answer (locks/connection)
+        SchemaNotAdmitted,      // schema admission failed before any mutation
+        RequestMismatch         // request differs from the unresolved original identity
     };
 
     struct Result
@@ -80,11 +83,14 @@ namespace ah_cancel
 
         // Resolve a previous Unknown (or answer after a restart) from a fresh
         // verified session. A definitive answer needs the row/entitlement locks,
-        // so a still-pending old session yields Unknown/ReconcileBlocked.
+        // so a still-pending old session yields Unknown/ReconcileBlocked and
+        // (re)establishes the unresolved guard for this listing. While a guard
+        // exists only the original request identity may reconcile it.
         Result reconcile(const Request& request);
 
-        // Read-only schema admission: both tables InnoDB, entitlement primary
-        // key is listing_id, required columns exist. Executes nothing else.
+        // Read-only schema admission: both tables InnoDB, primary keys exactly
+        // auction_house(id) and ah_cancel_return(listing_id), required columns
+        // exist. cancel() runs the same check before it mutates anything.
         AdmissionResult admitSchema();
 
         bool unresolved(uint32 listingId) const { return m_unresolved.count(listingId) != 0; }
@@ -94,7 +100,7 @@ namespace ah_cancel
         Result reconcileInternal(const Request& request);
 
         HandleFactory     m_factory;
-        std::set<uint32>  m_unresolved;  // process-local; lost on restart (see docs)
+        std::map<uint32, Request> m_unresolved; // original identity; process-local, re-established by a failed reconcile()
         std::set<uint32>  m_quarantined; // process-local; re-detected from data
     };
 }

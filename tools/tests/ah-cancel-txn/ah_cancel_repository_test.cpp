@@ -63,7 +63,7 @@ namespace fake
         committed.ah[102] = { 2, 8192, 1, 777, 0, 113 };
         committed.ah[103] = { 1, 5, 0, 10, 1, 114 };      // already sold
         infoTables = { { "auction_house", "InnoDB" }, { "ah_cancel_return", "InnoDB" } };
-        infoKey = { { "listing_id" } };
+        infoKey = { { "auction_house", "id" }, { "ah_cancel_return", "listing_id" } };
         infoColsAh = { {"id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"sale"}, {"date"} };
         infoColsEnt = { {"listing_id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"listed_at"}, {"state"}, {"created_at"} };
     }
@@ -244,7 +244,14 @@ extern "C"
             return 0;
         }
         if (starts(q, "SELECT table_name, engine FROM information_schema.tables")) { if (failInfo) { lastErrno = 1; return 1; } staged = make(2, infoTables); return 0; }
-        if (starts(q, "SELECT column_name FROM information_schema.key_column_usage")) { staged = make(1, infoKey); return 0; }
+        if (q.find("information_schema.key_column_usage") != std::string::npos)
+        {
+            std::vector<std::vector<std::string>> rows;
+            if (q.find("SELECT table_name, column_name") == 0) rows = infoKey;
+            else for (const auto& k : infoKey) if (k[0] == "ah_cancel_return") rows.push_back({ k[1] });
+            staged = make(q.find("SELECT table_name, column_name") == 0 ? 2 : 1, rows);
+            return 0;
+        }
         if (starts(q, "SELECT column_name FROM information_schema.columns"))
         {
             staged = make(1, q.find("'auction_house'") != std::string::npos ? infoColsAh : infoColsEnt);
@@ -642,9 +649,9 @@ static void testAdmission()
     CHECK(!repo.admitSchema().ok);
     fake::seed(); fake::infoTables.pop_back();
     CHECK(!repo.admitSchema().ok); // entitlement table missing
-    fake::seed(); fake::infoKey = { { "seller" } };
+    fake::seed(); fake::infoKey = { { "auction_house", "id" }, { "ah_cancel_return", "seller" } };
     CHECK(!repo.admitSchema().ok);
-    fake::seed(); fake::infoKey = { { "listing_id" }, { "seller" } };
+    fake::seed(); fake::infoKey = { { "auction_house", "id" }, { "ah_cancel_return", "listing_id" }, { "ah_cancel_return", "seller" } };
     CHECK(!repo.admitSchema().ok);
     fake::seed(); fake::infoColsEnt.pop_back();
     CHECK(!repo.admitSchema().ok);
@@ -654,6 +661,103 @@ static void testAdmission()
     CHECK(!repo.admitSchema().ok);
     CHECK(fake::owned.empty() && fake::liveResults == 0 && fake::forbidden == 0);
     CHECK(countStmt("INSERT") == 0 && countStmt("DELETE") == 0 && countStmt("UPDATE") == 0);
+}
+
+
+// ---- review findings (regression) -------------------------------------------------
+static bool noMutationAttempted() { return countStmt("INSERT") == 0 && countStmt("DELETE") == 0 && fake::commits == 0; }
+
+// Finding 1: cancel() must run schema admission before it mutates anything.
+static void testAdmissionEnforcedBeforeMutation()
+{
+    struct Break { const char* name; void (*apply)(); };
+    const Break breaks[] = {
+        { "auction_house MyISAM", [] { fake::infoTables[0][1] = "MyISAM"; } },
+        { "entitlement MyISAM", [] { fake::infoTables[1][1] = "MyISAM"; } },
+        { "entitlement table missing", [] { fake::infoTables.pop_back(); } },
+        { "auction_house has no primary key", [] { fake::infoKey = { { "ah_cancel_return", "listing_id" } }; } },
+        { "auction_house composite key", [] { fake::infoKey = { { "auction_house", "id" }, { "auction_house", "seller" }, { "ah_cancel_return", "listing_id" } }; } },
+        { "auction_house key is not id", [] { fake::infoKey = { { "auction_house", "seller" }, { "ah_cancel_return", "listing_id" } }; } },
+        { "entitlement key is not listing_id", [] { fake::infoKey = { { "auction_house", "id" }, { "ah_cancel_return", "seller" } }; } },
+        { "entitlement has no primary key", [] { fake::infoKey = { { "auction_house", "id" } }; } },
+        { "entitlement column missing", [] { fake::infoColsEnt.pop_back(); } },
+        { "admission query fails", [] { fake::failInfo = true; } },
+    };
+    for (const Break& b : breaks)
+    {
+        fake::reset();
+        b.apply();
+        Repository repo = makeRepo();
+        const Result r = repo.cancel(standard(100));
+        CHECK(r.outcome == Outcome::NoChange && r.reason == Reason::SchemaNotAdmitted);
+        CHECK(noMutationAttempted() && untouched() && clean());
+        CHECK(fake::connects == fake::closes);
+    }
+    // and a healthy schema still commits through the same path
+    fake::reset();
+    Repository ok = makeRepo();
+    CHECK(ok.cancel(standard(100)).outcome == Outcome::Committed && invariantHolds() && clean());
+}
+
+// Finding 2: an unresolved operation keeps its original request identity.
+static void testUnresolvedKeepsOriginalIdentity()
+{
+    fake::reset();
+    Repository repo = makeRepo();
+    fake::commitMode = fake::Commit::PendingInFlight;
+    CHECK(repo.cancel(standard(100)).outcome == Outcome::Unknown && repo.unresolved(100));
+    fake::commitMode = fake::Commit::Success;
+    fake::settle(false); // old session finally rolled back
+    Request wrongSeller = standard(100); wrongSeller.sellerId = 2;
+    Request wrongPrice = standard(100); wrongPrice.price = 1;
+    Request wrongItem = standard(100); wrongItem.itemId = 9;
+    for (const Request& bad : { wrongSeller, wrongPrice, wrongItem })
+    {
+        const size_t traffic = fake::stmts.size();
+        const Result r = repo.reconcile(bad);
+        CHECK(r.outcome == Outcome::Unknown && r.reason == Reason::RequestMismatch);
+        CHECK(repo.unresolved(100));                 // guard NOT cleared
+        CHECK(fake::stmts.size() == traffic);        // refused before any database traffic
+        CHECK(repo.cancel(bad).reason == Reason::PriorOutcomeUnresolved);
+    }
+    // only the original identity can resolve it
+    const Result r = repo.reconcile(standard(100));
+    CHECK(r.outcome == Outcome::NoChange && r.reason == Reason::NotCommitted && !repo.unresolved(100));
+    CHECK(repo.cancel(standard(100)).outcome == Outcome::Committed && invariantHolds() && clean());
+}
+
+// Finding 3: a failed reconciliation after a restart (new Repository) must keep the block.
+static void testBlockSurvivesRecreationWhenReconcileFails()
+{
+    fake::reset();
+    {
+        Repository before = makeRepo();
+        fake::commitMode = fake::Commit::PendingInFlight;
+        CHECK(before.cancel(standard(100)).outcome == Outcome::Unknown);
+    } // process "restarts": all in-memory guards are gone
+    fake::commitMode = fake::Commit::Success;
+    Repository after = makeRepo();
+    CHECK(!after.unresolved(100));
+    const Result blocked = after.reconcile(standard(100)); // old session still in flight
+    CHECK(blocked.outcome == Outcome::Unknown && blocked.reason == Reason::ReconcileBlocked);
+    CHECK(after.unresolved(100));                          // block re-established
+    const size_t traffic = fake::stmts.size();
+    CHECK(after.cancel(standard(100)).reason == Reason::PriorOutcomeUnresolved);
+    CHECK(fake::stmts.size() == traffic && countStmt("INSERT") == 1);
+    // reconciliation that cannot even open a session also keeps the block
+    fake::failConnect = true;
+    CHECK(after.reconcile(standard(100)).reason == Reason::ReconcileBlocked && after.unresolved(100));
+    fake::failConnect = false;
+    // a mismatching request cannot clear the recreated guard either
+    Request other = standard(100); other.sellerId = 2;
+    fake::settle(true);
+    CHECK(after.reconcile(other).reason == Reason::RequestMismatch && after.unresolved(100));
+    const Result done = after.reconcile(standard(100));
+    CHECK(done.outcome == Outcome::Committed && !after.unresolved(100) && invariantHolds() && clean());
+    // a fresh repository whose reconcile is definitive leaves no guard behind
+    fake::reset();
+    Repository clean1 = makeRepo();
+    CHECK(clean1.reconcile(standard(101)).reason == Reason::NotCommitted && !clean1.unresolved(101));
 }
 
 int main()
@@ -672,6 +776,9 @@ int main()
     testPurchaseArbitration();
     testNoGameplaySideEffects();
     testAdmission();
+    testAdmissionEnforcedBeforeMutation();
+    testUnresolvedKeepsOriginalIdentity();
+    testBlockSurvivesRecreationWhenReconcileFails();
     printf("ah_cancel_repository_test: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
 }

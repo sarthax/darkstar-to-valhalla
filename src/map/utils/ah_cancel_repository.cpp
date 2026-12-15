@@ -3,6 +3,8 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
+#include <map>
+#include <set>
 #include <vector>
 
 namespace ah_cancel
@@ -156,6 +158,62 @@ namespace
         if (st.rowItem != rq.itemId || st.rowStack != rq.stack || st.rowPrice != rq.price) return Reason::TupleMismatch;
         return Reason::None;
     }
+
+    bool sameIdentity(const Request& a, const Request& b)
+    {
+        return a.listingId == b.listingId && a.sellerId == b.sellerId && a.itemId == b.itemId &&
+               a.stack == b.stack && a.price == b.price;
+    }
+
+    // Read-only schema admission on an open transaction session.
+    AdmissionResult admit(Session& s)
+    {
+        std::vector<std::string> row;
+        int innodb = 0;
+        if (!s.exec("SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() "
+                    "AND table_name IN ('auction_house', 'ah_cancel_return')"))
+            return { false, "table query failed" };
+        Read r;
+        while ((r = s.fetchText(&row, 2)) == Read::Row)
+        {
+            if (row[1] != "InnoDB") return { false, row[0] + " is not InnoDB (" + row[1] + ")" };
+            ++innodb;
+        }
+        if (r == Read::Error) return { false, "table result error" };
+        s.freeResult();
+        if (innodb != 2) return { false, "auction_house or ah_cancel_return missing" };
+
+        if (!s.exec("SELECT table_name, column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() "
+                    "AND table_name IN ('auction_house', 'ah_cancel_return') AND constraint_name = 'PRIMARY' "
+                    "ORDER BY table_name, ordinal_position"))
+            return { false, "key query failed" };
+        std::map<std::string, std::vector<std::string>> keys;
+        while ((r = s.fetchText(&row, 2)) == Read::Row) keys[row[0]].push_back(row[1]);
+        if (r == Read::Error) return { false, "key result error" };
+        s.freeResult();
+        if (keys["auction_house"] != std::vector<std::string>{ "id" })
+            return { false, "auction_house primary key must be exactly id" };
+        if (keys["ah_cancel_return"] != std::vector<std::string>{ "listing_id" })
+            return { false, "ah_cancel_return primary key must be exactly listing_id" };
+
+        const struct { const char* table; const char* columns[8]; } required[] = {
+            { "auction_house", { "id", "seller", "itemid", "stack", "price", "sale", "date", nullptr } },
+            { "ah_cancel_return", { "listing_id", "seller", "itemid", "stack", "price", "listed_at", "state", "created_at" } },
+        };
+        for (const auto& want : required)
+        {
+            char q[320];
+            snprintf(q, sizeof(q), "SELECT column_name FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = '%s'", want.table);
+            if (!s.exec(q)) return { false, "column query failed" };
+            std::set<std::string> have;
+            while ((r = s.fetchText(&row, 1)) == Read::Row) have.insert(row[0]);
+            if (r == Read::Error) return { false, "column result error" };
+            s.freeResult();
+            for (const char* column : want.columns)
+                if (column && !have.count(column)) return { false, std::string(want.table) + " lacks column " + column };
+        }
+        return { true, "ok" };
+    }
 }
 
 Repository::Repository(HandleFactory factory) : m_factory(std::move(factory)) {}
@@ -168,6 +226,11 @@ Result Repository::cancel(const Request& rq)
 
     Session s(m_factory ? m_factory() : nullptr);
     if (!s.begin()) return { Outcome::NoChange, Reason::TransactionUnavailable, false };
+
+    // Nothing is locked or written until the schema is proven suitable (same
+    // session, read-only; the transaction is still empty here).
+    if (!admit(s).ok)
+        return { Outcome::NoChange, Reason::SchemaNotAdmitted, false };
 
     State st;
     if (!readState(s, rq.listingId, &st))
@@ -227,24 +290,35 @@ Result Repository::cancel(const Request& rq)
     // COMMIT may or may not be durable. Free the quarantined handle first so a
     // closed connection cannot keep locks, then ask a fresh session.
     s.close();
-    m_unresolved.insert(rq.listingId);
+    m_unresolved[rq.listingId] = rq; // the immutable identity of the attempt that may be in flight
     return reconcileInternal(rq);
 }
 
 Result Repository::reconcile(const Request& rq)
 {
     if (m_quarantined.count(rq.listingId)) return { Outcome::Inconsistent, Reason::PriorInconsistent, false };
+    // While an attempt is unresolved only its original identity may reconcile it;
+    // any other request is refused before touching the database or the guard.
+    const auto guard = m_unresolved.find(rq.listingId);
+    if (guard != m_unresolved.end() && !sameIdentity(guard->second, rq))
+        return { Outcome::Unknown, Reason::RequestMismatch, false };
     return reconcileInternal(rq);
 }
 
 Result Repository::reconcileInternal(const Request& rq)
 {
+    // Without a definitive answer the listing stays (or becomes, after a restart or
+    // repository recreation) unresolved, keeping the identity it was first guarded with.
+    const auto blocked = [&]() {
+        m_unresolved.emplace(rq.listingId, rq);
+        return Result{ Outcome::Unknown, Reason::ReconcileBlocked, true };
+    };
     Session s(m_factory ? m_factory() : nullptr);
-    if (!s.begin()) return { Outcome::Unknown, Reason::ReconcileBlocked, true };
+    if (!s.begin()) return blocked();
 
     State st;
     if (!readState(s, rq.listingId, &st))
-        return { Outcome::Unknown, Reason::ReconcileBlocked, true }; // pending old session, timeout or loss
+        return blocked(); // pending old session, timeout or loss
 
     // The locking reads succeeded, so no other transaction still holds either
     // key: what we see is final for the old session.
@@ -273,48 +347,8 @@ AdmissionResult Repository::admitSchema()
 {
     Session s(m_factory ? m_factory() : nullptr);
     if (!s.begin()) return { false, "no transactional session" };
-
-    std::vector<std::string> row;
-    int innodb = 0;
-    if (!s.exec("SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() "
-                "AND table_name IN ('auction_house', 'ah_cancel_return')"))
-        return { false, "table query failed" };
-    Read r;
-    while ((r = s.fetchText(&row, 2)) == Read::Row)
-    {
-        if (row[1] != "InnoDB") return { false, row[0] + " is not InnoDB (" + row[1] + ")" };
-        ++innodb;
-    }
-    if (r == Read::Error) return { false, "table result error" };
-    s.freeResult();
-    if (innodb != 2) return { false, "auction_house or ah_cancel_return missing" };
-
-    if (!s.exec("SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() "
-                "AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position"))
-        return { false, "key query failed" };
-    std::vector<std::string> key;
-    while ((r = s.fetchText(&row, 1)) == Read::Row) key.push_back(row[0]);
-    if (r == Read::Error) return { false, "key result error" };
-    s.freeResult();
-    if (key.size() != 1 || key[0] != "listing_id") return { false, "ah_cancel_return primary key must be exactly listing_id" };
-
-    const struct { const char* table; const char* columns[8]; } required[] = {
-        { "auction_house", { "id", "seller", "itemid", "stack", "price", "sale", "date", nullptr } },
-        { "ah_cancel_return", { "listing_id", "seller", "itemid", "stack", "price", "listed_at", "state", "created_at" } },
-    };
-    for (const auto& want : required)
-    {
-        char q[320];
-        snprintf(q, sizeof(q), "SELECT column_name FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = '%s'", want.table);
-        if (!s.exec(q)) return { false, "column query failed" };
-        std::set<std::string> have;
-        while ((r = s.fetchText(&row, 1)) == Read::Row) have.insert(row[0]);
-        if (r == Read::Error) return { false, "column result error" };
-        s.freeResult();
-        for (const char* column : want.columns)
-            if (column && !have.count(column)) return { false, std::string(want.table) + " lacks column " + column };
-    }
+    const AdmissionResult result = admit(s);
     s.rollback();
-    return { true, "ok" };
+    return result;
 }
 }

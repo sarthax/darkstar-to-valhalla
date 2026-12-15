@@ -35,7 +35,9 @@ state is detected as inconsistent and refused, never "repaired".
 
 ## Repository behaviour (`ah_cancel::Repository`)
 `cancel(Request)`: dedicated managed handle from a factory; `Acquire` + `Begin` (autocommit verified,
-`START TRANSACTION`); locking read of the entitlement then the listing (`FOR UPDATE`, fixed order);
+`START TRANSACTION`); **schema admission in the same session before anything is locked or written**
+(both tables InnoDB, primary keys exactly `auction_house(id)` and `ah_cancel_return(listing_id)`, required
+columns; failure returns `NoChange/SchemaNotAdmitted`); locking read of the entitlement then the listing (`FOR UPDATE`, fixed order);
 validation (wrong seller, sold, stale item/stack/price, missing, existing entitlement); `INSERT` the
 entitlement (affected rows must be 1); `DELETE` the exact listing (id, seller, unsold, tuple; affected
 rows must be 1); `Commit`. Every path frees its handle before returning (`Discard` while owned, `Sql_Free`
@@ -65,9 +67,18 @@ only models it. Real InnoDB behaviour (including the wait time, which this API c
 `SET` is not an allowed managed statement; the server's `innodb_lock_wait_timeout` applies) needs the
 disposable-MariaDB qualification.
 
+**Unresolved guard identity (review R1 fixes):** the guard stores the original request identity
+(listing, seller, item, stack, price). While it exists, `reconcile()` with any different identity is
+refused (`Unknown/RequestMismatch`) before any database traffic and leaves the guard untouched; only the
+original identity can resolve it.
+
 **Restart assumptions:** `unresolved`/`quarantined` sets are process-local. After a restart the caller
 must call `reconcile()` for any listing it may have had in flight; the answer is derived from the
-database alone. Bounded handling: each call opens at most one transaction session (cancel adds one
+database alone. A `reconcile()` on a recreated repository that cannot reach a definitive answer
+(pending old session, lock timeout, no session) re-establishes the guard, so `cancel()` keeps refusing.
+A caller that never reconciles after a restart is still protected only by the database: the pending old
+transaction holds the entitlement/listing locks, so a new `cancel()` blocks and fails
+(`StatementFailed`) rather than proceeding, but that is a lock-wait outcome, not a guarantee. Bounded handling: each call opens at most one transaction session (cancel adds one
 reconciliation session on `Unknown`).
 
 **Schema admission:** `admitSchema()` (read-only) requires both tables InnoDB, primary key exactly
@@ -105,10 +116,11 @@ cannot join the InnoDB transaction and does not reduce complexity.
 ## Qualification (offline, focused only)
 `tools/tests/ah-cancel-txn/run_ah_cancel_tests.bat` (VS2019 x64): the real repository on the real managed
 wrapper against a fake driver that models row locks, transactions, durable-vs-lost commits and
-in-flight commits. 14 test groups, **149 checks, 0 failures**; 0 compiler warnings in the new files;
+in-flight commits. 17 test groups, **225 checks, 0 failures** (149 original + 76 for the three review findings); 0 compiler warnings in the new files;
 scope scan: the repository files contain no gameplay, `AddItem`, packet, native-driver or
-inventory/delivery/`char_vars` references. Mutation checks (guard removed, row-count check disabled,
-"absence = committed") produced 4, 2 and 2 failures; the source was restored and re-verified.
+inventory/delivery/`char_vars` references. Mutation checks: original three (4, 2, 2 failures) plus admission removed from `cancel()` (20),
+identity guard removed (13), failed reconcile not re-establishing the guard (5) and the `auction_house`
+key check removed (6); the source was restored and re-verified each time.
 Covered: commit; wrong seller; stale item/stack/price; sold; missing id; duplicate identical tuples;
 repeat cancel; identity conflict; inconsistent quarantine; row-count mismatch (insert and delete);
 failures at each statement; begin/connect/rollback failures; commit failed before durable; durable commit
