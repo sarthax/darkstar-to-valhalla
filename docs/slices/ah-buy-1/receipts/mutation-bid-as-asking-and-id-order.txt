@@ -1,0 +1,13 @@
+FAIL PB02/sold_at_bid_not_asking ('Buyerone', 1000, 1000)
+FAIL PB02/debit_and_credit_use_the_bid (8500, 1000)
+FAIL PB02/gil_conserved S=20050 buyers=18550 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+FAIL PB04/fact:r.listing got=100 want=101
+FAIL PB04/fact:r.asking got=1200 want=1000
+FAIL PB04/others_untouched_sold_at_bid (('Buyerone', 1200, 1200), ('', 0, 1000), ('', 0, 1100))
+FAIL PB04/vendor_of_chosen_listing_credited_bid 
+FAIL PB04/gil_conserved S=20050 buyers=18750 proceeds=1200 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+FAIL PB05a/fact:r.listing got=100 want=101
+FAIL PB08/each_paid_the_bid (8900, 8900, 2100)
+FAIL PB08c/gil_conserved S=20050 buyers=17850 proceeds=2100 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+FAIL PB10/search_exe_supplied expiry race not run: --search-exe missing
+SUMMARY {'passed': 164, 'failed': 12, 'total': 176}

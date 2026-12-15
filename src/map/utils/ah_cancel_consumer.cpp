@@ -20,13 +20,22 @@ namespace
     class Session
     {
     public:
-        explicit Session(Sql_t* handle) : m_h(handle) {}
+        explicit Session(Sql_t* handle, const std::string& table = std::string("ah_cancel_return")) : m_h(handle), m_table(table) {}
         ~Session() { close(); }
         Session(const Session&) = delete;
         Session& operator=(const Session&) = delete;
 
         bool begin() { return m_h && Sql_ManagedAcquire(m_h, &m_owner) && Sql_ManagedBegin(m_h, m_owner); }
-        bool exec(const char* query) { return Sql_ManagedQueryStr(m_h, m_owner, query) == SQL_SUCCESS; }
+        bool exec(const char* query)
+        {
+            if (m_table == "ah_cancel_return") return Sql_ManagedQueryStr(m_h, m_owner, query) == SQL_SUCCESS;
+            // The same obligation state machine can run on a sibling table with identical columns (purchase obligations).
+            std::string text(query);
+            static const std::string kDefault("ah_cancel_return");
+            for (size_t at = text.find(kDefault); at != std::string::npos; at = text.find(kDefault, at + m_table.size()))
+                text.replace(at, kDefault.size(), m_table);
+            return Sql_ManagedQueryStr(m_h, m_owner, text.c_str()) == SQL_SUCCESS;
+        }
         bool execf(const char* format, ...)
         {
             char buffer[768];
@@ -66,6 +75,7 @@ namespace
     private:
         Sql_t*   m_h;
         SqlOwner m_owner;
+        std::string m_table;
     };
 
     struct Row
@@ -170,7 +180,7 @@ namespace
 
     // One compare-and-set UPDATE in its own transaction. Applied only when exactly one row changed and the
     // COMMIT is confirmed. Unknown means the COMMIT outcome is unresolved (caller must read, never retry blindly).
-    Step cas(const Consumer::HandleFactory& factory, const char* format, ...)
+    Step cas(const Consumer::HandleFactory& factory, const std::string& table, const char* format, ...)
     {
         char query[768];
         va_list args;
@@ -179,7 +189,7 @@ namespace
         va_end(args);
         if (n <= 0 || n >= (int)sizeof(query)) return Step::Failed;
 
-        Session s(factory ? factory() : nullptr);
+        Session s(factory ? factory() : nullptr, table);
         if (!s.begin()) return Step::Failed;
         if (!s.exec(query)) return Step::Failed;
         uint64 rows = 0;
@@ -194,9 +204,9 @@ namespace
         }
     }
 
-    bool readFresh(const Consumer::HandleFactory& factory, uint32 listingId, Row* row)
+    bool readFresh(const Consumer::HandleFactory& factory, const std::string& table, uint32 listingId, Row* row)
     {
-        Session s(factory ? factory() : nullptr);
+        Session s(factory ? factory() : nullptr, table);
         if (!s.begin()) return false;
         if (!readRow(s, listingId, row)) return false;
         s.rollback();
@@ -206,8 +216,8 @@ namespace
     unsigned long long ull(uint64_t v) { return (unsigned long long)v; }
 }
 
-Consumer::Consumer(HandleFactory factory, InventoryAdapter* adapter, TokenSource tokens)
-    : m_factory(std::move(factory)), m_adapter(adapter), m_tokens(std::move(tokens))
+Consumer::Consumer(HandleFactory factory, InventoryAdapter* adapter, TokenSource tokens, std::string table)
+    : m_factory(std::move(factory)), m_adapter(adapter), m_tokens(std::move(tokens)), m_table(table.empty() ? std::string("ah_cancel_return") : std::move(table))
 {
     if (!m_tokens)
     {
@@ -218,7 +228,7 @@ Consumer::Consumer(HandleFactory factory, InventoryAdapter* adapter, TokenSource
 
 ConsumerAdmission Consumer::admitSchema()
 {
-    Session s(m_factory ? m_factory() : nullptr);
+    Session s(m_factory ? m_factory() : nullptr, m_table);
     if (!s.begin()) return { false, "no transactional session" };
     const ConsumerAdmission a = admit(s);
     s.rollback();
@@ -229,7 +239,7 @@ Snapshot Consumer::inspect(uint32 listingId)
 {
     Snapshot snap;
     Row row;
-    if (!readFresh(m_factory, listingId, &row) || !row.present) return snap;
+    if (!readFresh(m_factory, m_table, listingId, &row) || !row.present) return snap;
     snap.found = true; snap.seller = row.seller; snap.itemId = row.item; snap.stack = row.stack;
     snap.state = row.state; snap.claimToken = row.token; snap.slot = row.slot; snap.ageSeconds = row.age;
     return snap;
@@ -242,12 +252,12 @@ bool Consumer::completePending(uint32 listingId)
     const auto pend = m_pending.find(listingId);
     if (pend == m_pending.end()) return false;
     const Pending p = pend->second;
-    Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
+    Step st = cas(m_factory, m_table, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
                   "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(p.slot), listingId, ull(p.token));
     if (st == Step::Applied) { m_pending.erase(listingId); return true; }
     if (st == Step::Failed) return false;
     Row seen; // Lost or Unknown: the durable row decides
-    if (!readFresh(m_factory, listingId, &seen) || !seen.present) return false;
+    if (!readFresh(m_factory, m_table, listingId, &seen) || !seen.present) return false;
     if (seen.state == 3 && seen.token == p.token) { m_pending.erase(listingId); return true; }
     if (seen.state != 2) m_pending.erase(listingId); // moved on (e.g. 4): left for review
     return false;
@@ -283,7 +293,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
     // ---- 1. admission, identity check and CLAIM in one locked transaction -------------------------------
     uint64_t token = 0;
     {
-        Session s(m_factory ? m_factory() : nullptr);
+        Session s(m_factory ? m_factory() : nullptr, m_table);
         if (!s.begin()) { out.code = DeliverCode::TransactionUnavailable; return out; }
         if (!admit(s).ok) { out.code = DeliverCode::SchemaNotAdmitted; return out; }
         Row row;
@@ -306,7 +316,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
         }
         // Precheck (not a reservation) before anything is claimed; the adapter repeats it inside grant().
         GrantRequest probe;
-        probe.listingId = d.listingId; probe.charId = d.sellerId; probe.itemId = d.itemId; probe.quantity = quantity;
+        probe.listingId = d.listingId; probe.charId = d.sellerId; probe.itemId = d.itemId; probe.quantity = quantity; probe.amount = d.amount;
         out.precheck = m_adapter->precheck(probe);
         if (out.precheck != PrecheckCode::Ok) { s.rollback(); out.code = DeliverCode::PrecheckRefused; return out; }
         token = m_tokens();
@@ -326,7 +336,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
         {
             s.close();
             Row seen;
-            if (!readFresh(m_factory, d.listingId, &seen) || !seen.present) { out.code = DeliverCode::ClaimUnknown; return out; }
+            if (!readFresh(m_factory, m_table, d.listingId, &seen) || !seen.present) { out.code = DeliverCode::ClaimUnknown; return out; }
             out.reconciled = true; out.state = seen.state;
             // An unresolved claim COMMIT never permits a grant, even when the read now shows our own token:
             // the state-1 row is released later by recover(), never granted from here.
@@ -337,14 +347,14 @@ DeliverResult Consumer::deliver(const Delivery& d)
 
     // ---- 2. durable ATTEMPT record, confirmed BEFORE the adapter is called ------------------------------
     {
-        const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 2, updated_at = UNIX_TIMESTAMP() "
+        const Step st = cas(m_factory, m_table, "UPDATE ah_cancel_return SET state = 2, updated_at = UNIX_TIMESTAMP() "
                             "WHERE listing_id = %u AND state = 1 AND claim_token = %llu", d.listingId, ull(token));
         if (st == Step::Lost) { out.code = DeliverCode::ClaimLost; return out; }
         if (st == Step::Failed) { out.code = DeliverCode::AttemptUnconfirmed; return out; }
         if (st == Step::Unknown)
         {
             Row seen;
-            if (!readFresh(m_factory, d.listingId, &seen) || !seen.present || !(seen.state == 2 && seen.token == token))
+            if (!readFresh(m_factory, m_table, d.listingId, &seen) || !seen.present || !(seen.state == 2 && seen.token == token))
             {
                 out.code = DeliverCode::AttemptUnconfirmed; // state stays 1 (recover releases) or unreadable
                 out.reconciled = true;
@@ -357,7 +367,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
 
     // ---- 3. the grant (never reached without a confirmed claim AND a confirmed attempt record) -------------
     GrantRequest request;
-    request.listingId = d.listingId; request.charId = d.sellerId; request.itemId = d.itemId;
+    request.listingId = d.listingId; request.charId = d.sellerId; request.itemId = d.itemId; request.amount = d.amount;
     request.quantity = quantity; request.claimToken = token;
     const GrantResult grant = m_adapter->grant(request);
     out.slot = grant.slot;
@@ -367,13 +377,13 @@ DeliverResult Consumer::deliver(const Delivery& d)
     {
     case GrantOutcome::Granted:
     {
-        const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
+        const Step st = cas(m_factory, m_table, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
                             "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(grant.slot), d.listingId, ull(token));
         if (st == Step::Applied) { out.code = DeliverCode::Granted; out.state = 3; return out; }
         if (st == Step::Unknown || st == Step::Lost)
         {
             Row seen;
-            if (readFresh(m_factory, d.listingId, &seen) && seen.present && seen.state == 3 && seen.token == token)
+            if (readFresh(m_factory, m_table, d.listingId, &seen) && seen.present && seen.state == 3 && seen.token == token)
             {
                 out.code = DeliverCode::Granted; out.state = 3; out.reconciled = true;
                 return out;
@@ -385,7 +395,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
     }
     case GrantOutcome::NotGranted:
     {
-        const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 0, claim_token = NULL, claimed_at = NULL, grant_slot = NULL, "
+        const Step st = cas(m_factory, m_table, "UPDATE ah_cancel_return SET state = 0, claim_token = NULL, claimed_at = NULL, grant_slot = NULL, "
                             "updated_at = UNIX_TIMESTAMP() WHERE listing_id = %u AND state = 2 AND claim_token = %llu", d.listingId, ull(token));
         out.code = st == Step::Applied ? DeliverCode::NotGranted : DeliverCode::NotGrantedUnreleased;
         out.state = st == Step::Applied ? 0 : 2;
@@ -393,7 +403,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
     }
     default:
     {
-        const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 4, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
+        const Step st = cas(m_factory, m_table, "UPDATE ah_cancel_return SET state = 4, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
                             "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(grant.slot), d.listingId, ull(token));
         out.code = DeliverCode::Uncertain;
         out.state = st == Step::Applied ? 4 : 2; // 2 is conservative: recovery marks it 4
@@ -411,7 +421,7 @@ RecoverCode Consumer::recover(const Delivery& d, uint32 minAgeSeconds)
         if (m_pending.count(listingId)) return RecoverCode::Failed; // confirmed grant, record unresolved: never mark it uncertain
     }
 
-    Session s(m_factory ? m_factory() : nullptr);
+    Session s(m_factory ? m_factory() : nullptr, m_table);
     if (!s.begin() || !admit(s).ok) return RecoverCode::Failed;
     Row row;
     if (!readRow(s, listingId, &row)) return RecoverCode::Failed;
@@ -433,7 +443,7 @@ RecoverCode Consumer::recover(const Delivery& d, uint32 minAgeSeconds)
     {
         GrantRequest request;
         request.listingId = listingId; request.charId = row.seller; request.itemId = (uint16)row.item;
-        request.quantity = row.stack ? d.stackSize : 1; request.claimToken = row.token;
+        request.quantity = row.stack ? d.stackSize : 1; request.amount = d.amount; request.claimToken = row.token;
         const Evidence evidence = (m_adapter && request.quantity != 0) ? m_adapter->verify(request) : Evidence::Unavailable;
         if (evidence == Evidence::Proven)
         {

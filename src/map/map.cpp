@@ -38,6 +38,7 @@ This file is part of DarkStar-server source code.
 #include "alliance.h"
 #include "ability.h"
 #include "utils/ah_cancel_inventory_adapter.h"
+#include "utils/ah_purchase_adapter.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/fishingutils.h"
@@ -175,6 +176,7 @@ int32 do_init(int32 argc, int8** argv)
     PacketParserInitialize();
     SqlHandle = Sql_Malloc();
     ah_cancel::initIntegration();
+    ah_purchase::initIntegration();
 
     ShowStatus("do_init: sqlhandle is allocating");
     if (Sql_Connect(SqlHandle, map_config.mysql_login.c_str(),
@@ -970,6 +972,7 @@ int32 map_config_default()
     map_config.ah_tax_rate_stacks = 0.5;
     map_config.ah_max_fee = 10000;
     map_config.ah_cancel_ledger = 0;
+    map_config.ah_purchase_ledger = 0;
     map_config.ah_readonly_pages = false;
     map_config.ah_poc_writable = false;
     map_config.ah_trace = false;
@@ -1125,6 +1128,10 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmp(w1, "ah_max_fee") == 0)
         {
             map_config.ah_max_fee = atoi(w2);
+        }
+        else if (strcmp(w1, "ah_purchase_ledger") == 0)
+        {
+            map_config.ah_purchase_ledger = atoi(w2) ? 1 : 0;
         }
         else if (strcmp(w1, "ah_cancel_ledger") == 0)
         {

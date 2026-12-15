@@ -1,0 +1,175 @@
+#include "ah_purchase_adapter.h"
+
+#include "ah_cancel_consumer.h"
+#include "ah_cancel_inventory_adapter.h"
+#include "ah_purchase_repository.h"
+#include "charutils.h"
+#include "itemutils.h"
+#include "../entities/charentity.h"
+#include "../item_container.h"
+#include "../items/item.h"
+#include "../map.h"
+#include "../../common/showmsg.h"
+#include "../../common/sql.h"
+
+#include <thread>
+#include <vector>
+
+namespace ah_purchase
+{
+    namespace
+    {
+        std::thread::id g_mainThread;
+        const char* const kTable = "ah_purchase_return";
+        const uint32 kMaxBid = 2000000000u; // gil is a 32-bit signed quantity in UpdateItem
+
+        Sql_t* newHandle()
+        {
+            Sql_t* handle = Sql_MallocManaged();
+            if (handle && Sql_Connect(handle, map_config.mysql_login.c_str(), map_config.mysql_password.c_str(), map_config.mysql_host.c_str(),
+                                      map_config.mysql_port, map_config.mysql_database.c_str()) != SQL_SUCCESS)
+            {
+                Sql_Free(handle);
+                return nullptr;
+            }
+            return handle;
+        }
+
+        CItem* gilOf(CCharEntity* c)
+        {
+            CItem* gil = c->getStorage(LOC_INVENTORY)->GetItem(0);
+            return (gil && gil->isType(ITEM_CURRENCY)) ? gil : nullptr;
+        }
+
+        ah_cancel::ItemFacts factsFor(CCharEntity* c, uint16 itemId)
+        {
+            ah_cancel::ItemFacts f;
+            CItem* item = itemutils::GetItemPointer(itemId);
+            if (item)
+            {
+                f.templateFound = true;
+                f.isCurrency = item->isType(ITEM_CURRENCY);
+                f.isRare = (item->getFlag() & ITEM_FLAG_RARE) != 0;
+                f.stackSize = item->getStackSize();
+                f.alreadyOwned = f.isRare && charutils::HasItem(c, itemId);
+            }
+            f.freeSlots = c->getStorage(LOC_INVENTORY)->GetFreeSlotsCount();
+            return f;
+        }
+
+        // Debit the buyer and add the item for one purchase obligation.
+        class BuyerAdapter : public ah_cancel::InventoryAdapter
+        {
+        public:
+            void bind(CCharEntity* c) { m_char = c; }
+
+            ah_cancel::PrecheckCode precheck(const ah_cancel::GrantRequest& r) override { return check(r); }
+
+            ah_cancel::GrantResult grant(const ah_cancel::GrantRequest& r) override
+            {
+                using namespace ah_cancel;
+                if (check(r) != PrecheckCode::Ok) return { GrantOutcome::NotGranted, 0 }; // refused before any write
+                CItem* gil = gilOf(m_char);
+                const uint32 before = gil->getQuantity();
+                // force = true removes the in-use early return, so a debit that did not take effect can only be a SQL failure.
+                charutils::UpdateItem(m_char, LOC_INVENTORY, 0, -(int32)r.amount, true);
+                if (gil->getQuantity() != before - r.amount) return { GrantOutcome::Unknown, 0 }; // lost ack possible: never assumed unwritten
+                const uint8 slot = charutils::AddItem(m_char, LOC_INVENTORY, r.itemId, r.quantity, true);
+                // The gil is already gone. A failed add after a passing precheck is an unknown SQL outcome (the row may exist), so the
+                // debit is NOT refunded blindly; the obligation is recorded uncertain and is never repeated.
+                if (slot == ERROR_SLOTID) return { GrantOutcome::Unknown, 0 };
+                return { GrantOutcome::Granted, slot };
+            }
+            // verify(): MyISAM char_inventory keeps no per-operation receipt -> Evidence::Unavailable (default).
+
+        private:
+            ah_cancel::PrecheckCode check(const ah_cancel::GrantRequest& r)
+            {
+                using namespace ah_cancel;
+                const bool authority = m_char && m_char->id == r.charId && std::this_thread::get_id() == g_mainThread;
+                if (!authority) return PrecheckCode::NoAuthority;
+                CItem* gil = gilOf(m_char);
+                if (!gil || r.amount == 0 || r.amount > kMaxBid || gil->getQuantity() < r.amount) return PrecheckCode::NoAuthority; // not enough gil
+                CItem* item = itemutils::GetItemPointer(r.itemId);
+                const uint8 stack = (item && item->getStackSize() > 1 && r.quantity > 1) ? 1 : 0;
+                return evaluate(factsFor(m_char, r.itemId), stack, r.quantity, true);
+            }
+            CCharEntity* m_char = nullptr;
+        };
+
+        BuyerAdapter&         adapter() { static BuyerAdapter a; return a; }
+        Repository&           repository() { static Repository r(newHandle); return r; }
+        ah_cancel::Consumer&  consumer() { static ah_cancel::Consumer c(newHandle, &adapter(), ah_cancel::Consumer::TokenSource(), kTable); return c; }
+
+        struct Bind
+        {
+            explicit Bind(CCharEntity* c) { adapter().bind(c); }
+            ~Bind() { adapter().bind(nullptr); }
+        };
+
+        ah_cancel::Delivery deliveryFor(uint32 listingId, uint32 buyerId, uint16 itemId, uint8 stack, uint32 amount)
+        {
+            ah_cancel::Delivery d;
+            d.listingId = listingId; d.sellerId = buyerId; d.itemId = itemId; d.stack = stack; d.amount = amount;
+            CItem* item = itemutils::GetItemPointer(itemId);
+            d.stackSize = item ? item->getStackSize() : 0;
+            return d;
+        }
+    }
+
+    void initIntegration() { g_mainThread = std::this_thread::get_id(); }
+
+    BuyResult buyItem(CCharEntity* PChar, uint16 itemId, uint8 stack, uint32 bid)
+    {
+        if (!PChar || bid == 0 || bid > kMaxBid || stack > 1) return BuyResult::Refused;
+        Bind bind(PChar);
+
+        const ah_cancel::Delivery delivery = deliveryFor(0, PChar->id, itemId, stack, bid);
+        ah_cancel::GrantRequest probe;
+        probe.charId = PChar->id; probe.itemId = itemId; probe.amount = bid;
+        probe.quantity = stack ? delivery.stackSize : 1;
+        if (probe.quantity == 0) return BuyResult::Refused;
+        // Authoritative checks BEFORE anything is committed: gil, free slot, Rare, template. Same refusals as the legacy path.
+        if (adapter().precheck(probe) != ah_cancel::PrecheckCode::Ok) return BuyResult::Refused;
+
+        Request request;
+        request.buyerId = PChar->id; request.buyerName = PChar->GetName(); request.itemId = itemId;
+        request.stack = stack; request.bid = bid;
+
+        Result sold = repository().buy(request);
+        if (sold.outcome == Outcome::Unknown) sold = repository().reconcile(request, sold.listingId); // sanctioned resolution, never a replay
+        if (sold.outcome == Outcome::Unknown || sold.outcome == Outcome::Inconsistent)
+        {
+            ShowError(CL_RED"ah_purchase: listing %u outcome unresolved (%d)\n" CL_RESET, sold.listingId, (int)sold.outcome);
+            return BuyResult::Unresolved;
+        }
+        if (sold.outcome != Outcome::Committed) return BuyResult::Refused; // NoListing (underbid) or NoChange
+
+        const ah_cancel::DeliverResult done = consumer().deliver(deliveryFor(sold.listingId, PChar->id, itemId, stack, bid));
+        if (done.code == ah_cancel::DeliverCode::Granted || done.code == ah_cancel::DeliverCode::AlreadyGranted) return BuyResult::Bought;
+        ShowWarning(CL_YELLOW"ah_purchase: listing %u sold at %u, delivery pending (code %d)\n" CL_RESET, sold.listingId, bid, (int)done.code);
+        return BuyResult::Pending;
+    }
+
+    void sweepBuyer(CCharEntity* PChar)
+    {
+        if (!map_config.ah_purchase_ledger) return;
+        Bind bind(PChar);
+        struct Owed { uint32 id; uint16 item; uint8 stack; uint32 bid; uint8 state; };
+        std::vector<Owed> owed;
+        if (Sql_Query(SqlHandle, "SELECT listing_id, itemid, stack, price, state FROM ah_purchase_return WHERE seller = %u AND state IN (0, 1, 2) "
+                                 "AND (state = 0 OR updated_at < UNIX_TIMESTAMP() - 120) ORDER BY listing_id LIMIT 24", PChar->id) == SQL_SUCCESS)
+        {
+            while (Sql_NextRow(SqlHandle) == SQL_SUCCESS)
+                owed.push_back({ (uint32)Sql_GetUIntData(SqlHandle, 0), (uint16)Sql_GetUIntData(SqlHandle, 1), (uint8)Sql_GetUIntData(SqlHandle, 2),
+                                 (uint32)Sql_GetUIntData(SqlHandle, 3), (uint8)Sql_GetUIntData(SqlHandle, 4) });
+            Sql_FreeResult(SqlHandle);
+        }
+        for (const Owed& o : owed)
+        {
+            const ah_cancel::Delivery d = deliveryFor(o.id, PChar->id, o.item, o.stack, o.bid);
+            if (o.state != 0) { consumer().recover(d, 120); continue; }
+            consumer().deliver(d);
+        }
+    }
+}

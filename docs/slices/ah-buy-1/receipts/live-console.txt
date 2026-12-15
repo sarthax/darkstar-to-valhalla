@@ -1,0 +1,200 @@
+PASS PB00/fact:admit.ok got=true want=true
+PASS PB00/fact:consumer.admit.ok got=true want=true
+PASS PB00-myisam-purchase-table/fact:admit.ok got=false want=false
+PASS PB00-myisam-purchase-table/buy_refused_nothing_mutated ('NoChange', ('', 0))
+PASS PB00-myisam-purchase-table/no_proceeds_no_debit 
+PASS PB00-myisam-delivery-box/fact:admit.ok got=false want=false
+PASS PB00-myisam-delivery-box/buy_refused_nothing_mutated ('NoChange', ('', 0))
+PASS PB00-myisam-delivery-box/no_proceeds_no_debit 
+PASS PB00-missing-trigger/fact:admit.ok got=false want=false
+PASS PB00-missing-trigger/buy_refused_nothing_mutated ('NoChange', ('', 0))
+PASS PB00-missing-trigger/no_proceeds_no_debit 
+PASS PB00-missing-table/fact:admit.ok got=false want=false
+PASS PB00-missing-table/buy_refused_nothing_mutated ('NoChange', ('', 0))
+PASS PB00-missing-table/no_proceeds_no_debit 
+PASS PB01/fact:r.buy got=Committed want=Committed
+PASS PB01/fact:r.deliver0 got=Granted want=Granted
+PASS PB01/fact:r.state0 got=3 want=3
+PASS PB01/sale_recorded_at_bid ('Buyerone', 1000, 1000)
+PASS PB01/obligation_granted_with_amounts (3, 101, 1000, 1000, 201)
+PASS PB01/buyer_debited_seller_credited_item_added (9000, 1000, 1)
+PASS PB01/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB01/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB02/fact:r.buy got=Committed want=Committed
+PASS PB02/fact:r.asking got=1000 want=1000
+PASS PB02/fact:r.deliver0 got=Granted want=Granted
+PASS PB02/sold_at_bid_not_asking ('Buyerone', 1500, 1000)
+PASS PB02/obligation_bid_and_asking_separate (3, 101, 1500, 1000, 201)
+PASS PB02/debit_and_credit_use_the_bid (8500, 1500)
+PASS PB02/gil_conserved S=20050 buyers=18550 proceeds=1500 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB02/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB03/fact:r.buy got=NoListing want=NoListing
+PASS PB03z/fact:r.precheck got=NoGilOrAuthority want=NoGilOrAuthority
+PASS PB03/nothing_changed 
+PASS PB03/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB03/items_conserved created=1 unsold=1 held=0 owed=0 returned=0 amb=0
+PASS PB04/fact:r.buy got=Committed want=Committed
+PASS PB04/fact:r.listing got=101 want=101
+PASS PB04/fact:r.asking got=1000 want=1000
+PASS PB04/others_untouched_sold_at_bid (('', 0, 1200), ('Buyerone', 1300, 1000), ('', 0, 1100))
+PASS PB04/vendor_of_chosen_listing_credited_bid 
+PASS PB04/gil_conserved S=20050 buyers=18750 proceeds=1300 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB04/items_conserved created=3 unsold=2 held=1 owed=0 returned=0 amb=0
+PASS PB05a/fact:r.listing got=101 want=101
+PASS PB05b/fact:r.listing got=102 want=102
+PASS PB05c/fact:r.listing got=103 want=103
+PASS PB05/gil_conserved S=20050 buyers=18050 proceeds=2000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB05/items_conserved created=2 unsold=0 held=2 owed=0 returned=0 amb=0
+PASS PB06/fact:r.precheck got=NoGilOrAuthority want=NoGilOrAuthority
+PASS PB06/no_sale_no_obligation_no_proceeds 
+PASS PB06/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB06/items_conserved created=1 unsold=1 held=0 owed=0 returned=0 amb=0
+PASS PB07a/fact:r.precheck got=NoFreeSlot want=NoFreeSlot
+PASS PB07a/refused_before_commit 
+PASS PB07a/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB07a/items_conserved created=1 unsold=1 held=0 owed=0 returned=0 amb=0
+PASS PB07b/fact:r.buy got=Committed want=Committed
+PASS PB07b/fact:r.deliver0 got=NotGranted want=NotGranted
+PASS PB07b/sold_owed_not_debited ((0, 101, 1000, 1000, 201), 10000)
+PASS PB07b/gil_conserved S=20050 buyers=20050 proceeds=1000 owed=(Decimal('1000'), 1) amb=(Decimal('0'), 0)
+PASS PB07b/items_conserved created=1 unsold=0 held=0 owed=1 returned=0 amb=0
+PASS PB07c/fact:r.code got=Granted want=Granted
+PASS PB07c/completed_once_later 
+PASS PB07c/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB07c/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB08/both_ready 
+PASS PB08/exactly_one_sale ['Committed', 'NoListing']
+PASS PB08/one_debit_one_item 
+PASS PB08a/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB08a/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB08/two_listings_one_each ('101', '100')
+PASS PB08/each_paid_the_bid (8900, 8900, 2200)
+PASS PB08c/gil_conserved S=20050 buyers=17850 proceeds=2200 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB08c/items_conserved created=2 unsold=0 held=2 owed=0 returned=0 amb=0
+PASS PB09/iter0_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter0_single_claim_rows (None, 0)
+PASS PB09-iter0/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter0/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter1_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter1_single_claim_rows (None, 0)
+PASS PB09-iter1/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter1/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter2_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter2_single_claim_rows (None, 0)
+PASS PB09-iter2/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter2/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter3_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter3_single_claim_rows (None, 0)
+PASS PB09-iter3/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter3/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter4_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter4_single_claim_rows (None, 0)
+PASS PB09-iter4/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter4/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter5_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter5_single_claim_rows (None, 0)
+PASS PB09-iter5/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter5/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter6_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter6_single_claim_rows (None, 0)
+PASS PB09-iter6/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter6/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter7_exactly_one_wins ('Committed', 'NoChange')
+PASS PB09/iter7_single_claim_rows ((3, 101, 1000, 1000, 201), None)
+PASS PB09-iter7/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter7/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB09/iter8_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter8_single_claim_rows (None, 0)
+PASS PB09-iter8/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter8/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB09/iter9_exactly_one_wins ('NoListing', 'Committed')
+PASS PB09/iter9_single_claim_rows (None, 0)
+PASS PB09-iter9/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB09-iter9/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB10/iter0_exactly_one_of_sold_or_expired ('NoChange', None)
+PASS PB10/iter0_item_in_one_place (False, 1, 0)
+PASS PB10-iter0/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter0/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB10/iter1_exactly_one_of_sold_or_expired ('NoChange', None)
+PASS PB10/iter1_item_in_one_place (False, 1, 0)
+PASS PB10-iter1/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter1/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB10/iter2_exactly_one_of_sold_or_expired ('NoChange', None)
+PASS PB10/iter2_item_in_one_place (False, 1, 0)
+PASS PB10-iter2/gil_conserved S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter2/items_conserved created=1 unsold=0 held=0 owed=0 returned=1 amb=0
+PASS PB10/iter3_exactly_one_of_sold_or_expired ('Committed', ('Buyerone', 1000, 1000))
+PASS PB10/iter3_item_in_one_place (True, 0, 1)
+PASS PB10-iter3/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter3/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB10/iter4_exactly_one_of_sold_or_expired ('Committed', ('Buyerone', 1000, 1000))
+PASS PB10/iter4_item_in_one_place (True, 0, 1)
+PASS PB10-iter4/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter4/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB10/iter5_exactly_one_of_sold_or_expired ('Committed', ('Buyerone', 1000, 1000))
+PASS PB10/iter5_item_in_one_place (True, 0, 1)
+PASS PB10-iter5/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB10-iter5/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB11a/fact:r.deliver0 got=Granted want=Granted
+PASS PB11a/fact:r.deliver1 got=AlreadyGranted want=AlreadyGranted
+PASS PB11a/debited_once_one_item 
+PASS PB11b/fact:d.buy got=NoListing want=NoListing
+PASS PB11b/second_identical_request_sold_nothing 
+PASS PB11c/fact:e.buy got=Committed want=Committed
+PASS PB11c/fact:e.listing got=101 want=101
+PASS PB11c/a_second_listing_is_a_second_sale 
+PASS PB11/gil_conserved S=20050 buyers=18050 proceeds=2000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB11/items_conserved created=2 unsold=0 held=2 owed=0 returned=0 amb=0
+PASS PB12a/died_after_sale_obligation_durable (0, 101, 1000, 1000, 201)
+PASS PB12a/gil_conserved S=20050 buyers=20050 proceeds=1000 owed=(Decimal('1000'), 1) amb=(Decimal('0'), 0)
+PASS PB12a/items_conserved created=1 unsold=0 held=0 owed=1 returned=0 amb=0
+PASS PB12a2/fact:r.code got=Granted want=Granted
+PASS PB12a2/restart_recovery_completes_exactly_once 
+PASS PB12a3/fact:r.code got=AlreadyGranted want=AlreadyGranted
+PASS PB12a3/no_second_debit 
+PASS PB12a3/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB12a3/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB12-before/died_state2 (2, 101, 1000, 1000, 201)
+PASS PB12-before-rec/fact:r.recover got=MarkedUncertain want=MarkedUncertain
+PASS PB12-before-rec/fact:r.then.code got=Blocked want=Blocked
+PASS PB12-before/quarantined_never_repeated ((4, 101, 1000, 1000, 201), 10000, 0)
+PASS PB12-before/gil_conserved S=20050 buyers=20050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)
+PASS PB12-before/items_conserved created=1 unsold=0 held=0 owed=0 returned=0 amb=1
+PASS PB12-debit/died_state2 (2, 101, 1000, 1000, 201)
+PASS PB12-debit-rec/fact:r.recover got=MarkedUncertain want=MarkedUncertain
+PASS PB12-debit-rec/fact:r.then.code got=Blocked want=Blocked
+PASS PB12-debit/quarantined_never_repeated ((4, 101, 1000, 1000, 201), 9000, 0)
+PASS PB12-debit/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)
+PASS PB12-debit/items_conserved created=1 unsold=0 held=0 owed=0 returned=0 amb=1
+PASS PB12-after/died_state2 (2, 101, 1000, 1000, 201)
+PASS PB12-after-rec/fact:r.recover got=MarkedUncertain want=MarkedUncertain
+PASS PB12-after-rec/fact:r.then.code got=Blocked want=Blocked
+PASS PB12-after/quarantined_never_repeated ((4, 101, 1000, 1000, 201), 9000, 1)
+PASS PB12-after/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)
+PASS PB12-after/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=1
+PASS PB12-failadd/fact:r.deliver0 got=Uncertain want=Uncertain
+PASS PB12-failadd/uncertain_debit_done_item_absent_not_repeated 
+PASS PB12-failadd2/fact:r.code got=Blocked want=Blocked
+PASS PB12-failadd/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)
+PASS PB12-failadd/items_conserved created=1 unsold=0 held=0 owed=0 returned=0 amb=1
+PASS PB13a/fact:r.buy got=Unknown want=Unknown
+PASS PB13a/fact:r.reconcile got=Committed want=Committed
+PASS PB13a/fact:r.deliver0 got=Granted want=Granted
+PASS PB13a/sold_once_after_lost_ack 
+PASS PB13a/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB13a/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB13b/fact:r.buy got=Unknown want=Unknown
+PASS PB13b/fact:r.reconcile got=NoChange want=NoChange
+PASS PB13b/not_committed_listing_unsold_nothing_changed 
+PASS PB13b2/fact:n.buy got=Committed want=Committed
+PASS PB13b2/fact:n.deliver0 got=Granted want=Granted
+PASS PB13b2/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB13b2/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB13c2/reconciled_to_granted_by_fresh_read Granted
+PASS PB13c2/single_debit_single_item_state3 
+PASS PB13c2/gil_conserved S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)
+PASS PB13c2/items_conserved created=1 unsold=0 held=1 owed=0 returned=0 amb=0
+PASS PB14/ledger_connections_never_name_char_inventory []
+PASS PB14/instance_dir_removed 
+PASS PB14/ports_closed {'search_pid': 38828, 'server_pid': 52128, 'instance_dir_removed': True, 'port_33961_closed': True, 'port_33962_closed': True}
+SUMMARY {'passed': 199, 'failed': 0, 'total': 199}
