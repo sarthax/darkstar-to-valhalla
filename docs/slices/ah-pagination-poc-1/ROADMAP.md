@@ -5,17 +5,28 @@ current closeout.
 
 ## Current disposition
 
-1. Preserve the pagination candidate and automatic-opening correction as the
-   recommended DSP-reference integration base.
+**Priority (owner decision, 2026-12-14): Auction House is the primary development
+priority. Chocobo Raising and Racing development is deferred.**
+
+1. Preserve the pagination candidate (`5e116cea`, tree `0eb0eff8`) and its
+   automatic-opening correction as the recommended DSP-reference integration
+   base. Revision 3 review documentation: [REVIEW-R3.md](REVIEW-R3.md).
 2. Keep the occupancy-reset experiment isolated and disabled. No more client
    restriction experiments are part of this work.
-3. Resume **AH-TXN-1A** as the next AH development item after the pagination
-   candidate receives independent offline review.
-4. Resume Chocobo development after that review boundary, in its own assignment.
+3. **AH-TXN-1A** (issue #90) is the next AH development item. Its R3 managed
+   SQL foundation is implemented and disposable-runtime qualified as a
+   separate slice (not integrated into gameplay). Gameplay conversion of AH
+   operations is a later, separately authorized assignment.
+4. Valhalla integration (issue #89/#88 scope): port the six-file delta to the
+   target branch, build with CMake on Linux, run the focused test and in-game
+   test-server verification. See REVIEW-R3.md section 8 for confirmed target
+   facts and the portability checklist.
+5. Chocobo Raising and Racing resume only after the AH items above reach their
+   own review boundaries, each in its own assignment.
 
 ## Deferred work
 
-- **AH-TXN-1A — SQL transaction safety:** review and implement transactional
+- **AH gameplay transaction safety (AH-TXN-1A follow-on):** review and implement transactional
   safety for AH selling, buying, cancellation, gil, inventory, and listing-row
   changes as specified by that issue. This pagination closeout makes no SQL
   transaction changes. Review failure/rollback behavior and concurrent listing
@@ -30,7 +41,7 @@ current closeout.
   closing/reopening AH and reportedly clears on zoning. Cause, client message,
   and whether a blocked click sends a request remain unresolved. Do not use the
   failed occupancy-reset experiment as a workaround.
-- **Valhalla integration:** DSP-reference development is accepted for planning.
+- **Valhalla integration:** DSP-reference development is accepted for planning; Valhalla developer facts (2026-12-14) are recorded in REVIEW-R3.md.
   Before any Valhalla deployment claim, compare the target branch's packet
   handler, character state, config, SQL wrapper, command handling, build
   project, and tests; resolve concrete differences and qualify the result on
@@ -43,3 +54,15 @@ current closeout.
 - AH-TXN-1A can then proceed as a separate scoped assignment.
 - Performance and native-control work remain separate until their owners and
   acceptance criteria are defined.
+
+## Backlog additions (2026-12-14)
+
+- **#88 transaction-start/autocommit restoration risk** (REVIEW-R3.md section 7a):
+  partial start leaves autocommit off, failed autocommit read restores "off",
+  restore result unchecked, post-reconnect statements run on an autocommit
+  session, failed and unknown commits indistinguishable, and a duplication
+  window with MyISAM `AddItem`. Recorded only; no change made.
+- **Listing-limit configuration:** writable pagination bypasses
+  `ah_listing_limit` regardless of `ah_unlimited_listings`. Documented; a
+  limit-honouring writable mode would be a code change under its own issue.
+- **Missing `seller` index** on `auction_house` (performance, #88).

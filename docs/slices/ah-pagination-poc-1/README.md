@@ -68,6 +68,6 @@ conflict-prone packet/map seams, port only necessary changes, and run the
 target branch's focused tests and Release x64 build. Do not claim deployment
 compatibility until that integration review and target validation are complete.
 
-See [ROADMAP.md](ROADMAP.md) for deferred work and sequencing, and
+See [REVIEW-R3.md](REVIEW-R3.md) for the Revision 3 review package narrative (Valhalla facts, config corrections, #88 risks), [ROADMAP.md](ROADMAP.md) for deferred work and sequencing, and
 [COORDINATION.md](COORDINATION.md) for commit identities and qualification
 receipts.
