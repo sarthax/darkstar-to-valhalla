@@ -1,0 +1,794 @@
+{
+ "summary": {
+  "passed": 78,
+  "failed": 0,
+  "total": 78
+ },
+ "results": [
+  {
+   "scenario": "R00",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "R00-myisam",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=SchemaNotAdmitted want=SchemaNotAdmitted"
+  },
+  {
+   "scenario": "R00-myisam",
+   "check": "adapter_not_called_and_row_untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R00-myisam",
+   "check": "ledger_row_untouched",
+   "pass": true,
+   "detail": "(0, None)"
+  },
+  {
+   "scenario": "R00-nullable-slot",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=SchemaNotAdmitted want=SchemaNotAdmitted"
+  },
+  {
+   "scenario": "R00-nullable-slot",
+   "check": "adapter_not_called_and_row_untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R00-nullable-slot",
+   "check": "ledger_row_untouched",
+   "pass": true,
+   "detail": "(0, None)"
+  },
+  {
+   "scenario": "R00-signed-token",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=SchemaNotAdmitted want=SchemaNotAdmitted"
+  },
+  {
+   "scenario": "R00-signed-token",
+   "check": "adapter_not_called_and_row_untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R00-signed-token",
+   "check": "ledger_row_untouched",
+   "pass": true,
+   "detail": "(0, None)"
+  },
+  {
+   "scenario": "R01",
+   "check": "fact:g0.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R01",
+   "check": "fact:g0.state",
+   "pass": true,
+   "detail": "got=3 want=3"
+  },
+  {
+   "scenario": "R01",
+   "check": "fact:g1.code",
+   "pass": true,
+   "detail": "got=AlreadyGranted want=AlreadyGranted"
+  },
+  {
+   "scenario": "R01",
+   "check": "fact:adapter.ledger_state_at_call",
+   "pass": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "scenario": "R01",
+   "check": "adapter_called_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R01",
+   "check": "one_inventory_row_one_receipt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R01",
+   "check": "ledger_state3_with_token",
+   "pass": true,
+   "detail": "(3, Decimal('4951186310381994925'), Decimal('2'))"
+  },
+  {
+   "scenario": "R01",
+   "check": "ledger_commits_only_claim_attempt_record",
+   "pass": true,
+   "detail": "3"
+  },
+  {
+   "scenario": "R01",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R01",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R02a",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=PrecheckRefused want=PrecheckRefused"
+  },
+  {
+   "scenario": "R02a",
+   "check": "state0_no_claim_no_adapter_call",
+   "pass": true,
+   "detail": "(0, Decimal('0'), Decimal('0'))"
+  },
+  {
+   "scenario": "R02a",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R02a",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R02b",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=NotGranted want=NotGranted"
+  },
+  {
+   "scenario": "R02b",
+   "check": "released_to_pending_nothing_written",
+   "pass": true,
+   "detail": "(0, Decimal('0'), Decimal('0'))"
+  },
+  {
+   "scenario": "R02c",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R02c",
+   "check": "later_grant_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R02c",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R02c",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R03",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=ClaimUnknown want=ClaimUnknown"
+  },
+  {
+   "scenario": "R03",
+   "check": "adapter_never_called_claim_durable",
+   "pass": true,
+   "detail": "(1, Decimal('1407382518457129327'), Decimal('0'))"
+  },
+  {
+   "scenario": "R03b",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=ReleasedClaim want=ReleasedClaim"
+  },
+  {
+   "scenario": "R03b",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R03b",
+   "check": "one_grant_after_release",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R03",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R03",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R04a",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R04a",
+   "check": "fact:r0.reconciled",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "R04a",
+   "check": "fact:adapter.ledger_state_at_call",
+   "pass": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "scenario": "R04a",
+   "check": "durable_attempt_confirmed_by_read_then_one_grant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R04b",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=AttemptUnconfirmed want=AttemptUnconfirmed"
+  },
+  {
+   "scenario": "R04b",
+   "check": "adapter_never_called_state1",
+   "pass": true,
+   "detail": "(1, Decimal('4304083005909558459'), Decimal('0'))"
+  },
+  {
+   "scenario": "R04c",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=ReleasedClaim want=ReleasedClaim"
+  },
+  {
+   "scenario": "R04c",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R04c",
+   "check": "one_grant_after_release",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R04",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R04",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R05",
+   "check": "fact:r0.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "R05",
+   "check": "fact:r0.reconciled",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "R05",
+   "check": "state3_one_row_adapter_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R05",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R05",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R06",
+   "check": "died_state2_row_and_receipt",
+   "pass": true,
+   "detail": "(2, Decimal('9977985525813664913'), Decimal('0'))"
+  },
+  {
+   "scenario": "R06b",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=CompletedFromEvidence want=CompletedFromEvidence"
+  },
+  {
+   "scenario": "R06b",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=AlreadyGranted want=AlreadyGranted"
+  },
+  {
+   "scenario": "R06b",
+   "check": "completed_without_regrant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R06",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R06",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R07",
+   "check": "died_state2_row_no_receipt",
+   "pass": true,
+   "detail": "(2, Decimal('10852921222976539580'), Decimal('0'))"
+  },
+  {
+   "scenario": "R07b",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=MarkedUncertain want=MarkedUncertain"
+  },
+  {
+   "scenario": "R07b",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "R07b",
+   "check": "matching_row_ignored_no_regrant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R07",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R07",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R08",
+   "check": "died_state2_nothing_written",
+   "pass": true,
+   "detail": "(2, Decimal('11451698939379718543'), Decimal('0'))"
+  },
+  {
+   "scenario": "R08b",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=MarkedUncertain want=MarkedUncertain"
+  },
+  {
+   "scenario": "R08b",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "R08b",
+   "check": "conservative_quarantine_no_regrant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R08",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R08",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R09",
+   "check": "both_ready",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R09",
+   "check": "exactly_one_granted",
+   "pass": true,
+   "detail": "['Busy', 'Granted']"
+  },
+  {
+   "scenario": "R09",
+   "check": "one_inventory_row_state3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R09",
+   "check": "ledger_connection_never_names_myisam_tables",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "R09",
+   "check": "delivery_box_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R10",
+   "check": "instance_dir_removed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R10",
+   "check": "ports_closed",
+   "pass": true,
+   "detail": "{'server_pid': 2896, 'instance_dir_removed': True, 'port_33917_closed': True, 'port_33918_closed': True}"
+  }
+ ],
+ "cleanup": {
+  "server_pid": 2896,
+  "instance_dir_removed": true,
+  "port_33917_closed": true,
+  "port_33918_closed": true
+ },
+ "evidence": {
+  "R00": [
+   [
+    "r0.code",
+    "SchemaNotAdmitted"
+   ],
+   [
+    "r0.state",
+    "0"
+   ],
+   [
+    "r0.reconciled",
+    "false"
+   ],
+   [
+    "r0.pending_record",
+    "false"
+   ],
+   [
+    "done",
+    "1"
+   ]
+  ],
+  "R01": {
+   "facts": [
+    [
+     "adapter.calls",
+     "1"
+    ],
+    [
+     "adapter.ledger_state_at_call",
+     "2"
+    ],
+    [
+     "g0.code",
+     "Granted"
+    ],
+    [
+     "g0.state",
+     "3"
+    ],
+    [
+     "g0.reconciled",
+     "false"
+    ],
+    [
+     "g0.pending_record",
+     "false"
+    ],
+    [
+     "g1.code",
+     "AlreadyGranted"
+    ],
+    [
+     "g1.state",
+     "3"
+    ],
+    [
+     "g1.reconciled",
+     "false"
+    ],
+    [
+     "g1.pending_record",
+     "false"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "log": [
+    "1797329150.095 conn 5 open",
+    "1797329150.095 conn 5 q: SELECT @@autocommit;",
+    "1797329150.096 conn 5 q: START TRANSACTION;",
+    "1797329150.096 conn 5 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329150.096 conn 5 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329150.097 conn 5 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329150.099 conn 5 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329150.101 conn 5 q: UPDATE ah_cancel_return SET state = 1, claim_token = 4951186310381994925, claimed_at = UNIX_TIMESTAMP(), updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 0",
+    "1797329150.101 conn 5 q: COMMIT\u0000",
+    "1797329150.103 conn 5 quit",
+    "1797329150.103 conn 5 closed (client eof)",
+    "1797329150.105 conn 6 open",
+    "1797329150.105 conn 6 q: SELECT @@autocommit;",
+    "1797329150.106 conn 6 q: START TRANSACTION;",
+    "1797329150.106 conn 6 q: UPDATE ah_cancel_return SET state = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 1 AND claim_token = 4951186310381994925",
+    "1797329150.106 conn 6 q: COMMIT\u0000",
+    "1797329150.108 conn 6 quit",
+    "1797329150.108 conn 6 closed (client eof)",
+    "1797329150.111 conn 7 open",
+    "1797329150.112 conn 7 q: SELECT @@autocommit;",
+    "1797329150.112 conn 7 q: START TRANSACTION;",
+    "1797329150.112 conn 7 q: UPDATE ah_cancel_return SET state = 3, grant_slot = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 2 AND claim_token = 4951186310381994925",
+    "1797329150.113 conn 7 q: COMMIT\u0000",
+    "1797329150.114 conn 7 quit",
+    "1797329150.115 conn 7 closed (client eof)",
+    "1797329150.116 conn 8 open",
+    "1797329150.117 conn 8 q: SELECT @@autocommit;",
+    "1797329150.117 conn 8 q: START TRANSACTION;",
+    "1797329150.117 conn 8 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329150.118 conn 8 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329150.118 conn 8 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329150.120 conn 8 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329150.121 conn 8 q: ROLLBACK\u0000",
+    "1797329150.121 conn 8 quit",
+    "1797329150.121 conn 8 closed (client eof)"
+   ]
+  },
+  "R03": {
+   "facts": [
+    [
+     "r0.code",
+     "ClaimUnknown"
+    ],
+    [
+     "r0.state",
+     "1"
+    ],
+    [
+     "r0.reconciled",
+     "true"
+    ],
+    [
+     "r0.pending_record",
+     "false"
+    ],
+    [
+     "done",
+     "1"
+    ],
+    [
+     "r.recover",
+     "ReleasedClaim"
+    ],
+    [
+     "adapter.calls",
+     "1"
+    ],
+    [
+     "adapter.ledger_state_at_call",
+     "2"
+    ],
+    [
+     "r.then.code",
+     "Granted"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "log": [
+    "1797329151.144 conn 16 open",
+    "1797329151.145 conn 16 q: SELECT @@autocommit;",
+    "1797329151.145 conn 16 q: START TRANSACTION;",
+    "1797329151.145 conn 16 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.146 conn 16 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329151.146 conn 16 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.158 conn 16 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329151.159 conn 16 q: UPDATE ah_cancel_return SET state = 1, claim_token = 1407382518457129327, claimed_at = UNIX_TIMESTAMP(), updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 0",
+    "1797329151.159 conn 16 q: COMMIT\u0000",
+    "1797329151.159 conn 16 COMMIT forwarded, ack will be suppressed",
+    "1797329151.161 conn 16 server reply suppressed (11 bytes)",
+    "1797329151.161 conn 16 closed (fault lost_ack)",
+    "1797329151.163 conn 17 open",
+    "1797329151.164 conn 17 q: SELECT @@autocommit;",
+    "1797329151.164 conn 17 q: START TRANSACTION;",
+    "1797329151.164 conn 17 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329151.165 conn 17 q: ROLLBACK\u0000",
+    "1797329151.165 conn 17 quit",
+    "1797329151.165 conn 17 closed (client eof)",
+    "1797329151.318 conn 18 open",
+    "1797329151.319 conn 18 q: SELECT @@autocommit;",
+    "1797329151.319 conn 18 q: START TRANSACTION;",
+    "1797329151.320 conn 18 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.320 conn 18 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329151.320 conn 18 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.323 conn 18 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329151.323 conn 18 q: UPDATE ah_cancel_return SET state = 0, claim_token = NULL, claimed_at = NULL, grant_slot = NULL, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 1 AND claim_token = 1407382518457129327",
+    "1797329151.324 conn 18 q: COMMIT\u0000",
+    "1797329151.325 conn 18 quit",
+    "1797329151.326 conn 18 closed (client eof)",
+    "1797329151.327 conn 19 open",
+    "1797329151.328 conn 19 q: SELECT @@autocommit;",
+    "1797329151.328 conn 19 q: START TRANSACTION;",
+    "1797329151.328 conn 19 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.328 conn 19 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329151.329 conn 19 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329151.331 conn 19 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329151.332 conn 19 q: UPDATE ah_cancel_return SET state = 1, claim_token = 16085884810794444730, claimed_at = UNIX_TIMESTAMP(), updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 0",
+    "1797329151.332 conn 19 q: COMMIT\u0000",
+    "1797329151.334 conn 19 quit",
+    "1797329151.334 conn 19 closed (client eof)",
+    "1797329151.335 conn 20 open",
+    "1797329151.336 conn 20 q: SELECT @@autocommit;",
+    "1797329151.336 conn 20 q: START TRANSACTION;",
+    "1797329151.337 conn 20 q: UPDATE ah_cancel_return SET state = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 1 AND claim_token = 16085884810794444730",
+    "1797329151.338 conn 20 q: COMMIT\u0000",
+    "1797329151.339 conn 20 quit",
+    "1797329151.340 conn 20 closed (client eof)",
+    "1797329151.342 conn 21 open",
+    "1797329151.342 conn 21 q: SELECT @@autocommit;",
+    "1797329151.343 conn 21 q: START TRANSACTION;",
+    "1797329151.343 conn 21 q: UPDATE ah_cancel_return SET state = 3, grant_slot = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 2 AND claim_token = 16085884810794444730",
+    "1797329151.343 conn 21 q: COMMIT\u0000",
+    "1797329151.345 conn 21 quit",
+    "1797329151.345 conn 21 closed (client eof)"
+   ]
+  },
+  "R05": {
+   "facts": [
+    [
+     "adapter.calls",
+     "1"
+    ],
+    [
+     "adapter.ledger_state_at_call",
+     "2"
+    ],
+    [
+     "r0.code",
+     "Granted"
+    ],
+    [
+     "r0.state",
+     "3"
+    ],
+    [
+     "r0.reconciled",
+     "true"
+    ],
+    [
+     "r0.pending_record",
+     "false"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "log": [
+    "1797329152.206 conn 33 open",
+    "1797329152.207 conn 33 q: SELECT @@autocommit;",
+    "1797329152.207 conn 33 q: START TRANSACTION;",
+    "1797329152.207 conn 33 q: SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329152.208 conn 33 q: SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position",
+    "1797329152.208 conn 33 q: SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ah_cancel_return'",
+    "1797329152.210 conn 33 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329152.210 conn 33 q: UPDATE ah_cancel_return SET state = 1, claim_token = 6954848322144031198, claimed_at = UNIX_TIMESTAMP(), updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 0",
+    "1797329152.211 conn 33 q: COMMIT\u0000",
+    "1797329152.212 conn 33 quit",
+    "1797329152.213 conn 33 closed (client eof)",
+    "1797329152.214 conn 34 open",
+    "1797329152.215 conn 34 q: SELECT @@autocommit;",
+    "1797329152.215 conn 34 q: START TRANSACTION;",
+    "1797329152.215 conn 34 q: UPDATE ah_cancel_return SET state = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 1 AND claim_token = 6954848322144031198",
+    "1797329152.216 conn 34 q: COMMIT\u0000",
+    "1797329152.218 conn 34 quit",
+    "1797329152.218 conn 34 closed (client eof)",
+    "1797329152.220 conn 35 open",
+    "1797329152.221 conn 35 q: SELECT @@autocommit;",
+    "1797329152.221 conn 35 q: START TRANSACTION;",
+    "1797329152.221 conn 35 q: UPDATE ah_cancel_return SET state = 3, grant_slot = 2, updated_at = UNIX_TIMESTAMP() WHERE listing_id = 100 AND state = 2 AND claim_token = 6954848322144031198",
+    "1797329152.222 conn 35 q: COMMIT\u0000",
+    "1797329152.222 conn 35 COMMIT forwarded, ack will be suppressed",
+    "1797329152.223 conn 35 server reply suppressed (11 bytes)",
+    "1797329152.224 conn 35 closed (fault lost_ack)",
+    "1797329152.225 conn 36 open",
+    "1797329152.249 conn 36 q: SELECT @@autocommit;",
+    "1797329152.250 conn 36 q: START TRANSACTION;",
+    "1797329152.250 conn 36 q: SELECT listing_id, seller, itemid, stack, state, IFNULL(claim_token, 0), IFNULL(grant_slot, 0), GREATEST(CAST(UNIX_TIMESTAMP() AS SIGNED) - CAST(updated_at AS SIGNED), 0) FROM ah_cancel_return WHERE listing_id = 100 FOR UPDATE",
+    "1797329152.250 conn 36 q: ROLLBACK\u0000",
+    "1797329152.250 conn 36 quit",
+    "1797329152.251 conn 36 closed (client eof)"
+   ]
+  },
+  "R06": {
+   "facts": [
+    [
+     "adapter.calls",
+     "1"
+    ],
+    [
+     "adapter.ledger_state_at_call",
+     "2"
+    ],
+    [
+     "died",
+     "after_write"
+    ],
+    [
+     "r.recover",
+     "CompletedFromEvidence"
+    ],
+    [
+     "r.then.code",
+     "AlreadyGranted"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ]
+  },
+  "R09": {
+   "codes": [
+    "Busy",
+    "Granted"
+   ]
+  }
+ }
+}

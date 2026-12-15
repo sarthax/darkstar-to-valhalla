@@ -1,0 +1,80 @@
+live client built: tmp\ah-cancel-consumer\ah_cancel_consumer_live.exe
+PASS R00/fact:admit.ok got=true want=true
+PASS R00-myisam/fact:r0.code got=SchemaNotAdmitted want=SchemaNotAdmitted
+PASS R00-myisam/adapter_not_called_and_row_untouched 
+PASS R00-myisam/ledger_row_untouched (0, None)
+PASS R00-nullable-slot/fact:r0.code got=SchemaNotAdmitted want=SchemaNotAdmitted
+PASS R00-nullable-slot/adapter_not_called_and_row_untouched 
+PASS R00-nullable-slot/ledger_row_untouched (0, None)
+PASS R00-signed-token/fact:r0.code got=SchemaNotAdmitted want=SchemaNotAdmitted
+PASS R00-signed-token/adapter_not_called_and_row_untouched 
+PASS R00-signed-token/ledger_row_untouched (0, None)
+PASS R01/fact:g0.code got=Granted want=Granted
+PASS R01/fact:g0.state got=3 want=3
+PASS R01/fact:g1.code got=AlreadyGranted want=AlreadyGranted
+PASS R01/fact:adapter.ledger_state_at_call got=2 want=2
+PASS R01/adapter_called_once 
+PASS R01/one_inventory_row_one_receipt 
+PASS R01/ledger_state3_with_token (3, Decimal('4951186310381994925'), Decimal('2'))
+PASS R01/ledger_commits_only_claim_attempt_record 3
+PASS R01/ledger_connection_never_names_myisam_tables []
+PASS R01/delivery_box_unchanged 
+PASS R02a/fact:r0.code got=PrecheckRefused want=PrecheckRefused
+PASS R02a/state0_no_claim_no_adapter_call (0, Decimal('0'), Decimal('0'))
+PASS R02a/ledger_connection_never_names_myisam_tables []
+PASS R02a/delivery_box_unchanged 
+PASS R02b/fact:r0.code got=NotGranted want=NotGranted
+PASS R02b/released_to_pending_nothing_written (0, Decimal('0'), Decimal('0'))
+PASS R02c/fact:r0.code got=Granted want=Granted
+PASS R02c/later_grant_once 
+PASS R02c/ledger_connection_never_names_myisam_tables []
+PASS R02c/delivery_box_unchanged 
+PASS R03/fact:r0.code got=ClaimUnknown want=ClaimUnknown
+PASS R03/adapter_never_called_claim_durable (1, Decimal('1407382518457129327'), Decimal('0'))
+PASS R03b/fact:r.recover got=ReleasedClaim want=ReleasedClaim
+PASS R03b/fact:r.then.code got=Granted want=Granted
+PASS R03b/one_grant_after_release 
+PASS R03/ledger_connection_never_names_myisam_tables []
+PASS R03/delivery_box_unchanged 
+PASS R04a/fact:r0.code got=Granted want=Granted
+PASS R04a/fact:r0.reconciled got=true want=true
+PASS R04a/fact:adapter.ledger_state_at_call got=2 want=2
+PASS R04a/durable_attempt_confirmed_by_read_then_one_grant 
+PASS R04b/fact:r0.code got=AttemptUnconfirmed want=AttemptUnconfirmed
+PASS R04b/adapter_never_called_state1 (1, Decimal('4304083005909558459'), Decimal('0'))
+PASS R04c/fact:r.recover got=ReleasedClaim want=ReleasedClaim
+PASS R04c/fact:r.then.code got=Granted want=Granted
+PASS R04c/one_grant_after_release 
+PASS R04/ledger_connection_never_names_myisam_tables []
+PASS R04/delivery_box_unchanged 
+PASS R05/fact:r0.code got=Granted want=Granted
+PASS R05/fact:r0.reconciled got=true want=true
+PASS R05/state3_one_row_adapter_once 
+PASS R05/ledger_connection_never_names_myisam_tables []
+PASS R05/delivery_box_unchanged 
+PASS R06/died_state2_row_and_receipt (2, Decimal('9977985525813664913'), Decimal('0'))
+PASS R06b/fact:r.recover got=CompletedFromEvidence want=CompletedFromEvidence
+PASS R06b/fact:r.then.code got=AlreadyGranted want=AlreadyGranted
+PASS R06b/completed_without_regrant 
+PASS R06/ledger_connection_never_names_myisam_tables []
+PASS R06/delivery_box_unchanged 
+PASS R07/died_state2_row_no_receipt (2, Decimal('10852921222976539580'), Decimal('0'))
+PASS R07b/fact:r.recover got=MarkedUncertain want=MarkedUncertain
+PASS R07b/fact:r.then.code got=Blocked want=Blocked
+PASS R07b/matching_row_ignored_no_regrant 
+PASS R07/ledger_connection_never_names_myisam_tables []
+PASS R07/delivery_box_unchanged 
+PASS R08/died_state2_nothing_written (2, Decimal('11451698939379718543'), Decimal('0'))
+PASS R08b/fact:r.recover got=MarkedUncertain want=MarkedUncertain
+PASS R08b/fact:r.then.code got=Blocked want=Blocked
+PASS R08b/conservative_quarantine_no_regrant 
+PASS R08/ledger_connection_never_names_myisam_tables []
+PASS R08/delivery_box_unchanged 
+PASS R09/both_ready 
+PASS R09/exactly_one_granted ['Busy', 'Granted']
+PASS R09/one_inventory_row_state3 
+PASS R09/ledger_connection_never_names_myisam_tables []
+PASS R09/delivery_box_unchanged 
+PASS R10/instance_dir_removed 
+PASS R10/ports_closed {'server_pid': 2896, 'instance_dir_removed': True, 'port_33917_closed': True, 'port_33918_closed': True}
+SUMMARY {'passed': 78, 'failed': 0, 'total': 78}

@@ -44,6 +44,7 @@ This file is part of DarkStar-server source code.
 #include "conquest_system.h"
 #include "utils/battleutils.h"
 #include "utils/blacklistutils.h"
+#include "utils/ah_cancel_inventory_adapter.h"
 #include "utils/charutils.h"
 #include "utils/petutils.h"
 #include "utils/puppetutils.h"
@@ -2271,10 +2272,11 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             PChar->m_ah_history.clear();
             PChar->m_AHHistoryTimestamp = curTick;
+            ah_cancel::sweepSeller(PChar); // grants returns still owed from earlier cancels (no-op unless ah_cancel_ledger=1)
             PChar->pushPacket(new CAuctionHousePacket(action));
 
             // A single SQL query for the player's AH history which is stored in a Char Entity struct + vector.
-            const int8* Query = "SELECT itemid, price, stack FROM auction_house WHERE seller = %u and sale=0 ORDER BY id ASC LIMIT 7;";
+            const int8* Query = "SELECT itemid, price, stack, id FROM auction_house WHERE seller = %u and sale=0 ORDER BY id ASC LIMIT 7;";
 
             int32 ret = Sql_Query(SqlHandle, Query, PChar->id);
 
@@ -2286,6 +2288,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                     ah.itemid = (uint16)Sql_GetIntData(SqlHandle, 0);
                     ah.price = (uint32)Sql_GetUIntData(SqlHandle, 1);
                     ah.stack = (uint8)Sql_GetIntData(SqlHandle, 2);
+                    ah.listingId = (uint32)Sql_GetUIntData(SqlHandle, 3);
                     ah.status = 0;
                     PChar->m_ah_history.push_back(ah);
                 }
@@ -2443,6 +2446,23 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             bool isAutoCommitOn = Sql_GetAutoCommit(SqlHandle);
             AuctionHistory_t canceledItem = PChar->m_ah_history[slotid];
+
+            if (map_config.ah_cancel_ledger)
+            {
+                // Ledger path: atomic listing delete + durable obligation, then an immediate direct return.
+                const ah_cancel::CancelResult result = ah_cancel::cancelListing(PChar, canceledItem);
+                if (result == ah_cancel::CancelResult::Returned || result == ah_cancel::CancelResult::Pending)
+                {
+                    PChar->m_ah_history.erase(PChar->m_ah_history.begin() + slotid);
+                    PChar->m_AHHistoryTimestamp = 0; // next history request reloads the list and sweeps what is still owed
+                    PChar->pushPacket(new CAuctionHousePacket(action, 0, PChar, slotid, false));
+                    PChar->pushPacket(new CInventoryFinishPacket());
+                    return;
+                }
+                if (result == ah_cancel::CancelResult::Unresolved) PChar->m_AHHistoryTimestamp = 0;
+                PChar->pushPacket(new CAuctionHousePacket(action, 0xE5, PChar, slotid, true));
+                return;
+            }
 
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
             {
