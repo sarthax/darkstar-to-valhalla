@@ -1,6 +1,6 @@
 # AH-TXN-1B live runtime qualification: admission receipt (PREPARED, NOT STARTED)
 
-Status: **harness prepared; no database started, no database contacted. Owner authorization pending.**
+Status: **historical pre-run admission record.** The campaign was later authorized and executed; results are in `qualification/runtime-receipt.md`.
 
 ## Identities
 - Offline-qualified checkpoint: tag `checkpoint/ah-cancel-txn-offline-4aef301e` = `4aef301e9535178feb61ee5fa00bee8ffb8a0295` (225 checks).

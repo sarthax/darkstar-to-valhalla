@@ -1,6 +1,6 @@
 # AH-TXN-1B: atomic cancellation return entitlement (isolated proof of concept, issue #93)
 
-**Status: local candidate, offline-qualified only. Not wired into gameplay. Not published.**
+**Status: runtime-qualified isolated repository (scoped GO, see Disposition). Not wired into gameplay. Not published until the owner authorizes.**
 Auction House is the primary development priority; Chocobo work is deferred.
 
 ## What this proves, and what it does not
@@ -62,8 +62,9 @@ automatic replay anywhere: one INSERT and one DELETE per attempt, asserted by th
 
 **Concurrent purchase / cancel:** both serialize on the InnoDB row of `auction_house`. If a purchase
 commits first, the cancel's locking read sees `sale != 0` and refuses (`Sold`); if the cancel holds the
-row, the purchase's `UPDATE` waits and then finds no row. This is a design argument; the offline fake
-only models it. Real InnoDB behaviour (including the wait time, which this API cannot set because
+row, the purchase's `UPDATE` waits and then finds no row. Qualified on a disposable MariaDB 12.3 instance (S02/S03/S05: the purchase blocks behind the cancelling
+transaction and then affects 0 rows; a prior purchase makes cancel return `Sold`; concurrent duplicate
+cancels give one `Committed` and one `AlreadyCancelled`). Valhalla's 10.11/Linux behaviour (including the wait time, which this API cannot set because
 `SET` is not an allowed managed statement; the server's `innodb_lock_wait_timeout` applies) needs the
 disposable-MariaDB qualification.
 
@@ -77,17 +78,22 @@ clears it. Offline-qualified checkpoint before this change: tag `checkpoint/ah-c
 refused (`Unknown/RequestMismatch`) before any database traffic and leaves the guard untouched; only the
 original identity can resolve it.
 
-**Restart assumptions:** `unresolved`/`quarantined` sets are process-local. After a restart the caller
-must call `reconcile()` for any listing it may have had in flight; the answer is derived from the
-database alone. A `reconcile()` on a recreated repository that cannot reach a definitive answer
-(pending old session, lock timeout, no session) re-establishes the guard, so `cancel()` keeps refusing.
-A caller that never reconciles after a restart is still protected only by the database: the pending old
-transaction holds the entitlement/listing locks, so a new `cancel()` blocks and fails
-(`StatementFailed`) rather than proceeding, but that is a lock-wait outcome, not a guarantee. Bounded handling: each call opens at most one transaction session (cancel adds one
-reconciliation session on `Unknown`).
+**Restart and recreation:** the `unresolved`/`quarantined` sets are process-local and are lost when the
+process ends. Within a process, and across repository recreation inside it, a `reconcile()` that cannot
+reach a definitive answer (pending old session, lock timeout, no session, or failed schema admission)
+re-establishes the unresolved guard under the original request identity, so `cancel()` keeps refusing.
+This was exercised live (S08) with an orphaned server transaction released both as commit and as
+rollback. A real process restart was NOT exercised: a caller that does not reconcile after a restart is
+protected only by the database (the old transaction holds the locks, so a new `cancel()` blocks and then
+fails with `StatementFailed`; that is a lock-wait outcome, not a guarantee). Consumers must reconcile every
+listing they may have had in flight before cancelling after a restart. Bounded handling: each call opens
+at most one transaction session (cancel adds one reconciliation session on `Unknown`).
 
-**Schema admission:** `admitSchema()` (read-only) requires both tables InnoDB, primary key exactly
-`listing_id`, and the required columns. The additive table draft is
+**Schema admission:** enforced, not advisory. `cancel()` and `reconcile()` run the same read-only admission
+in their own session before any locking read or write: both tables InnoDB, primary keys exactly
+`auction_house(id)` and `ah_cancel_return(listing_id)`, required columns. A failure returns
+`SchemaNotAdmitted` (cancel: `NoChange`; reconcile: `Unknown`, guard kept or established, never cleared).
+`admitSchema()` exposes the same check. The additive table draft is
 `sql/slices/ah-cancel-txn/ah_cancel_return.sql`; applying it is a separate owner-authorized step and its
 disable plan never deletes data (see the file).
 
@@ -118,7 +124,13 @@ Optional alternative (not pursued): write the obligation as a `delivery_box` row
 reuses an existing return path but adds a MyISAM write and a trigger (`delivery_box_insert`), so it
 cannot join the InnoDB transaction and does not reduce complexity.
 
-## Qualification (offline, focused only)
+## Qualification
+### Runtime (disposable MariaDB 12.3, synthetic fixtures)
+Candidate `d458d08135` (product code; the head `00bdcf9be5` differs only in the runner): **99/99 checks, S00-S09**.
+Sanitized receipt: `qualification/runtime-receipt.md`. Runner: `tools/tests/ah-cancel-txn/ah_cancel_live.py`
+(plan-only unless `--execute-authorized`). Raw logs and machine identifiers are intentionally not in Git.
+
+### Offline (fake driver)
 `tools/tests/ah-cancel-txn/run_ah_cancel_tests.bat` (VS2019 x64): the real repository on the real managed
 wrapper against a fake driver that models row locks, transactions, durable-vs-lost commits and
 in-flight commits. 18 test groups, **244 checks, 0 failures** (149 original + 76 for the three review findings + 19 for reconcile admission); 0 compiler warnings in the new files;
@@ -132,19 +144,21 @@ failures at each statement; begin/connect/rollback failures; commit failed befor
 with lost acknowledgement; commit in flight then settled either way; connection loss mid-transaction;
 purchase/cancel ordering; no inventory/gil/delivery effects; schema admission positives and negatives;
 handle/result cleanup.
-Not done (by instruction): the #92 campaign was not repeated; no real MariaDB, no map build wiring, no
-Release x64 build.
+Not done (by instruction): the #92 campaign was not repeated; no map build wiring, no Release x64 build.
 
 ## Limitations and disposition
-- The fake models the repository's logic, not InnoDB locking, gap locks, lock-wait timeouts, deadlocks or
-  MariaDB 10.11 on Linux.
+- The offline fake models the repository's logic only; real InnoDB behaviour was qualified on MariaDB 12.3
+  (Windows), not on Valhalla's MariaDB 10.11/Linux, and not through Valhalla's single shared
+  auto-reconnecting connection.
 - `Unknown` can stay unresolved indefinitely if the old session never settles; the operator must
-  intervene. Process-local blocking is lost on restart (reconcile first).
+  intervene. Process-local blocking is lost on a real restart (reconcile first; not exercised live).
 - The obligation is unpaid until a consumer exists: wiring cancellation to this repository without that
   consumer would delete a listing and return nothing. **Do not enable.**
 - Valhalla-specific behaviour (triggers, MyISAM engines, reconnect) is unverified against target source.
 
-**GO** for the isolated repository as a reviewed proof of concept (offline).
-**HOLD** for gameplay cancellation safety, pending the return-consumer design and proof, disposable real
-MariaDB qualification (synthetic InnoDB listing + entitlement tables and a MyISAM sentinel), and game
-integration.
+**GO (scoped):** the isolated repository is runtime-qualified on a disposable MariaDB 12.3 instance for atomic
+delete+entitlement, purchase/cancel arbitration, repeated and concurrent cancel, connection loss before
+commit, lost acknowledgement after a durable commit, fresh-session reconciliation, repository recreation,
+and an unchanged MyISAM sentinel.
+**HOLD** for gameplay: not wired; the entitlement has no consumer (see `INVENTORY-CONSUMER-PROPOSAL.md`);
+Valhalla 10.11/Linux, the shared reconnecting connection and a real process restart are unqualified.
