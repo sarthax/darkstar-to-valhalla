@@ -71,5 +71,5 @@ receipts as part of this closeout.
 
 Qualification completed on code candidate
 `5e116cea4bdeb71bb2b004e952692a17230853d3`, tree
-`0eb0eff8d0eb49fdcc6cf86104c6bb0a9e7e4e4c`. Closeout documentation is being
-committed separately; it does not alter the qualified code.
+`0eb0eff8d0eb49fdcc6cf86104c6bb0a9e7e4e4c`. Closeout documentation is recorded
+in a separate docs-only commit and does not alter the qualified code.
