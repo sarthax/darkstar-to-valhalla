@@ -1,0 +1,117 @@
+{
+ "summary": {
+  "passed": 18,
+  "failed": 0,
+  "total": 18
+ },
+ "results": [
+  {
+   "scenario": "setup",
+   "check": "characters_created",
+   "pass": true,
+   "detail": "{'xhl01': 21828, 'xhl02': 21829}"
+  },
+  {
+   "scenario": "P0",
+   "check": "page_notice_shows_two_pages",
+   "pass": true,
+   "detail": "[{'Kind': 6, 'Sender': 'Foufe', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 1 of 2 - Showing listings 1-7 of 10.', 'Ms': 52565}]"
+  },
+  {
+   "scenario": "P1",
+   "check": "listing_removed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P1",
+   "check": "ledger_state3_with_token",
+   "pass": true,
+   "detail": "(3, Decimal('17407356369219665019'), Decimal('8'))"
+  },
+  {
+   "scenario": "P1",
+   "check": "item_returned_once",
+   "pass": true,
+   "detail": "(0, 1)"
+  },
+  {
+   "scenario": "P2",
+   "check": "repeat_no_second_return",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P3",
+   "check": "unarmed_cancel_refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P4",
+   "check": "page2_displayed",
+   "pass": true,
+   "detail": " (the last page is shown if there are fewer).', 'Ms': 72902}, {'Kind': 6, 'Sender': 'Foufe', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 2 of 2 - Showing listings 8-9 of 9.', 'Ms': 75342}]"
+  },
+  {
+   "scenario": "P4",
+   "check": "page2_listing_cancelled_via_ledger",
+   "pass": true,
+   "detail": "(3, Decimal('13375289243204330643'), Decimal('9'))"
+  },
+  {
+   "scenario": "P4",
+   "check": "page2_item_returned_once",
+   "pass": true,
+   "detail": "(1, 2)"
+  },
+  {
+   "scenario": "P4",
+   "check": "other_listings_untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P5",
+   "check": "rare_refused_listing_stays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P6",
+   "check": "full_bag_refused_listing_stays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "P7",
+   "check": "open_sweeps_owed_once",
+   "pass": true,
+   "detail": "((3, Decimal('1001371095921883239'), Decimal('10')), 1)"
+  },
+  {
+   "scenario": "P7",
+   "check": "second_open_no_regrant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "final",
+   "check": "no_duplicate_inventory_slots",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "final",
+   "check": "no_claimed_attempting_or_uncertain_rows",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "final",
+   "check": "ledger_rows_match_cancels",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

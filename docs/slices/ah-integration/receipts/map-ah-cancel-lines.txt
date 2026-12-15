@@ -1,0 +1,10 @@
+[15/Dec] [07:20:02][Info] AH trace probe actor=21828 slot=00 listing=9001 result=armed
+[15/Dec] [07:20:04][Info] AH trace cancel actor=21828 slot=00 listing=9001 result=success ledger=returned
+[15/Dec] [07:20:07][Info] AH trace cancel actor=21828 slot=00 listing=0 result=refused reason=not-armed-or-empty
+[15/Dec] [07:20:16][Info] AH trace cancel actor=21828 slot=01 listing=9003 result=refused reason=not-armed-or-empty
+[15/Dec] [07:20:25][Info] AH trace probe actor=21828 slot=00 listing=9009 result=armed
+[15/Dec] [07:20:27][Info] AH trace cancel actor=21828 slot=00 listing=9009 result=success ledger=returned
+[15/Dec] [07:20:37][Info] AH trace probe actor=21828 slot=03 listing=9005 result=armed
+[15/Dec] [07:20:38][Info] AH trace cancel actor=21828 slot=03 listing=9005 result=refused reason=ledger-refused
+[15/Dec] [07:20:45][Info] AH trace probe actor=21829 slot=00 listing=9101 result=armed
+[15/Dec] [07:20:46][Info] AH trace cancel actor=21829 slot=00 listing=9101 result=refused reason=ledger-refused
