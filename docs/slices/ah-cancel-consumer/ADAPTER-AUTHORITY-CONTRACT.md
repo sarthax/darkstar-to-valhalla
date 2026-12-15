@@ -51,3 +51,10 @@ Target the existing cancel case (`SmallPacket0x04E`, 0x0C) and nothing else:
 4. Granted: send the existing success packets. Anything else: send a neutral "being returned" outcome; a later login or periodic sweep calls `deliver` again for state 0 rows and `recover` for stale claims.
 5. Leave the legacy delete-then-`AddItem` path intact behind a configuration switch until live acceptance, so rollback is a one-line setting.
 Open before coding: the seller's online-or-zoning authority check (save path not audited) and the Valhalla delivery fallback question above.
+
+## Implemented in R3 (offline qualified, NOT live-tested)
+- `src/map/utils/ah_cancel_inventory_adapter.{h,cpp}`: server-only adapter bound to the packet-handling character on the main thread; precheck decision table (`evaluate`, 13 offline checks); `AddItem` failure after a passing precheck maps to `Unknown`; `verify()` stays `Unavailable`.
+- `SmallPacket0x04E` case 0x0C: with map config `ah_cancel_ledger = 1` cancels run precheck -> repository `cancel` -> consumer `deliver`; the legacy path is untouched when the switch is 0 (default). `AuctionHistory_t` now carries `listingId` (history query selects `id`).
+- AH history request (case 0x05) sweeps the seller's owed rows (state 0 delivered, stale state 1 released, stale state 2 quarantined), up to 24 per request, on the seller's own packet only.
+- Results: `Returned`/`Pending` -> success packets, history entry erased and reloaded on the next request; `Refused` -> 0xE5 as before; `Unresolved` (unknown cancel commit) -> 0xE5 plus history reload; a repeated cancel of an already cancelled listing never reports a fresh return.
+- Verification: full Release x64 server build and link succeeded in `tmp/` (not run); offline suites 217/0 and 13/0; independent agent review findings addressed (sweep window, stale history, repeat cancel, silence flag, unresolved mapping). **No runtime test of the handler exists**: it needs a server with a character, which needs owner approval for live or headless testing. Required before enabling: apply `ah_cancel_return_v2.sql` to a test database and set `ah_cancel_ledger=1` there only.

@@ -81,6 +81,7 @@ struct map_config_t
     float  ah_tax_rate_single;        // Percent of listing price to tax single items
     float  ah_tax_rate_stacks;        // Percent of listing price to tax stacks
     uint32 ah_max_fee;                // Maximum total AH fees/taxes
+    uint8  ah_cancel_ledger;          // 1 = cancel through the ah_cancel_return ledger (requires sql/slices/ah-cancel-consumer); 0 = legacy path
 
     float  exp_rate;                  // множитель получаемого опыта
     float  exp_loss_rate;             // same as exp rate but applies when player dies

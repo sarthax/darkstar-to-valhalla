@@ -113,6 +113,7 @@ struct PetInfo_t
 
 struct AuctionHistory_t
 {
+    uint32		listingId = 0; // auction_house.id (0 when unknown)
     uint16		itemid;
     uint8		stack;
     uint32		price;
