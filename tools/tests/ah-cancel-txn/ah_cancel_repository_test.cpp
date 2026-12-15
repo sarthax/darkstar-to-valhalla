@@ -760,6 +760,40 @@ static void testBlockSurvivesRecreationWhenReconcileFails()
     CHECK(clean1.reconcile(standard(101)).reason == Reason::NotCommitted && !clean1.unresolved(101));
 }
 
+// Reconciliation enforces schema admission; a failure never clears or skips a guard.
+static void testReconcileEnforcesAdmission()
+{
+    fake::reset();
+    Repository repo = makeRepo();
+    fake::commitMode = fake::Commit::PendingInFlight;
+    CHECK(repo.cancel(standard(100)).outcome == Outcome::Unknown && repo.unresolved(100));
+    fake::commitMode = fake::Commit::Success;
+    fake::settle(true); // the old commit did land
+    const int lockingReads = countStmt("SELECT listing_id");
+    fake::infoTables[0][1] = "MyISAM"; // schema becomes unsuitable
+    Result r = repo.reconcile(standard(100));
+    CHECK(r.outcome == Outcome::Unknown && r.reason == Reason::SchemaNotAdmitted && r.reconciled);
+    CHECK(repo.unresolved(100));                            // guard kept
+    CHECK(countStmt("SELECT listing_id") == lockingReads);  // no row read or interpreted
+    CHECK(repo.cancel(standard(100)).reason == Reason::PriorOutcomeUnresolved);
+    CHECK(clean());
+    fake::infoTables[0][1] = "InnoDB";
+    r = repo.reconcile(standard(100)); // admission passes again: now definitive
+    CHECK(r.outcome == Outcome::Committed && !repo.unresolved(100) && invariantHolds());
+
+    // recreated repository, no prior guard: admission failure establishes one
+    fake::reset();
+    fake::infoKey = { { "auction_house", "id" } };          // entitlement key missing
+    Repository fresh = makeRepo();
+    CHECK(!fresh.unresolved(100));
+    r = fresh.reconcile(standard(100));
+    CHECK(r.outcome == Outcome::Unknown && r.reason == Reason::SchemaNotAdmitted && fresh.unresolved(100));
+    CHECK(countStmt("SELECT listing_id") == 0 && untouched() && clean());
+    // a different identity still cannot clear that guard
+    Request other = standard(100); other.sellerId = 2;
+    CHECK(fresh.reconcile(other).reason == Reason::RequestMismatch && fresh.unresolved(100));
+}
+
 int main()
 {
     testCommit();
@@ -779,6 +813,7 @@ int main()
     testAdmissionEnforcedBeforeMutation();
     testUnresolvedKeepsOriginalIdentity();
     testBlockSurvivesRecreationWhenReconcileFails();
+    testReconcileEnforcesAdmission();
     printf("ah_cancel_repository_test: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
 }

@@ -67,6 +67,11 @@ only models it. Real InnoDB behaviour (including the wait time, which this API c
 `SET` is not an allowed managed statement; the server's `innodb_lock_wait_timeout` applies) needs the
 disposable-MariaDB qualification.
 
+**Reconcile admission:** `reconcile()` runs the same schema admission in its fresh session before reading any
+row; a failure returns `Unknown/SchemaNotAdmitted`, keeps (or establishes) the unresolved guard and never
+clears it. Offline-qualified checkpoint before this change: tag `checkpoint/ah-cancel-txn-offline-4aef301e`
+(`4aef301e95`, 225 checks).
+
 **Unresolved guard identity (review R1 fixes):** the guard stores the original request identity
 (listing, seller, item, stack, price). While it exists, `reconcile()` with any different identity is
 refused (`Unknown/RequestMismatch`) before any database traffic and leaves the guard untouched; only the
@@ -116,7 +121,7 @@ cannot join the InnoDB transaction and does not reduce complexity.
 ## Qualification (offline, focused only)
 `tools/tests/ah-cancel-txn/run_ah_cancel_tests.bat` (VS2019 x64): the real repository on the real managed
 wrapper against a fake driver that models row locks, transactions, durable-vs-lost commits and
-in-flight commits. 17 test groups, **225 checks, 0 failures** (149 original + 76 for the three review findings); 0 compiler warnings in the new files;
+in-flight commits. 18 test groups, **244 checks, 0 failures** (149 original + 76 for the three review findings + 19 for reconcile admission); 0 compiler warnings in the new files;
 scope scan: the repository files contain no gameplay, `AddItem`, packet, native-driver or
 inventory/delivery/`char_vars` references. Mutation checks: original three (4, 2, 2 failures) plus admission removed from `cancel()` (20),
 identity guard removed (13), failed reconcile not re-establishing the guard (5) and the `auction_house`

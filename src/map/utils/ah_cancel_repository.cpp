@@ -316,6 +316,15 @@ Result Repository::reconcileInternal(const Request& rq)
     Session s(m_factory ? m_factory() : nullptr);
     if (!s.begin()) return blocked();
 
+    // Same admission rule as cancel(): never read or interpret rows of an
+    // unsuitable schema. A failure is not an answer, so any guard is kept
+    // (or established) exactly as for a blocked reconciliation.
+    if (!admit(s).ok)
+    {
+        m_unresolved.emplace(rq.listingId, rq);
+        return { Outcome::Unknown, Reason::SchemaNotAdmitted, true };
+    }
+
     State st;
     if (!readState(s, rq.listingId, &st))
         return blocked(); // pending old session, timeout or loss
