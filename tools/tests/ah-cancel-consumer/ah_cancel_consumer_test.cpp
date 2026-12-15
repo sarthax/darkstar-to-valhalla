@@ -13,6 +13,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -59,7 +60,9 @@ namespace fake
         Ent c; c.seller = 3; c.item = 9001; c.stack = 0; committed[102] = c;
         infoTables = { { "ah_cancel_return", "InnoDB" } };
         infoKey = { { "listing_id" } };
-        infoCols = { {"listing_id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"listed_at"}, {"state"}, {"claim_token"}, {"claimed_at"}, {"grant_slot"}, {"updated_at"}, {"created_at"} };
+        infoCols = { {"listing_id","int(10) unsigned","NO"}, {"seller","int(10) unsigned","NO"}, {"itemid","smallint(5) unsigned","NO"}, {"stack","tinyint(1) unsigned","NO"},
+                     {"price","int(10) unsigned","NO"}, {"listed_at","int(10) unsigned","NO"}, {"state","tinyint(3) unsigned","NO"}, {"claim_token","bigint(20) unsigned","YES"},
+                     {"claimed_at","int(10) unsigned","YES"}, {"grant_slot","smallint(5) unsigned","YES"}, {"updated_at","int(10) unsigned","NO"}, {"created_at","int(10) unsigned","NO"} };
     }
     void reset()
     {
@@ -206,7 +209,7 @@ extern "C"
         }
         if (starts(q, "SELECT table_name, engine FROM information_schema.tables")) { if (failInfo) { lastErrno = 1; return 1; } staged = make(2, infoTables); return 0; }
         if (q.find("information_schema.key_column_usage") != std::string::npos) { staged = make(1, infoKey); return 0; }
-        if (starts(q, "SELECT column_name FROM information_schema.columns")) { staged = make(1, infoCols); return 0; }
+        if (starts(q, "SELECT column_name, column_type, is_nullable FROM information_schema.columns")) { staged = make(3, infoCols); return 0; }
         ++badStmt;
         lastErrno = 1064;
         return 1;
@@ -306,24 +309,40 @@ struct TestInventory : InventoryAdapter
     unsigned dbStateAtCall = 99;
     unsigned long long dbTokenAtCall = 0;
     std::function<void()> during;
+    PrecheckCode pre = PrecheckCode::Ok;     // what the precheck answers
+    bool revalidateFails = false;            // state changed between precheck and grant (bag filled, Rare acquired)
+    bool trustReceipts = false;              // verify() answers from the adapter's own operation-keyed receipts
+    std::set<unsigned long long> receipts;   // tokens whose write completed (adapter-side, operation specific)
+    std::set<unsigned long long> absent;     // tokens proven to have written nothing and unable to write late
+    int prechecks = 0;
+    uint32 slotOverride = 0;                 // report this slot instead of the real one (diagnostic range test)
 
     uint32 firstFree() const { uint32 s = 1; while (slots.count(s)) ++s; return s; }
-    uint32 write(const GrantRequest& r) { const uint32 s = firstFree(); slots[s] = { r.itemId, r.quantity, r.claimToken }; return s; }
+    uint32 write(const GrantRequest& r) { const uint32 s = firstFree(); slots[s] = { r.itemId, r.quantity, r.claimToken }; receipts.insert(r.claimToken); return s; }
     int count(uint32 item) const { int c = 0; for (auto& kv : slots) if (kv.second.item == item) c += (int)kv.second.qty; return c; }
 
+    PrecheckCode precheck(const GrantRequest& r) override { ++prechecks; return r.claimToken == 0 ? pre : PrecheckCode::NoAuthority; }
+    Evidence verify(const GrantRequest& r) override
+    {
+        if (!trustReceipts) return Evidence::Unavailable;
+        if (receipts.count(r.claimToken)) return Evidence::Proven;
+        if (absent.count(r.claimToken)) return Evidence::ProvenAbsent;
+        return Evidence::Unavailable;
+    }
     GrantResult grant(const GrantRequest& r) override
     {
         ++calls; last = r;
+        if (revalidateFails) return { GrantOutcome::NotGranted, 0 };
         auto it = fake::committed.find(r.listingId);
         if (it != fake::committed.end()) { dbStateAtCall = it->second.state; dbTokenAtCall = it->second.token; }
         if (during) { auto f = during; during = nullptr; f(); }
         switch (mode)
         {
-        case Mode::Normal: { const uint32 s = write(r); return { GrantOutcome::Granted, s }; }
+        case Mode::Normal: { const uint32 s = write(r); return { GrantOutcome::Granted, slotOverride ? slotOverride : s }; }
         case Mode::Refuse: return { GrantOutcome::NotGranted, 0 };
         case Mode::WriteLostAck: { const uint32 s = write(r); return { GrantOutcome::Unknown, s }; }
         case Mode::UnknownNoWrite: return { GrantOutcome::Unknown, 0 };
-        case Mode::DieBeforeWrite: fake::dead = true; return { GrantOutcome::Unknown, 0 };
+        case Mode::DieBeforeWrite: fake::dead = true; absent.insert(r.claimToken); return { GrantOutcome::Unknown, 0 };
         case Mode::DieAfterWrite: { const uint32 s = write(r); fake::dead = true; return { GrantOutcome::Granted, s }; }
         }
         return GrantResult();
@@ -406,6 +425,12 @@ static void testAdmissionEnforced()
         [] { fake::infoCols.erase(fake::infoCols.begin() + 7); },   // claim_token missing
         [] { fake::infoCols.erase(fake::infoCols.begin() + 9); },   // grant_slot missing
         [] { fake::failInfo = true; },
+        [] { fake::infoCols[7][1] = "bigint(20)"; },                 // signed token
+        [] { fake::infoCols[7][1] = "int(10) unsigned"; },           // narrow token
+        [] { fake::infoCols[7][2] = "NO"; },                         // token NOT NULL
+        [] { fake::infoCols[9][2] = "NO"; },                         // grant_slot NOT NULL: releases would fail forever
+        [] { fake::infoCols[9][1] = "tinyint(3) unsigned"; },
+        [] { fake::infoCols[6][1] = "varchar(8)"; },
     };
     for (auto brk : breaks)
     {
@@ -414,8 +439,7 @@ static void testAdmissionEnforced()
         CHECK(!r.c->admitSchema().ok);
         CHECK(r.c->deliver(dlv(100)).code == DeliverCode::SchemaNotAdmitted);
         CHECK(r.inv.calls == 0 && writes() == 0 && st(100) == 0 && noLeaks());
-        CHECK(r.c->recover(100, 0) == RecoverCode::Failed);
-        CHECK(r.c->resolve(100, 1, Resolution::ConfirmedGranted) == ResolveCode::Failed);
+        CHECK(r.c->recover(dlv(100), 0) == RecoverCode::Failed);
     }
     Rig ok;
     CHECK(ok.c->admitSchema().ok);
@@ -439,12 +463,12 @@ static void testDefinitiveNoWriteIsRetryable()
     CHECK(d.code == DeliverCode::NotGrantedUnreleased && st(100) == 2);
     u.inv.mode = Mode::Normal;
     CHECK(u.c->deliver(dlv(100)).code == DeliverCode::Busy);
-    CHECK(u.c->recover(100, 0) == RecoverCode::MarkedUncertain && st(100) == 4);
+    CHECK(u.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && st(100) == 4);
     CHECK(u.c->deliver(dlv(100)).code == DeliverCode::Blocked && u.inv.calls == 1);
     Snapshot s = u.c->inspect(100);
     CHECK(s.found && s.state == 4 && s.claimToken == 1001);
-    CHECK(u.c->resolve(100, 1001, Resolution::ConfirmedNotGranted) == ResolveCode::Resolved && st(100) == 0);
-    CHECK(u.c->deliver(dlv(100)).code == DeliverCode::Granted && u.inv.count(4096) == 1 && noLeaks());
+    CHECK(u.c->deliver(dlv(100)).code == DeliverCode::Blocked && u.c->recover(dlv(100), 0) == RecoverCode::AlreadyUncertain);
+    CHECK(st(100) == 4 && u.inv.count(4096) == 0 && noLeaks());   // quarantined: no API in this slice mutates state 4
 }
 
 static void testUncertainNeverRegrants()
@@ -457,13 +481,10 @@ static void testUncertainNeverRegrants()
     CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked);
     r.restart();
     CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked);        // obligation survives the restart
-    CHECK(r.c->recover(100, 0) == RecoverCode::AlreadyUncertain);
+    CHECK(r.c->recover(dlv(100), 0) == RecoverCode::AlreadyUncertain);
     CHECK(r.inv.calls == 1 && r.inv.count(4096) == 1);
-    CHECK(r.c->resolve(100, 4242, Resolution::ConfirmedGranted) == ResolveCode::TokenMismatch && st(100) == 4);
-    CHECK(r.c->resolve(102, 1, Resolution::ConfirmedGranted) == ResolveCode::NotUncertain);
-    CHECK(r.c->resolve(100, 1001, Resolution::ConfirmedGranted) == ResolveCode::Resolved && st(100) == 3);
-    CHECK(r.c->resolve(100, 1001, Resolution::ConfirmedGranted) == ResolveCode::NotUncertain);
-    CHECK(r.c->deliver(dlv(100)).code == DeliverCode::AlreadyGranted && r.inv.count(4096) == 1);
+    CHECK(st(100) == 4 && r.c->inspect(100).claimToken == 1001);
+    CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked && r.inv.count(4096) == 1);
     // UnknownNoWrite is also uncertain (the adapter could not prove a negative)
     Rig u;
     u.inv.mode = Mode::UnknownNoWrite;
@@ -476,7 +497,7 @@ static void testUncertainNeverRegrants()
     CHECK(dv.code == DeliverCode::Uncertain && dv.state == 2 && st(100) == 2);
     v.restart();
     CHECK(v.c->deliver(dlv(100)).code == DeliverCode::Busy);
-    CHECK(v.c->recover(100, 0) == RecoverCode::MarkedUncertain && st(100) == 4);
+    CHECK(v.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && st(100) == 4);
     CHECK(v.inv.calls == 1 && v.inv.count(4096) == 1 && noLeaks());
 }
 
@@ -493,7 +514,7 @@ static void testSlotReuseIsNotProof()
         if (variant == 2) { r.inv.slots.clear(); r.inv.slots[1] = { 4096, 1, 0 }; } // an identical item of the player's own now in the slot
         r.restart();
         r.inv.mode = Mode::Normal;
-        CHECK(r.c->recover(100, 0) == RecoverCode::MarkedUncertain && st(100) == 4);
+        CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && st(100) == 4);
         CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked);
         CHECK(r.inv.calls == 1);                    // never regranted, whatever the slot holds
         CHECK(fake::forbidden == 0 && fake::badStmt == 0);
@@ -510,45 +531,48 @@ static void testCrashWindows()
       CHECK(st(100) == 1 && r.inv.calls == 0);
       r.restart();
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Busy);
-      CHECK(r.c->recover(100, 0) == RecoverCode::ReleasedClaim && st(100) == 0 && fake::committed[100].token == 0);
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::ReleasedClaim && st(100) == 0 && fake::committed[100].token == 0);
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 1 && r.inv.count(4096) == 1); }
     { // dies inside the adapter before any write
       Rig r; r.inv.mode = Mode::DieBeforeWrite; r.c->deliver(dlv(100));
       CHECK(st(100) == 2 && r.inv.count(4096) == 0);
       r.restart(); r.inv.mode = Mode::Normal;
-      CHECK(r.c->recover(100, 0) == RecoverCode::MarkedUncertain);
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain);
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked && r.inv.calls == 1);   // not retried automatically
-      CHECK(r.c->resolve(100, 1001, Resolution::ConfirmedNotGranted) == ResolveCode::Resolved);
-      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 2 && r.inv.count(4096) == 1); }
+      CHECK(r.inv.calls == 1 && r.inv.count(4096) == 0); }                               // stranded for review, not regranted
     { // dies inside the adapter after the write
       Rig r; r.inv.mode = Mode::DieAfterWrite; r.c->deliver(dlv(100));
       r.restart(); r.inv.mode = Mode::Normal;
-      CHECK(r.c->recover(100, 0) == RecoverCode::MarkedUncertain);
-      CHECK(r.c->resolve(100, 1001, Resolution::ConfirmedGranted) == ResolveCode::Resolved && st(100) == 3);
-      CHECK(r.inv.calls == 1 && r.inv.count(4096) == 1); }
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain);
+      CHECK(st(100) == 4 && r.inv.calls == 1 && r.inv.count(4096) == 1); }
     { // dies after the adapter, before the granted record
       Rig r; fake::hooks.push_back({ "SET state = 3", 0, [] { fake::dead = true; } });
       r.c->deliver(dlv(100));
       CHECK(st(100) == 2 && r.inv.count(4096) == 1 && r.c->pendingRecord(100));
       r.restart();
       CHECK(!r.c->pendingRecord(100));                                                // process-local memory is gone
-      CHECK(r.c->recover(100, 0) == RecoverCode::MarkedUncertain && r.inv.calls == 1); }
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && r.inv.calls == 1); }
     { // age gate: a young attempt belongs to a possibly live consumer
       Rig r; r.inv.mode = Mode::DieBeforeWrite; r.c->deliver(dlv(100)); r.restart();
       fake::now += 5;
-      CHECK(r.c->recover(100, 60) == RecoverCode::TooYoung && st(100) == 2);
+      CHECK(r.c->recover(dlv(100), 60) == RecoverCode::TooYoung && st(100) == 2);
       fake::now += 60;
-      CHECK(r.c->recover(100, 60) == RecoverCode::MarkedUncertain && st(100) == 4); }
+      CHECK(r.c->recover(dlv(100), 60) == RecoverCode::MarkedUncertain && st(100) == 4); }
     CHECK(noLeaks());
 }
 
 static void testLostAcknowledgements()
 {
     using fake::Commit;
-    { // claim: durable but acknowledgement lost -> confirmed by a fresh-session read, grant proceeds once
+    { // claim: durable but acknowledgement lost -> an unknown claim outcome NEVER permits the grant, even though a
+      // fresh-session read now shows our own token; the stale claim is released by recover() and granted later
       Rig r; fake::commitScript = { Commit::DurableLostAck };
       DeliverResult d = r.c->deliver(dlv(100));
-      CHECK(d.code == DeliverCode::Granted && r.inv.calls == 1 && st(100) == 3 && r.inv.dbStateAtCall == 2); }
+      CHECK(d.code == DeliverCode::ClaimUnknown && d.reconciled && r.inv.calls == 0 && st(100) == 1 && writes() == 1);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Busy && r.inv.calls == 0);
+      r.restart();
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::ReleasedClaim && st(100) == 0);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 1 && r.inv.count(4096) == 1); }
     { // claim: not durable -> definitely not claimed, adapter never called
       Rig r; fake::commitScript = { Commit::FailBeforeDurable };
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::ClaimLost);
@@ -560,7 +584,7 @@ static void testLostAcknowledgements()
       fake::settle(true);                                                      // the old session finally commits
       CHECK(st(100) == 1);
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Busy);                 // the durable claim is respected
-      CHECK(r.c->recover(100, 0) == RecoverCode::ReleasedClaim);
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::ReleasedClaim);
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 1); }
     { // attempt record: durable, acknowledgement lost -> confirmed by read, then granted
       Rig r; fake::commitScript = { Commit::Success, Commit::DurableLostAck };
@@ -588,7 +612,7 @@ static void testLostAcknowledgements()
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::GrantedUnrecorded);
       r.restart();
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Busy);
-      CHECK(r.c->recover(100, 0) == RecoverCode::MarkedUncertain);
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain);
       CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked && r.inv.calls == 1 && r.inv.count(4096) == 1); }
     { // granted record in flight, later settles as committed: confirmed from the durable row, no regrant
       Rig r; fake::commitScript = { Commit::Success, Commit::Success, Commit::PendingInFlight };
@@ -616,16 +640,16 @@ static void testCompetingConsumers()
       CHECK(d.code == DeliverCode::ClaimLost && invB.calls == 0 && fake::committed[100].token == 555); }
     { // A is stalled between claim and attempt; recovery releases its claim; A's attempt compare-and-set fails
       Rig a; TestInventory invB; Consumer b(newHandle, &invB, seven);
-      fake::hooks.push_back({ "SET state = 2", 0, [&] { fake::hooks.clear(); CHECK(b.recover(100, 0) == RecoverCode::ReleasedClaim); } });
+      fake::hooks.push_back({ "SET state = 2", 0, [&] { fake::hooks.clear(); CHECK(b.recover(dlv(100), 0) == RecoverCode::ReleasedClaim); } });
       CHECK(a.c->deliver(dlv(100)).code == DeliverCode::ClaimLost && a.inv.calls == 0);
       CHECK(b.deliver(dlv(100)).code == DeliverCode::Granted && invB.calls == 1 && invB.count(4096) == 1 && a.inv.calls == 0); }
     { // recovery marks A's in-flight attempt uncertain while A grants: A cannot overwrite it, an operator decides
       Rig a; TestInventory invB; Consumer b(newHandle, &invB, seven);
-      a.inv.during = [&] { CHECK(b.recover(100, 0) == RecoverCode::MarkedUncertain); };
+      a.inv.during = [&] { CHECK(b.recover(dlv(100), 0) == RecoverCode::MarkedUncertain); };
       DeliverResult d = a.c->deliver(dlv(100));
       CHECK(d.code == DeliverCode::GrantedUnrecorded && st(100) == 4 && !a.c->pendingRecord(100));
       CHECK(b.deliver(dlv(100)).code == DeliverCode::Blocked && invB.calls == 0);
-      CHECK(b.resolve(100, 1001, Resolution::ConfirmedGranted) == ResolveCode::Resolved && a.inv.count(4096) == 1); }
+      CHECK(a.inv.count(4096) == 1 && st(100) == 4); }
     { // dead consumer A, live consumer B: B respects the durable claim and never takes over without recovery
       Rig a; TestInventory invB; Consumer b(newHandle, &invB, seven);
       a.inv.mode = Mode::DieBeforeWrite; a.c->deliver(dlv(100)); fake::dead = false;
@@ -637,11 +661,91 @@ static void testCompetingConsumers()
     CHECK(fake::forbidden == 0 && fake::badStmt == 0);
 }
 
+static void testPrecheckRefusalsAndRevalidation()
+{
+    const PrecheckCode refusals[] = { PrecheckCode::NoFreeSlot, PrecheckCode::RareConflict, PrecheckCode::ItemInvalid,
+                                      PrecheckCode::QuantityInvalid, PrecheckCode::NoAuthority };
+    for (PrecheckCode pc : refusals)
+    {
+        Rig r;
+        r.inv.pre = pc;
+        const DeliverResult d = r.c->deliver(dlv(100));
+        CHECK(d.code == DeliverCode::PrecheckRefused && d.precheck == pc);
+        CHECK(r.inv.calls == 0 && r.inv.prechecks == 1 && writes() == 0 && st(100) == 0 && fake::committed[100].token == 0);
+        r.inv.pre = PrecheckCode::Ok;
+        CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 1 && r.inv.count(4096) == 1);
+    }
+    // a precheck is not a reservation: the bag fills (or a Rare copy arrives) before the effect, grant() revalidates
+    Rig r;
+    r.inv.revalidateFails = true;
+    DeliverResult d = r.c->deliver(dlv(100));
+    CHECK(d.code == DeliverCode::NotGranted && r.inv.prechecks == 1 && r.inv.calls == 1 && r.inv.count(4096) == 0 && st(100) == 0);
+    r.inv.revalidateFails = false;
+    CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.count(4096) == 1);
+    // the precheck sees the claim-free request; the repeat delivery of a finished obligation does not even precheck
+    const int before = r.inv.prechecks;
+    CHECK(r.c->deliver(dlv(100)).code == DeliverCode::AlreadyGranted && r.inv.prechecks == before);
+    CHECK(fake::forbidden == 0 && fake::badStmt == 0 && noLeaks());
+}
+
+static void testSlotRangeAndPendingIdentity()
+{
+    // an adapter slot beyond the diagnostic column's range must not block recording the confirmed grant
+    { Rig r; r.inv.slotOverride = 70000; DeliverResult d = r.c->deliver(dlv(100));
+      CHECK(d.code == DeliverCode::Granted && st(100) == 3 && r.inv.count(4096) == 1); }
+    // confirmed grant, record unconfirmed: the pending entry only answers for the same identity
+    { Rig r; fake::faults.push_back({ "SET state = 3", 0, false });
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::GrantedUnrecorded && r.c->pendingRecord(100));
+      Delivery other = dlv(100); other.sellerId = 9;
+      CHECK(r.c->deliver(other).code == DeliverCode::IdentityMismatch && r.inv.calls == 1);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && st(100) == 3 && r.inv.calls == 1); }
+}
+
+static void testEvidenceDrivenRecovery()
+{
+    // trusted operation-specific evidence: Proven completes WITHOUT a second grant, whatever the slot holds
+    for (int variant = 0; variant < 3; ++variant)
+    {
+        Rig r; r.inv.trustReceipts = true; r.inv.mode = Mode::DieAfterWrite;
+        r.c->deliver(dlv(100));
+        CHECK(st(100) == 2 && r.inv.count(4096) == 1);
+        if (variant == 1) r.inv.slots.clear();                                         // item consumed
+        if (variant == 2) { r.inv.slots.clear(); r.inv.slots[1] = { 4096, 1, 0 }; }    // identical item of the player's own
+        r.restart(); r.inv.mode = Mode::Normal;
+        CHECK(r.c->recover(dlv(100), 0) == RecoverCode::CompletedFromEvidence && st(100) == 3);
+        CHECK(r.inv.calls == 1 && r.c->deliver(dlv(100)).code == DeliverCode::AlreadyGranted && r.inv.calls == 1);
+    }
+    // positive proof of absence returns the obligation to pending; exactly one grant follows
+    { Rig r; r.inv.trustReceipts = true; r.inv.mode = Mode::DieBeforeWrite; r.c->deliver(dlv(100));
+      r.restart(); r.inv.mode = Mode::Normal;
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::ReleasedProvenAbsent && st(100) == 0 && fake::committed[100].token == 0);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Granted && r.inv.calls == 2 && r.inv.count(4096) == 1); }
+    // no trusted evidence (the default): quarantine, never completed from a matching tuple, never regranted
+    { Rig r; r.inv.mode = Mode::DieAfterWrite; r.c->deliver(dlv(100)); r.restart(); r.inv.mode = Mode::Normal;
+      CHECK(r.inv.slots.count(1) == 1);                                                // a matching row exists and is ignored
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && st(100) == 4);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Blocked && r.inv.calls == 1); }
+    // the quarantine write itself fails: the blocking state 2 stays and keeps blocking
+    { Rig r; r.inv.mode = Mode::DieAfterWrite; r.c->deliver(dlv(100)); r.restart(); r.inv.mode = Mode::Normal;
+      fake::faults.push_back({ "SET state = 4", 0, false });
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::Failed && st(100) == 2);
+      CHECK(r.c->deliver(dlv(100)).code == DeliverCode::Busy && r.inv.calls == 1);
+      CHECK(r.c->recover(dlv(100), 0) == RecoverCode::MarkedUncertain && st(100) == 4); }
+    // stale/mismatched identity at recovery changes nothing
+    { Rig r; r.inv.trustReceipts = true; r.inv.mode = Mode::DieAfterWrite; r.c->deliver(dlv(100)); r.restart();
+      Delivery bad = dlv(100); bad.sellerId = 9;
+      CHECK(r.c->recover(bad, 0) == RecoverCode::IdentityMismatch && st(100) == 2); }
+    // no operator mutation API: a quarantined row only changes outside this module
+    { Rig r; r.inv.mode = Mode::UnknownNoWrite; r.c->deliver(dlv(100)); r.restart();
+      CHECK(st(100) == 4 && r.c->recover(dlv(100), 0) == RecoverCode::AlreadyUncertain && r.c->deliver(dlv(100)).code == DeliverCode::Blocked); }
+    CHECK(fake::forbidden == 0 && fake::badStmt == 0 && noLeaks());
+}
+
 int main()
 {
     testHappyPath(); testRepeatAndRestartNeverRegrant(); testIdentityAndRefusals(); testAdmissionEnforced();
     testDefinitiveNoWriteIsRetryable(); testUncertainNeverRegrants(); testSlotReuseIsNotProof(); testCrashWindows();
-    testLostAcknowledgements(); testCompetingConsumers();
+    testLostAcknowledgements(); testCompetingConsumers(); testPrecheckRefusalsAndRevalidation(); testSlotRangeAndPendingIdentity(); testEvidenceDrivenRecovery();
     printf("ah_cancel_consumer_test: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures != 0;
 }

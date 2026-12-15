@@ -3,6 +3,8 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <map>
 #include <memory>
 #include <random>
 #include <set>
@@ -138,17 +140,31 @@ namespace
         s.freeResult();
         if (keys != std::vector<std::string>{ "listing_id" }) return { false, "primary key must be exactly listing_id" };
 
-        if (!s.exec("SELECT column_name FROM information_schema.columns WHERE table_schema = DATABASE() "
+        if (!s.exec("SELECT column_name, column_type, is_nullable FROM information_schema.columns WHERE table_schema = DATABASE() "
                     "AND table_name = 'ah_cancel_return'"))
             return { false, "column query failed" };
         std::set<std::string> have;
-        while ((r = s.fetchText(&row, 1)) == Read::Row) have.insert(row[0]);
+        std::map<std::string, std::pair<std::string, std::string>> shape;
+        while ((r = s.fetchText(&row, 3)) == Read::Row) { have.insert(row[0]); shape[row[0]] = { row[1], row[2] }; }
         if (r == Read::Error) return { false, "column result error" };
         s.freeResult();
         for (const char* column : { "listing_id", "seller", "itemid", "stack", "state", "claim_token", "claimed_at", "grant_slot", "updated_at" })
             if (!have.count(column)) return { false, std::string("ah_cancel_return lacks column ") + column };
+        // Shapes the compare-and-set and release statements depend on: a narrower/signed token or a NOT NULL
+        // grant_slot would make every transition miss or make releases fail forever.
+        auto typeIs = [&](const char* col, const char* base, bool unsig, const char* nullable) {
+            const auto& sh = shape[col];
+            return sh.first.compare(0, strlen(base), base) == 0 && (sh.first.find("unsigned") != std::string::npos) == unsig && sh.second == nullable;
+        };
+        if (!typeIs("claim_token", "bigint", true, "YES")) return { false, "claim_token must be bigint unsigned NULL" };
+        if (!typeIs("grant_slot", "smallint", true, "YES")) return { false, "grant_slot must be smallint unsigned NULL" };
+        if (!typeIs("claimed_at", "int", true, "YES")) return { false, "claimed_at must be int unsigned NULL" };
+        if (!typeIs("state", "tinyint", true, "NO")) return { false, "state must be tinyint unsigned NOT NULL" };
         return { true, "ok" };
     }
+
+    // grant_slot is smallint unsigned diagnostics; an out-of-range slot is recorded as 0 so it can never break a transition.
+    uint32 diagSlot(uint32 slot) { return slot <= 65535 ? slot : 0; }
 
     enum class Step { Applied, Lost, Unknown, Failed };
 
@@ -227,13 +243,13 @@ bool Consumer::completePending(uint32 listingId)
     if (pend == m_pending.end()) return false;
     const Pending p = pend->second;
     Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
-                  "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", p.slot, listingId, ull(p.token));
+                  "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(p.slot), listingId, ull(p.token));
     if (st == Step::Applied) { m_pending.erase(listingId); return true; }
     if (st == Step::Failed) return false;
     Row seen; // Lost or Unknown: the durable row decides
     if (!readFresh(m_factory, listingId, &seen) || !seen.present) return false;
     if (seen.state == 3 && seen.token == p.token) { m_pending.erase(listingId); return true; }
-    if (seen.state != 2) m_pending.erase(listingId); // moved on (e.g. 4): the operator resolves it
+    if (seen.state != 2) m_pending.erase(listingId); // moved on (e.g. 4): left for review
     return false;
 }
 
@@ -252,6 +268,11 @@ DeliverResult Consumer::deliver(const Delivery& d)
     auto pend = m_pending.find(d.listingId);
     if (pend != m_pending.end())
     {
+        if (pend->second.seller != d.sellerId || pend->second.item != d.itemId)
+        {
+            out.code = DeliverCode::IdentityMismatch;
+            return out;
+        }
         out.claimToken = pend->second.token; out.slot = pend->second.slot; out.state = 2;
         const bool done = completePending(d.listingId);
         out.code = done ? DeliverCode::Granted : DeliverCode::GrantedUnrecorded;
@@ -283,6 +304,11 @@ DeliverResult Consumer::deliver(const Delivery& d)
         case 1: case 2: s.rollback(); out.code = DeliverCode::Busy; return out;
         default: s.rollback(); out.code = DeliverCode::StatementFailed; return out;
         }
+        // Precheck (not a reservation) before anything is claimed; the adapter repeats it inside grant().
+        GrantRequest probe;
+        probe.listingId = d.listingId; probe.charId = d.sellerId; probe.itemId = d.itemId; probe.quantity = quantity;
+        out.precheck = m_adapter->precheck(probe);
+        if (out.precheck != PrecheckCode::Ok) { s.rollback(); out.code = DeliverCode::PrecheckRefused; return out; }
         token = m_tokens();
         if (token == 0) { s.rollback(); out.code = DeliverCode::StatementFailed; return out; }
         if (!s.execf("UPDATE ah_cancel_return SET state = 1, claim_token = %llu, claimed_at = UNIX_TIMESTAMP(), "
@@ -302,7 +328,10 @@ DeliverResult Consumer::deliver(const Delivery& d)
             Row seen;
             if (!readFresh(m_factory, d.listingId, &seen) || !seen.present) { out.code = DeliverCode::ClaimUnknown; return out; }
             out.reconciled = true; out.state = seen.state;
-            if (!(seen.state == 1 && seen.token == token)) { out.code = DeliverCode::ClaimLost; return out; }
+            // An unresolved claim COMMIT never permits a grant, even when the read now shows our own token:
+            // the state-1 row is released later by recover(), never granted from here.
+            out.code = (seen.state == 1 && seen.token == token) ? DeliverCode::ClaimUnknown : DeliverCode::ClaimLost;
+            return out;
         }
     }
 
@@ -339,9 +368,9 @@ DeliverResult Consumer::deliver(const Delivery& d)
     case GrantOutcome::Granted:
     {
         const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 3, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
-                            "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", grant.slot, d.listingId, ull(token));
+                            "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(grant.slot), d.listingId, ull(token));
         if (st == Step::Applied) { out.code = DeliverCode::Granted; out.state = 3; return out; }
-        if (st == Step::Unknown)
+        if (st == Step::Unknown || st == Step::Lost)
         {
             Row seen;
             if (readFresh(m_factory, d.listingId, &seen) && seen.present && seen.state == 3 && seen.token == token)
@@ -350,7 +379,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
                 return out;
             }
         }
-        if (st != Step::Lost) m_pending[d.listingId] = { token, grant.slot }; // state is still (or may still be) 2
+        if (st != Step::Lost) m_pending[d.listingId] = { token, grant.slot, d.sellerId, d.itemId }; // state is still (or may still be) 2
         out.code = DeliverCode::GrantedUnrecorded;
         return out;
     }
@@ -365,7 +394,7 @@ DeliverResult Consumer::deliver(const Delivery& d)
     default:
     {
         const Step st = cas(m_factory, "UPDATE ah_cancel_return SET state = 4, grant_slot = %u, updated_at = UNIX_TIMESTAMP() "
-                            "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", grant.slot, d.listingId, ull(token));
+                            "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", diagSlot(grant.slot), d.listingId, ull(token));
         out.code = DeliverCode::Uncertain;
         out.state = st == Step::Applied ? 4 : 2; // 2 is conservative: recovery marks it 4
         return out;
@@ -373,8 +402,9 @@ DeliverResult Consumer::deliver(const Delivery& d)
     }
 }
 
-RecoverCode Consumer::recover(uint32 listingId, uint32 minAgeSeconds)
+RecoverCode Consumer::recover(const Delivery& d, uint32 minAgeSeconds)
 {
+    const uint32 listingId = d.listingId;
     if (m_pending.count(listingId))
     {
         if (completePending(listingId)) return RecoverCode::Completed;
@@ -386,6 +416,7 @@ RecoverCode Consumer::recover(uint32 listingId, uint32 minAgeSeconds)
     Row row;
     if (!readRow(s, listingId, &row)) return RecoverCode::Failed;
     if (!row.present) return RecoverCode::NotFound;
+    if (row.seller != d.sellerId || row.item != d.itemId || row.stack != d.stack) { s.rollback(); return RecoverCode::IdentityMismatch; }
     if (row.state == 0 || row.state == 3) { s.rollback(); return RecoverCode::Nothing; }
     if (row.state == 4) { s.rollback(); return RecoverCode::AlreadyUncertain; }
     if (row.age < minAgeSeconds) { s.rollback(); return RecoverCode::TooYoung; }
@@ -398,32 +429,33 @@ RecoverCode Consumer::recover(uint32 listingId, uint32 minAgeSeconds)
                      "updated_at = UNIX_TIMESTAMP() WHERE listing_id = %u AND state = 1 AND claim_token = %llu", listingId, ull(row.token));
         result = RecoverCode::ReleasedClaim;
     }
-    else // state 2: a grant may have happened; never repeated, never inferred from inventory
+    else // state 2: a grant may have happened; only operation-specific adapter evidence may decide, never a slot or tuple
     {
-        ok = s.execf("UPDATE ah_cancel_return SET state = 4, updated_at = UNIX_TIMESTAMP() "
-                     "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", listingId, ull(row.token));
-        result = RecoverCode::MarkedUncertain;
+        GrantRequest request;
+        request.listingId = listingId; request.charId = row.seller; request.itemId = (uint16)row.item;
+        request.quantity = row.stack ? d.stackSize : 1; request.claimToken = row.token;
+        const Evidence evidence = (m_adapter && request.quantity != 0) ? m_adapter->verify(request) : Evidence::Unavailable;
+        if (evidence == Evidence::Proven)
+        {
+            ok = s.execf("UPDATE ah_cancel_return SET state = 3, updated_at = UNIX_TIMESTAMP() "
+                         "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", listingId, ull(row.token));
+            result = RecoverCode::CompletedFromEvidence;
+        }
+        else if (evidence == Evidence::ProvenAbsent)
+        {
+            ok = s.execf("UPDATE ah_cancel_return SET state = 0, claim_token = NULL, claimed_at = NULL, grant_slot = NULL, "
+                         "updated_at = UNIX_TIMESTAMP() WHERE listing_id = %u AND state = 2 AND claim_token = %llu", listingId, ull(row.token));
+            result = RecoverCode::ReleasedProvenAbsent;
+        }
+        else
+        {
+            ok = s.execf("UPDATE ah_cancel_return SET state = 4, updated_at = UNIX_TIMESTAMP() "
+                         "WHERE listing_id = %u AND state = 2 AND claim_token = %llu", listingId, ull(row.token));
+            result = RecoverCode::MarkedUncertain;
+        }
     }
     uint64 rows = 0;
     if (!ok || !s.affected(&rows) || rows != 1) { s.rollback(); return RecoverCode::Failed; }
     return s.commit() == SqlCommitResult::Committed ? result : RecoverCode::Failed;
-}
-
-ResolveCode Consumer::resolve(uint32 listingId, uint64_t claimToken, Resolution resolution)
-{
-    Session s(m_factory ? m_factory() : nullptr);
-    if (!s.begin() || !admit(s).ok) return ResolveCode::Failed;
-    Row row;
-    if (!readRow(s, listingId, &row)) return ResolveCode::Failed;
-    if (!row.present) return ResolveCode::NotFound;
-    if (row.state != 4) { s.rollback(); return ResolveCode::NotUncertain; }
-    if (row.token != claimToken) { s.rollback(); return ResolveCode::TokenMismatch; }
-    const bool ok = resolution == Resolution::ConfirmedGranted
-        ? s.execf("UPDATE ah_cancel_return SET state = 3, updated_at = UNIX_TIMESTAMP() WHERE listing_id = %u AND state = 4 AND claim_token = %llu", listingId, ull(claimToken))
-        : s.execf("UPDATE ah_cancel_return SET state = 0, claim_token = NULL, claimed_at = NULL, grant_slot = NULL, updated_at = UNIX_TIMESTAMP() "
-                  "WHERE listing_id = %u AND state = 4 AND claim_token = %llu", listingId, ull(claimToken));
-    uint64 rows = 0;
-    if (!ok || !s.affected(&rows) || rows != 1) { s.rollback(); return ResolveCode::Failed; }
-    return s.commit() == SqlCommitResult::Committed ? ResolveCode::Resolved : ResolveCode::Failed;
 }
 }

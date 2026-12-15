@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS `ah_cancel_return` (
       -- 1 CLAIMED     one consumer owns it (claim_token); the grant has NOT been attempted
       -- 2 ATTEMPTING  attempt durably recorded BEFORE the inventory adapter is called; a grant may have happened
       -- 3 GRANTED     inventory write confirmed by the adapter and recorded
-      -- 4 UNCERTAIN   outcome unknown; NEVER regranted automatically; operator resolution required
+      -- 4 UNCERTAIN   outcome unknown; NEVER regranted automatically; stranded for owner review (no mutation API in this slice)
   `claim_token` bigint(20) unsigned NULL,            -- identity of the current claim; every transition compares it
   `claimed_at`  int(10) unsigned NULL,
   `grant_slot`  smallint(5) unsigned NULL,           -- DIAGNOSTIC ONLY: reported by the adapter; never proof of identity
