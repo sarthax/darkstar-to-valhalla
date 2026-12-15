@@ -1,0 +1,58 @@
+{
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "total": 8
+ },
+ "results": [
+  {
+   "scenario": "setup",
+   "check": "characters_created",
+   "pass": true,
+   "detail": "{'xhl01': 21828, 'xhl02': 21829}"
+  },
+  {
+   "scenario": "S1",
+   "check": "price_zero_listing_refused",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "S1",
+   "check": "item_and_gil_untouched",
+   "pass": true,
+   "detail": "(1, 1000)"
+  },
+  {
+   "scenario": "S2",
+   "check": "sold_at_zero_not_cancelled",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "scenario": "S2",
+   "check": "no_ledger_row_for_sold",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "S3",
+   "check": "ordinary_cancel_still_works",
+   "pass": true,
+   "detail": "(2, (3, Decimal('5724068827310484356'), Decimal('8')))"
+  },
+  {
+   "scenario": "S4",
+   "check": "bad_slot_sell_refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "final",
+   "check": "no_duplicate_inventory_slots",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "mode": "fixed"
+}

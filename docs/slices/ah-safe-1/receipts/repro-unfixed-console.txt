@@ -1,0 +1,6 @@
+PASS setup/characters_created {'xhl01': 21828, 'xhl02': 21829}
+PASS S1/unfixed_accepts_price_zero_listing [(1, 0, 0, None)]
+PASS S2/sold_row_still_looks_unsold [(1, 0, 0, 'Rouge')]
+PASS S2/buyer_got_item 1
+PASS S3/DUPLICATION_seller_gets_item_back_too (1, 1)
+SUMMARY {'passed': 5, 'failed': 0, 'total': 5}

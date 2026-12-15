@@ -2603,6 +2603,13 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 return;
             }
 
+            if (price == 0)
+            {
+                // A zero-price sale leaves sale = 0 with a buyer set, which every "unsold" test misreads (AH-SAFE-1).
+                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
+                return;
+            }
+
             uint32 auctionFee = 0;
             if (quantity == 0)
             {

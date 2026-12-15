@@ -126,7 +126,7 @@ namespace
         }
         s.freeResult();
 
-        if (!s.execf("SELECT id, seller, itemid, stack, price, sale, date FROM auction_house WHERE id = %u FOR UPDATE", listingId))
+        if (!s.execf("SELECT id, seller, itemid, stack, price, IF(buyer_name IS NULL, sale, GREATEST(sale, 1)), date FROM auction_house WHERE id = %u FOR UPDATE", listingId))
             return false;
         r = s.fetch(v, 7);
         if (r == Read::Error) return false;
@@ -196,8 +196,8 @@ namespace
         if (keys["ah_cancel_return"] != std::vector<std::string>{ "listing_id" })
             return { false, "ah_cancel_return primary key must be exactly listing_id" };
 
-        const struct { const char* table; const char* columns[8]; } required[] = {
-            { "auction_house", { "id", "seller", "itemid", "stack", "price", "sale", "date", nullptr } },
+        const struct { const char* table; const char* columns[9]; } required[] = {
+            { "auction_house", { "id", "seller", "itemid", "stack", "price", "sale", "date", "buyer_name", nullptr } },
             { "ah_cancel_return", { "listing_id", "seller", "itemid", "stack", "price", "listed_at", "state", "created_at" } },
         };
         for (const auto& want : required)
@@ -268,7 +268,7 @@ Result Repository::cancel(const Request& rq)
         return { Outcome::NoChange, Reason::RowCountMismatch, false };
     }
 
-    if (!s.execf("DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND itemid = %u AND stack = %u AND price = %u LIMIT 1",
+    if (!s.execf("DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND buyer_name IS NULL AND itemid = %u AND stack = %u AND price = %u LIMIT 1",
                  rq.listingId, rq.sellerId, (uint32)rq.itemId, (uint32)rq.stack, rq.price))
         return { Outcome::NoChange, Reason::StatementFailed, false };
     if (!s.affected(&rows) || rows != 1)
