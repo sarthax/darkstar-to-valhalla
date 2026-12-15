@@ -1,0 +1,41 @@
+== reconnect=1 mode=query exit=0 server_connections=2 multi_statements=False
+client_version=50500
+field_after_options=0
+field_after_connect=104
+thread_id_first=100
+first_query=0
+after_drop_0=ok
+after_drop_1=ok
+thread_id_last=101
+bytes_written_past_header_sizeof=0
+== reconnect=1 mode=ping exit=0 server_connections=2 multi_statements=False
+client_version=50500
+field_after_options=0
+field_after_connect=104
+thread_id_first=100
+first_query=0
+after_drop_0=ok
+after_drop_1=ok
+thread_id_last=101
+bytes_written_past_header_sizeof=0
+== reconnect=0 mode=query exit=0 server_connections=1 multi_statements=False
+client_version=50500
+field_after_options=0
+field_after_connect=104
+thread_id_first=100
+first_query=0
+after_drop_0=failed
+after_drop_1=failed
+thread_id_last=100
+bytes_written_past_header_sizeof=0
+== reconnect=0 mode=ping exit=0 server_connections=1 multi_statements=False
+client_version=50500
+field_after_options=0
+field_after_connect=104
+thread_id_first=100
+first_query=0
+after_drop_0=failed
+after_drop_1=failed
+thread_id_last=100
+bytes_written_past_header_sizeof=0
+PROBE PASS
