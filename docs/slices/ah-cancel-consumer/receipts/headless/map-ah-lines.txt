@@ -1,0 +1,10 @@
+tmp/headless/evidence/map.log:[15/Dec] [03:06:23][Warning] Bad packet size 04E | 0182 0177 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:25][Warning] Bad packet size 04E | 0188 017C 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:29][Warning] Bad packet size 04E | 0193 0186 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:32][Warning] Bad packet size 04E | 019C 018E 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:34][Warning] Bad packet size 04E | 01A2 0193 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:38][Warning] Bad packet size 04E | 0068 005D 0C from user: Tiara
+tmp/headless/evidence/map.log:[15/Dec] [03:06:40][Warning] Bad packet size 04E | 006E 0062 0C from user: Tiara
+tmp/headless/evidence/map.log:[15/Dec] [03:06:44][Warning] Bad packet size 04E | 01BC 01AC 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:48][Warning] Bad packet size 04E | 01C7 01B6 0C from user: Griva
+tmp/headless/evidence/map.log:[15/Dec] [03:06:52][Warning] Bad packet size 04E | 008D 0080 0C from user: Tiara

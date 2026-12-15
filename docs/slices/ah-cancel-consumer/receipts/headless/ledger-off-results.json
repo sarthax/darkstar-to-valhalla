@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3
+ },
+ "results": [
+  {
+   "scenario": "setup",
+   "check": "characters_created",
+   "pass": true,
+   "detail": "{'xhl01': 21828, 'xhl02': 21829}"
+  },
+  {
+   "scenario": "L1",
+   "check": "legacy_listing_removed_item_returned",
+   "pass": true,
+   "detail": "(1, 2)"
+  },
+  {
+   "scenario": "L1",
+   "check": "no_ledger_row_on_legacy_path",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

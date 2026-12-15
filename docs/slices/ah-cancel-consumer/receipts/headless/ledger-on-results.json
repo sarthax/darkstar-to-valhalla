@@ -1,0 +1,85 @@
+{
+ "summary": {
+  "passed": 12,
+  "failed": 0,
+  "total": 12
+ },
+ "results": [
+  {
+   "scenario": "setup",
+   "check": "characters_created",
+   "pass": true,
+   "detail": "{'xhl01': 21828, 'xhl02': 21829}"
+  },
+  {
+   "scenario": "H1",
+   "check": "listing_removed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H1",
+   "check": "ledger_state3_with_token",
+   "pass": true,
+   "detail": "(3, Decimal('12909234658046610594'), Decimal('9'))"
+  },
+  {
+   "scenario": "H1",
+   "check": "item_in_inventory_once",
+   "pass": true,
+   "detail": "(0, 1)"
+  },
+  {
+   "scenario": "H2",
+   "check": "no_second_return",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H3",
+   "check": "rare_refused_listing_stays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H4",
+   "check": "full_bag_refused_listing_stays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H5",
+   "check": "sweep_granted_once",
+   "pass": true,
+   "detail": "((3, Decimal('18260889271591080275'), Decimal('10')), 1)"
+  },
+  {
+   "scenario": "H5",
+   "check": "second_sweep_no_regrant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H6",
+   "check": "full_bag_obligation_stays_pending",
+   "pass": true,
+   "detail": "(0, Decimal('0'), Decimal('0'))"
+  },
+  {
+   "scenario": "final",
+   "check": "no_duplicate_inventory_slots",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "final",
+   "check": "no_claimed_attempting_or_uncertain_rows",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "facts": {
+  "inv_size": 30,
+  "rare": 12008
+ }
+}

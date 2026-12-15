@@ -1,0 +1,39 @@
+ERR sql/casket_realign_apply.sql: --------------
+DELETE FROM npc_list WHERE npcid IN (17187467,17187468,17187469,17187470,17187471,17187472,17187473,17187474,17187475,17187476,17187477
+ERR sql/instance_entities.sql: --------------
+INSERT INTO `instance_entities` VALUES (51,17093429)
+--------------
+
+ERROR 1062 (23000) at line 1497: Duplicate entry '51-17093429' for
+ERR sql/mob_id_realign_apply.sql: --------------
+UPDATE mob_spawn_points SET mobid=17453329 WHERE mobid=17453313
+--------------
+
+ERROR 1146 (42S02) at line 4: Table 'dsph.mob_spawn_poi
+ERR sql/mob_pools.sql: --------------
+INSERT INTO `mob_pools` VALUES (864,'Cursed_Chest','Cursed_Chest',183,0x0000C00300000000000000000000000000000000,1,1,7,170,100,0,1,1,0,
+ERR sql/mob_spawn_points.sql: --------------
+INSERT INTO `mob_spawn_points` VALUES (16793802,'Bight_Rarab','Bight Rarab',120,10839)
+--------------
+
+ERROR 1136 (21S01) at line 603: 
+ERR sql/npc_id_realign_139_146.sql: --------------
+UPDATE npc_list SET npcid=npcid+78 WHERE npcid BETWEEN 17347035 AND 17347092 AND ((npcid>>12)&4095)=139
+--------------
+
+ERROR 1146 (42S
+ERR sql/npc_id_realign_190_208.sql: --------------
+SET @g208 := (SELECT `name` FROM `npc_list` WHERE `npcid`=17629685)
+--------------
+
+ERROR 1146 (42S02) at line 6: Table 'dsph.npc_list'
+ERR sql/npc_id_realign_cities.sql: --------------
+UPDATE npc_list SET npcid=17752434 WHERE npcid=17752447
+--------------
+
+ERROR 1146 (42S02) at line 2: Table 'dsph.npc_list' doesn't exi
+ERR sql/npc_id_realign_dat_rest.sql: --------------
+UPDATE npc_list SET npcid=17212137 WHERE npcid=17212135
+--------------
+
+ERROR 1146 (42S02) at line 2: Table 'dsph.npc_list' doesn't exi

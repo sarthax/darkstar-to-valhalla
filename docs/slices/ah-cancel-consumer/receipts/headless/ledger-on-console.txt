@@ -1,0 +1,13 @@
+PASS setup/characters_created {'xhl01': 21828, 'xhl02': 21829}
+PASS H1/listing_removed 
+PASS H1/ledger_state3_with_token (3, Decimal('12909234658046610594'), Decimal('9'))
+PASS H1/item_in_inventory_once (0, 1)
+PASS H2/no_second_return 
+PASS H3/rare_refused_listing_stays 
+PASS H4/full_bag_refused_listing_stays 
+PASS H5/sweep_granted_once ((3, Decimal('18260889271591080275'), Decimal('10')), 1)
+PASS H5/second_sweep_no_regrant 
+PASS H6/full_bag_obligation_stays_pending (0, Decimal('0'), Decimal('0'))
+PASS final/no_duplicate_inventory_slots []
+PASS final/no_claimed_attempting_or_uncertain_rows []
+SUMMARY {'passed': 12, 'failed': 0, 'total': 12}
