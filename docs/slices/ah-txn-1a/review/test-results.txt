@@ -1,0 +1,3 @@
+PASS: capability acquisition, validation, release, quarantine and discard/recreate
+PASS: 1393 checks, 0 failures
+PROBE PASS

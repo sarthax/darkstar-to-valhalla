@@ -18,6 +18,7 @@
 //#endif
 
 #include "fmt/printf.h"
+#include "sql_transaction.h"
 
 // Return codes
 #define SQL_ERROR -1
@@ -70,11 +71,16 @@ enum SqlDataType
 struct Sql_t
 {
 	std::string buf;
-	MYSQL handle;
+	MYSQL handle;      ///< Unmanaged connections only.
+	MYSQL* conn;       ///< &handle, or a connector-allocated object when managed.
 	MYSQL_RES* result;
 	MYSQL_ROW row;
 	unsigned long* lengths;
 	int keepalive;
+	bool managed;
+	uint64_t connectionGeneration;
+	unsigned long managedThreadId;
+	SqlManagedTransactionState transaction;
 };
 
 /// Allocates and initializes a new Sql handle.
@@ -84,6 +90,45 @@ struct Sql_t* Sql_Malloc(void);
 ///
 /// @return SQL_SUCCESS or SQL_ERROR
 int32 Sql_Connect(Sql_t* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db);
+
+/// Managed handles: opt-in, dedicated, single-thread connections for one
+/// transaction owner at a time. Every legacy Sql_* call on a managed handle is
+/// refused without reaching the driver, except Sql_Connect (once) and Sql_Free
+/// (only while unowned). The public MYSQL member stays visible for legacy code;
+/// direct native calls are outside the enforcement boundary (trusted callers).
+/// A quarantined handle never becomes usable again: discard it and create a new
+/// one. Nothing is ever replayed automatically.
+enum class SqlCommitResult
+{
+    Committed,
+    NotAttempted, ///< Caller does not own an active transaction.
+    Unknown       ///< May or may not be durable; the consumer must reconcile.
+};
+
+using SqlOwner = SqlManagedTransactionState::Owner;
+
+Sql_t* Sql_MallocManaged(void);
+bool Sql_ManagedAcquire(Sql_t* self, SqlOwner* owner);
+bool Sql_ManagedBegin(Sql_t* self, const SqlOwner& owner);
+/// One SELECT/INSERT/UPDATE/DELETE/REPLACE statement against transactional
+/// tables. Any driver failure quarantines the handle.
+int32 Sql_ManagedQueryStr(Sql_t* self, const SqlOwner& owner, const char* query);
+bool Sql_ManagedEscapeStringLen(Sql_t* self, const SqlOwner& owner, char* out_to, const char* from, size_t from_len, size_t* out_len);
+bool Sql_ManagedAffectedRows(Sql_t* self, const SqlOwner& owner, uint64* out_rows);
+bool Sql_ManagedLastInsertId(Sql_t* self, const SqlOwner& owner, uint64* out_id);
+bool Sql_ManagedNumRows(Sql_t* self, const SqlOwner& owner, uint64* out_rows);
+bool Sql_ManagedNumColumns(Sql_t* self, const SqlOwner& owner, uint32* out_columns);
+int32 Sql_ManagedNextRow(Sql_t* self, const SqlOwner& owner);
+/// out_buf may be set to NULL for an SQL NULL. Valid until the next result call.
+bool Sql_ManagedGetData(Sql_t* self, const SqlOwner& owner, size_t col, char** out_buf, size_t* out_len);
+bool Sql_ManagedFreeResult(Sql_t* self, const SqlOwner& owner);
+SqlCommitResult Sql_ManagedCommit(Sql_t* self, const SqlOwner& owner);
+bool Sql_ManagedRollback(Sql_t* self, const SqlOwner& owner);
+/// Releases an acquired capability before Begin.
+bool Sql_ManagedRelease(Sql_t* self, const SqlOwner& owner);
+/// Owner closes and deletes the handle; self is invalid on success.
+bool Sql_ManagedDiscard(Sql_t* self, const SqlOwner& owner);
+bool Sql_ManagedIsQuarantined(const Sql_t* self);
 
 /// Retrieves the timeout of the connection.
 ///
@@ -189,6 +234,9 @@ void Sql_ShowDebug_(Sql_t* self, const char* debug_file, const unsigned long deb
 void Sql_Free(Sql_t* self);
 
 
+/// Returns false on query/decoding failure, leaving *enabled unchanged.
+/// Unlike the legacy getter, a disabled state is distinguishable from failure.
+bool Sql_TryGetAutoCommit(Sql_t* self, bool* enabled);
 bool Sql_GetAutoCommit(Sql_t* self);
 bool Sql_SetAutoCommit(Sql_t* self, bool value);
 

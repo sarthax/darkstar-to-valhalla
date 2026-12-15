@@ -1,0 +1,59 @@
+diff --git a/src/common/sql.cpp b/src/common/sql.cpp
+index e62ee20..edbc671 100644
+--- a/src/common/sql.cpp
++++ b/src/common/sql.cpp
+@@ -530,18 +530,31 @@ bool Sql_SetAutoCommit(Sql_t* self, bool value)
+     return false;
+ }
+ 
++bool Sql_TryGetAutoCommit(Sql_t* self, bool* enabled)
++{
++    if (!self || !enabled || Sql_Query(self, "SELECT @@autocommit;") == SQL_ERROR ||
++        Sql_NumRows(self) != 1 || Sql_NextRow(self) != SQL_SUCCESS)
++    {
++        return false;
++    }
++
++    char* value = nullptr;
++    size_t length = 0;
++    if (Sql_GetData(self, 0, &value, &length) != SQL_SUCCESS || !value ||
++        length != 1 || (value[0] != '0' && value[0] != '1'))
++    {
++        return false;
++    }
++    *enabled = value[0] == '1';
++    return true;
++}
++
+ bool Sql_GetAutoCommit(Sql_t* self)
+ {
+-    if( self )
++    bool enabled = false;
++    if (Sql_TryGetAutoCommit(self, &enabled))
+     {
+-        int32 ret = Sql_Query(self, "SELECT @@autocommit;");
+-
+-        if( ret != SQL_ERROR && 
+-           Sql_NumRows(self) > 0 && 
+-           Sql_NextRow(self) == SQL_SUCCESS )
+-        {
+-            return (Sql_GetUIntData(self, 0) == 1);
+-        }
++        return enabled;
+     }
+ 
+     ShowFatalError("Sql_GetAutoCommit: SQL_ERROR\n");
+diff --git a/src/common/sql.h b/src/common/sql.h
+index 452bef1..34a1158 100644
+--- a/src/common/sql.h
++++ b/src/common/sql.h
+@@ -189,6 +189,9 @@ void Sql_ShowDebug_(Sql_t* self, const char* debug_file, const unsigned long deb
+ void Sql_Free(Sql_t* self);
+ 
+ 
++/// Returns false on query/decoding failure, leaving *enabled unchanged.
++/// Unlike the legacy getter, a disabled state is distinguishable from failure.
++bool Sql_TryGetAutoCommit(Sql_t* self, bool* enabled);
+ bool Sql_GetAutoCommit(Sql_t* self);
+ bool Sql_SetAutoCommit(Sql_t* self, bool value);
+ 
