@@ -1,0 +1,40 @@
+{
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5
+ },
+ "results": [
+  {
+   "scenario": "setup",
+   "check": "characters_created",
+   "pass": true,
+   "detail": "{'xhl01': 21828, 'xhl02': 21829}"
+  },
+  {
+   "scenario": "S1",
+   "check": "unfixed_accepts_price_zero_listing",
+   "pass": true,
+   "detail": "[(1, 0, 0, None)]"
+  },
+  {
+   "scenario": "S2",
+   "check": "sold_row_still_looks_unsold",
+   "pass": true,
+   "detail": "[(1, 0, 0, 'Rouge')]"
+  },
+  {
+   "scenario": "S2",
+   "check": "buyer_got_item",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "scenario": "S3",
+   "check": "DUPLICATION_seller_gets_item_back_too",
+   "pass": true,
+   "detail": "(1, 1)"
+  }
+ ],
+ "mode": "bug"
+}

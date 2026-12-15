@@ -19,7 +19,7 @@
 // ------------------------------------------------------------------ fake server
 namespace fake
 {
-    struct Listing { uint32 seller, item, stack, price, sale, date; };
+    struct Listing { uint32 seller, item, stack, price, sale, date; uint32 buyer = 0; };
     struct Ent { uint32 seller, item, stack, price, listedAt, state; };
     struct Tables { std::map<uint32, Listing> ah; std::map<uint32, Ent> ent; };
 
@@ -62,9 +62,10 @@ namespace fake
         committed.ah[101] = { 1, 4096, 0, 5000, 0, 112 }; // identical tuple, different listing
         committed.ah[102] = { 2, 8192, 1, 777, 0, 113 };
         committed.ah[103] = { 1, 5, 0, 10, 1, 114 };      // already sold
+        committed.ah[104] = { 1, 4096, 0, 0, 0, 115, 1 }; // sold at price 0: sale stays 0 but a buyer is set
         infoTables = { { "auction_house", "InnoDB" }, { "ah_cancel_return", "InnoDB" } };
         infoKey = { { "auction_house", "id" }, { "ah_cancel_return", "listing_id" } };
-        infoColsAh = { {"id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"sale"}, {"date"} };
+        infoColsAh = { {"id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"sale"}, {"date"}, {"buyer_name"} };
         infoColsEnt = { {"listing_id"}, {"seller"}, {"itemid"}, {"stack"}, {"price"}, {"listed_at"}, {"state"}, {"created_at"} };
     }
     void reset()
@@ -203,13 +204,13 @@ extern "C"
             staged = make(5, rows);
             return 0;
         }
-        if (starts(q, "SELECT id, seller, itemid, stack, price, sale, date FROM auction_house"))
+        if (starts(q, "SELECT id, seller, itemid, stack, price, IF(buyer_name IS NULL, sale, GREATEST(sale, 1)), date FROM auction_house"))
         {
             const uint32 id = numAfter(q, "id = ");
             if (!lock(s, 0, id)) { lastErrno = 1205; return 1; }
             Tables t = view(s);
             std::vector<std::vector<std::string>> rows;
-            if (t.ah.count(id)) { const Listing& l = t.ah[id]; rows.push_back({ n(id), n(l.seller), n(l.item), n(l.stack), n(l.price), n(l.sale), n(l.date) }); }
+            if (t.ah.count(id)) { const Listing& l = t.ah[id]; rows.push_back({ n(id), n(l.seller), n(l.item), n(l.stack), n(l.price), n(l.buyer ? (l.sale > 1 ? l.sale : 1) : l.sale), n(l.date) }); }
             staged = make(7, rows);
             return 0;
         }
@@ -228,13 +229,13 @@ extern "C"
         if (starts(q, "DELETE FROM auction_house"))
         {
             unsigned a[5] = {};
-            if (sscanf(q.c_str(), "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND itemid = %u AND stack = %u AND price = %u LIMIT 1",
+            if (sscanf(q.c_str(), "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND buyer_name IS NULL AND itemid = %u AND stack = %u AND price = %u LIMIT 1",
                        &a[0], &a[1], &a[2], &a[3], &a[4]) != 5) { ++badStmt; lastErrno = 1064; return 1; }
             if (!lock(s, 0, a[0])) { lastErrno = 1205; return 1; }
             Tables t = view(s);
             uint64_t rows = 0;
             auto it = t.ah.find(a[0]);
-            if (it != t.ah.end() && it->second.seller == a[1] && it->second.sale == 0 && it->second.item == a[2] && it->second.stack == a[3] && it->second.price == a[4])
+            if (it != t.ah.end() && it->second.seller == a[1] && it->second.sale == 0 && it->second.buyer == 0 && it->second.item == a[2] && it->second.stack == a[3] && it->second.price == a[4])
             {
                 Op o{}; o.isEnt = false; o.del = true; o.key = a[0];
                 s->ops.push_back(o);
@@ -372,7 +373,7 @@ static bool invariantHolds()
     return true;
 }
 static bool clean() { return fake::owned.empty() && fake::liveResults == 0 && fake::forbidden == 0 && fake::badStmt == 0; }
-static bool untouched() { return fake::committed.ent.empty() && fake::committed.ah.size() == 4; }
+static bool untouched() { return fake::committed.ent.empty() && fake::committed.ah.size() == 5; }
 
 static void testCommit()
 {
@@ -404,6 +405,7 @@ static void testRefusals()
         { "stale stack", wrongStack, Reason::TupleMismatch },
         { "stale price", wrongPrice, Reason::TupleMismatch },
         { "sold listing", rq(103), Reason::Sold },
+        { "sold at price zero (buyer set, sale 0)", rq(104), Reason::Sold },
         { "missing id", { 999, 1, 4096, 0, 5000 }, Reason::NotFound },
     };
     for (const Case& c : cases)
@@ -413,7 +415,7 @@ static void testRefusals()
         CHECK(untouched() && clean());
     }
     CHECK(countStmt("INSERT") == 0 && countStmt("DELETE") == 0);
-    CHECK(fake::connects == fake::closes && fake::connects == 6);
+    CHECK(fake::connects == fake::closes && fake::connects == 7);
 }
 
 static void testDuplicateTuplesAndRepeat()
