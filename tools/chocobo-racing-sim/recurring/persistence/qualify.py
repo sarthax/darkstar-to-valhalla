@@ -4,6 +4,9 @@ from pathlib import Path
 import os
 import subprocess
 import sys
+import hashlib
+import json
+import secrets
 from tempfile import TemporaryDirectory
 from threading import Barrier
 from time import perf_counter
@@ -14,10 +17,24 @@ sys.dont_write_bytecode = True
 from repository import LEASE_SECONDS, RECOVERY_LIMIT, Repository, encode, from_lua, to_lua
 
 HERE = Path(__file__).resolve().parent
+STATE = HERE.parents[3] / "tmp" / "chocobo-racing-mariadb-1"
 KEY = b"offline qualification key, not a production secret"
 VERSION = "97037d1edcf4c4c2474442ed843bcdafa8bae83c"
-EPOCH = 1848287 * 900
 CRASH_EXIT = 73
+
+
+def open_repository(path, integrity_key=KEY, fault=None):
+    secret_path = os.environ.get("CQR_MARIADB_SECRETS")
+    if not secret_path:
+        return Repository(path, integrity_key, fault)
+    from mariadb_repository import MariaDBRepository
+    with open(secret_path, encoding="utf-8") as stream:
+        secrets = json.load(stream)
+    key = bytes.fromhex(secrets["integrity_key_hex"]) if integrity_key == KEY else integrity_key
+    return MariaDBRepository(
+        key, host=secrets["host"], port=secrets["port"], user=secrets["user"],
+        password=secrets["password"], database=secrets["database"], fault=fault,
+    )
 
 
 class Session:
@@ -44,7 +61,7 @@ class Session:
                     print("result transaction committed", flush=True)
             terminate(edge)
 
-        self.repository = Repository(path, KEY, fault)
+        self.repository = open_repository(path, KEY, fault)
         self.opened.add(self)
         self.lua = LuaRuntime(unpack_returned_tuples=True)
         lua = self.lua
@@ -52,8 +69,13 @@ class Session:
         lua.globals().count_invocation = invoked
         lua.globals().simulation_fault = lambda: terminate("during_simulation")
         lua.globals().interrupt_simulation = crash == "during_simulation"
+        schedule_config = {"period": period}
+        if os.environ.get("CQR_MARIADB_SECRETS"):
+            name = os.environ.get("CQR_MARIADB_RUN_ID", "") + ":" + Path(path).stem
+            offset = int.from_bytes(hashlib.sha256(name.encode()).digest()[:3], "big")
+            schedule_config["epochOffset"] = 1848287 + offset
         self.schedule = lua.globals().dofile((HERE.parent / "schedule.lua").as_posix()).new(
-            lua.table_from({"period": period})
+            lua.table_from(schedule_config)
         )
         lifecycle = lua.globals().dofile((HERE.parent / "lifecycle.lua").as_posix())
         self.simulate = lua.eval("dofile(tool_dir .. '../sim.lua').run")
@@ -183,7 +205,7 @@ def conflicts(directory):
     barrier = Barrier(2)
 
     def compete():
-        repo = Repository(path, KEY)
+        repo = open_repository(path, KEY)
         try:
             barrier.wait(timeout=10)
             return repo.claim(key, VERSION, start)[1]
@@ -214,6 +236,66 @@ def conflicts(directory):
     print("PASS concurrent writers, expired/stale fences, immutable field and single result")
 
 
+def mariadb_deadlock_and_cache_revision(directory):
+    import mysql.connector
+
+    session = Session(directory / "deadlock.sqlite")
+    races = sorted((session.race(0), session.race(1)), key=lambda race: race["bettingOpensAt"])
+    for race in races:
+        session.tick(race["bettingOpensAt"])
+        assert session.repository.load(race["key"])["status"] == "posted"
+    keys = [race["key"] for race in races]
+    session.close()
+
+    barrier = Barrier(2)
+
+    def cross_lock(first, second):
+        repo = open_repository(directory / "deadlock.sqlite", KEY)
+        try:
+            try:
+                with repo.tx():
+                    repo.db.execute("SELECT `key` FROM race WHERE `key`=? FOR UPDATE",
+                                    (first,)).fetchone()
+                    barrier.wait(timeout=10)
+                    repo.db.execute("SELECT `key` FROM race WHERE `key`=? FOR UPDATE",
+                                    (second,)).fetchone()
+                return "committed"
+            except mysql.connector.Error as error:
+                if error.errno != 1213:
+                    raise
+                return "deadlock-victim"
+        finally:
+            repo.close()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = [
+            pool.submit(cross_lock, keys[0], keys[1]),
+            pool.submit(cross_lock, keys[1], keys[0]),
+        ]
+        outcomes = [future.result(timeout=15) for future in results]
+    assert sorted(outcomes) == ["committed", "deadlock-victim"], outcomes
+
+    session = Session(directory / "revision.sqlite")
+    race = session.race()
+    session.tick(race["bettingOpensAt"])
+    cached = session.repository.load(race["key"])
+    assert cached["revision"] == 1
+
+    def cache_current(snapshot):
+        row = session.repository.db.execute(
+            "SELECT revision FROM race WHERE `key`=?", (race["key"],)
+        ).fetchone()
+        return row["revision"] == snapshot["revision"]
+
+    assert cache_current(cached)
+    record, token = session.repository.claim(race["key"], VERSION, race["startsAt"])
+    assert token and record["revision"] == 2 and not cache_current(cached)
+    current = session.repository.load(race["key"])
+    assert current["revision"] == 2 and cache_current(current)
+    session.close()
+    print("PASS InnoDB deadlock victim rollback and committed revision invalidates stale cache")
+
+
 def identities_and_integrity(directory):
     path = directory / "identity.sqlite"
     session = Session(path)
@@ -233,16 +315,16 @@ def identities_and_integrity(directory):
     changed.tick(race["startsAt"])
     changed.tick(race["endsAt"])
     assert changed.result() and changed.repository.load(baseline["key"])["status"] == "completed"
-    changed.repository.db.execute("UPDATE race SET payload=? WHERE key=?", (b"{}", race["key"]))
+    changed.repository.db.execute("UPDATE race SET payload=? WHERE `key`=?", (b"{}", race["key"]))
     assert changed.result() is None and changed.status() == "quarantined"
     incompatible = changed.repository.load(wrapped["key"])
     payload = encode({**incompatible, "recordVersion": 2})
-    changed.repository.db.execute("UPDATE race SET payload=?,mac=? WHERE key=?",
+    changed.repository.db.execute("UPDATE race SET payload=?,mac=? WHERE `key`=?",
                                   (payload, changed.repository.sign(payload), wrapped["key"]))
     assert changed.repository.load(wrapped["key"]) == {"status": "quarantined"}
     changed.close()
     try:
-        Repository(path, b"x" * 32)
+        open_repository(path, b"x" * 32)
     except ValueError:
         pass
     else:
@@ -310,6 +392,7 @@ def quiet_cursor(directory):
 def campaign(path, interrupted):
     started = perf_counter()
     session = Session(path)
+    epoch = session.race(0)["slotStartsAt"]
     counts = {}
     snapshots = {}
     physical = 0
@@ -317,14 +400,14 @@ def campaign(path, interrupted):
     faults = {}
     if interrupted:
         faults = {
-            EPOCH + 8 * 900 + 47: "publish_after_commit",
-            EPOCH + 17 * 900 + 359: "claim_after_commit",
-            EPOCH + 34 * 900 + 359: "during_simulation",
-            EPOCH + 51 * 900 + 359: "result_before_commit",
-            EPOCH + 68 * 900 + 359: "result_after_commit",
-            EPOCH + 85 * 900 + 555: "completion_before_commit",
+            epoch + 8 * 900 + 47: "publish_after_commit",
+            epoch + 17 * 900 + 359: "claim_after_commit",
+            epoch + 34 * 900 + 359: "during_simulation",
+            epoch + 51 * 900 + 359: "result_before_commit",
+            epoch + 68 * 900 + 359: "result_after_commit",
+            epoch + 85 * 900 + 555: "completion_before_commit",
         }
-    for timestamp in range(EPOCH, EPOCH + 86400):
+    for timestamp in range(epoch, epoch + 86400):
         if timestamp in faults:
             physical += session.simulations
             commitments += session.commitments
@@ -367,12 +450,18 @@ def campaign(path, interrupted):
                 digest = (digest * 31 + position) % 2147483647
     logical, completed, unavailable = session.repository.db.execute(
         "SELECT SUM(status IN ('result_generated','completed')), SUM(status='completed'), "
-        "SUM(quarantined=1 OR status='unavailable') FROM race"
+        "SUM(quarantined=1 OR status='unavailable') FROM race WHERE version=?",
+        (session.race(0)["scheduleVersion"],),
     ).fetchone()
     physical += session.simulations
     commitments += session.commitments
-    session.repository.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    if not os.environ.get("CQR_MARIADB_SECRETS"):
+        session.repository.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     session.close()
+    if completed != logical or logical != commitments or completed != 96 or unavailable != 0 or digest != 674030142:
+        print(f"CAMPAIGN RECONCILIATION FAILURE completed={completed} logical={logical} "
+              f"commitments={commitments} unavailable={unavailable} digest={digest} "
+              f"physical={physical} counts={counts}", flush=True)
     assert completed == logical == commitments == 96 and unavailable == 0 and digest == 674030142
     assert physical == (98 if interrupted else 96)
     if not interrupted:
@@ -382,16 +471,25 @@ def campaign(path, interrupted):
     print(f"CAMPAIGN {'restarts' if interrupted else 'normal'} ticks=86400 completed={completed} "
           f"logical={logical} physical={physical} events={sum(counts.values())} "
           f"public=96 unavailable_or_quarantined={unavailable} digest={digest} "
-          f"interruptions={len(faults)} bytes={path.stat().st_size} seconds={perf_counter() - started:.3f}")
+          f"interruptions={len(faults)} bytes="
+          f"{path.stat().st_size if path.exists() else 'MariaDB/InnoDB'} seconds={perf_counter() - started:.3f}")
     return fields
 
 
 def main():
+    if "--mariadb" in sys.argv:
+        secrets_path = STATE / "worker-secrets.json"
+        if not secrets_path.exists():
+            raise SystemExit(f"qualification credentials not found: {secrets_path}")
+        os.environ["CQR_MARIADB_SECRETS"] = str(secrets_path)
+        os.environ["CQR_MARIADB_RUN_ID"] = secrets.token_hex(4)
     with TemporaryDirectory(prefix=".qualification-", dir=HERE) as name:
         directory = Path(name)
         try:
             crash_matrix(directory)
             conflicts(directory)
+            if os.environ.get("CQR_MARIADB_SECRETS"):
+                mariadb_deadlock_and_cache_revision(directory)
             identities_and_integrity(directory)
             bounded_recovery(directory)
             quiet_cursor(directory)

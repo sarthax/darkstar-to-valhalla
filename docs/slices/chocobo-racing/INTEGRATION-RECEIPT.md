@@ -97,3 +97,20 @@ injectable C++/Lua test harness, and full required offline matrix are present.
 - Final disposition: local branch `codex/87-chocobo-racing-dsp-integration-1`,
   local committed candidate, unpublished; reviewer/assignment owner controls
   further work and eventual cleanup.
+
+## Continuation 2 (2026-12-16): INTEGRATION GO, supersedes the HOLD above
+
+Owner direction "Resume Chocobo Racing" authorized disposable database and isolated server testing.
+
+- Added `repository.lua` (port of `mariadb_repository.py`, same table layout with a `circuit_` prefix), `runtime.lua`,
+  and a native query binding on a dedicated libmariadb connection (any error drops it, so no transaction continues
+  on another session). The earlier fatal `Sql_t` helpers are not used. The migration now matches the qualified layout.
+- `qualify.py` is the predecessor's final version (SHA-256 `64d2399c...`, as listed in PREDECESSOR.md); the copy
+  previously transferred was older.
+- `test_repository.py`: 9 crash edges, fencing, deadlock victim, tampering/wrong key, bounded recovery, quiet cursor,
+  two 86,400-tick campaigns, 96 results each, digest `674030142`.
+- `live_racing.py`: 15/15. Inherited recurring suite: 18 groups, same digest. `test_service.py`: pass.
+- Release x64: `DSGame-server_64.exe` SHA-256 `e7147c7dd619277275f11a2e9c278e29682df73d5e94f66cfa2be9b4c4fcb82e`. With `OutDir` overridden the post-build version step
+  (`get_git_ver_win.bat`) is not found and MSBuild reports exit 9009; compile and link succeed.
+- Seen while importing the base SQL into an empty database, unrelated to this slice (backlog): errors in
+  casket_realign_apply, instance_entities, mob_id_realign_apply, mob_pools, mob_spawn_points, npc_id_realign_*.

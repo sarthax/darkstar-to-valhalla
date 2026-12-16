@@ -126,21 +126,10 @@ namespace luautils
             return false;
         }
         const int top = lua_gettop(LuaHandle);
-        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/codec.lua") != 0)
+        lua_register(LuaHandle, "chocoboRacingQuery", chocoboracingutils::Query);
+        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/runtime.lua") != 0)
         {
-            ShowError("Chocobo racing codec load failed: %s\n", lua_tostring(LuaHandle, -1));
-            lua_settop(LuaHandle, top);
-            return false;
-        }
-        lua_getfield(LuaHandle, -1, "encode");
-        lua_setglobal(LuaHandle, "chocoboRacingEncode");
-        lua_getfield(LuaHandle, -1, "decode");
-        lua_setglobal(LuaHandle, "chocoboRacingDecode");
-        lua_pop(LuaHandle, 1);
-
-        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/service.lua") != 0)
-        {
-            ShowError("Chocobo racing service load failed: %s\n", lua_tostring(LuaHandle, -1));
+            ShowError("Chocobo racing runtime load failed: %s\n", lua_tostring(LuaHandle, -1));
             lua_settop(LuaHandle, top);
             return false;
         }
@@ -169,14 +158,7 @@ namespace luautils
         lua_pushinteger(LuaHandle, config.simulatorSeed);
         lua_setfield(LuaHandle, -2, "simulatorSeed");
 
-        lua_newtable(LuaHandle); // repository is provided by native SQL bindings in production.
-        lua_pushcfunction(LuaHandle, [](lua_State* L) -> int
-        {
-            lua_pushinteger(L, static_cast<lua_Integer>(std::time(nullptr)));
-            return 1;
-        });
-        lua_setfield(LuaHandle, -2, "clock");
-        if (lua_pcall(LuaHandle, 3, 1, 0) != 0)
+        if (lua_pcall(LuaHandle, 1, 1, 0) != 0)
         {
             ShowError("Chocobo racing service initialization failed: %s\n", lua_tostring(LuaHandle, -1));
             lua_settop(LuaHandle, top);

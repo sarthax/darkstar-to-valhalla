@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <string>
 
-struct Sql_t;
+struct lua_State;
 
 struct ChocoboRacingConfig
 {
@@ -34,6 +34,7 @@ namespace chocoboracingutils
     void Tick(int64_t unixSeconds);
     void Shutdown();
     bool Enabled();
+    int Query(lua_State* L);
     int64_t Now();
     bool SignConfiguredPayload(const char* payload, size_t payloadLength, unsigned char signature[32]);
     bool VerifyConfiguredPayload(const char* payload, size_t payloadLength,
