@@ -1,0 +1,16 @@
+AH-GIL-1 regression run (final source; disposable instances only)
+real server, all groups (real-server.json)          205/205
+real server, legacy switches off (...legacy-paths)   20/20
+real server, InnoDB char_inventory experiment       137/137
+purchase model incl. real DSSearch (model-live)     278/278
+pagination auction_display_test                     all PASS
+managed SQL (AH-TXN-1A) tests + probe               PROBE PASS
+cancel repository offline (AH-TXN-1B)               246 checks, 0 failures
+cancel consumer offline (AH-TXN-1C)                 217 checks, 0 failures
+cancel inventory adapter offline                    13 checks, 0 failures
+cancel repository live                              99/99
+cancel consumer live                                78/78
+headless pagination + ledger cancel                 18/18
+headless AH-SAFE-1 zero-price                       8/8
+headless AH-EXP-1 expiry                            4/4
+Not re-run: AH-TXN-1A live qualification (common/sql.cpp unchanged).

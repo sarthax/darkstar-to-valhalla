@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "unsettled_scenarios": 1
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('D:\\\\Claude\\\\dsp-wt-ah-integration-1\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_abort': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph']"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '4116', '127.0.0.1:33931': '43444', '127.0.0.1:55331': '52676'}, ['4116', '43444', '52676'])"
+  },
+  {
+   "scenario": "D",
+   "check": "legacy_path_sells_and_writes_no_obligation",
+   "pass": true,
+   "detail": "(('Thirar', 1200, 1000), None, ['result=bought item=12300'])"
+  },
+  {
+   "scenario": "D",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1200, 'box': 1200, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "D",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "D2",
+   "check": "quarantined_reservation_exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "D2",
+   "check": "legacy_cancel_refuses_reserved_listing",
+   "pass": true,
+   "detail": "(('Thirar', 0, 1000), 0)"
+  },
+  {
+   "scenario": "D2",
+   "check": "legacy_buy_skips_reserved_listing",
+   "pass": true,
+   "detail": "('Thirar', 0, 1000)"
+  },
+  {
+   "scenario": "D2",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -1000, 'box': 0, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "D2",
+   "check": "item_12301_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=1"
+  },
+  {
+   "scenario": "D2",
+   "check": "legacy_cancel_still_works",
+   "pass": true,
+   "detail": "(None, 1)"
+  },
+  {
+   "scenario": "D2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "D2",
+   "check": "item_12302_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "R",
+   "check": "read_only_pages_refuse_purchase",
+   "pass": true,
+   "detail": "(['result=no-listing item=0'], [\"{'Kind': 6, 'Sender': 'Thirar', 'Message': 'Auction House: This experiment only displays listings.', 'Ms': 22898}\"])"
+  },
+  {
+   "scenario": "R",
+   "check": "read_only_open_mutates_nothing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "R",
+   "check": "item_12303_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_abort": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "2bd9dfe39c8f727cc60a84db0081e9a87119484c472c901f7f3cf3bfc4651fbf",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "9c1cbedd8599828ae083a77a429903276f694b51e94c5c46aa98f841f1e4745a",
+   "XiHeadless.dll": "14f125aaa0162417173e41f1c72dc2d70389c455a781a59dbaf4a89172f56324"
+  },
+  "git_head": "500491c4461e3223a461230d0974f664b8203b3c",
+  "git_dirty": [
+   "M",
+   "docs/slices/ah-pagination-poc-1/ROADMAP.md",
+   "M",
+   "sql/slices/ah-buy-1/ah_purchase_return.sql",
+   "M",
+   "src/map/map.cpp",
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.h",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.h",
+   "M",
+   "src/search/data_loader.cpp",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live_test.cpp",
+   "M",
+   "tools/tests/ah-buy2/ah_buy2_headless.py"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "char_inventory_engine": "MyISAM",
+  "characters": {
+   "A": {
+    "id": 21829,
+    "name": "Thirar"
+   },
+   "B": {
+    "id": 21830,
+    "name": "Megrar"
+   },
+   "S": {
+    "id": 21828,
+    "name": "Viagren"
+   },
+   "F": {
+    "id": 21831,
+    "name": "Lunou"
+   }
+  },
+  "D2": [
+   "open obligations removed by the test operator after accounting: [(40002, 21829, 4, 1000, 12301)]"
+  ]
+ },
+ "unsettled": [
+  {
+   "scenario": "D2",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": -1000,
+   "gil_delta_if_debited": 0
+  }
+ ]
+}

@@ -28,5 +28,6 @@ namespace ah_purchase
 
     // Grants obligations still owed to this buyer, releases their stale claims and tells the buyer what remains open
     // (called when the buyer enters a zone and when the buyer opens the AH).
+    void sweepMarket(); // AH-GIL-1: startup settlement of pending proceeds and abandoned reservations
     void sweepBuyer(CCharEntity* PChar);
 }

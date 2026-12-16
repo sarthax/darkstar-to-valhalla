@@ -1,0 +1,1374 @@
+{
+ "summary": {
+  "passed": 205,
+  "failed": 0,
+  "total": 205,
+  "unsettled_scenarios": 4
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('D:\\\\Claude\\\\dsp-wt-ah-integration-1\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_abort': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph']"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '9540', '127.0.0.1:33931': '13016', '127.0.0.1:55331': '48948'}, ['13016', '48948', '9540'])"
+  },
+  {
+   "scenario": "H01",
+   "check": "sale_and_obligation",
+   "pass": true,
+   "detail": "(('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H01",
+   "check": "db_debit_item_proceeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H01",
+   "check": "client_result_gil_inventory",
+   "pass": true,
+   "detail": "(['result=bought item=12300'], 99000, 1)"
+  },
+  {
+   "scenario": "H01",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H01",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H02",
+   "check": "sold_at_bid_asking_kept",
+   "pass": true,
+   "detail": "(('Naekae', 1700, 1000), 97300)"
+  },
+  {
+   "scenario": "H02",
+   "check": "client_sees_bid_debited",
+   "pass": true,
+   "detail": "(97300, ['result=bought item=12301'])"
+  },
+  {
+   "scenario": "H02",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1700, 'box': 1700, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H02",
+   "check": "item_12301_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H03",
+   "check": "underbid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12302']"
+  },
+  {
+   "scenario": "H03",
+   "check": "zero_bid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12302']"
+  },
+  {
+   "scenario": "H03",
+   "check": "over_max_bid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12302']"
+  },
+  {
+   "scenario": "H03",
+   "check": "gil_itemid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=65535']"
+  },
+  {
+   "scenario": "H03",
+   "check": "unknown_itemid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=65000']"
+  },
+  {
+   "scenario": "H03",
+   "check": "stack_of_unstackable_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12302']"
+  },
+  {
+   "scenario": "H03",
+   "check": "insufficient_gil_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12302']"
+  },
+  {
+   "scenario": "H03",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H03",
+   "check": "item_12302_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H04",
+   "check": "lowest_price_then_oldest",
+   "pass": true,
+   "detail": "(('Naekae', 1300, 1000), ('', 0, 1000), ('', 0, 1200))"
+  },
+  {
+   "scenario": "H04",
+   "check": "next_lowest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H04",
+   "check": "same_date_lowest_id",
+   "pass": true,
+   "detail": "(('Naekae', 1000, 1000), ('', 0, 1000))"
+  },
+  {
+   "scenario": "H04",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -3600, 'box': 3600, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H04",
+   "check": "item_12303_accounted",
+   "pass": true,
+   "detail": "created=3 listed=1 held=2 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H04",
+   "check": "item_12304_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H05",
+   "check": "stack_of_12_once",
+   "pass": true,
+   "detail": "(12, 12, ['result=bought item=4096'])"
+  },
+  {
+   "scenario": "H05",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -650, 'box': 650, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H05",
+   "check": "item_4096_accounted",
+   "pass": true,
+   "detail": "created=12 listed=0 held=12 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H06",
+   "check": "full_bag_refused_nothing_mutated",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H06",
+   "check": "client_told_inventory_full",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H06",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H06",
+   "check": "item_12305_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H07",
+   "check": "rare_bought_once_then_refused",
+   "pass": true,
+   "detail": "(1, ('Naekae', 1000, 1000), ('', 0, 1000))"
+  },
+  {
+   "scenario": "H07",
+   "check": "client_told_rare_owned",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H07",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H07",
+   "check": "item_12317_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter0_one_winner",
+   "pass": true,
+   "detail": "(['result=bought item=12306'], ['result=no-listing item=12306'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12306_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter1_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12307'], ['result=bought item=12307'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12307_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter2_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12308'], ['result=bought item=12308'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12308_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter3_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12309'], ['result=bought item=12309'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12309_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter0_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12310_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter1_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12311_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter2_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12312_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter3_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12313_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter0_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12316_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter1_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12319_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter2_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Naekae', 1000, 1000), (3, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12321_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter3_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12323_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H11",
+   "check": "replayed_datagram_buys_nothing",
+   "pass": true,
+   "detail": "(93000, ('', 0, 1000))"
+  },
+  {
+   "scenario": "H11",
+   "check": "same_content_new_packet_is_a_new_purchase",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H11",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -2000, 'box': 2000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H11",
+   "check": "item_12324_accounted",
+   "pass": true,
+   "detail": "created=2 listed=0 held=2 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H11",
+   "check": "five_rapid_bids_three_listings_three_sales",
+   "pass": true,
+   "detail": "(3, [('Naekae', 1000, 1000), ('Naekae', 1000, 1000), ('Naekae', 1000, 1000)])"
+  },
+  {
+   "scenario": "H11",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -3000, 'box': 3000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H11",
+   "check": "item_12325_accounted",
+   "pass": true,
+   "detail": "created=3 listed=0 held=3 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H12",
+   "check": "persisted_after_logout",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H12",
+   "check": "client_after_relog",
+   "pass": true,
+   "detail": "(1, 99000)"
+  },
+  {
+   "scenario": "H12",
+   "check": "abrupt_disconnect_consistent",
+   "pass": true,
+   "detail": "(1, 99000)"
+  },
+  {
+   "scenario": "H12",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H12",
+   "check": "item_12326_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H12",
+   "check": "persisted_after_server_restart",
+   "pass": true,
+   "detail": "(1, 99000)"
+  },
+  {
+   "scenario": "H12",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H12",
+   "check": "item_12326_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E1",
+   "check": "pending_is_a_reservation_only",
+   "pass": true,
+   "detail": "((0, 21830, 1000, 1000), ('Naekae', 0, 1000))"
+  },
+  {
+   "scenario": "E1",
+   "check": "client_not_told_bought",
+   "pass": true,
+   "detail": "(['result=no-listing item=12327'], [\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: an unfinished purchase of 1000 gil could not be completed or cancelled yet. It is retried when you next open the Auction House.', 'Ms': 28542}\"])"
+  },
+  {
+   "scenario": "E1",
+   "check": "one_open_purchase",
+   "pass": true,
+   "detail": "([(40027, 0, 1000)], ('', 0, 1000))"
+  },
+  {
+   "scenario": "E1",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E1",
+   "check": "item_12327_accounted",
+   "pass": true,
+   "detail": "created=2 listed=2 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E5",
+   "check": "funded_pending_completes_on_ah_open",
+   "pass": true,
+   "detail": "((3, 21830, 1000, 1000), 0, ('Naekae', 1000, 1000))"
+  },
+  {
+   "scenario": "E5",
+   "check": "client_after_settlement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E5",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E5",
+   "check": "item_12327_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_really_spent_elsewhere",
+   "pass": true,
+   "detail": "51"
+  },
+  {
+   "scenario": "E2",
+   "check": "unfunded_reservation_cancelled",
+   "pass": true,
+   "detail": "(None, ('', 0, 1000), 1)"
+  },
+  {
+   "scenario": "E2",
+   "check": "no_charge_item_or_proceeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E2",
+   "check": "buyer_told_truthfully",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: a purchase of 1000 gil could not be completed and was cancelled. You were not charged.', 'Ms': 61888}\"]"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -51, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12329_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "buyer_not_blocked_afterwards",
+   "pass": true,
+   "detail": "(('Naekae', 10, 10), [])"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -61, 'box': 10, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12329_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12330_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "seller_cannot_withdraw_before_buyer_paid",
+   "pass": true,
+   "detail": "(0, 0, (0, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12331_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "seller_paid_once_after_buyer_paid",
+   "pass": true,
+   "detail": "(1000, 0)"
+  },
+  {
+   "scenario": "E3",
+   "check": "no_second_payment",
+   "pass": true,
+   "detail": "(1000, 0)"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12331_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E6",
+   "check": "startup_restores_abandoned_listing",
+   "pass": true,
+   "detail": "(None, ('', 0, 1000))"
+  },
+  {
+   "scenario": "E6",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E6",
+   "check": "item_12332_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E7",
+   "check": "buyer_charged_and_served",
+   "pass": true,
+   "detail": "['result=bought item=12333']"
+  },
+  {
+   "scenario": "E7",
+   "check": "proceeds_pending_not_lost",
+   "pass": true,
+   "detail": "((3, 21830, 1000, 1000), ('Naekae', 0, 1000))"
+  },
+  {
+   "scenario": "E7",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 0, 'transit': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E7",
+   "check": "item_12333_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E7",
+   "check": "proceeds_paid_once",
+   "pass": true,
+   "detail": "(('Naekae', 1000, 1000), 1000)"
+  },
+  {
+   "scenario": "E7",
+   "check": "repeat_sweep_pays_nothing_more",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E7",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E7",
+   "check": "item_12333_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E4",
+   "check": "quarantined_state4_debited_no_item",
+   "pass": true,
+   "detail": "((4, 21830, 1000, 1000), 4000)"
+  },
+  {
+   "scenario": "E4",
+   "check": "seller_not_paid_no_sale",
+   "pass": true,
+   "detail": "(('Naekae', 0, 1000), 0)"
+  },
+  {
+   "scenario": "E4",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 51528}\"]"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_success_reported",
+   "pass": true,
+   "detail": "['result=no-listing item=12334']"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_further_purchase_while_quarantined",
+   "pass": true,
+   "detail": "(('', 0, 1000), [(40036, 4, 1000)])"
+  },
+  {
+   "scenario": "E4",
+   "check": "other_buyer_gets_the_other_listing_only",
+   "pass": true,
+   "detail": "(('Naekae', 0, 1000), ('Shoumen', 1000, 1000))"
+  },
+  {
+   "scenario": "E4",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -2000, 'box': 1000, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "E4",
+   "check": "item_12334_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=1"
+  },
+  {
+   "scenario": "C1-before-commit",
+   "check": "killed_at_point",
+   "pass": true,
+   "detail": "pid=13296"
+  },
+  {
+   "scenario": "C1-before-commit",
+   "check": "rolled_back",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "C1-before-commit",
+   "check": "fresh_bid_after_restart_works",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "C1-before-commit",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "C1-before-commit",
+   "check": "item_12335_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "killed_at_point",
+   "pass": true,
+   "detail": "pid=4832"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "reserved_state2_seller_unpaid",
+   "pass": true,
+   "detail": "((2, 21830, 1000, 1000), ('Naekae', 0, 1000))"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "persisted_effects",
+   "pass": true,
+   "detail": "(5000, 0)"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "nothing_repeated_or_refunded_while_young",
+   "pass": true,
+   "detail": "(5000, 0, ('', 0, 1000))"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "quarantined_after_age",
+   "pass": true,
+   "detail": "((4, 21830, 1000, 1000), 5000, 0)"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 164158}\"]"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': 0, 'box': 0, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "C2-before-debit",
+   "check": "item_12336_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 listed=2 held=0 box=0 ambiguous=1"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "killed_at_point",
+   "pass": true,
+   "detail": "pid=12568"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "reserved_state2_seller_unpaid",
+   "pass": true,
+   "detail": "((2, 21830, 1000, 1000), ('Naekae', 0, 1000))"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "persisted_effects",
+   "pass": true,
+   "detail": "(4000, 0)"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "nothing_repeated_or_refunded_while_young",
+   "pass": true,
+   "detail": "(4000, 0, ('', 0, 1000))"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "quarantined_after_age",
+   "pass": true,
+   "detail": "((4, 21830, 1000, 1000), 4000, 0)"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 164417}\"]"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -1000, 'box': 0, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "C3-after-debit",
+   "check": "item_12337_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 listed=2 held=0 box=0 ambiguous=1"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "killed_at_point",
+   "pass": true,
+   "detail": "pid=38148"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "reserved_state2_seller_unpaid",
+   "pass": true,
+   "detail": "((2, 21830, 1000, 1000), ('Naekae', 0, 1000))"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "persisted_effects",
+   "pass": true,
+   "detail": "(4000, 1)"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "nothing_repeated_or_refunded_while_young",
+   "pass": true,
+   "detail": "(4000, 1, ('', 0, 1000))"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "quarantined_after_age",
+   "pass": true,
+   "detail": "((4, 21830, 1000, 1000), 4000, 1)"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 164195}\"]"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -1000, 'box': 0, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "check": "item_12338_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 listed=2 held=1 box=0 ambiguous=1"
+  },
+  {
+   "scenario": "C6",
+   "check": "killed_before_seller_payment",
+   "pass": true,
+   "detail": "((3, 21830, 1000, 1000), ('Naekae', 0, 1000), 0)"
+  },
+  {
+   "scenario": "C6",
+   "check": "startup_pays_seller_exactly_once",
+   "pass": true,
+   "detail": "(('Naekae', 1000, 1000), 1000, 4000, 1)"
+  },
+  {
+   "scenario": "C6",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "C6",
+   "check": "item_12339_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "C5",
+   "check": "killed_with_state0",
+   "pass": true,
+   "detail": "(0, 21830, 1000, 1000)"
+  },
+  {
+   "scenario": "C5",
+   "check": "settled_at_zone_in",
+   "pass": true,
+   "detail": "((3, 21830, 1000, 1000), 4000, 1, 4000, 1)"
+  },
+  {
+   "scenario": "C5",
+   "check": "settled_exactly_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "C5",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "C5",
+   "check": "item_12340_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "missing_delivery_box_trigger_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12341'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12341_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "missing_buy_trigger_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12342'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12342_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "myisam_purchase_table_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12343'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12343_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "myisam_delivery_box_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12344'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12344_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "myisam_auction_house_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12346'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12346_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "missing_purchase_table_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12347'])"
+  },
+  {
+   "scenario": "U",
+   "check": "missing_abort_table_refused_nothing_mutated",
+   "pass": true,
+   "detail": "(('', 0, 1000), ['result=no-listing item=12352'])"
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12352_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "U",
+   "check": "schema_restored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "U",
+   "check": "healthy_again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "U",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "U",
+   "check": "item_12353_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "D",
+   "check": "legacy_path_sells_and_writes_no_obligation",
+   "pass": true,
+   "detail": "(('Naekae', 1200, 1000), None, ['result=bought item=12354'])"
+  },
+  {
+   "scenario": "D",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1200, 'box': 1200, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "D",
+   "check": "item_12354_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "R",
+   "check": "read_only_pages_refuse_purchase",
+   "pass": true,
+   "detail": "(['result=no-listing item=0'], [\"{'Kind': 6, 'Sender': 'Naekae', 'Message': 'Auction House: This experiment only displays listings.', 'Ms': 23006}\"])"
+  },
+  {
+   "scenario": "R",
+   "check": "read_only_open_mutates_nothing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "R",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "R",
+   "check": "item_12355_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_abort": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "2bd9dfe39c8f727cc60a84db0081e9a87119484c472c901f7f3cf3bfc4651fbf",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "9c1cbedd8599828ae083a77a429903276f694b51e94c5c46aa98f841f1e4745a",
+   "XiHeadless.dll": "14f125aaa0162417173e41f1c72dc2d70389c455a781a59dbaf4a89172f56324"
+  },
+  "git_head": "500491c4461e3223a461230d0974f664b8203b3c",
+  "git_dirty": [
+   "M",
+   "sql/slices/ah-buy-1/ah_purchase_return.sql",
+   "M",
+   "src/map/map.cpp",
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.h",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.h",
+   "M",
+   "src/search/data_loader.cpp",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live_test.cpp",
+   "M",
+   "tools/tests/ah-buy2/ah_buy2_headless.py"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "char_inventory_engine": "MyISAM",
+  "characters": {
+   "A": {
+    "id": 21830,
+    "name": "Naekae"
+   },
+   "B": {
+    "id": 21828,
+    "name": "Shoumen"
+   },
+   "S": {
+    "id": 21829,
+    "name": "Moubri"
+   },
+   "F": {
+    "id": 21831,
+    "name": "Binar"
+   }
+  },
+  "H09": [
+   "winners by send order (server serialises packets): ['purchase', 'purchase', 'purchase', 'purchase']"
+  ],
+  "H10": [
+   "winners: ['expiry', 'expiry', 'purchase', 'expiry']"
+  ],
+  "H12": [
+   "bid sent just before the client was killed: never reached the server"
+  ],
+  "E4": [
+   "open obligations removed by the test operator after accounting: [(40036, 21830, 4, 1000, 12334)]"
+  ],
+  "C1-before-commit": [
+   "independent observation after death: listing=('', 0, 1000) obligation=None gil=5000 item=0 proceeds=2000"
+  ],
+  "C2-before-debit": [
+   "independent observation after death: listing=('Naekae', 0, 1000) obligation=(2, 21830, 1000, 1000) gil=5000 item=0 proceeds=3000",
+   "open obligations removed by the test operator after accounting: [(40040, 21830, 4, 1000, 12336)]"
+  ],
+  "C3-after-debit": [
+   "independent observation after death: listing=('Naekae', 0, 1000) obligation=(2, 21830, 1000, 1000) gil=4000 item=0 proceeds=3000",
+   "open obligations removed by the test operator after accounting: [(40042, 21830, 4, 1000, 12337)]"
+  ],
+  "C4-before-finalize": [
+   "independent observation after death: listing=('Naekae', 0, 1000) obligation=(2, 21830, 1000, 1000) gil=4000 item=1 proceeds=3000",
+   "open obligations removed by the test operator after accounting: [(40044, 21830, 4, 1000, 12338)]"
+  ],
+  "C5": [
+   "after relogin, before any AH packet: state=3 gil=4000 item=1"
+  ]
+ },
+ "unsettled": [
+  {
+   "scenario": "E4",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": -1000,
+   "gil_delta_if_debited": 0
+  },
+  {
+   "scenario": "C2-before-debit",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": 0,
+   "gil_delta_if_debited": 1000
+  },
+  {
+   "scenario": "C3-after-debit",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": -1000,
+   "gil_delta_if_debited": 0
+  },
+  {
+   "scenario": "C4-before-finalize",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": -1000,
+   "gil_delta_if_debited": 0
+  }
+ ]
+}

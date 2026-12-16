@@ -53,6 +53,7 @@ namespace ah_purchase
     };
 
     struct Admission { bool ok = false; std::string detail; };
+    enum class Settle { Done, Nothing, Failed }; // Nothing: the row is not in a state this step may act on
     using HandleFactory = std::function<Sql_t*()>;
 
     class Repository
@@ -66,6 +67,12 @@ namespace ah_purchase
         // is provably unsold. Anything else stays Unknown.
         Result reconcile(const Request& request, uint32 listingId);
         Admission admitSchema();
+        // AH-GIL-1: pay the seller for one DELIVERED purchase (obligation state 3, listing still reserved). The sale and
+        // the trigger's proceeds commit together; guarded by sale = 0, so it is safe to repeat.
+        Settle finalize(uint32 listingId);
+        // AH-GIL-1: cancel a reservation that was never attempted (obligation state 0 or 1, listing unsold): restore the
+        // listing and keep an audit row. No gil, item or proceeds moved, so nothing is refunded. Safe to repeat.
+        Settle abort(uint32 listingId);
         bool unresolved(uint32 listingId) const { return m_unresolved.count(listingId) != 0; }
 
     private:

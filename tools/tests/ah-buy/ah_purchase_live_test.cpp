@@ -2,7 +2,8 @@
 // The REAL src/map/utils/ah_purchase_repository.cpp, ah_cancel_consumer.cpp (running on ah_purchase_return) and
 // ah_cancel_repository.cpp on the REAL managed wrapper and x64 MariaDB client. The ledger connections go through the fault
 // proxy; the model inventory adapter uses a SEPARATE direct connection to synthetic MyISAM char_inventory (row slot 0 = gil).
-// The orchestration in scenario "buy" mirrors ah_purchase::buyItem (precheck -> repository.buy -> reconcile on Unknown -> deliver).
+// The orchestration in scenario "buy" mirrors ah_purchase::buyItem (precheck -> repository.buy (reserve) -> reconcile on
+// Unknown -> deliver -> repository.finalize once granted).
 // Usage: client <scenario> <proxyPort> <dbPort> <user> <pw> <db> key=value...
 #include "../../../src/common/showmsg.h"
 #include "../../../src/common/sql.h"
@@ -70,6 +71,10 @@ static const char* name(ah_purchase::Outcome o)
     switch (o) {
     case Outcome::Committed: return "Committed"; case Outcome::NoListing: return "NoListing"; case Outcome::NoChange: return "NoChange";
     case Outcome::Unknown: return "Unknown"; default: return "Inconsistent"; }
+}
+static const char* name(ah_purchase::Settle s)
+{
+    return s == ah_purchase::Settle::Done ? "Done" : s == ah_purchase::Settle::Nothing ? "Nothing" : "Failed";
 }
 static const char* name(ah_cancel::Outcome o)
 {
@@ -220,6 +225,11 @@ int main(int argc, char** argv)
             const ah_cancel::DeliverResult r = consumer.deliver(d);
             fact(tag + ".deliver" + std::to_string(pass), name(r.code));
             fact(tag + ".state" + std::to_string(pass), std::to_string(r.state));
+            if (r.code == ah_cancel::DeliverCode::Granted || r.code == ah_cancel::DeliverCode::AlreadyGranted)
+            {
+                if (opt("die") == "beforefinalize") { fact("died", "after_grant_before_seller_payment"); fflush(stdout); _exit(3); }
+                fact(tag + ".finalize" + std::to_string(pass), name(repo.finalize(d.listingId)));
+            }
         }
     }
     else if (sc == "deliver")
@@ -228,6 +238,15 @@ int main(int argc, char** argv)
         const ah_cancel::DeliverResult r = consumer.deliver(d);
         fact(tag + ".code", name(r.code));
         fact(tag + ".state", std::to_string(r.state));
+        if (r.code == ah_cancel::DeliverCode::Granted || r.code == ah_cancel::DeliverCode::AlreadyGranted)
+            fact(tag + ".finalize", name(repo.finalize(d.listingId)));
+    }
+    else if (sc == "finalize" || sc == "finalize_sync" || sc == "abort" || sc == "abort_sync" || sc == "deliver_sync")
+    {
+        if (sc.find("_sync") != std::string::npos) syncPoint("READY");
+        if (sc[0] == 'f') fact(tag + ".finalize", name(repo.finalize(optu("id", 100))));
+        else if (sc[0] == 'a') fact(tag + ".abort", name(repo.abort(optu("id", 100))));
+        else fact(tag + ".code", name(consumer.deliver(deliveryFromOpts()).code));
     }
     else if (sc == "recover")
     {
