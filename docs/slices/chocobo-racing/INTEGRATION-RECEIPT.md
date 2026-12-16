@@ -114,3 +114,8 @@ Owner direction "Resume Chocobo Racing" authorized disposable database and isola
   (`get_git_ver_win.bat`) is not found and MSBuild reports exit 9009; compile and link succeed.
 - Seen while importing the base SQL into an empty database, unrelated to this slice (backlog): errors in
   casket_realign_apply, instance_entities, mob_id_realign_apply, mob_pools, mob_spawn_points, npc_id_realign_*.
+
+Closeout: resources were one Release x64 build and two private MariaDB instances (ports 33982, 33983; map udp
+56345), all removed, as was the worktree `tmp/`. Only processes started by the tests were stopped. Retained: this
+receipt and the test scripts. Left alone: the uncommitted work in `dsp-wt-chocobo-racing-persistence-1` and the
+pre-issue-87 stash. Cleanup owner for those: repository owner.
