@@ -323,6 +323,8 @@ public:
 
     std::vector<GearSetMod_t> m_GearSetMods;		// The list of gear set mods currently applied to the character.
     auction_display::Page m_ahDisplayPage;
+    uint8             m_ahAskSlot = 0;              // last commission request (AH-SELL-1)
+    uint16            m_ahAskItem = 0;
     std::vector<AuctionHistory_t> m_ah_history;		// AH history list (в будущем нужно использовать UContainer)
 
     void SetPlayTime(uint32 playTime);				// Set playtime

@@ -77,18 +77,14 @@ Canonical AH status. All items are draft PRs on `valhalla`; nothing is merged or
 | AH-BUY-1 (#100) blind-auction purchase with durable obligation | qualified (model adapter) |
 | AH-BUY-2 real-server purchase qualification (`docs/slices/ah-buy-2`) | qualified except E2/E3 below |
 
-**Blocking before enabling `ah_purchase_ledger` anywhere**
-- AH-GIL-1: funded purchase settlement. Implemented as deferred seller settlement (`docs/slices/ah-gil-1/README.md`), pending review. Residual: the debit is only as durable as MyISAM.
-- AH-RECOVERY-1 (was AH-QUAR-1): quarantine inspection and resolution. Operator SQL exists (`sql/slices/ah-gil-1/`); inspection tooling and a way to resolve a stale state 2 of an absent buyer are open.
-- AH-PREFLIGHT-1: production engine and schema preflight (`docs/slices/ah-exp-1/DEPLOYMENT-PREREQUISITES.md`; also apply `sql/slices/ah-buy-1/ah_purchase_return.sql`).
+**Release candidate (AH-RC-1, `docs/slices/ah-rc-1/PACKAGES.md`):** AH-GIL-1 accepted for the first release with the
+MyISAM durability risk documented; AH-SELL-1, AH-RECOVERY-1, AH-IDX-1, AH-PAGE-INTEGRATION-1 and AH-RELEASE-QA-1 done.
+All three adoption options are CONDITIONAL GO. Nothing is authorized for deployment or activation.
 
-**Open**
-- AH-SELL-1: reject currency (slot 0) and invalid inventory slots, validate item identity; sell is also not atomic.
-- AH-IDX-1: database indexing and scalability (existing-table migration, needs approval).
-- AH-PAGE-INTEGRATION-1: unify pagination with the transaction-safe backend (purchase from the paged display is refused by design).
-- AH-DBOX-1: delivery-box capacity.
-- AH-PERF-1: performance, large listing counts and large expiry backlogs (issue #88).
-- AH-MULTIMAP-1: multiple map-server qualification.
-- AH-CRASH-1: MariaDB process death and unknown COMMIT on the real server.
-- AH-CLIENT-1: retail-client acceptance.
-- AH-CANCEL-LEGACY: rows already sold at 0 remain cancelable on the legacy cancel path.
+**AH backlog:** retail-client acceptance; pagination Sell restriction until zoning; multiple map servers; DSGame/DSSearch
+version handshake; augment/signature loss on listing; `0x04` sets a bazaar price in memory; listing limit under writable
+paging; delivery-box capacity; `char_inventory` InnoDB (not authorized).
+
+**Next (after owner review of the candidate):** return to Chocobo Raising and Racing. Start point: memory note
+`chocobo-raising-port-gotchas` (whistle item and key item, mount word in 0x00D, pool lock reclaim, run-tree recipe);
+begin in its own session from `main`.

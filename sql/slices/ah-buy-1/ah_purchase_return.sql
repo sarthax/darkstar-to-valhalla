@@ -25,11 +25,13 @@ CREATE TABLE IF NOT EXISTS `ah_purchase_return` (
   `grant_slot`  smallint(5) unsigned NULL,           -- diagnostic only
   `updated_at`  int(10) unsigned NOT NULL DEFAULT 0,
   `created_at`  int(10) unsigned NOT NULL,
+  `settled`     tinyint(1) unsigned NOT NULL DEFAULT 0, -- AH-GIL-1: seller paid (keeps the settlement sweep small)
   `open_buyer`  int(10) unsigned AS (IF(`state` <> 3, `seller`, NULL)) STORED, -- AH-GIL-1: one open purchase per buyer
   PRIMARY KEY (`listing_id`),
   UNIQUE KEY `one_open_per_buyer` (`open_buyer`),
   KEY `recipient_state` (`seller`, `state`),
-  KEY `state_vendor` (`state`, `vendor`)
+  KEY `state_vendor` (`state`, `vendor`),
+  KEY `unsettled` (`state`, `settled`, `vendor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- AH-GIL-1: audit of reservations cancelled before any gil, item or proceeds moved.
@@ -49,3 +51,11 @@ CREATE TABLE IF NOT EXISTS `ah_purchase_abort` (
 
 -- Non-destructive disable plan: stop calling the purchase path; rows in states 0, 1, 2 and 4 are unpaid or unresolved
 -- obligations and are never deleted. State 3 rows may be archived only after an owner audit.
+
+-- AH release schema version, checked by tools/ah_recovery.py preflight before the switches are turned on.
+CREATE TABLE IF NOT EXISTS `ah_schema_version` (
+  `component` varchar(16) NOT NULL,
+  `version`   int(10) unsigned NOT NULL,
+  PRIMARY KEY (`component`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+REPLACE INTO `ah_schema_version` VALUES ('ah_purchase', 2);

@@ -244,7 +244,9 @@ def item():
 
 def seed(it, price, stack=0, age=0, lid=None, seller="S"):
     if lid is None:
-        lid = max(int(one("SELECT IFNULL(MAX(id),0) FROM auction_house")), 40000) + 1
+        # never reuse an id that still has a ledger row (real ids come from AUTO_INCREMENT and are not reused)
+        lid = max(int(one("SELECT IFNULL(MAX(i),0) FROM (SELECT MAX(id) i FROM auction_house UNION ALL SELECT MAX(listing_id) "
+                          "FROM ah_purchase_return UNION ALL SELECT MAX(listing_id) FROM ah_cancel_return) x")), 40000) + 1
     q("INSERT INTO auction_house (id,itemid,stack,seller,seller_name,date,price) VALUES (%s,%s,%s,%s,%s,UNIX_TIMESTAMP()-%s,%s)",
       (lid, it, stack, ids[seller], names[seller], age, price))
     created[it] = created.get(it, 0) + (12 if stack else 1)
@@ -472,6 +474,279 @@ def core():
     check("H07", "rare_bought_once_then_refused", db_has("A", rare) == 1 and sorted([listing(r1)[1], listing(r2)[1]]) == [0, 1000], (db_has("A", rare), listing(r1), listing(r2)))
     check("H07", "client_told_rare_owned", any("inventory-full" in x for x in s.auc()), s.auc())
     settle("H07", m, rare)
+
+
+def inv_row(tag, slot):
+    r = q("SELECT itemId, quantity FROM char_inventory WHERE charid=%s AND location=0 AND slot=%s", (ids[tag], slot))
+    return (int(r[0][0]), int(r[0][1])) if r else None
+
+
+def listed_by(tag):
+    return int(one("SELECT COUNT(*) FROM auction_house WHERE seller=%s AND sale=0", (ids[tag],)))
+
+
+def put(tag, slot, itemid, qty, at):
+    q("REPLACE INTO char_inventory (charid,location,slot,itemId,quantity) VALUES (%s,0,%s,%s,%s)", (ids[tag], at, itemid, qty))
+
+
+def sell(slot, price=1000, stack=False, wait=2.5):
+    ah("S", 0x0B, price=price, item=0, slot=slot, qty=0 if stack else 1)
+    time.sleep(wait)
+
+
+def sell_group():
+    q("DELETE FROM auction_house WHERE seller=%s", (ids["S"],))
+    logout(["S"])
+    time.sleep(2)
+    q("DELETE FROM char_inventory WHERE charid=%s AND location=0 AND slot>0", (ids["S"],))
+    items = [item() for _ in range(10)]
+    for n, i in enumerate(items):
+        put("S", 0, i, 1, n + 1)
+    put("S", 0, 4096, 12, 20)
+    put("S", 0, 4096, 5, 21)
+    time.sleep(30)
+    login(["S"])
+    setgil("S", 100000)
+    snap = lambda: (listed_by("S"), db_gil("S"), q("SELECT slot,itemId,quantity FROM char_inventory WHERE charid=%s AND location=0 ORDER BY slot", (ids["S"],)))
+    for name, args, kw in (("gil_slot", (0,), {}), ("gil_slot_stack", (0,), {"stack": True}), ("empty_slot", (40,), {}),
+                           ("out_of_range_slot", (200,), {}), ("zero_price", (1,), {"price": 0}), ("over_max_price", (1,), {"price": 1000000000}),
+                           ("stack_of_unstackable", (1,), {"stack": True}), ("partial_stack", (21,), {"stack": True})):
+        before = snap()
+        sell(*args, **kw)
+        check("SELL", name + "_refused_nothing_changed", snap() == before, (before[:2], snap()[:2]))
+    # failures around the two writes: nothing is duplicated, nothing is listed without the item leaving
+    for name, trig in (("listing_insert_fails", "BEFORE INSERT ON auction_house FOR EACH ROW SIGNAL SQLSTATE '45000'"),
+                       ("item_removal_fails", "BEFORE DELETE ON char_inventory FOR EACH ROW SIGNAL SQLSTATE '45000'")):
+        before = snap()
+        q("CREATE TRIGGER ahb2_sell " + trig)
+        sell(1)
+        clear("sell")
+        check("SELL", name + "_leaves_item_and_no_listing", snap() == before, (before[:2], snap()[:2]))
+    g = db_gil("S")
+    sell(1)
+    check("SELL", "single_listed_item_gone_fee_taken", listed_by("S") == 1 and inv_row("S", 1) is None and db_gil("S") < g, (listed_by("S"), g, db_gil("S")))
+    sell(1)
+    check("SELL", "same_request_again_lists_nothing", listed_by("S") == 1)
+    sell(20, stack=True)
+    check("SELL", "stack_listed_once", listed_by("S") == 2 and inv_row("S", 20) is None and one("SELECT stack FROM auction_house WHERE itemid=4096 AND seller=%s AND sale=0", (ids["S"],)) == 1)
+    for s in range(2, 11):
+        sell(s, wait=1.5)
+    check("SELL", "limit_enforced_without_opening_sales_list", listed_by("S") == 7, listed_by("S"))
+    bots["S"].tool("send_raw", id=0x7FE, bodyHex="")
+    time.sleep(2)
+    check("SELL", "replayed_datagram_lists_nothing", listed_by("S") == 7, listed_by("S"))
+    q("DELETE FROM auction_house WHERE seller=%s", (ids["S"],))
+
+
+def legacy_group():
+    """Behaviour with no ledger: what the targeted safety package must still do and must refuse."""
+    setgil("A", 100000)
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    s = Seen("A")
+    buy("A", i, 1200)
+    check("LEG", "buy_sells_at_bid", listing(lid)[1] == 1200 and db_has("A", i) == 1 and db_gil("A") == 98800, (listing(lid), s.auc()))
+    settle("LEG", m, i)
+    q("DELETE FROM auction_house WHERE seller=%s", (ids["S"],))
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    open_ah("S")
+    ah("S", 0x0C, slot=0)
+    time.sleep(4)
+    check("LEG", "cancel_returns_item", listing(lid) is None and db_has("S", i) == 1, listing(lid))
+    settle("LEG", m, i)
+    i = item()
+    lid = seed(i, 1000)
+    q("UPDATE auction_house SET buyer_name='Ghost' WHERE id=%s", (lid,))      # the shape an old zero-price sale leaves
+    open_ah("S")
+    ah("S", 0x0C, slot=0)
+    time.sleep(4)
+    check("LEG", "cancel_refuses_listing_with_buyer", listing(lid) == ("Ghost", 0, 1000) and db_has("S", i) == 0, listing(lid))
+    q("DELETE FROM auction_house WHERE id=%s", (lid,))
+    q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
+    i = item()
+    lid = seed(i, 1000, age=40 * 86400)
+    time.sleep(16)
+    returned = int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE charid=%s AND itemid=%s", (ids["S"], i)))
+    check("LEG", "expiry_returns_once", listing(lid) is None and returned == 1, (listing(lid), returned))
+
+
+DUMMY = 990001
+
+
+def dummy_character():
+    """A real chars row (so the shipped delete triggers run) copied from the seller."""
+    c = conn()
+    k = c.cursor()
+    k.execute("CREATE TEMPORARY TABLE ahb2_dummy SELECT * FROM chars WHERE charid=%s", (ids["S"],))
+    k.execute("UPDATE ahb2_dummy SET charid=%s, charname='Dummyseller'", (DUMMY,))
+    k.execute("INSERT INTO chars SELECT * FROM ahb2_dummy")
+    k.close()
+    c.close()
+
+
+def tool(*args):
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "ah_recovery.py"), "--conf", os.path.join(RUN, "conf", "map_darkstar.conf")] + list(args),
+                       capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+def port_pid(port):
+    for ln in subprocess.run(["netstat", "-ano"], capture_output=True, text=True).stdout.splitlines():
+        f = ln.split()
+        if len(f) > 4 and f[3] == "LISTENING" and f[1].rsplit(":", 1)[-1] == str(port):
+            return int(f[4])
+
+
+def kill_database():
+    pid = port_pid(DB_PORT)
+    assert str(pid) in open(os.path.join(H, "pids.txt")).read().split(), "not our database process"
+    subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+    return pid
+
+
+def recover_database():
+    """What an administrator does after the database dies: stop the servers, start the database, start the servers."""
+    for t in list(bots):
+        drop(t)
+    Game.kill()
+    for port in (55331, 55102):
+        pid = port_pid(port)
+        if pid and str(pid) in open(os.path.join(H, "pids.txt")).read().split():
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+    flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    procs = [subprocess.Popen([r"C:\Program Files\MariaDB 12.3\bin\mariadbd.exe", "--no-defaults", "--datadir=" + os.path.join(H, "data"),
+                               "--port=%d" % DB_PORT, "--bind-address=127.0.0.1", "--skip-name-resolve", "--default-storage-engine=InnoDB",
+                               "--max-allowed-packet=256M", "--console"], stdout=open(os.path.join(H, "evidence", "mariadb.log"), "a"),
+                              stderr=subprocess.STDOUT, creationflags=flags)]
+    for _ in range(60):
+        try:
+            q("SELECT 1")
+            break
+        except mysql.connector.Error:
+            time.sleep(1)
+    notes.setdefault("table_check_after_db_death", []).append(str(q("CHECK TABLE char_inventory"))[:300])
+    q("REPAIR TABLE char_inventory")
+    for exe, log in (("DSConnect-server_64.exe", "connect.log"), ("DSSearch-server_64.exe", "search.log")):
+        procs.append(subprocess.Popen([os.path.join(RUN, exe)], cwd=RUN, stdin=subprocess.DEVNULL,
+                                      stdout=open(os.path.join(H, "evidence", log), "a"), stderr=subprocess.STDOUT, creationflags=flags))
+    open(os.path.join(H, "pids.txt"), "w", newline="\n").write("\n".join(str(p.pid) for p in procs) + "\n")
+    time.sleep(5)
+    q("DELETE FROM accounts_sessions")
+    Game.start()
+    time.sleep(5)
+    login(("A", "B", "S"))
+
+
+def release():
+    # R1 delivery box already crowded: the seller is still paid exactly once
+    setgil("A", 5000)
+    q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
+    for s in range(8, 128):
+        q("INSERT INTO delivery_box (charid,charname,box,slot,itemid,quantity,senderid,sender) VALUES (%s,%s,1,%s,4098,1,0,'filler')",
+          (ids["S"], names["S"], s))
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    buy("A", i, 1000)
+    paid = q("SELECT COUNT(*), IFNULL(SUM(quantity),0) FROM delivery_box WHERE charid=%s AND itemsubid=%s AND itemid=65535", (ids["S"], i))[0]
+    check("R1", "crowded_delivery_box_paid_once", listing(lid)[1] == 1000 and (int(paid[0]), int(paid[1])) == (1, 1000), paid)
+    note("R1", "seller delivery box held %s entries after the sale" % one("SELECT COUNT(*) FROM delivery_box WHERE charid=%s", (ids["S"],)))
+    settle("R1", m, i)
+    q("DELETE FROM delivery_box WHERE charid=%s AND sender='filler'", (ids["S"],))
+    # R2 the seller character is deleted while a purchase is reserved
+    setgil("A", 5000)
+    dummy_character()
+    names["D"], ids["D"] = "Dummyseller", DUMMY
+    i = item()
+    lid = seed(i, 1000, seller="D")
+    inject("claim")
+    buy("A", i, 1000)
+    clear("claim")
+    q("DELETE FROM chars WHERE charid=%s", (DUMMY,))
+    del ids["D"], names["D"]
+    check("R2", "delete_trigger_removed_listing", listing(lid) is None and obl(lid)[0] == 0)
+    open_ah("A")
+    check("R2", "buyer_not_charged_obligation_closed", obl(lid) is None and db_gil("A") == 5000 and db_has("A", i) == 0, (obl(lid), db_gil("A")))
+    # R3 sale history never shows a reserved listing (the statement DSSearch issues)
+    hist = ("SELECT sale, sell_date, seller_name, buyer_name FROM auction_house WHERE itemid = %s AND stack = 0 AND buyer_name IS NOT NULL "
+            "AND sale != 0 ORDER BY sell_date DESC LIMIT 10")
+    setgil("A", 5000)
+    i = item()
+    lid = seed(i, 1000)
+    inject("additem")
+    buy("A", i, 1000)
+    clear("additem")
+    check("R3", "reserved_listing_absent_from_history", q(hist, (i,)) == [] and reserved(lid, "A", 1000), q(hist, (i,)))
+    # R4 recovery tool against the real server's database: read-only report, preflight, young row refused, then resolved
+    code, out = tool("preflight")
+    check("R4", "preflight_admits", code == 0, out)
+    code, out = tool("report")
+    check("R4", "report_lists_quarantined", code == 0 and str(lid) in out, out[:200])
+    code, out = tool("drain")
+    check("R4", "drain_blocks", code == 1, out)
+    q("UPDATE ah_purchase_return SET updated_at=updated_at-400, created_at=created_at-400 WHERE listing_id=%s", (lid,))
+    code, out = tool("resolve", "purchase", str(lid), "cancel", "--refund", "--authorize", "purchase:%d:cancel:refund" % lid, "--operator", "qa", "--reason", "qa")
+    check("R4", "resolved_with_refund", code == 0 and listing(lid) == ("", 0, 1000) and obl(lid) is None and
+          int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE charid=%s AND itemid=65535", (ids["A"],))) == 1000, out[:300])
+    q("DELETE FROM delivery_box WHERE charid=%s", (ids["A"],))
+    q("DELETE FROM auction_house WHERE id=%s", (lid,))
+    created[i] = 0
+    # R5-R7 the database process dies while the purchase is in flight
+    for sc, kind, state in (("R5-db-death-before-claim", "claim", 0), ("R6-db-death-during-debit", "debit", 2), ("R7-db-death-before-seller-pay", "proceeds", 3)):
+        setgil("A", 5000)
+        q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
+        i = item()
+        lid = seed(i, 1000)
+        inject(kind, sleep=12)
+        ah("A", 0x0E, price=1000, item=i, qty=1)
+        reached = wait_sleeping()
+        pid = kill_database()
+        time.sleep(3)
+        check(sc, "database_killed_in_flight", reached and pid, pid)
+        recover_database()
+        clear(kind)
+        time.sleep(3)
+        o, gil, have = obl(lid), db_gil("A"), db_has("A", i)
+        paid = int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE charid=%s AND itemsubid=%s AND itemid=65535", (ids["S"], i)))
+        note(sc, "after restart: obligation=%s listing=%s gil=%d item=%d proceeds=%d" % (o, listing(lid), gil, have, paid))
+        check(sc, "no_payout_without_debit", paid == 0 or (gil == 4000 and have == 1), (paid, gil, have))
+        check(sc, "debit_and_item_at_most_once", gil in (4000, 5000) and have in (0, 1), (gil, have))
+        if state == 2:
+            check(sc, "ambiguous_stays_reserved", o is not None and o[0] in (2, 4) and reserved(lid, "A", 1000) and paid == 0, (o, listing(lid)))
+        else:
+            check(sc, "completes_exactly_once", o is not None and o[0] == 3 and listing(lid)[1] == 1000 and gil == 4000 and have == 1 and paid == 1000,
+                  (o, listing(lid), gil, have, paid))
+        clear_obligations(sc)
+
+
+def pagination():
+    """Paging on (standalone or enhanced binary): pages, 1.5 s refresh, exact-listing cancel on page 2, off again."""
+    q("DELETE FROM auction_house WHERE seller=%s", (ids["S"],))
+    restart_server(("A", "S"), ah_readonly_pages=1, ah_poc_writable=1)
+    i = item()
+    lids = [seed(i, 1000 + n) for n in range(10)]
+    chat = lambda: str(bots["S"].tool("recent_chat", limit=8))
+    open_ah("S")
+    check("PAG", "page_one_of_two", "Page 1 of 2" in chat() and "of 10" in chat(), chat()[-200:])
+    bots["S"].tool("say", message="!ahpage 2")
+    time.sleep(1.8)
+    ah("S", 0x05)
+    time.sleep(3)
+    check("PAG", "page_two_after_cooldown", "Page 2 of 2" in chat(), chat()[-200:])
+    have = db_has("S", i)
+    ah("S", 0x0C, slot=0)
+    time.sleep(3)
+    check("PAG", "unarmed_cancel_refused", listing(lids[7]) is not None and db_has("S", i) == have)
+    ah("S", 0x0D, slot=0)
+    time.sleep(1.5)
+    ah("S", 0x0C, slot=0)
+    time.sleep(4)
+    check("PAG", "page_two_cancel_exact_listing", listing(lids[7]) is None and db_has("S", i) == have + 1 and
+          all(listing(x) is not None for n, x in enumerate(lids) if n != 7), [n for n, x in enumerate(lids) if listing(x) is None])
+    q("DELETE FROM auction_house WHERE seller=%s", (ids["S"],))
+    restart_server(ah_readonly_pages=0, ah_poc_writable=0)
+    open_ah("S")
+    check("PAG", "disabled_shows_no_page_notice", "Page 1 of" not in str(bots["S"].tool("recent_chat", limit=1)))
 
 
 def parallel(*fns):
@@ -896,7 +1171,17 @@ def modes():
     open_ah("A")
     check("R", "read_only_open_mutates_nothing", db_gil("A") == g and listing(lid) == ("", 0, 1000))
     settle("R", m, i)
-    Game.conf(ah_readonly_pages=0)
+    # PW enhanced configuration: writable pagination with the ledgers
+    restart_server(("A", "S"), ah_purchase_ledger=1, ah_cancel_ledger=1, ah_readonly_pages=1, ah_poc_writable=1)
+    setgil("A", 100000)
+    q("DELETE FROM auction_house WHERE seller=%s AND sale=0 AND buyer_name IS NULL", (ids["S"],))
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    buy("A", i, 1100)
+    check("PW", "ledger_purchase_under_pagination", listing(lid)[1] == 1100 and obl(lid)[0] == 3 and db_has("A", i) == 1 and db_gil("A") == 98900,
+          (listing(lid), obl(lid)))
+    settle("PW", m, i)
+    Game.conf(ah_readonly_pages=0, ah_poc_writable=0)
 
 
 try:
@@ -905,12 +1190,17 @@ try:
     Game.conf(ah_purchase_ledger=1, ah_cancel_ledger=1, ah_readonly_pages=0)
     if os.environ.get("AHB2_INNODB_INVENTORY"):          # Phase C compatibility experiment, disposable database only
         q("ALTER TABLE char_inventory ENGINE=InnoDB")
+    if os.environ.get("AHB2_INDEXES"):
+        for ln in open(os.path.join(ROOT, "sql", "slices", "ah-rc", "ah_indexes_up.sql"), encoding="utf8"):
+            if ln.startswith("ALTER"):
+                q(ln.strip().rstrip(";"))
+    notes["indexes"] = sorted({r[2] for r in q("SHOW INDEX FROM auction_house")})
     notes["char_inventory_engine"] = one("SELECT engine FROM information_schema.tables WHERE table_schema='dsph' AND table_name='char_inventory'")
     Game.start()
     time.sleep(5)
     setup()
     login(["A", "B", "S"])
-    for g, fn in (("core", core), ("conc", conc), ("session", session), ("econ", econ), ("crash", crash), ("schema", schema), ("modes", modes)):
+    for g, fn in (("pag", pagination), ("legacy", legacy_group), ("sell", sell_group), ("core", core), ("conc", conc), ("session", session), ("econ", econ), ("crash", crash), ("release", release), ("schema", schema), ("modes", modes)):
         if g not in GROUPS:
             continue
         try:

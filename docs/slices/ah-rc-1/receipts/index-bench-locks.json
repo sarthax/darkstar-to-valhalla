@@ -1,0 +1,270 @@
+{
+ "sizes": {
+  "100000": {
+   "shipped": {
+    "build_seconds": 0.0,
+    "index_mb": 2.5,
+    "queries": {
+     "purchase_select_popular": {
+      "median_ms": 5.41,
+      "key": "itemid",
+      "rows_estimated": 6254,
+      "extra": "Using where; Using filesort"
+     },
+     "legacy_purchase_pick_popular": {
+      "median_ms": 5.08,
+      "key": "itemid",
+      "rows_estimated": 6254,
+      "extra": "Using where; Using filesort"
+     },
+     "history_popular": {
+      "median_ms": 5.47,
+      "key": "itemid",
+      "rows_estimated": 6254,
+      "extra": "Using where; Using filesort"
+     },
+     "stock_count_popular": {
+      "median_ms": 4.58,
+      "key": "itemid",
+      "rows_estimated": 6254,
+      "extra": "Using where"
+     },
+     "purchase_select_rare": {
+      "median_ms": 0.38,
+      "key": "itemid",
+      "rows_estimated": 14,
+      "extra": "Using where; Using filesort"
+     },
+     "legacy_purchase_pick_rare": {
+      "median_ms": 0.33,
+      "key": "itemid",
+      "rows_estimated": 14,
+      "extra": "Using where; Using filesort"
+     },
+     "history_rare": {
+      "median_ms": 0.42,
+      "key": "itemid",
+      "rows_estimated": 14,
+      "extra": "Using where; Using filesort"
+     },
+     "stock_count_rare": {
+      "median_ms": 0.33,
+      "key": "itemid",
+      "rows_estimated": 14,
+      "extra": "Using where"
+     },
+     "sales_list": {
+      "median_ms": 17.57,
+      "key": "PRIMARY",
+      "rows_estimated": 7,
+      "extra": "Using where"
+     },
+     "sales_page_10": {
+      "median_ms": 17.74,
+      "key": "PRIMARY",
+      "rows_estimated": 70,
+      "extra": "Using where"
+     },
+     "listing_count": {
+      "median_ms": 12.8,
+      "key": null,
+      "rows_estimated": 99950,
+      "extra": "Using where"
+     },
+     "expiry_batch": {
+      "median_ms": 1.35,
+      "key": "PRIMARY",
+      "rows_estimated": 100,
+      "extra": "Using where"
+     },
+     "purchase_rows_locked_popular": 12513,
+     "purchase_rows_locked_rare": 29
+    },
+    "workload_8_clients": {
+     "transactions_per_second": 1751,
+     "purchases": 8799,
+     "listings": 8711,
+     "errors": 0
+    }
+   },
+   "lsb": {
+    "build_seconds": 0.3,
+    "index_mb": 9.1,
+    "queries": {
+     "purchase_select_popular": {
+      "median_ms": 0.77,
+      "key": "idx_ah_active",
+      "rows_estimated": 421,
+      "extra": "Using index condition; Using where; Using filesort"
+     },
+     "legacy_purchase_pick_popular": {
+      "median_ms": 0.33,
+      "key": "idx_ah_active",
+      "rows_estimated": 421,
+      "extra": "Using where; Using index"
+     },
+     "history_popular": {
+      "median_ms": 0.41,
+      "key": "idx_ah_history",
+      "rows_estimated": 3122,
+      "extra": "Using where"
+     },
+     "stock_count_popular": {
+      "median_ms": 0.43,
+      "key": "idx_ah_active",
+      "rows_estimated": 662,
+      "extra": "Using where; Using index"
+     },
+     "purchase_select_rare": {
+      "median_ms": 0.32,
+      "key": "idx_ah_active",
+      "rows_estimated": 1,
+      "extra": "Using index condition; Using where; Using filesort"
+     },
+     "legacy_purchase_pick_rare": {
+      "median_ms": 0.33,
+      "key": "idx_ah_active",
+      "rows_estimated": 1,
+      "extra": "Using where; Using index"
+     },
+     "history_rare": {
+      "median_ms": 0.39,
+      "key": "idx_ah_history",
+      "rows_estimated": 8,
+      "extra": "Using where"
+     },
+     "stock_count_rare": {
+      "median_ms": 0.3,
+      "key": "idx_ah_active",
+      "rows_estimated": 1,
+      "extra": "Using where; Using index"
+     },
+     "sales_list": {
+      "median_ms": 0.4,
+      "key": "charid",
+      "rows_estimated": 31,
+      "extra": "Using where"
+     },
+     "sales_page_10": {
+      "median_ms": 0.33,
+      "key": "charid",
+      "rows_estimated": 31,
+      "extra": "Using where"
+     },
+     "listing_count": {
+      "median_ms": 0.35,
+      "key": "charid",
+      "rows_estimated": 31,
+      "extra": "Using where"
+     },
+     "expiry_batch": {
+      "median_ms": 1.55,
+      "key": "PRIMARY",
+      "rows_estimated": 234,
+      "extra": "Using where"
+     },
+     "purchase_rows_locked_popular": 843,
+     "purchase_rows_locked_rare": 1
+    },
+    "workload_8_clients": {
+     "transactions_per_second": 2373,
+     "purchases": 11981,
+     "listings": 11757,
+     "errors": 0
+    }
+   },
+   "proposed": {
+    "build_seconds": 0.5,
+    "index_mb": 11.1,
+    "queries": {
+     "purchase_select_popular": {
+      "median_ms": 0.35,
+      "key": "ah_pick",
+      "rows_estimated": 421,
+      "extra": "Using index condition"
+     },
+     "legacy_purchase_pick_popular": {
+      "median_ms": 0.48,
+      "key": "ah_pick",
+      "rows_estimated": 662,
+      "extra": "Using where; Using index; Using filesort"
+     },
+     "history_popular": {
+      "median_ms": 0.41,
+      "key": "ah_history",
+      "rows_estimated": 3122,
+      "extra": "Using where"
+     },
+     "stock_count_popular": {
+      "median_ms": 0.43,
+      "key": "ah_pick",
+      "rows_estimated": 662,
+      "extra": "Using where; Using index"
+     },
+     "purchase_select_rare": {
+      "median_ms": 0.35,
+      "key": "ah_pick",
+      "rows_estimated": 1,
+      "extra": "Using index condition"
+     },
+     "legacy_purchase_pick_rare": {
+      "median_ms": 0.32,
+      "key": "ah_pick",
+      "rows_estimated": 1,
+      "extra": "Using where; Using index; Using filesort"
+     },
+     "history_rare": {
+      "median_ms": 0.37,
+      "key": "ah_history",
+      "rows_estimated": 8,
+      "extra": "Using where"
+     },
+     "stock_count_rare": {
+      "median_ms": 0.31,
+      "key": "ah_pick",
+      "rows_estimated": 1,
+      "extra": "Using where; Using index"
+     },
+     "sales_list": {
+      "median_ms": 0.34,
+      "key": "ah_seller",
+      "rows_estimated": 4,
+      "extra": "Using where"
+     },
+     "sales_page_10": {
+      "median_ms": 0.3,
+      "key": "ah_seller",
+      "rows_estimated": 4,
+      "extra": "Using where"
+     },
+     "listing_count": {
+      "median_ms": 0.3,
+      "key": "ah_seller",
+      "rows_estimated": 4,
+      "extra": "Using index"
+     },
+     "expiry_batch": {
+      "median_ms": 1.34,
+      "key": "PRIMARY",
+      "rows_estimated": 100,
+      "extra": "Using where"
+     },
+     "purchase_rows_locked_popular": 2,
+     "purchase_rows_locked_rare": 1
+    },
+    "workload_8_clients": {
+     "transactions_per_second": 2269,
+     "purchases": 11449,
+     "listings": 11242,
+     "errors": 0
+    },
+    "indexes_after_rollback": [
+     "PRIMARY",
+     "itemid"
+    ]
+   }
+  }
+ },
+ "version": "12.3.2-MariaDB",
+ "instance_removed": true
+}

@@ -1,0 +1,934 @@
+{
+ "summary": {
+  "passed": 137,
+  "failed": 0,
+  "total": 137,
+  "unsettled_scenarios": 1
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('D:\\\\Claude\\\\dsp-wt-ah-integration-1\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_abort': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph']"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '33092', '127.0.0.1:33931': '28268', '127.0.0.1:55331': '21800'}, ['21800', '28268', '33092'])"
+  },
+  {
+   "scenario": "LEG",
+   "check": "buy_sells_at_bid",
+   "pass": true,
+   "detail": "(('Refo', 1200, 1000), ['result=bought item=12300'])"
+  },
+  {
+   "scenario": "LEG",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1200, 'box': 1200, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "LEG",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "LEG",
+   "check": "cancel_returns_item",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "scenario": "LEG",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "LEG",
+   "check": "item_12301_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "LEG",
+   "check": "cancel_refuses_listing_with_buyer",
+   "pass": true,
+   "detail": "('Ghost', 0, 1000)"
+  },
+  {
+   "scenario": "LEG",
+   "check": "expiry_returns_once",
+   "pass": true,
+   "detail": "(None, 1)"
+  },
+  {
+   "scenario": "H01",
+   "check": "sale_and_obligation",
+   "pass": true,
+   "detail": "(('Refo', 1000, 1000), (3, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "H01",
+   "check": "db_debit_item_proceeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H01",
+   "check": "client_result_gil_inventory",
+   "pass": true,
+   "detail": "(['result=bought item=12304'], 99000, 1)"
+  },
+  {
+   "scenario": "H01",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H01",
+   "check": "item_12304_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H02",
+   "check": "sold_at_bid_asking_kept",
+   "pass": true,
+   "detail": "(('Refo', 1700, 1000), 97300)"
+  },
+  {
+   "scenario": "H02",
+   "check": "client_sees_bid_debited",
+   "pass": true,
+   "detail": "(97300, ['result=bought item=12305'])"
+  },
+  {
+   "scenario": "H02",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1700, 'box': 1700, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H02",
+   "check": "item_12305_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H03",
+   "check": "underbid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12306']"
+  },
+  {
+   "scenario": "H03",
+   "check": "zero_bid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12306']"
+  },
+  {
+   "scenario": "H03",
+   "check": "over_max_bid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12306']"
+  },
+  {
+   "scenario": "H03",
+   "check": "gil_itemid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=65535']"
+  },
+  {
+   "scenario": "H03",
+   "check": "unknown_itemid_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=65000']"
+  },
+  {
+   "scenario": "H03",
+   "check": "stack_of_unstackable_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12306']"
+  },
+  {
+   "scenario": "H03",
+   "check": "insufficient_gil_refused",
+   "pass": true,
+   "detail": "['result=no-listing item=12306']"
+  },
+  {
+   "scenario": "H03",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H03",
+   "check": "item_12306_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H04",
+   "check": "lowest_price_then_oldest",
+   "pass": true,
+   "detail": "(('Refo', 1300, 1000), ('', 0, 1000), ('', 0, 1200))"
+  },
+  {
+   "scenario": "H04",
+   "check": "next_lowest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H04",
+   "check": "same_date_lowest_id",
+   "pass": true,
+   "detail": "(('Refo', 1000, 1000), ('', 0, 1000))"
+  },
+  {
+   "scenario": "H04",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -3600, 'box': 3600, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H04",
+   "check": "item_12307_accounted",
+   "pass": true,
+   "detail": "created=3 listed=1 held=2 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H04",
+   "check": "item_12308_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H05",
+   "check": "stack_of_12_once",
+   "pass": true,
+   "detail": "(12, 12, ['result=bought item=4096'])"
+  },
+  {
+   "scenario": "H05",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -650, 'box': 650, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H05",
+   "check": "item_4096_accounted",
+   "pass": true,
+   "detail": "created=12 listed=0 held=12 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H06",
+   "check": "full_bag_refused_nothing_mutated",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H06",
+   "check": "client_told_inventory_full",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H06",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H06",
+   "check": "item_12309_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H07",
+   "check": "rare_bought_once_then_refused",
+   "pass": true,
+   "detail": "(1, ('Refo', 1000, 1000), ('', 0, 1000))"
+  },
+  {
+   "scenario": "H07",
+   "check": "client_told_rare_owned",
+   "pass": true,
+   "detail": "['result=inventory-full/rare item=0']"
+  },
+  {
+   "scenario": "H07",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H07",
+   "check": "item_12317_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter0_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12310'], ['result=bought item=12310'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12310_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter1_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12311'], ['result=bought item=12311'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12311_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter2_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12312'], ['result=bought item=12312'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12312_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H08",
+   "check": "iter3_one_winner",
+   "pass": true,
+   "detail": "(['result=no-listing item=12313'], ['result=bought item=12313'])"
+  },
+  {
+   "scenario": "H08",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H08",
+   "check": "item_12313_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter0_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Refo', 1000, 1000), (3, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12316_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter1_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Refo', 1000, 1000), (3, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12319_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter2_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Refo', 1000, 1000), (3, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12321_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H09",
+   "check": "iter3_exactly_one",
+   "pass": true,
+   "detail": "(True, False, ('Refo', 1000, 1000), (3, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "H09",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H09",
+   "check": "item_12323_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter0_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12324_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter1_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12325_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter2_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12326_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H10",
+   "check": "iter3_exactly_one",
+   "pass": true,
+   "detail": "(False, True, None, None)"
+  },
+  {
+   "scenario": "H10",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H10",
+   "check": "item_12327_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=0 box=1 ambiguous=0"
+  },
+  {
+   "scenario": "H11",
+   "check": "replayed_datagram_buys_nothing",
+   "pass": true,
+   "detail": "(95000, ('', 0, 1000))"
+  },
+  {
+   "scenario": "H11",
+   "check": "same_content_new_packet_is_a_new_purchase",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "H11",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -2000, 'box': 2000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H11",
+   "check": "item_12328_accounted",
+   "pass": true,
+   "detail": "created=2 listed=0 held=2 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "H11",
+   "check": "five_rapid_bids_three_listings_three_sales",
+   "pass": true,
+   "detail": "(3, [('Refo', 1000, 1000), ('Refo', 1000, 1000), ('Refo', 1000, 1000)])"
+  },
+  {
+   "scenario": "H11",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -3000, 'box': 3000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "H11",
+   "check": "item_12329_accounted",
+   "pass": true,
+   "detail": "created=3 listed=0 held=3 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E1",
+   "check": "pending_is_a_reservation_only",
+   "pass": true,
+   "detail": "((0, 21828, 1000, 1000), ('Refo', 0, 1000))"
+  },
+  {
+   "scenario": "E1",
+   "check": "client_not_told_bought",
+   "pass": true,
+   "detail": "(['result=no-listing item=12330'], [\"{'Kind': 6, 'Sender': 'Refo', 'Message': 'Auction House: an unfinished purchase of 1000 gil could not be completed or cancelled yet. It is retried when you next open the Auction House.', 'Ms': 367108}\"])"
+  },
+  {
+   "scenario": "E1",
+   "check": "one_open_purchase",
+   "pass": true,
+   "detail": "([(40026, 0, 1000)], ('', 0, 1000))"
+  },
+  {
+   "scenario": "E1",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E1",
+   "check": "item_12330_accounted",
+   "pass": true,
+   "detail": "created=2 listed=2 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E5",
+   "check": "funded_pending_completes_on_ah_open",
+   "pass": true,
+   "detail": "((3, 21828, 1000, 1000), 0, ('Refo', 1000, 1000))"
+  },
+  {
+   "scenario": "E5",
+   "check": "client_after_settlement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E5",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E5",
+   "check": "item_12330_accounted",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_really_spent_elsewhere",
+   "pass": true,
+   "detail": "51"
+  },
+  {
+   "scenario": "E2",
+   "check": "unfunded_reservation_cancelled",
+   "pass": true,
+   "detail": "(None, ('', 0, 1000), 1)"
+  },
+  {
+   "scenario": "E2",
+   "check": "no_charge_item_or_proceeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E2",
+   "check": "buyer_told_truthfully",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Refo', 'Message': 'Auction House: a purchase of 1000 gil could not be completed and was cancelled. You were not charged.', 'Ms': 400683}\"]"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -51, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12332_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "buyer_not_blocked_afterwards",
+   "pass": true,
+   "detail": "(('Refo', 10, 10), [])"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -61, 'box': 10, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12332_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12333_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "seller_cannot_withdraw_before_buyer_paid",
+   "pass": true,
+   "detail": "(0, 0, (0, 21828, 1000, 1000))"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12334_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "seller_paid_once_after_buyer_paid",
+   "pass": true,
+   "detail": "(1000, 0)"
+  },
+  {
+   "scenario": "E3",
+   "check": "no_second_payment",
+   "pass": true,
+   "detail": "(1000, 0)"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12334_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E6",
+   "check": "startup_restores_abandoned_listing",
+   "pass": true,
+   "detail": "(None, ('', 0, 1000))"
+  },
+  {
+   "scenario": "E6",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E6",
+   "check": "item_12335_accounted",
+   "pass": true,
+   "detail": "created=1 listed=1 held=0 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E7",
+   "check": "buyer_charged_and_served",
+   "pass": true,
+   "detail": "['result=bought item=12336']"
+  },
+  {
+   "scenario": "E7",
+   "check": "proceeds_pending_not_lost",
+   "pass": true,
+   "detail": "((3, 21828, 1000, 1000), ('Refo', 0, 1000))"
+  },
+  {
+   "scenario": "E7",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 0, 'transit': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E7",
+   "check": "item_12336_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E7",
+   "check": "proceeds_paid_once",
+   "pass": true,
+   "detail": "(('Refo', 1000, 1000), 1000)"
+  },
+  {
+   "scenario": "E7",
+   "check": "repeat_sweep_pays_nothing_more",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E7",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E7",
+   "check": "item_12336_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "E4",
+   "check": "quarantined_state4_debited_no_item",
+   "pass": true,
+   "detail": "((4, 21828, 1000, 1000), 4000)"
+  },
+  {
+   "scenario": "E4",
+   "check": "seller_not_paid_no_sale",
+   "pass": true,
+   "detail": "(('Refo', 0, 1000), 0)"
+  },
+  {
+   "scenario": "E4",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Refo', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 51700}\"]"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_success_reported",
+   "pass": true,
+   "detail": "['result=no-listing item=12337']"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_further_purchase_while_quarantined",
+   "pass": true,
+   "detail": "(('', 0, 1000), [(40035, 4, 1000)])"
+  },
+  {
+   "scenario": "E4",
+   "check": "other_buyer_gets_the_other_listing_only",
+   "pass": true,
+   "detail": "(('Refo', 0, 1000), ('Sensia', 1000, 1000))"
+  },
+  {
+   "scenario": "E4",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -2000, 'box': 1000, 'transit': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "E4",
+   "check": "item_12337_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 listed=1 held=1 box=0 ambiguous=1"
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_abort": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "2bf76f943b8733a0b2ef371b44a27edfd2fb3333cadeac351b15679fe00a0c71",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "9c1cbedd8599828ae083a77a429903276f694b51e94c5c46aa98f841f1e4745a",
+   "XiHeadless.dll": "9c26aaa0e3238633f82dea369aff3b69451a9b515707227fd2d59fd0acafd99f"
+  },
+  "git_head": "977c8814433daaff1378f97961a53e6e0be713be",
+  "git_dirty": [
+   "M",
+   "docs/slices/ah-gil-1/README.md",
+   "M",
+   "sql/slices/ah-buy-1/ah_purchase_return.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_cancel.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_completed.sql",
+   "M",
+   "src/map/entities/charentity.h",
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy2/ah_buy2_headless.py",
+   "M",
+   "tools/tests/ah-buy2/stack.sh"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "indexes": [
+   "PRIMARY",
+   "ah_history",
+   "ah_pick",
+   "ah_seller",
+   "itemid"
+  ],
+  "char_inventory_engine": "MyISAM",
+  "characters": {
+   "A": {
+    "id": 21828,
+    "name": "Refo"
+   },
+   "B": {
+    "id": 21831,
+    "name": "Sensia"
+   },
+   "S": {
+    "id": 21830,
+    "name": "Sounae"
+   },
+   "F": {
+    "id": 21829,
+    "name": "Rido"
+   }
+  },
+  "H09": [
+   "winners by send order (server serialises packets): ['purchase', 'purchase', 'purchase', 'purchase']"
+  ],
+  "H10": [
+   "winners: ['expiry', 'expiry', 'expiry', 'expiry']"
+  ],
+  "E4": [
+   "open obligations removed by the test operator after accounting: [(40035, 21828, 4, 1000, 12337)]"
+  ]
+ },
+ "unsettled": [
+  {
+   "scenario": "E4",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": -1000,
+   "gil_delta_if_debited": 0
+  }
+ ]
+}

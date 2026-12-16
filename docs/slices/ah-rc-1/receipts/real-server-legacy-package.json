@@ -1,0 +1,261 @@
+{
+ "summary": {
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "unsettled_scenarios": 0
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('D:\\\\Claude\\\\dsp-wt-ah-integration-1\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_abort': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph']"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '59676', '127.0.0.1:33931': '61212', '127.0.0.1:55331': '20644'}, ['20644', '59676', '61212'])"
+  },
+  {
+   "scenario": "LEG",
+   "check": "buy_sells_at_bid",
+   "pass": true,
+   "detail": "(('Liazia', 1200, 1000), ['result=bought item=12300'])"
+  },
+  {
+   "scenario": "LEG",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1200, 'box': 1200, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "LEG",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "LEG",
+   "check": "cancel_returns_item",
+   "pass": true,
+   "detail": "None"
+  },
+  {
+   "scenario": "LEG",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'transit': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "LEG",
+   "check": "item_12301_accounted",
+   "pass": true,
+   "detail": "created=1 listed=0 held=1 box=0 ambiguous=0"
+  },
+  {
+   "scenario": "LEG",
+   "check": "cancel_refuses_listing_with_buyer",
+   "pass": true,
+   "detail": "('Ghost', 0, 1000)"
+  },
+  {
+   "scenario": "LEG",
+   "check": "expiry_returns_once",
+   "pass": true,
+   "detail": "(None, 1)"
+  },
+  {
+   "scenario": "SELL",
+   "check": "gil_slot_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "gil_slot_stack_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "empty_slot_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "out_of_range_slot_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "zero_price_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "over_max_price_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "stack_of_unstackable_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "partial_stack_refused_nothing_changed",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "listing_insert_fails_leaves_item_and_no_listing",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "item_removal_fails_leaves_item_and_no_listing",
+   "pass": true,
+   "detail": "((0, 100000), (0, 100000))"
+  },
+  {
+   "scenario": "SELL",
+   "check": "single_listed_item_gone_fee_taken",
+   "pass": true,
+   "detail": "(1, 100000, 99989)"
+  },
+  {
+   "scenario": "SELL",
+   "check": "same_request_again_lists_nothing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "SELL",
+   "check": "stack_listed_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "SELL",
+   "check": "limit_enforced_without_opening_sales_list",
+   "pass": true,
+   "detail": "7"
+  },
+  {
+   "scenario": "SELL",
+   "check": "replayed_datagram_lists_nothing",
+   "pass": true,
+   "detail": "7"
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_abort": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "5228c15a14972a2d912ae8b41a0686c804de4e30d680a3bc4b8b72839981bdf2",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "199611e74e2448a8f66956731cc3d560b5f57f53aef5f5d2865f7c33f3a2b935",
+   "XiHeadless.dll": "9c26aaa0e3238633f82dea369aff3b69451a9b515707227fd2d59fd0acafd99f"
+  },
+  "git_head": "977c8814433daaff1378f97961a53e6e0be713be",
+  "git_dirty": [
+   "M",
+   "docs/slices/ah-gil-1/README.md",
+   "M",
+   "sql/slices/ah-buy-1/ah_purchase_return.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_cancel.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_completed.sql",
+   "M",
+   "src/map/entities/charentity.h",
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy2/ah_buy2_headless.py",
+   "M",
+   "tools/tests/ah-buy2/stack.sh"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "indexes": [
+   "PRIMARY",
+   "itemid"
+  ],
+  "char_inventory_engine": "MyISAM",
+  "characters": {
+   "A": {
+    "id": 21831,
+    "name": "Liazia"
+   },
+   "B": {
+    "id": 21830,
+    "name": "Vianar"
+   },
+   "S": {
+    "id": 21828,
+    "name": "Fiavae"
+   },
+   "F": {
+    "id": 21829,
+    "name": "Mengrou"
+   }
+  }
+ },
+ "unsettled": []
+}
