@@ -1,0 +1,338 @@
+{
+ "summary": {
+  "passed": 38,
+  "failed": 2,
+  "total": 40,
+  "unsettled_scenarios": 1
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('<repo>\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_purchase_ledger: 1', 'ah_cancel_ledger: 1', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', '"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '34128', '127.0.0.1:33931': '2392', '127.0.0.1:55331': '58888'}, ['2392', '34128', '58888'])"
+  },
+  {
+   "scenario": "E1",
+   "check": "pending_after_fault",
+   "pass": true,
+   "detail": "((0, 21830, 1000, 1000), 1000)"
+  },
+  {
+   "scenario": "E1",
+   "check": "client_told_recorded_not_complete",
+   "pass": true,
+   "detail": "(['result=no-listing item=12300'], [\"{'Kind': 6, 'Sender': 'Foudo', 'Message': 'Auction House: you have an unfinished purchase of 1000 gil. It is retried when you next open the Auction House.', 'Ms': 25103}\"])"
+  },
+  {
+   "scenario": "E1",
+   "check": "outstanding_never_exceeds_gil",
+   "pass": true,
+   "detail": "owed=1000 gil=1000 rows=[(40001, 0, 1000)]"
+  },
+  {
+   "scenario": "E1",
+   "check": "gil_accounted_owed_outstanding",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 1000, 'owed': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E1",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=2 unsold=1 held=0 box=0 owed=1 ambiguous=0"
+  },
+  {
+   "scenario": "E5",
+   "check": "pending_settled_on_ah_open",
+   "pass": true,
+   "detail": "([], 0, 1)"
+  },
+  {
+   "scenario": "E5",
+   "check": "client_after_settlement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "E5",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'owed': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E5",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=2 unsold=1 held=1 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_really_spent_elsewhere",
+   "pass": true,
+   "detail": "51"
+  },
+  {
+   "scenario": "E2",
+   "check": "pending_debit_still_collectable",
+   "pass": false,
+   "detail": "state=0 gil=949 fee=51"
+  },
+  {
+   "scenario": "E2",
+   "check": "unpaid_buyer_is_told_truthfully",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Foudo', 'Message': 'Auction House: you have an unfinished purchase of 1000 gil that is not paid yet. New bids are disabled until you hold that much gil.', 'Ms': 59071}\"]"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted_owed_outstanding",
+   "pass": true,
+   "detail": "{'chars': -51, 'box': 1000, 'owed': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12302_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 box=0 owed=1 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12300_accounted",
+   "pass": true,
+   "detail": "created=2 unsold=2 held=0 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "unpaid_buyer_cannot_open_more_obligations",
+   "pass": true,
+   "detail": "(('', 0, 10), [(40004, 0, 1000)])"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted_owed_outstanding",
+   "pass": true,
+   "detail": "{'chars': -51, 'box': 1000, 'owed': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12302_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 box=0 owed=1 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12303_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=1 held=0 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "debt_collected_once_gil_is_held",
+   "pass": true,
+   "detail": "((3, 21830, 1000, 1000), 0, 1)"
+  },
+  {
+   "scenario": "E2",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': -1000, 'box': 1000, 'owed': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12302_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E2",
+   "check": "item_12303_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=1 held=0 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "seller_cannot_withdraw_before_buyer_paid",
+   "pass": false,
+   "detail": "(1000, (0, 21830, 1000, 1000))"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted_owed_outstanding",
+   "pass": true,
+   "detail": "{'chars': 1000, 'box': 0, 'owed': 1000, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12304_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 box=0 owed=1 ambiguous=0"
+  },
+  {
+   "scenario": "E3",
+   "check": "gil_accounted",
+   "pass": true,
+   "detail": "{'chars': 0, 'box': 0, 'owed': 0, 'amb': 0}"
+  },
+  {
+   "scenario": "E3",
+   "check": "item_12304_accounted",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 box=0 owed=0 ambiguous=0"
+  },
+  {
+   "scenario": "E4",
+   "check": "quarantined_state4_debited_no_item",
+   "pass": true,
+   "detail": "((4, 21830, 1000, 1000), 4000)"
+  },
+  {
+   "scenario": "E4",
+   "check": "client_told_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Foudo', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 106241}\"]"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_success_reported",
+   "pass": true,
+   "detail": "['result=no-listing item=12305']"
+  },
+  {
+   "scenario": "E4",
+   "check": "ah_open_says_administrator_needed",
+   "pass": true,
+   "detail": "[\"{'Kind': 6, 'Sender': 'Foudo', 'Message': 'Auction House: a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.', 'Ms': 113984}\"]"
+  },
+  {
+   "scenario": "E4",
+   "check": "no_further_purchase_while_quarantined",
+   "pass": true,
+   "detail": "(('', 0, 1000), 4000, [(40055, 4, 1000)])"
+  },
+  {
+   "scenario": "E4",
+   "check": "gil_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "delta={'chars': -1000, 'box': 1000, 'owed': 0, 'amb': 1000} ambiguous=1000"
+  },
+  {
+   "scenario": "E4",
+   "check": "item_12305_accounted_UNSETTLED",
+   "pass": true,
+   "detail": "created=2 unsold=1 held=0 box=0 owed=0 ambiguous=1"
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "66f7639e91c4fb9ec3187e14a51794f71ee3c510a225e048b7737a636897fd26",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "c8eaa3cf66f95efc37f665f14472f93f76bc5e761eda20f43fbb166b050bde2e",
+   "XiHeadless.dll": "f58b153da86f098a639c32f885e30ca2b05ed0f4e5378649ab7d129d69a5a6f4"
+  },
+  "git_head": "63b798cdb0383a68fe9f85c5389b9fd29f22d760",
+  "git_dirty": [
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.h",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.h",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live_test.cpp"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_purchase_ledger: 1",
+   "ah_cancel_ledger: 1",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "characters": {
+   "A": {
+    "id": 21830,
+    "name": "Foudo"
+   },
+   "B": {
+    "id": 21828,
+    "name": "Vaza"
+   },
+   "S": {
+    "id": 21829,
+    "name": "Garfi"
+   },
+   "F": {
+    "id": 21831,
+    "name": "Kubria"
+   }
+  },
+  "E2": [
+   "gil spent elsewhere while pending: listing fee 51 (slot 7)",
+   "after AH open: state=0 gil=949 item_held=0 chat=[\"{'Kind': 6, 'Sender': 'Foudo', 'Message': 'Auction House: you have an unfinished purchase of 1000 gil that is not paid yet. New bids are disabled until you hold that much gil.', 'Ms': 59071}\"]"
+  ],
+  "E3": [
+   "seller gil after delivery-box take while buyer unpaid: 1000; buyer gil 1000; obligation (0, 21830, 1000, 1000)"
+  ],
+  "E4": [
+   "open obligations removed by the test operator after accounting: [(40055, 21830, 4, 1000, 12305)]"
+  ]
+ },
+ "unsettled": [
+  {
+   "scenario": "E4",
+   "ambiguous_gil": 1000,
+   "gil_delta_if_not_debited": 0,
+   "gil_delta_if_debited": -1000
+  }
+ ]
+}

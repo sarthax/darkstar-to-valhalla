@@ -761,6 +761,23 @@ def campaign():
     check("PB13c2", "single_debit_single_item_state3", ob(100)[0] == 3 and gil(101) == 9000 and inv(101, 4096) == 1)
     conserve("PB13c2")
 
+    # PB15 one open obligation per buyer (AH-BUY-2): refused for owed (0) and quarantined (4) rows, other buyers unaffected
+    for st in (0, 1, 2, 4):
+        reset()
+        add_listing(100, 201, 4096, 0, 1000)
+        add_listing(101, 201, 4096, 0, 1000)
+        buy("PB15a", 101, 1000, die="aftersale")
+        w = conn("ahq")
+        c = w.cursor()
+        c.execute("UPDATE ah_purchase_return SET state=%s WHERE listing_id=100", (st,))
+        c.close()
+        w.close()
+        r = buy("PB15-state%d" % st, 101, 1000)
+        check("PB15-state%d" % st, "second_bid_refused_open_obligation", r.f("r.buy") == "NoChange" and r.f("r.reason") == "9" and ah(101) == ("", 0, 1000) and proceeds(201) == 1000,
+              (r.f("r.buy"), r.f("r.reason"), ah(101)))
+        r = buy("PB15-other%d" % st, 102, 1000, tag="o")
+        check("PB15-state%d" % st, "other_buyer_unaffected", r.f("o.buy") == "Committed" and ah(101)[0] == "Buyertwo", (r.f("o.buy"), ah(101)))
+
     # PB14 the ledger connection never names the MyISAM inventory table
     touched = [ln for ln in PX.log if " q: " in ln and "char_inventory" in ln]
     check("PB14", "ledger_connections_never_name_char_inventory", not touched, touched[:1])

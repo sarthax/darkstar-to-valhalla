@@ -1,0 +1,13 @@
+AH-BUY-2 regression run (final source; disposable instances only)
+pagination auction_display_test                25 PASS, 0 fail
+managed SQL (AH-TXN-1A) tests + probe          1525 checks, 0 failures; PROBE PASS
+cancel repository offline (AH-TXN-1B)          246 checks, 0 failures; scope scan clean
+cancel consumer offline (AH-TXN-1C)            217 checks, 0 failures
+cancel inventory adapter offline               13 checks, 0 failures; scope scan clean
+cancel repository live (disposable DB)         99/99
+cancel consumer live (disposable DB)           78/78
+purchase model live incl. real DSSearch        207/207 (model-live.json)
+headless pagination + ledger cancel            18/18
+headless AH-SAFE-1 zero-price                  8/8
+headless AH-EXP-1 expiry                       4/4
+Not re-run: AH-TXN-1A live qualification (run_sql_live.bat); common/sql.cpp is unchanged by AH-BUY-1/2.

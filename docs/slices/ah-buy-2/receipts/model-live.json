@@ -1,0 +1,1268 @@
+{
+ "summary": {
+  "passed": 207,
+  "failed": 0,
+  "total": 207
+ },
+ "results": [
+  {
+   "scenario": "PB00",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "PB00",
+   "check": "fact:consumer.admit.ok",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "PB00-myisam-purchase-table",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "PB00-myisam-purchase-table",
+   "check": "buy_refused_nothing_mutated",
+   "pass": true,
+   "detail": "('NoChange', ('', 0))"
+  },
+  {
+   "scenario": "PB00-myisam-purchase-table",
+   "check": "no_proceeds_no_debit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB00-myisam-delivery-box",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "PB00-myisam-delivery-box",
+   "check": "buy_refused_nothing_mutated",
+   "pass": true,
+   "detail": "('NoChange', ('', 0))"
+  },
+  {
+   "scenario": "PB00-myisam-delivery-box",
+   "check": "no_proceeds_no_debit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB00-missing-trigger",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "PB00-missing-trigger",
+   "check": "buy_refused_nothing_mutated",
+   "pass": true,
+   "detail": "('NoChange', ('', 0))"
+  },
+  {
+   "scenario": "PB00-missing-trigger",
+   "check": "no_proceeds_no_debit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB00-missing-table",
+   "check": "fact:admit.ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "PB00-missing-table",
+   "check": "buy_refused_nothing_mutated",
+   "pass": true,
+   "detail": "('NoChange', ('', 0))"
+  },
+  {
+   "scenario": "PB00-missing-table",
+   "check": "no_proceeds_no_debit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB01",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB01",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB01",
+   "check": "fact:r.state0",
+   "pass": true,
+   "detail": "got=3 want=3"
+  },
+  {
+   "scenario": "PB01",
+   "check": "sale_recorded_at_bid",
+   "pass": true,
+   "detail": "('Buyerone', 1000, 1000)"
+  },
+  {
+   "scenario": "PB01",
+   "check": "obligation_granted_with_amounts",
+   "pass": true,
+   "detail": "(3, 101, 1000, 1000, 201)"
+  },
+  {
+   "scenario": "PB01",
+   "check": "buyer_debited_seller_credited_item_added",
+   "pass": true,
+   "detail": "(9000, 1000, 1)"
+  },
+  {
+   "scenario": "PB01",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB01",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB02",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB02",
+   "check": "fact:r.asking",
+   "pass": true,
+   "detail": "got=1000 want=1000"
+  },
+  {
+   "scenario": "PB02",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB02",
+   "check": "sold_at_bid_not_asking",
+   "pass": true,
+   "detail": "('Buyerone', 1500, 1000)"
+  },
+  {
+   "scenario": "PB02",
+   "check": "obligation_bid_and_asking_separate",
+   "pass": true,
+   "detail": "(3, 101, 1500, 1000, 201)"
+  },
+  {
+   "scenario": "PB02",
+   "check": "debit_and_credit_use_the_bid",
+   "pass": true,
+   "detail": "(8500, 1500)"
+  },
+  {
+   "scenario": "PB02",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=18550 proceeds=1500 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB02",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB03",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=NoListing want=NoListing"
+  },
+  {
+   "scenario": "PB03z",
+   "check": "fact:r.precheck",
+   "pass": true,
+   "detail": "got=NoGilOrAuthority want=NoGilOrAuthority"
+  },
+  {
+   "scenario": "PB03",
+   "check": "nothing_changed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB03",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB03",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=1 held=0 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB04",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB04",
+   "check": "fact:r.listing",
+   "pass": true,
+   "detail": "got=101 want=101"
+  },
+  {
+   "scenario": "PB04",
+   "check": "fact:r.asking",
+   "pass": true,
+   "detail": "got=1000 want=1000"
+  },
+  {
+   "scenario": "PB04",
+   "check": "others_untouched_sold_at_bid",
+   "pass": true,
+   "detail": "(('', 0, 1200), ('Buyerone', 1300, 1000), ('', 0, 1100))"
+  },
+  {
+   "scenario": "PB04",
+   "check": "vendor_of_chosen_listing_credited_bid",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB04",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=18750 proceeds=1300 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB04",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=3 unsold=2 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB05a",
+   "check": "fact:r.listing",
+   "pass": true,
+   "detail": "got=101 want=101"
+  },
+  {
+   "scenario": "PB05b",
+   "check": "fact:r.listing",
+   "pass": true,
+   "detail": "got=102 want=102"
+  },
+  {
+   "scenario": "PB05c",
+   "check": "fact:r.listing",
+   "pass": true,
+   "detail": "got=103 want=103"
+  },
+  {
+   "scenario": "PB05",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=18050 proceeds=2000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB05",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=2 unsold=0 held=2 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB06",
+   "check": "fact:r.precheck",
+   "pass": true,
+   "detail": "got=NoGilOrAuthority want=NoGilOrAuthority"
+  },
+  {
+   "scenario": "PB06",
+   "check": "no_sale_no_obligation_no_proceeds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB06",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB06",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=1 held=0 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB07a",
+   "check": "fact:r.precheck",
+   "pass": true,
+   "detail": "got=NoFreeSlot want=NoFreeSlot"
+  },
+  {
+   "scenario": "PB07a",
+   "check": "refused_before_commit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB07a",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB07a",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=1 held=0 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB07b",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB07b",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=NotGranted want=NotGranted"
+  },
+  {
+   "scenario": "PB07b",
+   "check": "sold_owed_not_debited",
+   "pass": true,
+   "detail": "((0, 101, 1000, 1000, 201), 10000)"
+  },
+  {
+   "scenario": "PB07b",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=1000 owed=(Decimal('1000'), 1) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB07b",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=1 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB07c",
+   "check": "fact:r.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB07c",
+   "check": "completed_once_later",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB07c",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB07c",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB08",
+   "check": "both_ready",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB08",
+   "check": "exactly_one_sale",
+   "pass": true,
+   "detail": "['Committed', 'NoListing']"
+  },
+  {
+   "scenario": "PB08",
+   "check": "one_debit_one_item",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB08a",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB08a",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB08",
+   "check": "two_listings_one_each",
+   "pass": true,
+   "detail": "('101', '100')"
+  },
+  {
+   "scenario": "PB08",
+   "check": "each_paid_the_bid",
+   "pass": true,
+   "detail": "(8900, 8900, 2200)"
+  },
+  {
+   "scenario": "PB08c",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=17850 proceeds=2200 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB08c",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=2 unsold=0 held=2 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter0_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter0_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter0",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter0",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter1_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter1_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter1",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter1",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter2_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter2_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter2",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter2",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter3_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter3_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter3",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter3",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter4_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter4_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter4",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter4",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter5_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter5_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter5",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter5",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter6_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter6_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter6",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter6",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter7_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter7_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter7",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter7",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter8_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter8_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter8",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter8",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter9_exactly_one_wins",
+   "pass": true,
+   "detail": "('NoListing', 'Committed')"
+  },
+  {
+   "scenario": "PB09",
+   "check": "iter9_single_claim_rows",
+   "pass": true,
+   "detail": "(None, 0)"
+  },
+  {
+   "scenario": "PB09-iter9",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB09-iter9",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter0_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('NoChange', None)"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter0_item_in_one_place",
+   "pass": true,
+   "detail": "(False, 1, 0)"
+  },
+  {
+   "scenario": "PB10-iter0",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter0",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter1_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('NoChange', None)"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter1_item_in_one_place",
+   "pass": true,
+   "detail": "(False, 1, 0)"
+  },
+  {
+   "scenario": "PB10-iter1",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter1",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter2_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('NoChange', None)"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter2_item_in_one_place",
+   "pass": true,
+   "detail": "(False, 1, 0)"
+  },
+  {
+   "scenario": "PB10-iter2",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=0 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter2",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=1 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter3_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('Committed', ('Buyerone', 1000, 1000))"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter3_item_in_one_place",
+   "pass": true,
+   "detail": "(True, 0, 1)"
+  },
+  {
+   "scenario": "PB10-iter3",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter3",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter4_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('Committed', ('Buyerone', 1000, 1000))"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter4_item_in_one_place",
+   "pass": true,
+   "detail": "(True, 0, 1)"
+  },
+  {
+   "scenario": "PB10-iter4",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter4",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter5_exactly_one_of_sold_or_expired",
+   "pass": true,
+   "detail": "('Committed', ('Buyerone', 1000, 1000))"
+  },
+  {
+   "scenario": "PB10",
+   "check": "iter5_item_in_one_place",
+   "pass": true,
+   "detail": "(True, 0, 1)"
+  },
+  {
+   "scenario": "PB10-iter5",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB10-iter5",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB11a",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB11a",
+   "check": "fact:r.deliver1",
+   "pass": true,
+   "detail": "got=AlreadyGranted want=AlreadyGranted"
+  },
+  {
+   "scenario": "PB11a",
+   "check": "debited_once_one_item",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB11b",
+   "check": "fact:d.buy",
+   "pass": true,
+   "detail": "got=NoListing want=NoListing"
+  },
+  {
+   "scenario": "PB11b",
+   "check": "second_identical_request_sold_nothing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB11c",
+   "check": "fact:e.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB11c",
+   "check": "fact:e.listing",
+   "pass": true,
+   "detail": "got=101 want=101"
+  },
+  {
+   "scenario": "PB11c",
+   "check": "a_second_listing_is_a_second_sale",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB11",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=18050 proceeds=2000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB11",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=2 unsold=0 held=2 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB12a",
+   "check": "died_after_sale_obligation_durable",
+   "pass": true,
+   "detail": "(0, 101, 1000, 1000, 201)"
+  },
+  {
+   "scenario": "PB12a",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=1000 owed=(Decimal('1000'), 1) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB12a",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=1 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB12a2",
+   "check": "fact:r.code",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB12a2",
+   "check": "restart_recovery_completes_exactly_once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB12a3",
+   "check": "fact:r.code",
+   "pass": true,
+   "detail": "got=AlreadyGranted want=AlreadyGranted"
+  },
+  {
+   "scenario": "PB12a3",
+   "check": "no_second_debit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB12a3",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB12a3",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB12-before",
+   "check": "died_state2",
+   "pass": true,
+   "detail": "(2, 101, 1000, 1000, 201)"
+  },
+  {
+   "scenario": "PB12-before-rec",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=MarkedUncertain want=MarkedUncertain"
+  },
+  {
+   "scenario": "PB12-before-rec",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "PB12-before",
+   "check": "quarantined_never_repeated",
+   "pass": true,
+   "detail": "((4, 101, 1000, 1000, 201), 10000, 0)"
+  },
+  {
+   "scenario": "PB12-before",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=20050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)"
+  },
+  {
+   "scenario": "PB12-before",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=0 amb=1"
+  },
+  {
+   "scenario": "PB12-debit",
+   "check": "died_state2",
+   "pass": true,
+   "detail": "(2, 101, 1000, 1000, 201)"
+  },
+  {
+   "scenario": "PB12-debit-rec",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=MarkedUncertain want=MarkedUncertain"
+  },
+  {
+   "scenario": "PB12-debit-rec",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "PB12-debit",
+   "check": "quarantined_never_repeated",
+   "pass": true,
+   "detail": "((4, 101, 1000, 1000, 201), 9000, 0)"
+  },
+  {
+   "scenario": "PB12-debit",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)"
+  },
+  {
+   "scenario": "PB12-debit",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=0 amb=1"
+  },
+  {
+   "scenario": "PB12-after",
+   "check": "died_state2",
+   "pass": true,
+   "detail": "(2, 101, 1000, 1000, 201)"
+  },
+  {
+   "scenario": "PB12-after-rec",
+   "check": "fact:r.recover",
+   "pass": true,
+   "detail": "got=MarkedUncertain want=MarkedUncertain"
+  },
+  {
+   "scenario": "PB12-after-rec",
+   "check": "fact:r.then.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "PB12-after",
+   "check": "quarantined_never_repeated",
+   "pass": true,
+   "detail": "((4, 101, 1000, 1000, 201), 9000, 1)"
+  },
+  {
+   "scenario": "PB12-after",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)"
+  },
+  {
+   "scenario": "PB12-after",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=1"
+  },
+  {
+   "scenario": "PB12-failadd",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=Uncertain want=Uncertain"
+  },
+  {
+   "scenario": "PB12-failadd",
+   "check": "uncertain_debit_done_item_absent_not_repeated",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB12-failadd2",
+   "check": "fact:r.code",
+   "pass": true,
+   "detail": "got=Blocked want=Blocked"
+  },
+  {
+   "scenario": "PB12-failadd",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('1000'), 1)"
+  },
+  {
+   "scenario": "PB12-failadd",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=0 owed=0 returned=0 amb=1"
+  },
+  {
+   "scenario": "PB13a",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Unknown want=Unknown"
+  },
+  {
+   "scenario": "PB13a",
+   "check": "fact:r.reconcile",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB13a",
+   "check": "fact:r.deliver0",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB13a",
+   "check": "sold_once_after_lost_ack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB13a",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB13a",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB13b",
+   "check": "fact:r.buy",
+   "pass": true,
+   "detail": "got=Unknown want=Unknown"
+  },
+  {
+   "scenario": "PB13b",
+   "check": "fact:r.reconcile",
+   "pass": true,
+   "detail": "got=NoChange want=NoChange"
+  },
+  {
+   "scenario": "PB13b",
+   "check": "not_committed_listing_unsold_nothing_changed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB13b2",
+   "check": "fact:n.buy",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "PB13b2",
+   "check": "fact:n.deliver0",
+   "pass": true,
+   "detail": "got=Granted want=Granted"
+  },
+  {
+   "scenario": "PB13b2",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB13b2",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB13c2",
+   "check": "reconciled_to_granted_by_fresh_read",
+   "pass": true,
+   "detail": "Granted"
+  },
+  {
+   "scenario": "PB13c2",
+   "check": "single_debit_single_item_state3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB13c2",
+   "check": "gil_conserved",
+   "pass": true,
+   "detail": "S=20050 buyers=19050 proceeds=1000 owed=(Decimal('0'), 0) amb=(Decimal('0'), 0)"
+  },
+  {
+   "scenario": "PB13c2",
+   "check": "items_conserved",
+   "pass": true,
+   "detail": "created=1 unsold=0 held=1 owed=0 returned=0 amb=0"
+  },
+  {
+   "scenario": "PB15-state0",
+   "check": "second_bid_refused_open_obligation",
+   "pass": true,
+   "detail": "('NoChange', '9', ('', 0, 1000))"
+  },
+  {
+   "scenario": "PB15-state0",
+   "check": "other_buyer_unaffected",
+   "pass": true,
+   "detail": "('Committed', ('Buyertwo', 1000, 1000))"
+  },
+  {
+   "scenario": "PB15-state1",
+   "check": "second_bid_refused_open_obligation",
+   "pass": true,
+   "detail": "('NoChange', '9', ('', 0, 1000))"
+  },
+  {
+   "scenario": "PB15-state1",
+   "check": "other_buyer_unaffected",
+   "pass": true,
+   "detail": "('Committed', ('Buyertwo', 1000, 1000))"
+  },
+  {
+   "scenario": "PB15-state2",
+   "check": "second_bid_refused_open_obligation",
+   "pass": true,
+   "detail": "('NoChange', '9', ('', 0, 1000))"
+  },
+  {
+   "scenario": "PB15-state2",
+   "check": "other_buyer_unaffected",
+   "pass": true,
+   "detail": "('Committed', ('Buyertwo', 1000, 1000))"
+  },
+  {
+   "scenario": "PB15-state4",
+   "check": "second_bid_refused_open_obligation",
+   "pass": true,
+   "detail": "('NoChange', '9', ('', 0, 1000))"
+  },
+  {
+   "scenario": "PB15-state4",
+   "check": "other_buyer_unaffected",
+   "pass": true,
+   "detail": "('Committed', ('Buyertwo', 1000, 1000))"
+  },
+  {
+   "scenario": "PB14",
+   "check": "ledger_connections_never_name_char_inventory",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "scenario": "PB14",
+   "check": "instance_dir_removed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PB14",
+   "check": "ports_closed",
+   "pass": true,
+   "detail": "{'search_pid': 55660, 'server_pid': 27968, 'instance_dir_removed': True, 'port_33961_closed': True, 'port_33962_closed': True}"
+  }
+ ],
+ "cleanup": {
+  "search_pid": 55660,
+  "server_pid": 27968,
+  "instance_dir_removed": true,
+  "port_33961_closed": true,
+  "port_33962_closed": true
+ },
+ "evidence": {
+  "PB09": {
+   "purchase": 0,
+   "cancel": 10
+  },
+  "PB10": {
+   "sold": 3,
+   "expired": 3
+  }
+ }
+}

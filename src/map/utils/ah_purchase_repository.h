@@ -38,7 +38,8 @@ namespace ah_purchase
     enum class Reason
     {
         None, InvalidRequest, SchemaNotAdmitted, TransactionUnavailable, StatementFailed, RowCountMismatch,
-        NotCommitted, ReconcileBlocked, PriorOutcomeUnresolved
+        NotCommitted, ReconcileBlocked, PriorOutcomeUnresolved,
+        OpenObligation // the buyer still has a purchase that is not completed (any state but granted): no new bid (AH-BUY-2)
     };
 
     struct Result

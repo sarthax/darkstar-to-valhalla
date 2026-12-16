@@ -373,6 +373,8 @@ void SmallPacket0x00C(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     }
     // reset the petZoning info
     PChar->resetPetZoningInfo();
+    // AH-BUY-2: settle a purchase still owed before the buyer can spend the gil elsewhere (no-op unless ah_purchase_ledger=1).
+    ah_purchase::sweepBuyer(PChar);
     return;
 }
 
@@ -2689,13 +2691,10 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 PChar->pushPacket(new CAuctionHousePacket(action, 0x01, itemid, price));
                 PChar->pushPacket(new CInventoryFinishPacket());
             }
+            else if (bought == ah_purchase::BuyResult::RefusedInventory)
+                PChar->pushPacket(new CAuctionHousePacket(action, 0xE5, 0, 0)); // same answer as the legacy path
             else
-            {
-                if (bought == ah_purchase::BuyResult::Pending || bought == ah_purchase::BuyResult::Unresolved)
-                    PChar->pushPacket(new CChatMessagePacket(PChar, MESSAGE_SYSTEM_1,
-                        "Auction House: your purchase was recorded but is not complete yet. It will finish the next time you open the Auction House."));
-                PChar->pushPacket(new CAuctionHousePacket(action, 0xC5, itemid, price));
-            }
+                PChar->pushPacket(new CAuctionHousePacket(action, 0xC5, itemid, price)); // NotComplete: the adapter told the buyer why
             if (map_config.ah_readonly_pages && map_config.ah_poc_writable)
                 PChar->m_ahDisplayPage.markDirty();
             break;

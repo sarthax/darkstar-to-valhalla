@@ -176,6 +176,20 @@ Result Repository::buy(const Request& rq)
     s.freeResult();
     out.listingId = id; out.asking = asking; out.vendorId = vendor;
 
+    // One open obligation per buyer (AH-BUY-2): an unpaid or unverified purchase is not backed by any gil reservation,
+    // so another bid could commit more than the buyer holds. A buyer lives on one map thread, so a plain read suffices
+    // (a locking read on the empty range would take gap locks and deadlock unrelated buyers' inserts).
+    // It must come AFTER the listing lock: a consistent read first would open the snapshot before the lock wait, and
+    // MariaDB's snapshot isolation would then fail the locking read for a buyer who lost a race.
+    {
+        if (!s.execf("SELECT listing_id FROM ah_purchase_return WHERE seller = %u AND state <> 3 LIMIT 1", rq.buyerId))
+        { s.rollback(); out.reason = Reason::StatementFailed; return out; }
+        std::vector<std::string> open;
+        const Read got = s.fetchText(&open, 1);
+        s.freeResult();
+        if (got != Read::None) { s.rollback(); out.reason = got == Read::Row ? Reason::OpenObligation : Reason::StatementFailed; return out; }
+    }
+
     uint64 rows = 0;
     if (!s.execf("UPDATE auction_house SET buyer_name = '%s', sale = %u, sell_date = UNIX_TIMESTAMP() "
                  "WHERE id = %u AND buyer_name IS NULL AND sale = 0", rq.buyerName.c_str(), rq.bid, id) ||

@@ -203,6 +203,7 @@ int main(int argc, char** argv)
 
         ah_purchase::Result sold = repo.buy(rq);
         fact(tag + ".buy", name(sold.outcome));
+        fact(tag + ".reason", std::to_string((int)sold.reason));
         fact(tag + ".listing", std::to_string(sold.listingId));
         fact(tag + ".asking", std::to_string(sold.asking));
         if (sold.outcome == ah_purchase::Outcome::Unknown)

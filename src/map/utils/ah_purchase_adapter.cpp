@@ -9,6 +9,7 @@
 #include "../item_container.h"
 #include "../items/item.h"
 #include "../map.h"
+#include "../packets/chat_message.h"
 #include "../../common/showmsg.h"
 #include "../../common/sql.h"
 
@@ -117,11 +118,73 @@ namespace ah_purchase
         }
     }
 
+    namespace
+    {
+        void tell(CCharEntity* c, const std::string& text)
+        {
+            c->pushPacket(new CChatMessagePacket(c, MESSAGE_SYSTEM_1, "Auction House: " + text));
+        }
+
+        // Truthful status of the buyer's most serious open obligation. Returns false when nothing is open. A failed read
+        // counts as open (never invite a new bid when the state cannot be seen).
+        bool reportOpen(CCharEntity* c)
+        {
+            if (Sql_Query(SqlHandle, "SELECT state, price FROM ah_purchase_return WHERE seller = %u AND state <> 3 ORDER BY state DESC LIMIT 1",
+                          c->id) != SQL_SUCCESS)
+                return false; // table unreadable: Repository::buy fails closed on the same condition
+            if (Sql_NumRows(SqlHandle) == 0 || Sql_NextRow(SqlHandle) != SQL_SUCCESS)
+            {
+                Sql_FreeResult(SqlHandle);
+                return false;
+            }
+            const uint32 state = Sql_GetUIntData(SqlHandle, 0);
+            const uint32 price = Sql_GetUIntData(SqlHandle, 1);
+            Sql_FreeResult(SqlHandle);
+            const std::string gil = std::to_string(price);
+            if (state == 0)
+            {
+                CItem* wallet = gilOf(c);
+                if (!wallet || wallet->getQuantity() < price)
+                    tell(c, "you have an unfinished purchase of " + gil + " gil that is not paid yet. New bids are disabled until you hold that much gil.");
+                else
+                    tell(c, "you have an unfinished purchase of " + gil + " gil. It is retried when you next open the Auction House.");
+            }
+            else if (state == 4)
+                tell(c, "a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.");
+            else
+                tell(c, "a purchase is still being checked. If it cannot be confirmed a GM must review it. Bids are disabled for now.");
+            return true;
+        }
+
+        void settleOwed(CCharEntity* PChar)
+        {
+            Bind bind(PChar);
+            struct Owed { uint32 id; uint16 item; uint8 stack; uint32 bid; uint8 state; };
+            std::vector<Owed> owed;
+            if (Sql_Query(SqlHandle, "SELECT listing_id, itemid, stack, price, state FROM ah_purchase_return WHERE seller = %u AND state IN (0, 1, 2) "
+                                     "AND (state = 0 OR updated_at < UNIX_TIMESTAMP() - 120) ORDER BY listing_id LIMIT 24", PChar->id) == SQL_SUCCESS)
+            {
+                while (Sql_NextRow(SqlHandle) == SQL_SUCCESS)
+                    owed.push_back({ (uint32)Sql_GetUIntData(SqlHandle, 0), (uint16)Sql_GetUIntData(SqlHandle, 1), (uint8)Sql_GetUIntData(SqlHandle, 2),
+                                     (uint32)Sql_GetUIntData(SqlHandle, 3), (uint8)Sql_GetUIntData(SqlHandle, 4) });
+                Sql_FreeResult(SqlHandle);
+            }
+            for (const Owed& o : owed)
+            {
+                const ah_cancel::Delivery d = deliveryFor(o.id, PChar->id, o.item, o.stack, o.bid);
+                if (o.state != 0) { consumer().recover(d, 120); continue; }
+                consumer().deliver(d);
+            }
+        }
+    }
+
     void initIntegration() { g_mainThread = std::this_thread::get_id(); }
 
     BuyResult buyItem(CCharEntity* PChar, uint16 itemId, uint8 stack, uint32 bid)
     {
         if (!PChar || bid == 0 || bid > kMaxBid || stack > 1) return BuyResult::Refused;
+        settleOwed(PChar); // an earlier purchase is completed first; while one stays open no new bid is taken
+        if (reportOpen(PChar)) return BuyResult::NotComplete;
         Bind bind(PChar);
 
         const ah_cancel::Delivery delivery = deliveryFor(0, PChar->id, itemId, stack, bid);
@@ -130,7 +193,9 @@ namespace ah_purchase
         probe.quantity = stack ? delivery.stackSize : 1;
         if (probe.quantity == 0) return BuyResult::Refused;
         // Authoritative checks BEFORE anything is committed: gil, free slot, Rare, template. Same refusals as the legacy path.
-        if (adapter().precheck(probe) != ah_cancel::PrecheckCode::Ok) return BuyResult::Refused;
+        const ah_cancel::PrecheckCode pre = adapter().precheck(probe);
+        if (pre == ah_cancel::PrecheckCode::NoFreeSlot || pre == ah_cancel::PrecheckCode::RareConflict) return BuyResult::RefusedInventory;
+        if (pre != ah_cancel::PrecheckCode::Ok) return BuyResult::Refused;
 
         Request request;
         request.buyerId = PChar->id; request.buyerName = PChar->GetName(); request.itemId = itemId;
@@ -141,35 +206,23 @@ namespace ah_purchase
         if (sold.outcome == Outcome::Unknown || sold.outcome == Outcome::Inconsistent)
         {
             ShowError(CL_RED"ah_purchase: listing %u outcome unresolved (%d)\n" CL_RESET, sold.listingId, (int)sold.outcome);
-            return BuyResult::Unresolved;
+            if (!reportOpen(PChar))
+                tell(PChar, "your bid could not be confirmed. Check your inventory and gil before bidding again.");
+            return BuyResult::NotComplete;
         }
         if (sold.outcome != Outcome::Committed) return BuyResult::Refused; // NoListing (underbid) or NoChange
 
         const ah_cancel::DeliverResult done = consumer().deliver(deliveryFor(sold.listingId, PChar->id, itemId, stack, bid));
         if (done.code == ah_cancel::DeliverCode::Granted || done.code == ah_cancel::DeliverCode::AlreadyGranted) return BuyResult::Bought;
         ShowWarning(CL_YELLOW"ah_purchase: listing %u sold at %u, delivery pending (code %d)\n" CL_RESET, sold.listingId, bid, (int)done.code);
-        return BuyResult::Pending;
+        if (!reportOpen(PChar)) tell(PChar, "your purchase completed but its record is still being finalised.");
+        return BuyResult::NotComplete;
     }
 
     void sweepBuyer(CCharEntity* PChar)
     {
         if (!map_config.ah_purchase_ledger) return;
-        Bind bind(PChar);
-        struct Owed { uint32 id; uint16 item; uint8 stack; uint32 bid; uint8 state; };
-        std::vector<Owed> owed;
-        if (Sql_Query(SqlHandle, "SELECT listing_id, itemid, stack, price, state FROM ah_purchase_return WHERE seller = %u AND state IN (0, 1, 2) "
-                                 "AND (state = 0 OR updated_at < UNIX_TIMESTAMP() - 120) ORDER BY listing_id LIMIT 24", PChar->id) == SQL_SUCCESS)
-        {
-            while (Sql_NextRow(SqlHandle) == SQL_SUCCESS)
-                owed.push_back({ (uint32)Sql_GetUIntData(SqlHandle, 0), (uint16)Sql_GetUIntData(SqlHandle, 1), (uint8)Sql_GetUIntData(SqlHandle, 2),
-                                 (uint32)Sql_GetUIntData(SqlHandle, 3), (uint8)Sql_GetUIntData(SqlHandle, 4) });
-            Sql_FreeResult(SqlHandle);
-        }
-        for (const Owed& o : owed)
-        {
-            const ah_cancel::Delivery d = deliveryFor(o.id, PChar->id, o.item, o.stack, o.bid);
-            if (o.state != 0) { consumer().recover(d, 120); continue; }
-            consumer().deliver(d);
-        }
+        settleOwed(PChar);
+        reportOpen(PChar);
     }
 }
