@@ -5,8 +5,8 @@
 --   price   = the validated BID: the amount debited from the buyer and credited to the seller (immutable)
 --   asking  = the seller's original asking price (immutable); the bid is never silently replaced by it
 --   vendor  = the listing's seller (character that was credited)
--- The row is created in the SAME InnoDB transaction that marks auction_house sold, so a sale never exists without
--- its obligation. Requires auction_house, delivery_box and this table to be InnoDB. Applying this file is a separate,
+-- AH-GIL-1: the row is created in the same transaction that RESERVES the listing (buyer_name set, sale 0). The listing
+-- is marked sold, and the seller paid, only after the obligation reaches state 3. Requires auction_house, delivery_box and this table to be InnoDB. Applying this file is a separate,
 -- owner-authorized step (disposable database first). The table is new; no existing table is altered.
 
 CREATE TABLE IF NOT EXISTS `ah_purchase_return` (
@@ -25,8 +25,26 @@ CREATE TABLE IF NOT EXISTS `ah_purchase_return` (
   `grant_slot`  smallint(5) unsigned NULL,           -- diagnostic only
   `updated_at`  int(10) unsigned NOT NULL DEFAULT 0,
   `created_at`  int(10) unsigned NOT NULL,
+  `open_buyer`  int(10) unsigned AS (IF(`state` <> 3, `seller`, NULL)) STORED, -- AH-GIL-1: one open purchase per buyer
   PRIMARY KEY (`listing_id`),
-  KEY `recipient_state` (`seller`, `state`)
+  UNIQUE KEY `one_open_per_buyer` (`open_buyer`),
+  KEY `recipient_state` (`seller`, `state`),
+  KEY `state_vendor` (`state`, `vendor`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+-- AH-GIL-1: audit of reservations cancelled before any gil, item or proceeds moved.
+CREATE TABLE IF NOT EXISTS `ah_purchase_abort` (
+  `id`          int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `listing_id`  int(10) unsigned NOT NULL,
+  `buyer`       int(10) unsigned NOT NULL,
+  `vendor`      int(10) unsigned NOT NULL,
+  `itemid`      smallint(5) unsigned NOT NULL,
+  `stack`       tinyint(1) unsigned NOT NULL,
+  `price`       int(10) unsigned NOT NULL,
+  `created_at`  int(10) unsigned NOT NULL,
+  `aborted_at`  int(10) unsigned NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `listing` (`listing_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- Non-destructive disable plan: stop calling the purchase path; rows in states 0, 1, 2 and 4 are unpaid or unresolved

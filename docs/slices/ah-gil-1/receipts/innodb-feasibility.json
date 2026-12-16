@@ -1,0 +1,39 @@
+{
+ "version": "12.3.2-MariaDB",
+ "flush_log_at_trx_commit": 1,
+ "inv_myisam": {
+  "rollback": {
+   "gil_after": 600,
+   "ledger_rows": 0
+  },
+  "client_death": {
+   "gil_after": 600,
+   "ledger_rows": 0
+  },
+  "absolute_overwrite": {
+   "blocked_seconds": 0.0,
+   "gil_after": 1100,
+   "debit_lost": true
+  },
+  "updates_per_second_1_clients": 3275,
+  "updates_per_second_8_clients": 6300
+ },
+ "inv_innodb": {
+  "rollback": {
+   "gil_after": 1000,
+   "ledger_rows": 0
+  },
+  "client_death": {
+   "gil_after": 1000,
+   "ledger_rows": 0
+  },
+  "absolute_overwrite": {
+   "blocked_seconds": 1.47,
+   "gil_after": 1100,
+   "debit_lost": true
+  },
+  "updates_per_second_1_clients": 568,
+  "updates_per_second_8_clients": 2762
+ },
+ "instance_removed": true
+}

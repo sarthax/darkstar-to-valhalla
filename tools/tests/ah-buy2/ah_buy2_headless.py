@@ -254,29 +254,35 @@ def seed(it, price, stack=0, age=0, lid=None, seller="S"):
 # ------------------------------------------------------------------ accounting
 def money():
     return {"chars": sum(db_gil(t) for t in ids), "box": int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE itemid=65535")),
-            "owed": int(one("SELECT IFNULL(SUM(price),0) FROM ah_purchase_return WHERE state IN (0,1)")),
+            "transit": int(one("SELECT IFNULL(SUM(r.price),0) FROM ah_purchase_return r JOIN auction_house a ON a.id=r.listing_id "
+                               "WHERE r.state=3 AND a.sale=0")),
             "amb": int(one("SELECT IFNULL(SUM(price),0) FROM ah_purchase_return WHERE state IN (2,4)"))}
+
+
+def unsold_qty(i):
+    """Items still held by listings: unsold rows, reserved ones included, delivered-but-unpaid ones excluded."""
+    return int(one("SELECT IFNULL(SUM(IF(a.stack=1,12,1)),0) FROM auction_house a LEFT JOIN ah_purchase_return r ON r.listing_id=a.id "
+                   "WHERE a.itemid=%s AND a.sale=0 AND IFNULL(r.state,0)<>3", (i,)))
 
 
 def settle(sc, m0, it=None, fees=0):
     m1 = money()
     d = {k: m1[k] - m0[k] for k in m0}
-    total = d["chars"] + d["box"] - d["owed"] + fees
+    total = d["chars"] + d["box"] + d["transit"] + fees
     if d["amb"]:
-        unsettled.append({"scenario": sc, "ambiguous_gil": d["amb"], "gil_delta_if_not_debited": total, "gil_delta_if_debited": total - d["amb"]})
-        check(sc, "gil_accounted_UNSETTLED", total == 0 or total - d["amb"] == 0, "delta=%s ambiguous=%s" % (d, d["amb"]))
+        unsettled.append({"scenario": sc, "ambiguous_gil": d["amb"], "gil_delta_if_not_debited": total, "gil_delta_if_debited": total + d["amb"]})
+        check(sc, "gil_accounted_UNSETTLED", total == 0 or total + d["amb"] == 0, "delta=%s ambiguous=%s" % (d, d["amb"]))
     else:
-        check(sc, "gil_accounted" + ("_owed_outstanding" if d["owed"] else ""), total == 0, d)
+        check(sc, "gil_accounted", total == 0, d)
     for i in ([it] if isinstance(it, int) else (it or [])):
-        unsold = int(one("SELECT IFNULL(SUM(IF(stack=1,12,1)),0) FROM auction_house WHERE itemid=%s AND IFNULL(buyer_name,'')=''", (i,)))
+        unsold = unsold_qty(i)
         held = int(one("SELECT IFNULL(SUM(quantity),0) FROM char_inventory WHERE itemId=%s", (i,)))
         boxed = int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE itemid=%s", (i,)))
-        owed = int(one("SELECT IFNULL(SUM(IF(stack=1,12,1)),0) FROM ah_purchase_return WHERE itemid=%s AND state IN (0,1)", (i,)))
         amb = int(one("SELECT IFNULL(SUM(IF(stack=1,12,1)),0) FROM ah_purchase_return WHERE itemid=%s AND state IN (2,4)", (i,)))
-        seen = unsold + held + boxed + owed
+        seen = unsold + held + boxed
         n = created.get(i, 0)
-        check(sc, "item_%d_accounted%s" % (i, "_UNSETTLED" if amb else ""), seen == n or (amb and seen + amb == n),
-              "created=%d unsold=%d held=%d box=%d owed=%d ambiguous=%d" % (n, unsold, held, boxed, owed, amb))
+        check(sc, "item_%d_accounted%s" % (i, "_UNSETTLED" if amb else ""), seen == n or (amb and seen - amb == n),
+              "created=%d listed=%d held=%d box=%d ambiguous=%d" % (n, unsold, held, boxed, amb))
 
 
 # ------------------------------------------------------------------ fault injection (disposable DB only)
@@ -284,7 +290,7 @@ def inject(kind, sleep=0):
     body = ("DO SLEEP(%d); " % sleep if sleep else "") + "SIGNAL SQLSTATE '45000';"
     t = {"claim": ("ah_purchase_return", "UPDATE", "NEW.state=1"), "finalize": ("ah_purchase_return", "UPDATE", "NEW.state=3"),
          "sale": ("ah_purchase_return", "INSERT", "1=1"), "debit": ("char_inventory", "UPDATE", "NEW.slot=0"),
-         "additem": ("char_inventory", "INSERT", "1=1")}[kind]
+         "additem": ("char_inventory", "INSERT", "1=1"), "proceeds": ("auction_house", "UPDATE", "NEW.sale<>0")}[kind]
     q("CREATE TRIGGER ahb2_%s BEFORE %s ON %s FOR EACH ROW BEGIN IF %s THEN %s END IF; END" % (kind, t[1], t[0], t[2], body))
 
 
@@ -312,10 +318,11 @@ def clear_obligations(sc):
     left = q("SELECT listing_id, seller, state, price, itemid FROM ah_purchase_return WHERE state<>3")
     if left:
         note(sc, "open obligations removed by the test operator after accounting: %s" % left)
+        for r in left:
+            q("DELETE FROM auction_house WHERE id=%s AND sale=0", (r[0],))
         q("DELETE FROM ah_purchase_return WHERE state<>3")
-        for i in {int(r[4]) for r in left}:     # items of removed, never-delivered obligations leave the books with them
-            created[i] = int(one("SELECT IFNULL(SUM(IF(stack=1,12,1)),0) FROM auction_house WHERE itemid=%s AND IFNULL(buyer_name,'')=''", (i,))) + int(
-                one("SELECT IFNULL(SUM(quantity),0) FROM char_inventory WHERE itemId=%s", (i,))) + int(
+        for i in {int(r[4]) for r in left}:     # removed reservations leave the books with their items
+            created[i] = unsold_qty(i) + int(one("SELECT IFNULL(SUM(quantity),0) FROM char_inventory WHERE itemId=%s", (i,))) + int(
                 one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE itemid=%s", (i,)))
 
 
@@ -328,9 +335,9 @@ def preflight():
     check("pre", "database_identity", os.path.normcase(os.path.normpath(one("SELECT @@datadir"))) == os.path.normcase(os.path.join(H, "data"))
           and one("SELECT @@port") == DB_PORT, (one("SELECT @@datadir"), one("SELECT @@port"), one("SELECT VERSION()")))
     eng = dict(q("SELECT table_name, engine FROM information_schema.tables WHERE table_schema='dsph' AND table_name IN "
-                 "('auction_house','delivery_box','ah_purchase_return','ah_cancel_return','char_inventory','chars')"))
+                 "('auction_house','delivery_box','ah_purchase_return','ah_purchase_abort','ah_cancel_return','char_inventory','chars')"))
     notes["engines"] = eng
-    check("pre", "ledger_tables_innodb", all(eng.get(t) == "InnoDB" for t in ("auction_house", "delivery_box", "ah_purchase_return", "ah_cancel_return")), eng)
+    check("pre", "ledger_tables_innodb", all(eng.get(t) == "InnoDB" for t in ("auction_house", "delivery_box", "ah_purchase_return", "ah_purchase_abort", "ah_cancel_return")), eng)
     trg = {r[0] for r in q("SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema='dsph'")}
     check("pre", "required_triggers", {"auction_house_buy", "delivery_box_insert"} <= trg and not any(t.startswith("ahb2_") for t in trg), sorted(trg))
     notes["binaries"] = {n: sha(os.path.join(RUN, n)) for n in ("DSGame-server_64.exe", "DSConnect-server_64.exe", "DSSearch-server_64.exe")}
@@ -363,6 +370,7 @@ def setup():
         q("DELETE FROM char_inventory WHERE charid=%s AND location=0 AND slot>0", (ids[t],))
         q("DELETE FROM delivery_box WHERE charid=%s", (ids[t],))
     q("DELETE FROM ah_purchase_return")
+    q("DELETE FROM ah_purchase_abort")
     q("DELETE FROM auction_house")
     q("UPDATE chars SET gmlevel=1 WHERE charid IN (%s,%s,%s,%s)", tuple(ids.values()))
     used = {int(r[0]) for r in q("SELECT itemId FROM char_inventory")} | {int(r[0]) for r in q("SELECT itemid FROM auction_house")}
@@ -592,26 +600,49 @@ def make_pending(sc, tag, price=1000, listings=1):
     return i, ls, s
 
 
+def proceeds_for(it):
+    return int(one("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE itemsubid=%s AND itemid=65535", (it,)))
+
+
+def reserved(lid, tag, price):
+    return listing(lid) == (names[tag], 0, price)
+
+
+def aborted(lid):
+    return int(one("SELECT COUNT(*) FROM ah_purchase_abort WHERE listing_id=%s", (lid,)))
+
+
+def take_box():
+    pkt = lambda cmd, box, slot: bots["S"].tool("send_raw", id=0x04D, bodyHex=struct.pack("<BbbbiI16s", cmd, box, slot, -1, -1, 0, b"").hex())
+    for cmd, box, slot in ((0x0E, -1, -1), (0x05, 1, -1), (0x06, 1, 0), (0x0A, 1, 0)):
+        pkt(cmd, box, slot)
+        time.sleep(1.5)
+
+
+def bought_item():
+    return q("SELECT slot, itemId FROM char_inventory WHERE charid=%%s AND location=0 AND slot>0 AND itemId IN (%s) LIMIT 1"
+             % ",".join(str(k) for k in created if k != 4096), (ids["A"],))[0]
+
+
 def econ():
     # E1 a pending buyer bids again
     setgil("A", 1000)
     m = money()
     i, ls, s = make_pending("E1", "A", listings=2)
-    check("E1", "pending_after_fault", obl(ls[0]) is not None and obl(ls[0])[0] == 0 and db_gil("A") == 1000 and db_has("A", i) == 0, (obl(ls[0]), db_gil("A")))
-    check("E1", "client_told_recorded_not_complete", any("not complete" in c or "unfinished" in c for c in s.chat()) and not any("bought" in x for x in s.auc()), (s.auc(), s.chat()))
-    inject("claim")                                   # the fault persists: the first obligation cannot settle
+    check("E1", "pending_is_a_reservation_only", obl(ls[0]) is not None and obl(ls[0])[0] == 0 and reserved(ls[0], "A", 1000)
+          and proceeds_for(i) == 0 and db_gil("A") == 1000 and db_has("A", i) == 0, (obl(ls[0]), listing(ls[0])))
+    check("E1", "client_not_told_bought", any("unfinished" in c for c in s.chat()) and not any("bought" in x for x in s.auc()), (s.auc(), s.chat()))
+    inject("claim")
     buy("A", i, 1000)
     clear("claim")
-    owed = sum(int(r[2]) for r in obls("A"))
-    check("E1", "outstanding_never_exceeds_gil", owed <= db_gil("A"), "owed=%d gil=%d rows=%s" % (owed, db_gil("A"), obls("A")))
+    check("E1", "one_open_purchase", len(obls("A")) == 1 and listing(ls[1]) == ("", 0, 1000), (obls("A"), listing(ls[1])))
     settle("E1", m, i)
-    s = Seen("A")
     open_ah("A")
-    check("E5", "pending_settled_on_ah_open", obl(ls[0])[0] == 3 and db_has("A", i) >= 1 and db_gil("A") == 1000 - 1000, (obls("A"), db_gil("A"), db_has("A", i)))
-    check("E5", "client_after_settlement", client_gil("A") == db_gil("A") and client_has("A", i) == db_has("A", i))
+    check("E5", "funded_pending_completes_on_ah_open", obl(ls[0])[0] == 3 and db_has("A", i) == 1 and db_gil("A") == 0
+          and listing(ls[0])[1] == 1000 and proceeds_for(i) == 1000, (obl(ls[0]), db_gil("A"), listing(ls[0])))
+    check("E5", "client_after_settlement", client_gil("A") == 0 and client_has("A", i) == 1)
     settle("E5", m, i)
-    clear_obligations("E1")
-    # E2 spending the gil elsewhere before the pending purchase completes
+    # E2 the gil is spent elsewhere while the purchase is pending
     setgil("A", 5000)
     seed_i = item()
     seed(seed_i, 10)
@@ -619,54 +650,74 @@ def econ():
     setgil("A", 1000)
     m = money()
     i, ls, _ = make_pending("E2", "A")
-    slot, j = q("SELECT slot, itemId FROM char_inventory WHERE charid=%%s AND location=0 AND slot>0 AND itemId IN (%s) LIMIT 1"
-                 % ",".join(str(k) for k in created if k != 4096), (ids["A"],))[0]   # never equipped starting gear
-    slot, j = int(slot), int(j)        # an item bought earlier in this run
+    slot, j = (int(v) for v in bought_item())
     g = db_gil("A")
     ah("A", 0x0B, price=5000, item=j, slot=slot, qty=1)    # AH listing fee spends gil
     time.sleep(3)
     fee = g - db_gil("A")
     check("E2", "gil_really_spent_elsewhere", fee > 0, fee)
-    created.setdefault(j, 1)
-    note("E2", "gil spent elsewhere while pending: listing fee %d (slot %d)" % (fee, slot))
     s = Seen("A")
     open_ah("A")
-    state = obl(ls[0])[0]
-    note("E2", "after AH open: state=%s gil=%d item_held=%d chat=%s" % (state, db_gil("A"), db_has("A", i), s.chat()))
-    check("E2", "pending_debit_still_collectable", state == 3, "state=%s gil=%d fee=%d" % (state, db_gil("A"), fee))
-    check("E2", "unpaid_buyer_is_told_truthfully", state == 3 or any("gil" in c for c in s.chat()), s.chat())
+    check("E2", "unfunded_reservation_cancelled", obl(ls[0]) is None and listing(ls[0]) == ("", 0, 1000) and aborted(ls[0]) == 1,
+          (obl(ls[0]), listing(ls[0]), aborted(ls[0])))
+    check("E2", "no_charge_item_or_proceeds", db_gil("A") == g - fee and db_has("A", i) == 0 and proceeds_for(i) == 0)
+    check("E2", "buyer_told_truthfully", any("cancelled" in c and "not charged" in c for c in s.chat()), s.chat())
     settle("E2", m, [i, j], fees=fee)
-    s = Seen("A")
     i3 = item()
     l3 = seed(i3, 10)
     buy("A", i3, 10)
-    check("E2", "unpaid_buyer_cannot_open_more_obligations", listing(l3)[1] == 0, (listing(l3), obls("A")))
+    check("E2", "buyer_not_blocked_afterwards", listing(l3)[1] == 10, (listing(l3), obls("A")))
     settle("E2", m, [i, i3], fees=fee)
-    g = db_gil("A")
-    setgil("A", 1000)                    # test operator restores the balance (accounted below as a mint of 1000-g)
-    open_ah("A")
-    check("E2", "debt_collected_once_gil_is_held", obl(ls[0])[0] == 3 and db_gil("A") == 0 and db_has("A", i) == 1, (obl(ls[0]), db_gil("A"), db_has("A", i)))
-    settle("E2", m, [i, i3], fees=fee - (1000 - g))
-    clear_obligations("E2")
-    # E3 the seller withdraws proceeds while the debit is unpaid
+    # E3 the seller tries to withdraw proceeds while the buyer is unpaid
     q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
     setgil("A", 1000)
     setgil("S", 0)
     m = money()
     i, ls, _ = make_pending("E3", "A")
-    pkt = lambda cmd, box, slot: bots["S"].tool("send_raw", id=0x04D, bodyHex=struct.pack("<BbbbiI16s", cmd, box, slot, -1, -1, 0, b"").hex())
-    for cmd, box, slot in ((0x0E, -1, -1), (0x05, 1, -1), (0x06, 1, 0), (0x0A, 1, 0)):
-        pkt(cmd, box, slot)
-        time.sleep(1.5)
-    withdrew = db_gil("S")
-    note("E3", "seller gil after delivery-box take while buyer unpaid: %d; buyer gil %d; obligation %s" % (withdrew, db_gil("A"), obl(ls[0])))
-    check("E3", "seller_cannot_withdraw_before_buyer_paid", not (withdrew > 0 and obl(ls[0])[0] != 3), (withdrew, obl(ls[0])))
+    take_box()
+    check("E3", "seller_cannot_withdraw_before_buyer_paid", db_gil("S") == 0 and proceeds_for(i) == 0 and obl(ls[0])[0] == 0,
+          (db_gil("S"), proceeds_for(i), obl(ls[0])))
     settle("E3", m, i)
     open_ah("A")
+    take_box()
+    check("E3", "seller_paid_once_after_buyer_paid", db_gil("S") == 1000 and db_gil("A") == 0 and db_has("A", i) == 1, (db_gil("S"), db_gil("A")))
+    take_box()
+    check("E3", "no_second_payment", db_gil("S") == 1000 and proceeds_for(i) == 0, (db_gil("S"), proceeds_for(i)))
     settle("E3", m, i)
-    clear_obligations("E3")
+    # E6 abandoned unpaid reservation: restored by the startup sweep
+    setgil("A", 1000)
+    m = money()
+    i, ls, _ = make_pending("E6", "A")
+    for t_ in list(bots):
+        drop(t_)
+    Game.kill()
+    q("DELETE FROM accounts_sessions")
+    q("UPDATE ah_purchase_return SET created_at=created_at-400 WHERE listing_id=%s", (ls[0],))
+    Game.start()
+    time.sleep(3)
+    check("E6", "startup_restores_abandoned_listing", obl(ls[0]) is None and listing(ls[0]) == ("", 0, 1000) and aborted(ls[0]) == 1, (obl(ls[0]), listing(ls[0])))
+    login(["A", "B", "S"])
+    settle("E6", m, i)
+    # E7 seller payment fails after delivery, then settles exactly once
+    setgil("A", 1000)
+    q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    inject("proceeds")
+    s = Seen("A")
+    buy("A", i, 1000)
+    check("E7", "buyer_charged_and_served", db_gil("A") == 0 and db_has("A", i) == 1 and any("bought" in x for x in s.auc()), s.auc())
+    check("E7", "proceeds_pending_not_lost", obl(lid)[0] == 3 and reserved(lid, "A", 1000) and proceeds_for(i) == 0, (obl(lid), listing(lid)))
+    settle("E7", m, i)
+    clear("proceeds")
+    open_ah("A")
+    check("E7", "proceeds_paid_once", listing(lid)[1] == 1000 and proceeds_for(i) == 1000, (listing(lid), proceeds_for(i)))
+    open_ah("A")
+    check("E7", "repeat_sweep_pays_nothing_more", proceeds_for(i) == 1000)
+    settle("E7", m, i)
     # E4 quarantined (uncertain) obligation
     setgil("A", 5000)
+    setgil("B", 5000)
     m, i = money(), item()
     a, b = seed(i, 1000, age=20), seed(i, 1000, age=10)
     inject("additem")
@@ -674,14 +725,13 @@ def econ():
     buy("A", i, 1000)
     clear("additem")
     check("E4", "quarantined_state4_debited_no_item", obl(a)[0] == 4 and db_gil("A") == 4000 and db_has("A", i) == 0, (obl(a), db_gil("A")))
-    check("E4", "client_told_administrator_needed", any("administrator" in c or "GM" in c for c in s.chat()) and
-          not any("will finish" in c for c in s.chat()), s.chat())
+    check("E4", "seller_not_paid_no_sale", reserved(a, "A", 1000) and proceeds_for(i) == 0, (listing(a), proceeds_for(i)))
+    check("E4", "client_told_administrator_needed", any("administrator" in c for c in s.chat()), s.chat())
     check("E4", "no_success_reported", not any("bought" in x for x in s.auc()), s.auc())
-    s = Seen("A")
-    open_ah("A")
-    check("E4", "ah_open_says_administrator_needed", any("administrator" in c or "GM" in c for c in s.chat()), s.chat())
     buy("A", i, 1000)
-    check("E4", "no_further_purchase_while_quarantined", listing(b)[1] == 0 and db_gil("A") == 4000, (listing(b), db_gil("A"), obls("A")))
+    check("E4", "no_further_purchase_while_quarantined", listing(b) == ("", 0, 1000) and db_gil("A") == 4000, (listing(b), obls("A")))
+    buy("B", i, 1000)
+    check("E4", "other_buyer_gets_the_other_listing_only", listing(b)[1] == 1000 and reserved(a, "A", 1000), (listing(a), listing(b)))
     settle("E4", m, i)
     clear_obligations("E4")
 
@@ -706,7 +756,7 @@ def crash():
         if expect is None:
             check(sc, "rolled_back", listing(a) == ("", 0, 1000) and o is None and gil == 5000 and have == 0)
         else:
-            check(sc, "sale_committed_state2", o is not None and o[0] == 2 and listing(a)[1] == 1000, o)
+            check(sc, "reserved_state2_seller_unpaid", o is not None and o[0] == 2 and reserved(a, "A", 1000) and proceeds_for(i) == 0, (o, listing(a)))
             want = {"C2-before-debit": (5000, 0), "C3-after-debit": (4000, 0), "C4-before-finalize": (4000, 1)}[sc]
             check(sc, "persisted_effects", (gil, have) == want, (gil, have))
         restart_server(("A", "B", "S"))
@@ -724,7 +774,25 @@ def crash():
             check(sc, "client_told_administrator_needed", any("administrator" in c or "GM" in c for c in s.chat()), s.chat())
         settle(sc, m, i)
         clear_obligations(sc)
-    # C5: death between sale commit and claim leaves a state-0 obligation; it must settle before the buyer can spend
+    # C6: death after delivery, before the seller is paid
+    setgil("A", 5000)
+    q("DELETE FROM delivery_box WHERE charid=%s", (ids["S"],))
+    m, i = money(), item()
+    a = seed(i, 1000)
+    inject("proceeds", sleep=12)
+    ah("A", 0x0E, price=1000, item=i, qty=1)
+    reached = wait_sleeping()
+    Game.kill()
+    wait_idle()
+    clear("proceeds")
+    check("C6", "killed_before_seller_payment", reached and obl(a)[0] == 3 and reserved(a, "A", 1000) and proceeds_for(i) == 0 and db_gil("A") == 4000,
+          (obl(a), listing(a), proceeds_for(i)))
+    restart_server(("A", "B", "S"))
+    time.sleep(3)
+    check("C6", "startup_pays_seller_exactly_once", listing(a)[1] == 1000 and proceeds_for(i) == 1000 and db_gil("A") == 4000 and db_has("A", i) == 1,
+          (listing(a), proceeds_for(i), db_gil("A"), db_has("A", i)))
+    settle("C6", m, i)
+    # C5: death between reservation and claim leaves a state-0 obligation; it must settle before the buyer can spend
     setgil("A", 5000)
     m, i = money(), item()
     a = seed(i, 1000)
@@ -752,7 +820,8 @@ def schema():
              ("myisam_purchase_table", "ALTER TABLE ah_purchase_return ENGINE=MyISAM", "ALTER TABLE ah_purchase_return ENGINE=InnoDB"),
              ("myisam_delivery_box", "ALTER TABLE delivery_box ENGINE=MyISAM", "ALTER TABLE delivery_box ENGINE=InnoDB"),
              ("myisam_auction_house", "ALTER TABLE auction_house ENGINE=MyISAM", "ALTER TABLE auction_house ENGINE=InnoDB"),
-             ("missing_purchase_table", "RENAME TABLE ah_purchase_return TO ahb2_hidden", "RENAME TABLE ahb2_hidden TO ah_purchase_return"))
+             ("missing_purchase_table", "RENAME TABLE ah_purchase_return TO ahb2_hidden", "RENAME TABLE ahb2_hidden TO ah_purchase_return"),
+             ("missing_abort_table", "RENAME TABLE ah_purchase_abort TO ahb2_hidden", "RENAME TABLE ahb2_hidden TO ah_purchase_abort"))
     trig = {n: q("SHOW CREATE TRIGGER " + n)[0][2] for n in ("delivery_box_insert", "auction_house_buy")}
     for name, breakit, fix in cases:
         m, i = money() if name != "missing_purchase_table" else None, item()
@@ -789,6 +858,34 @@ def modes():
     check("D", "legacy_path_sells_and_writes_no_obligation", listing(lid)[1] == 1200 and db_has("A", i) == 1 and db_gil("A") == 98800 and obl(lid) is None and
           any("bought" in x for x in s.auc()), (listing(lid), obl(lid), s.auc()))
     settle("D", m, i)
+    # D2 legacy paths (both switches off) must leave a reserved listing alone and still cancel an ordinary one
+    restart_server(("A", "S"), ah_purchase_ledger=1, ah_cancel_ledger=0)
+    q("DELETE FROM auction_house WHERE seller=%s AND sale=0", (ids["S"],))
+    setgil("A", 5000)
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    inject("additem")
+    buy("A", i, 1000)
+    clear("additem")
+    check("D2", "quarantined_reservation_exists", obl(lid)[0] == 4 and reserved(lid, "A", 1000))
+    restart_server(("A", "S"), ah_purchase_ledger=0, ah_cancel_ledger=0)
+    open_ah("S")
+    ah("S", 0x0C, slot=0)
+    time.sleep(4)
+    check("D2", "legacy_cancel_refuses_reserved_listing", reserved(lid, "A", 1000) and db_has("S", i) == 0, (listing(lid), db_has("S", i)))
+    g = db_gil("A")
+    buy("A", i, 1200)
+    check("D2", "legacy_buy_skips_reserved_listing", reserved(lid, "A", 1000) and db_gil("A") == g, listing(lid))
+    settle("D2", m, i)
+    clear_obligations("D2")
+    q("DELETE FROM auction_house WHERE seller=%s AND sale=0", (ids["S"],))
+    m, i = money(), item()
+    lid = seed(i, 1000)
+    open_ah("S")
+    ah("S", 0x0C, slot=0)
+    time.sleep(4)
+    check("D2", "legacy_cancel_still_works", listing(lid) is None and db_has("S", i) == 1, (listing(lid), db_has("S", i)))
+    settle("D2", m, i)
     restart_server(("A",), ah_purchase_ledger=1, ah_cancel_ledger=1, ah_readonly_pages=1, ah_poc_writable=0)
     m, i = money(), item()
     lid = seed(i, 1000)
@@ -806,6 +903,9 @@ try:
     if "pre" in GROUPS:
         preflight()
     Game.conf(ah_purchase_ledger=1, ah_cancel_ledger=1, ah_readonly_pages=0)
+    if os.environ.get("AHB2_INNODB_INVENTORY"):          # Phase C compatibility experiment, disposable database only
+        q("ALTER TABLE char_inventory ENGINE=InnoDB")
+    notes["char_inventory_engine"] = one("SELECT engine FROM information_schema.tables WHERE table_schema='dsph' AND table_name='char_inventory'")
     Game.start()
     time.sleep(5)
     setup()

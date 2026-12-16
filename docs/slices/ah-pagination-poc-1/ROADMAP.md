@@ -78,15 +78,17 @@ Canonical AH status. All items are draft PRs on `valhalla`; nothing is merged or
 | AH-BUY-2 real-server purchase qualification (`docs/slices/ah-buy-2`) | qualified except E2/E3 below |
 
 **Blocking before enabling `ah_purchase_ledger` anywhere**
-- AH-GIL-1 (owner architectural decision): the seller is credited at sale commit, the buyer is debited after it. After a fault the buyer can spend the gil (E2) and the seller can withdraw it (E3). Options: gil reservation, or escrow of proceeds until the debit.
-- AH-QUAR-1: tooling to inspect and resolve state 4 obligations. Without it a quarantined buyer cannot bid again.
+- AH-GIL-1: funded purchase settlement. Implemented as deferred seller settlement (`docs/slices/ah-gil-1/README.md`), pending review. Residual: the debit is only as durable as MyISAM.
+- AH-RECOVERY-1 (was AH-QUAR-1): quarantine inspection and resolution. Operator SQL exists (`sql/slices/ah-gil-1/`); inspection tooling and a way to resolve a stale state 2 of an absent buyer are open.
 - AH-PREFLIGHT-1: production engine and schema preflight (`docs/slices/ah-exp-1/DEPLOYMENT-PREREQUISITES.md`; also apply `sql/slices/ah-buy-1/ah_purchase_return.sql`).
 
 **Open**
-- AH-IDX-1: indexes (existing-table migration, needs approval).
+- AH-SELL-1: reject currency (slot 0) and invalid inventory slots, validate item identity; sell is also not atomic.
+- AH-IDX-1: database indexing and scalability (existing-table migration, needs approval).
+- AH-PAGE-INTEGRATION-1: unify pagination with the transaction-safe backend (purchase from the paged display is refused by design).
 - AH-DBOX-1: delivery-box capacity.
-- AH-PAGE-1: purchase from the paged display (currently refused by design).
 - AH-PERF-1: performance, large listing counts and large expiry backlogs (issue #88).
-- AH-CRASH-1: database-process death, unknown COMMIT on the real server, multiple map processes.
-- AH-SELL-1: sell handler accepts slot 0 (gil) and does not check the item id; sell is also not atomic.
+- AH-MULTIMAP-1: multiple map-server qualification.
+- AH-CRASH-1: MariaDB process death and unknown COMMIT on the real server.
+- AH-CLIENT-1: retail-client acceptance.
 - AH-CANCEL-LEGACY: rows already sold at 0 remain cancelable on the legacy cancel path.

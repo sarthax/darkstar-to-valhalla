@@ -79,16 +79,45 @@ namespace ah_purchase
                 // The gil is already gone. A failed add after a passing precheck is an unknown SQL outcome (the row may exist), so the
                 // debit is NOT refunded blindly; the obligation is recorded uncertain and is never repeated.
                 if (slot == ERROR_SLOTID) return { GrantOutcome::Unknown, 0 };
+                // AH-GIL-1: the seller is paid only on the strength of this answer, so read both writes back.
+                if (!persisted(before - r.amount, slot, r)) return { GrantOutcome::Unknown, slot };
                 return { GrantOutcome::Granted, slot };
             }
             // verify(): MyISAM char_inventory keeps no per-operation receipt -> Evidence::Unavailable (default).
 
         private:
+            bool persisted(uint32 gilLeft, uint8 slot, const ah_cancel::GrantRequest& r)
+            {
+                if (Sql_Query(SqlHandle, "SELECT slot, itemId, quantity FROM char_inventory WHERE charid = %u AND location = 0 "
+                                         "AND slot IN (0, %u)", r.charId, (uint32)slot) != SQL_SUCCESS)
+                    return false;
+                bool gil = false, item = false;
+                while (Sql_NextRow(SqlHandle) == SQL_SUCCESS)
+                {
+                    const uint32 at = Sql_GetUIntData(SqlHandle, 0);
+                    if (at == 0) gil = Sql_GetUIntData(SqlHandle, 2) == gilLeft;
+                    else item = at == slot && Sql_GetUIntData(SqlHandle, 1) == r.itemId && Sql_GetUIntData(SqlHandle, 2) == r.quantity;
+                }
+                Sql_FreeResult(SqlHandle);
+                return gil && item;
+            }
+
+            // The obligation may only be charged while its listing is still there and taken (a deleted seller removes it).
+            bool reserved(uint32 listingId)
+            {
+                if (Sql_Query(SqlHandle, "SELECT 1 FROM auction_house WHERE id = %u AND buyer_name IS NOT NULL", listingId) != SQL_SUCCESS)
+                    return false;
+                const bool yes = Sql_NumRows(SqlHandle) == 1;
+                Sql_FreeResult(SqlHandle);
+                return yes;
+            }
+
             ah_cancel::PrecheckCode check(const ah_cancel::GrantRequest& r)
             {
                 using namespace ah_cancel;
                 const bool authority = m_char && m_char->id == r.charId && std::this_thread::get_id() == g_mainThread;
                 if (!authority) return PrecheckCode::NoAuthority;
+                if (r.listingId != 0 && !reserved(r.listingId)) return PrecheckCode::NoAuthority;
                 CItem* gil = gilOf(m_char);
                 if (!gil || r.amount == 0 || r.amount > kMaxBid || gil->getQuantity() < r.amount) return PrecheckCode::NoAuthority; // not enough gil
                 CItem* item = itemutils::GetItemPointer(r.itemId);
@@ -142,13 +171,7 @@ namespace ah_purchase
             Sql_FreeResult(SqlHandle);
             const std::string gil = std::to_string(price);
             if (state == 0)
-            {
-                CItem* wallet = gilOf(c);
-                if (!wallet || wallet->getQuantity() < price)
-                    tell(c, "you have an unfinished purchase of " + gil + " gil that is not paid yet. New bids are disabled until you hold that much gil.");
-                else
-                    tell(c, "you have an unfinished purchase of " + gil + " gil. It is retried when you next open the Auction House.");
-            }
+                tell(c, "an unfinished purchase of " + gil + " gil could not be completed or cancelled yet. It is retried when you next open the Auction House.");
             else if (state == 4)
                 tell(c, "a purchase could not be confirmed and needs a GM (administrator). It will not complete by itself; bids are disabled.");
             else
@@ -156,6 +179,49 @@ namespace ah_purchase
             return true;
         }
 
+        std::vector<uint32> listingIds(const char* query, uint32 charId)
+        {
+            std::vector<uint32> ids;
+            if (Sql_Query(SqlHandle, query, charId) == SQL_SUCCESS)
+            {
+                while (Sql_NextRow(SqlHandle) == SQL_SUCCESS) ids.push_back((uint32)Sql_GetUIntData(SqlHandle, 0));
+                Sql_FreeResult(SqlHandle);
+            }
+            return ids;
+        }
+
+        // Charge and deliver one reserved purchase, then pay the seller. Refusals before any write cancel the reservation.
+        ah_cancel::DeliverResult complete(CCharEntity* PChar, const ah_cancel::Delivery& d)
+        {
+            const ah_cancel::DeliverResult done = consumer().deliver(d);
+            using Code = ah_cancel::DeliverCode;
+            if (done.code == Code::Granted || done.code == Code::AlreadyGranted)
+            {
+                if (repository().finalize(d.listingId) == Settle::Failed)
+                    ShowError(CL_RED"ah_purchase: listing %u delivered but seller payment is still pending\n" CL_RESET, d.listingId);
+            }
+            else if ((done.code == Code::PrecheckRefused || done.code == Code::NotGranted) && repository().abort(d.listingId) == Settle::Done)
+            {
+                tell(PChar, "a purchase of " + std::to_string(d.amount) + " gil could not be completed and was cancelled. You were not charged.");
+            }
+            return done;
+        }
+
+        // Seller proceeds still pending (item delivered, listing still reserved), and reservations nobody came back for.
+        // Both steps are compare-and-set InnoDB transactions, so any process may run them for any character.
+        void settleMarket(uint32 charId)
+        {
+            for (uint32 id : listingIds("SELECT r.listing_id FROM ah_purchase_return r JOIN auction_house a ON a.id = r.listing_id "
+                                        "WHERE r.state = 3 AND a.sale = 0 AND a.buyer_name IS NOT NULL AND (%u IN (0, r.seller, r.vendor)) LIMIT 24", charId))
+                if (repository().finalize(id) == Settle::Failed)
+                    ShowError(CL_RED"ah_purchase: listing %u delivered but seller payment is still pending\n" CL_RESET, id);
+            for (uint32 id : listingIds("SELECT listing_id FROM ah_purchase_return WHERE state IN (0, 1) AND created_at < UNIX_TIMESTAMP() - 300 "
+                                        "AND (%u IN (0, seller, vendor)) LIMIT 24", charId))
+                if (repository().abort(id) == Settle::Done)
+                    ShowWarning(CL_YELLOW"ah_purchase: listing %u reservation abandoned unpaid; listing restored\n" CL_RESET, id);
+        }
+
+        // Finish the buyer's own reservation: deliver and pay the seller, or, when it cannot be honoured, cancel it.
         void settleOwed(CCharEntity* PChar)
         {
             Bind bind(PChar);
@@ -173,8 +239,9 @@ namespace ah_purchase
             {
                 const ah_cancel::Delivery d = deliveryFor(o.id, PChar->id, o.item, o.stack, o.bid);
                 if (o.state != 0) { consumer().recover(d, 120); continue; }
-                consumer().deliver(d);
+                complete(PChar, d);
             }
+            settleMarket(PChar->id);
         }
     }
 
@@ -212,10 +279,10 @@ namespace ah_purchase
         }
         if (sold.outcome != Outcome::Committed) return BuyResult::Refused; // NoListing (underbid) or NoChange
 
-        const ah_cancel::DeliverResult done = consumer().deliver(deliveryFor(sold.listingId, PChar->id, itemId, stack, bid));
+        const ah_cancel::DeliverResult done = complete(PChar, deliveryFor(sold.listingId, PChar->id, itemId, stack, bid));
         if (done.code == ah_cancel::DeliverCode::Granted || done.code == ah_cancel::DeliverCode::AlreadyGranted) return BuyResult::Bought;
-        ShowWarning(CL_YELLOW"ah_purchase: listing %u sold at %u, delivery pending (code %d)\n" CL_RESET, sold.listingId, bid, (int)done.code);
-        if (!reportOpen(PChar)) tell(PChar, "your purchase completed but its record is still being finalised.");
+        ShowWarning(CL_YELLOW"ah_purchase: listing %u reserved at %u, not completed (code %d)\n" CL_RESET, sold.listingId, bid, (int)done.code);
+        reportOpen(PChar); // says why it stays open; a cancelled reservation has already told the buyer
         return BuyResult::NotComplete;
     }
 
@@ -224,5 +291,11 @@ namespace ah_purchase
         if (!map_config.ah_purchase_ledger) return;
         settleOwed(PChar);
         reportOpen(PChar);
+    }
+
+    void sweepMarket()
+    {
+        if (!map_config.ah_purchase_ledger) return;
+        settleMarket(0);
     }
 }

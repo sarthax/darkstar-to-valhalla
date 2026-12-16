@@ -87,7 +87,7 @@ namespace
     {
         std::vector<std::string> row;
         if (!s.exec("SELECT table_name, engine FROM information_schema.tables WHERE table_schema = DATABASE() "
-                    "AND table_name IN ('auction_house', 'delivery_box', 'ah_purchase_return')"))
+                    "AND table_name IN ('auction_house', 'delivery_box', 'ah_purchase_return', 'ah_purchase_abort')"))
             return { false, "table query failed" };
         std::set<std::string> seen;
         Read r;
@@ -98,7 +98,7 @@ namespace
         }
         if (r == Read::Error) return { false, "table result error" };
         s.freeResult();
-        if (seen.size() != 3) return { false, "auction_house, delivery_box or ah_purchase_return missing" };
+        if (seen.size() != 4) return { false, "auction_house, delivery_box, ah_purchase_return or ah_purchase_abort missing" };
 
         if (!s.exec("SELECT column_name FROM information_schema.key_column_usage WHERE table_schema = DATABASE() "
                     "AND table_name = 'ah_purchase_return' AND constraint_name = 'PRIMARY' ORDER BY ordinal_position"))
@@ -111,7 +111,7 @@ namespace
 
         const struct { const char* table; const char* columns[14]; } required[] = {
             { "auction_house", { "id", "itemid", "stack", "seller", "price", "buyer_name", "sale", "sell_date", "date", nullptr } },
-            { "ah_purchase_return", { "listing_id", "seller", "itemid", "stack", "price", "asking", "vendor", "listed_at", "state", "created_at", nullptr } },
+            { "ah_purchase_return", { "listing_id", "seller", "itemid", "stack", "price", "asking", "vendor", "listed_at", "state", "created_at", "open_buyer", nullptr } },
         };
         for (const auto& want : required)
         {
@@ -190,9 +190,11 @@ Result Repository::buy(const Request& rq)
         if (got != Read::None) { s.rollback(); out.reason = got == Read::Row ? Reason::OpenObligation : Reason::StatementFailed; return out; }
     }
 
+    // AH-GIL-1: reserve, do not sell. buyer_name takes the listing away from other buyers, cancel and expiry; sale stays 0,
+    // so the seller is not paid and no history exists until the buyer's debit and item are confirmed (finalize()).
     uint64 rows = 0;
-    if (!s.execf("UPDATE auction_house SET buyer_name = '%s', sale = %u, sell_date = UNIX_TIMESTAMP() "
-                 "WHERE id = %u AND buyer_name IS NULL AND sale = 0", rq.buyerName.c_str(), rq.bid, id) ||
+    if (!s.execf("UPDATE auction_house SET buyer_name = '%s' WHERE id = %u AND buyer_name IS NULL AND sale = 0",
+                 rq.buyerName.c_str(), id) ||
         !s.affected(&rows) || rows != 1)
     { s.rollback(); out.reason = rows ? Reason::RowCountMismatch : Reason::StatementFailed; return out; }
 
@@ -268,5 +270,62 @@ Result Repository::reconcile(const Request& rq, uint32 listingId)
     // Sold or gone without a matching obligation (or the row vanished): never guess.
     out.outcome = Outcome::Inconsistent;
     return out;
+}
+
+Settle Repository::finalize(uint32 listingId)
+{
+    Session s(m_factory ? m_factory() : nullptr);
+    if (listingId == 0 || !s.begin() || !admit(s).ok) return Settle::Failed;
+    std::vector<std::string> c;
+    // Lock order everywhere: listing first, then obligation.
+    if (!s.execf("SELECT id FROM auction_house WHERE id = %u AND sale = 0 AND buyer_name IS NOT NULL FOR UPDATE", listingId))
+    { s.rollback(); return Settle::Failed; }
+    Read r = s.fetchText(&c, 1);
+    s.freeResult();
+    if (r != Read::Row) { s.rollback(); return r == Read::None ? Settle::Nothing : Settle::Failed; }
+    if (!s.execf("SELECT price FROM ah_purchase_return WHERE listing_id = %u AND state = 3 FOR UPDATE", listingId))
+    { s.rollback(); return Settle::Failed; }
+    r = s.fetchText(&c, 1);
+    s.freeResult();
+    uint32 bid = 0;
+    if (r != Read::Row) { s.rollback(); return r == Read::None ? Settle::Nothing : Settle::Failed; }
+    if (!toU32(c[0], &bid) || bid == 0) { s.rollback(); return Settle::Failed; }
+    uint64 rows = 0;
+    if (!s.execf("UPDATE auction_house SET sale = %u, sell_date = UNIX_TIMESTAMP() WHERE id = %u AND sale = 0", bid, listingId) ||
+        !s.affected(&rows) || rows != 1)
+    { s.rollback(); return Settle::Failed; }
+    // An unresolved COMMIT is reported as Failed; a later call reads the truth and does nothing if it committed.
+    return s.commit() == SqlCommitResult::Committed ? Settle::Done : Settle::Failed;
+}
+
+Settle Repository::abort(uint32 listingId)
+{
+    Session s(m_factory ? m_factory() : nullptr);
+    if (listingId == 0 || !s.begin() || !admit(s).ok) return Settle::Failed;
+    std::vector<std::string> c;
+    if (!s.execf("SELECT sale FROM auction_house WHERE id = %u FOR UPDATE", listingId))
+    { s.rollback(); return Settle::Failed; }
+    Read r = s.fetchText(&c, 1);
+    s.freeResult();
+    if (r == Read::Error) { s.rollback(); return Settle::Failed; }
+    const bool listed = r == Read::Row;
+    if (listed && c[0] != "0") { s.rollback(); return Settle::Nothing; } // already sold and paid: never undone here
+    if (!s.execf("SELECT state FROM ah_purchase_return WHERE listing_id = %u AND state IN (0, 1) FOR UPDATE", listingId))
+    { s.rollback(); return Settle::Failed; }
+    r = s.fetchText(&c, 1);
+    s.freeResult();
+    if (r != Read::Row) { s.rollback(); return r == Read::None ? Settle::Nothing : Settle::Failed; }
+    uint64 rows = 0;
+    if (!s.execf("INSERT INTO ah_purchase_abort (listing_id, buyer, vendor, itemid, stack, price, created_at, aborted_at) "
+                 "SELECT listing_id, seller, vendor, itemid, stack, price, created_at, UNIX_TIMESTAMP() "
+                 "FROM ah_purchase_return WHERE listing_id = %u AND state IN (0, 1)", listingId) ||
+        !s.affected(&rows) || rows != 1 ||
+        !s.execf("DELETE FROM ah_purchase_return WHERE listing_id = %u AND state IN (0, 1)", listingId) ||
+        !s.affected(&rows) || rows != 1)
+    { s.rollback(); return Settle::Failed; }
+    if (listed && (!s.execf("UPDATE auction_house SET buyer_name = NULL WHERE id = %u AND sale = 0 AND buyer_name IS NOT NULL", listingId) ||
+                   !s.affected(&rows) || rows != 1))
+    { s.rollback(); return Settle::Failed; }
+    return s.commit() == SqlCommitResult::Committed ? Settle::Done : Settle::Failed;
 }
 }

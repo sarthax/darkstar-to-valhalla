@@ -250,6 +250,8 @@ int32 do_init(int32 argc, int8** argv)
     g_PBuff = new int8[map_config.buffer_size + 20];
     PTempBuff = new int8[map_config.buffer_size + 20];
 
+    ah_purchase::sweepMarket(); // AH-GIL-1: needs the database connection and managed handles
+
     ShowStatus("The map-server is " CL_GREEN"ready" CL_RESET" to work...\n");
     ShowMessage("=======================================================================\n");
     return 0;

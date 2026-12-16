@@ -63,7 +63,7 @@ std::vector<ahHistory*> CDataLoader::GetAHItemHystory(uint16 ItemID, bool stack)
 
     const int8* fmtQuery = "SELECT sale, sell_date, seller_name, buyer_name "
         "FROM auction_house "
-        "WHERE itemid = %u AND stack = %u AND buyer_name IS NOT NULL "
+        "WHERE itemid = %u AND stack = %u AND buyer_name IS NOT NULL AND sale != 0 " // a reserved listing is not a sale
         "ORDER BY sell_date DESC "
         "LIMIT 10";
 

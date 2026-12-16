@@ -2873,7 +2873,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             const char* transactionFailure = "transaction-start-failed";
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
             {
-                const int8* lockQuery = "SELECT id FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 FOR UPDATE";
+                const int8* lockQuery = "SELECT id FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND buyer_name IS NULL FOR UPDATE";
                 const int32 lockResult = Sql_Query(SqlHandle, lockQuery, listingId, PChar->id);
                 if (lockResult == SQL_ERROR)
                     transactionFailure = "lock-query-error";
@@ -2887,7 +2887,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                     else
                     {
                         const int32 deleteResult = Sql_Query(SqlHandle,
-                            "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND price = %u LIMIT 1",
+                            "DELETE FROM auction_house WHERE id = %u AND seller = %u AND sale = 0 AND buyer_name IS NULL AND price = %u LIMIT 1",
                             listingId, PChar->id, price);
                         if (deleteResult == SQL_ERROR)
                             transactionFailure = "delete-query-error";
@@ -2948,7 +2948,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
             {
-                const int8* fmtQuery = "DELETE FROM auction_house WHERE seller = %u AND itemid = %u AND stack = %u AND price = %u AND sale = 0 LIMIT 1;";
+                const int8* fmtQuery = "DELETE FROM auction_house WHERE seller = %u AND itemid = %u AND stack = %u AND price = %u AND sale = 0 AND buyer_name IS NULL LIMIT 1;";
                 int32 ret = Sql_Query(SqlHandle, fmtQuery, PChar->id, canceledItem.itemid, canceledItem.stack, canceledItem.price);
                 if (ret != SQL_ERROR && Sql_AffectedRows(SqlHandle))
                 {

@@ -347,7 +347,7 @@ CTX = {"items": {}}   # item id -> number of listings created since reset (N)
 def reset(db=DB):
     w = conn("ahq", db)
     c = w.cursor()
-    for t in ("auction_house", "delivery_box", "ah_purchase_return", "ah_cancel_return", "char_inventory"):
+    for t in ("auction_house", "delivery_box", "ah_purchase_return", "ah_purchase_abort", "ah_cancel_return", "char_inventory"):
         try:
             c.execute("DELETE FROM %s" % t)
         except mysql.connector.errors.ProgrammingError:
@@ -435,28 +435,29 @@ def check(sc, name, ok, detail=""):
 
 
 def conserve(sc, item=4096, ambiguous_ok=False):
-    """Gil: buyers + seller proceeds - owed (sold, not yet debited) == initial total.  Rows in states 2/4 may or may not have
-    debited, so both are accepted and reported.  Items: unsold + buyer inventory + owed (+ delivery-box returns) == created."""
-    owed = obs("SELECT IFNULL(SUM(price),0), COUNT(*) FROM ah_purchase_return WHERE state IN (0,1)")[0]
+    """Gil: buyers + seller proceeds + in transit (debited, seller not yet paid) == initial total. Rows in states 2/4 may or may
+    not have debited, so both are accepted and reported. Items: listed (reserved included, delivered excluded) + buyer
+    inventory (+ delivery-box returns) == created."""
+    transit = int(obs("SELECT IFNULL(SUM(r.price),0) FROM ah_purchase_return r JOIN auction_house a ON a.id=r.listing_id "
+                      "WHERE r.state=3 AND a.sale=0")[0][0])
     amb = obs("SELECT IFNULL(SUM(price),0), COUNT(*) FROM ah_purchase_return WHERE state IN (2,4)")[0]
     buyers = sum(gil(b) or 0 for b in BUYERS)
     vend = sum(proceeds(v) for v in (201, 202))
-    total_debit = buyers + vend - int(owed[0])               # every ambiguous row assumed debited
-    total_nodebit = total_debit - int(amb[0])                # ... or assumed NOT debited
+    total = buyers + vend + transit                          # every ambiguous row assumed NOT debited
     if int(amb[1]) == 0:
-        ok_gil = (S_TOTAL == total_debit)
+        ok_gil = S_TOTAL == total
     else:
-        ok_gil = ambiguous_ok and S_TOTAL in (total_debit, total_nodebit)
-    check(sc, "gil_conserved", ok_gil, "S=%d buyers=%d proceeds=%d owed=%s amb=%s" % (S_TOTAL, buyers, vend, owed, amb))
+        ok_gil = ambiguous_ok and S_TOTAL in (total, total + int(amb[0]))
+    check(sc, "gil_conserved", ok_gil, "S=%d buyers=%d proceeds=%d transit=%d amb=%s" % (S_TOTAL, buyers, vend, transit, amb))
     n = CTX["items"].get(item, 0)
-    unsold = int(obs("SELECT COUNT(*) FROM auction_house WHERE itemid=%s AND IFNULL(buyer_name,'')=''", (item,))[0][0])
+    listed = int(obs("SELECT COUNT(*) FROM auction_house a LEFT JOIN ah_purchase_return r ON r.listing_id=a.id "
+                     "WHERE a.itemid=%s AND a.sale=0 AND IFNULL(r.state,0)<>3", (item,))[0][0])
     held = sum(inv(b, item) for b in BUYERS)
-    owed_items = int(obs("SELECT COUNT(*) FROM ah_purchase_return WHERE state IN (0,1) AND itemid=%s", (item,))[0][0])
     amb_items = int(obs("SELECT COUNT(*) FROM ah_purchase_return WHERE state IN (2,4) AND itemid=%s", (item,))[0][0])
     returned = sum(box_items(v, item) for v in (201, 202)) + int(obs("SELECT COUNT(*) FROM ah_cancel_return WHERE itemid=%s", (item,))[0][0])
-    seen = unsold + held + owed_items + returned
-    ok_items = (seen == n) if amb_items == 0 else ((seen == n - amb_items or seen == n) and ambiguous_ok)
-    check(sc, "items_conserved", ok_items, "created=%d unsold=%d held=%d owed=%d returned=%d amb=%d" % (n, unsold, held, owed_items, returned, amb_items))
+    seen = listed + held + returned
+    ok_items = (seen == n) if amb_items == 0 else ((seen == n or seen - amb_items == n) and ambiguous_ok)
+    check(sc, "items_conserved", ok_items, "created=%d listed=%d held=%d returned=%d amb=%d" % (n, listed, held, returned, amb_items))
 
 
 class Run:
@@ -603,11 +604,11 @@ def campaign():
     add_listing(100, 201, 4096, 0, 1000)
     r = buy("PB07b", 101, 1000, revalfull=1)                 # bag fills after the precheck
     expect(r, [("r.buy", "Committed"), ("r.deliver0", "NotGranted")])
-    check("PB07b", "sold_owed_not_debited", ob(100)[0] == 0 and gil(101) == 10000 and proceeds(201) == 1000 and inv(101, 4096) == 0, (ob(100), gil(101)))
+    check("PB07b", "reserved_not_debited_seller_not_paid", ob(100)[0] == 0 and ah(100) == ("Buyerone", 0, 1000) and gil(101) == 10000 and proceeds(201) == 0 and inv(101, 4096) == 0, (ob(100), ah(100)))
     conserve("PB07b")
     r = Run("PB07c", "deliver", opts(id=100, buyer=101, item=4096, bid=1000)).finish()
     expect(r, [("r.code", "Granted")])
-    check("PB07c", "completed_once_later", ob(100)[0] == 3 and gil(101) == 9000 and inv(101, 4096) == 1)
+    check("PB07c", "completed_once_later", ob(100)[0] == 3 and gil(101) == 9000 and inv(101, 4096) == 1 and ah(100)[1] == 1000 and proceeds(201) == 1000)
     conserve("PB07c")
 
     # PB08 concurrent buyers
@@ -707,7 +708,7 @@ def campaign():
     reset()
     add_listing(100, 201, 4096, 0, 1000)
     r = buy("PB12a", 101, 1000, die="aftersale")
-    check("PB12a", "died_after_sale_obligation_durable", ob(100)[0] == 0 and proceeds(201) == 1000 and gil(101) == 10000 and inv(101, 4096) == 0, ob(100))
+    check("PB12a", "died_after_reservation_obligation_durable", ob(100)[0] == 0 and proceeds(201) == 0 and ah(100)[1] == 0 and gil(101) == 10000 and inv(101, 4096) == 0, ob(100))
     conserve("PB12a")
     r = Run("PB12a2", "deliver", opts(id=100, buyer=101, item=4096, bid=1000)).finish()
     expect(r, [("r.code", "Granted")])
@@ -721,7 +722,7 @@ def campaign():
         add_listing(100, 201, 4096, 0, 1000)
         sc = "PB12-" + tag
         buy(sc, 101, 1000, die=die)
-        check(sc, "died_state2", ob(100)[0] == 2, ob(100))
+        check(sc, "died_state2_seller_unpaid", ob(100)[0] == 2 and ah(100)[1] == 0 and proceeds(201) == 0, ob(100))
         r = Run(sc + "-rec", "recover", opts(id=100, buyer=101, item=4096, bid=1000, minage=0, then="deliver")).finish()
         expect(r, [("r.recover", "MarkedUncertain"), ("r.then.code", "Blocked")])
         check(sc, "quarantined_never_repeated", ob(100)[0] == 4 and gil(101) == want_gil and inv(101, 4096) == want_item, (ob(100), gil(101), inv(101, 4096)))
@@ -773,10 +774,105 @@ def campaign():
         c.close()
         w.close()
         r = buy("PB15-state%d" % st, 101, 1000)
-        check("PB15-state%d" % st, "second_bid_refused_open_obligation", r.f("r.buy") == "NoChange" and r.f("r.reason") == "9" and ah(101) == ("", 0, 1000) and proceeds(201) == 1000,
+        check("PB15-state%d" % st, "second_bid_refused_open_obligation", r.f("r.buy") == "NoChange" and r.f("r.reason") == "9" and ah(101) == ("", 0, 1000) and proceeds(201) == 0,
               (r.f("r.buy"), r.f("r.reason"), ah(101)))
         r = buy("PB15-other%d" % st, 102, 1000, tag="o")
         check("PB15-state%d" % st, "other_buyer_unaffected", r.f("o.buy") == "Committed" and ah(101)[0] == "Buyertwo", (r.f("o.buy"), ah(101)))
+
+    # PB16 seller settlement: pending after delivery, paid exactly once even when two processes settle together
+    for n in range(5):
+        reset()
+        add_listing(100, 201, 4096, 0, 1000)
+        buy("PB16-%d" % n, 101, 1000, die="beforefinalize")
+        check("PB16-%d" % n, "delivered_seller_pending", ob(100)[0] == 3 and ah(100) == ("Buyerone", 0, 1000) and proceeds(201) == 0 and gil(101) == 9000)
+        conserve("PB16-%d" % n)
+        a = Run("PB16a", "finalize_sync", opts(id=100, tag="a"))
+        b = Run("PB16b", "finalize_sync", opts(id=100, tag="b"))
+        a.next_sync(); b.next_sync(); a.go(); b.go(); a.finish(); b.finish()
+        got = sorted([a.f("a.finalize"), b.f("b.finalize")])
+        check("PB16-%d" % n, "paid_exactly_once", got == ["Done", "Nothing"] and proceeds(201) == 1000 and ah(100) == ("Buyerone", 1000, 1000), got)
+        r = Run("PB16c", "finalize", opts(id=100)).finish()
+        check("PB16-%d" % n, "repeat_pays_nothing", r.f("r.finalize") == "Nothing" and proceeds(201) == 1000)
+    reset()
+    add_listing(100, 201, 4096, 0, 1000)
+    buy("PB16u", 101, 1000, die="beforefinalize")
+    PX.arm("lost_ack")
+    r = Run("PB16u2", "finalize", opts(id=100)).finish()
+    r2 = Run("PB16u3", "finalize", opts(id=100)).finish()
+    check("PB16u", "unknown_commit_then_no_second_payment", r.f("r.finalize") == "Failed" and r2.f("r.finalize") == "Nothing" and proceeds(201) == 1000,
+          (r.f("r.finalize"), r2.f("r.finalize"), proceeds(201)))
+
+    # PB17 abort: only never-attempted reservations; raced against delivery
+    for st in (0, 1, 2, 3, 4):
+        reset()
+        add_listing(100, 201, 4096, 0, 1000)
+        buy("PB17a", 101, 1000, die="aftersale")
+        w = conn("ahq"); c = w.cursor()
+        c.execute("UPDATE ah_purchase_return SET state=%s WHERE listing_id=100", (st,))
+        c.close(); w.close()
+        r = Run("PB17-state%d" % st, "abort", opts(id=100)).finish()
+        if st in (0, 1):
+            ok = r.f("r.abort") == "Done" and ah(100) == ("", 0, 1000) and ob(100) is None and obs("SELECT COUNT(*) FROM ah_purchase_abort")[0][0] == 1
+        else:
+            ok = r.f("r.abort") == "Nothing" and ah(100) == ("Buyerone", 0, 1000) and ob(100)[0] == st
+        check("PB17-state%d" % st, "abort_only_when_provably_unpaid", ok and proceeds(201) == 0 and gil(101) == 10000, (r.f("r.abort"), ah(100), ob(100)))
+    r = buy("PB17b", 101, 1000, tag="z")
+    reset()
+    add_listing(100, 201, 4096, 0, 1000)
+    buy("PB17c", 101, 1000, die="aftersale")
+    Run("PB17c1", "abort", opts(id=100)).finish()
+    r = buy("PB17c2", 102, 1000, tag="o")
+    check("PB17c", "restored_listing_sells_normally", r.f("o.buy") == "Committed" and ah(100) == ("Buyertwo", 1000, 1000) and proceeds(201) == 1000, ah(100))
+    conserve("PB17c")
+    wins = {"abort": 0, "deliver": 0}
+    for n in range(10):
+        reset()
+        add_listing(100, 201, 4096, 0, 1000)
+        buy("PB17r", 101, 1000, die="aftersale")
+        a = Run("PB17ra", "abort_sync", opts(id=100, tag="a"))
+        d = Run("PB17rd", "deliver_sync", opts(id=100, buyer=101, item=4096, bid=1000, tag="d"))
+        a.next_sync(); d.next_sync()
+        for x in ((a, d) if n % 2 == 0 else (d, a)):
+            x.go()
+        a.finish(); d.finish()
+        aborted = a.f("a.abort") == "Done"
+        delivered = d.f("d.code") == "Granted"
+        wins["abort" if aborted else "deliver"] += 1
+        check("PB17r", "iter%d_exactly_one" % n, aborted != delivered and inv(101, 4096) == (1 if delivered else 0) and gil(101) == (9000 if delivered else 10000),
+              (a.f("a.abort"), d.f("d.code")))
+        if delivered:
+            Run("PB17rf", "finalize", opts(id=100)).finish()
+        conserve("PB17r-%d" % n)
+    evidence["PB17r"] = wins
+
+    # PB18 database-enforced: one open purchase per buyer
+    reset()
+    w = conn("ahq"); c = w.cursor()
+    ins = ("INSERT INTO ah_purchase_return (listing_id,seller,itemid,stack,price,asking,vendor,listed_at,state,created_at) "
+           "VALUES (%s,101,4096,0,1,1,201,0,%s,0)")
+    c.execute(ins, (500, 3)); c.execute(ins, (501, 3)); c.execute(ins, (502, 4))
+    try:
+        c.execute(ins, (503, 0)); dup = False
+    except mysql.connector.errors.IntegrityError:
+        dup = True
+    c.close(); w.close()
+    check("PB18", "second_open_row_rejected_granted_rows_unlimited", dup and obs("SELECT COUNT(*) FROM ah_purchase_return")[0][0] == 3)
+
+    # PB19 operator resolution of a quarantined purchase (the documented statements)
+    for action in ("completed", "cancel"):
+        reset()
+        add_listing(100, 201, 4096, 0, 1000)
+        buy("PB19", 101, 1000, die="after" if action == "completed" else "before")
+        Run("PB19q", "recover", opts(id=100, buyer=101, item=4096, bid=1000, minage=0)).finish()
+        text = open(os.path.join(SQLDIR, "slices", "ah-gil-1", "operator_%s.sql" % action), encoding="utf8").read()
+        res = mariadb([], "SET @listing := 100;\n" + text, db=DB)
+        Run("PB19f", "finalize", opts(id=100)).finish()
+        if action == "completed":
+            ok = ob(100)[0] == 3 and ah(100) == ("Buyerone", 1000, 1000) and proceeds(201) == 1000 and gil(101) == 9000
+        else:
+            ok = ob(100) is None and ah(100) == ("", 0, 1000) and proceeds(201) == 0 and obs("SELECT COUNT(*) FROM ah_purchase_abort")[0][0] == 1
+        check("PB19", action, res.returncode == 0 and ok, (res.stderr[:150], ob(100), ah(100)))
+        conserve("PB19-" + action)
 
     # PB14 the ledger connection never names the MyISAM inventory table
     touched = [ln for ln in PX.log if " q: " in ln and "char_inventory" in ln]
