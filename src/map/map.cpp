@@ -39,6 +39,7 @@ This file is part of DarkStar-server source code.
 #include "ability.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
+#include "utils/chocoboracingutils.h"
 #include "utils/fishingutils.h"
 #include "utils/gardenutils.h"
 #include "utils/guildutils.h"
@@ -242,6 +243,22 @@ int32 do_init(int32 argc, int8** argv)
     CTaskMgr::getInstance()->AddTask("time_server", server_clock::now(), nullptr, CTaskMgr::TASK_INTERVAL, time_server, 2400ms);
     CTaskMgr::getInstance()->AddTask("map_cleanup", server_clock::now(), nullptr, CTaskMgr::TASK_INTERVAL, map_cleanup, 5s);
     CTaskMgr::getInstance()->AddTask("garbage_collect", server_clock::now(), nullptr, CTaskMgr::TASK_INTERVAL, map_garbage_collect, 15min);
+    if (map_config.chocobo_racing.enabled)
+    {
+        if (chocoboracingutils::Initialize(map_config.chocobo_racing,
+                map_config.mysql_login.c_str(), map_config.mysql_password.c_str(),
+                map_config.mysql_host.c_str(), map_config.mysql_port, map_config.mysql_database.c_str())
+            && chocoboracingutils::Enabled())
+        {
+            CTaskMgr::getInstance()->AddTask("chocobo_racing", server_clock::now(), nullptr,
+                CTaskMgr::TASK_INTERVAL,
+                [](time_point tick, CTaskMgr::CTask*) -> int32
+                {
+                    chocoboracingutils::Tick(chocoboracingutils::Now());
+                    return 0;
+                }, 1s);
+        }
+    }
 
     g_PBuff = new int8[map_config.buffer_size + 20];
     PTempBuff = new int8[map_config.buffer_size + 20];
@@ -259,6 +276,8 @@ int32 do_init(int32 argc, int8** argv)
 
 void do_final(int code)
 {
+    CTaskMgr::getInstance()->RemoveTask("chocobo_racing");
+    chocoboracingutils::Shutdown();
     delete[] g_PBuff;
     delete[] PTempBuff;
 
@@ -939,6 +958,7 @@ void map_versionscreen(int32 flag)
 
 int32 map_config_default()
 {
+    map_config.chocobo_racing = ChocoboRacingConfig{};
     map_config.uiMapIp = INADDR_ANY;
     map_config.usMapPort = 54230;
     map_config.mysql_host = "127.0.0.1";
@@ -946,6 +966,7 @@ int32 map_config_default()
     map_config.mysql_password = "root";
     map_config.mysql_database = "dspdb";
     map_config.mysql_port = 3306;
+    map_config.chocobo_racing.integrityKey.clear();
     map_config.server_message = "";
     map_config.server_message_fr = "";
     map_config.buffer_size = 1800;
@@ -1276,6 +1297,54 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmp(w1, "mysql_database") == 0)
         {
             map_config.mysql_database = std::string(w2);
+        }
+        else if (strcmpi(w1, "chocobo_racing_enabled") == 0)
+        {
+            map_config.chocobo_racing.enabled = config_switch(w2);
+        }
+        else if (strcmpi(w1, "chocobo_racing_period") == 0)
+        {
+            map_config.chocobo_racing.period = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_epoch_offset") == 0)
+        {
+            map_config.chocobo_racing.epochOffset = std::strtol(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_registration_open") == 0)
+        {
+            map_config.chocobo_racing.registrationOpen = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_registration_close") == 0)
+        {
+            map_config.chocobo_racing.registrationClose = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_betting_close") == 0)
+        {
+            map_config.chocobo_racing.bettingClose = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_betting_close_notice") == 0)
+        {
+            map_config.chocobo_racing.bettingCloseNotice = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_start") == 0)
+        {
+            map_config.chocobo_racing.start = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_finish") == 0)
+        {
+            map_config.chocobo_racing.finish = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_field_seed") == 0)
+        {
+            map_config.chocobo_racing.fieldSeed = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_simulator_seed") == 0)
+        {
+            map_config.chocobo_racing.simulatorSeed = std::strtoul(w2, nullptr, 10);
+        }
+        else if (strcmpi(w1, "chocobo_racing_integrity_key") == 0)
+        {
+            map_config.chocobo_racing.integrityKey = w2;
         }
         else if (strcmpi(w1, "import") == 0)
         {

@@ -1,0 +1,31 @@
+{
+  "created_at_utc": "2026-12-12T19:09:17.917873+00:00",
+  "server_version": "12.3.2-MariaDB",
+  "hostname": "DESKTOP-BGGRO04",
+  "port": 3306,
+  "administrator": "root@localhost",
+  "schema": "qualification_chocobo_racing_bc6cd487834e",
+  "worker": "cqrq_071a40b4d244",
+  "worker_host": "127.0.0.1",
+  "exclusive_new_schema": true,
+  "worker_cannot_read_dspdb_fresh": true,
+  "grants": [
+    "GRANT USAGE ON *.* TO `cqrq_071a40b4d244`@`127.0.0.1` IDENTIFIED BY PASSWORD '*41A47F74BFDAF8A6E36C454A014A8E3FDF734922'",
+    "GRANT ALL PRIVILEGES ON `qualification_chocobo_racing_bc6cd487834e`.* TO `cqrq_071a40b4d244`@`127.0.0.1`"
+  ],
+  "tables_and_engines": [
+    [
+      "clock",
+      "InnoDB"
+    ],
+    [
+      "configuration",
+      "InnoDB"
+    ],
+    [
+      "race",
+      "InnoDB"
+    ]
+  ],
+  "secret_file": "D:\\Claude\\dsp-wt-chocobo-racing-persistence-1\\tmp\\chocobo-racing-mariadb-1\\worker-secrets.json"
+}
