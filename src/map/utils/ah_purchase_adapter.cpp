@@ -212,7 +212,7 @@ namespace ah_purchase
         void settleMarket(uint32 charId)
         {
             for (uint32 id : listingIds("SELECT r.listing_id FROM ah_purchase_return r JOIN auction_house a ON a.id = r.listing_id "
-                                        "WHERE r.state = 3 AND a.sale = 0 AND a.buyer_name IS NOT NULL AND (%u IN (0, r.seller, r.vendor)) LIMIT 24", charId))
+                                        "WHERE r.state = 3 AND r.settled = 0 AND a.sale = 0 AND a.buyer_name IS NOT NULL AND (%u IN (0, r.seller, r.vendor)) LIMIT 24", charId))
                 if (repository().finalize(id) == Settle::Failed)
                     ShowError(CL_RED"ah_purchase: listing %u delivered but seller payment is still pending\n" CL_RESET, id);
             for (uint32 id : listingIds("SELECT listing_id FROM ah_purchase_return WHERE state IN (0, 1) AND created_at < UNIX_TIMESTAMP() - 300 "

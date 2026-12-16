@@ -858,21 +858,103 @@ def campaign():
     c.close(); w.close()
     check("PB18", "second_open_row_rejected_granted_rows_unlimited", dup and obs("SELECT COUNT(*) FROM ah_purchase_return")[0][0] == 3)
 
-    # PB19 operator resolution of a quarantined purchase (the documented statements)
-    for action in ("completed", "cancel"):
+    # PB19 recovery tool (tools/ah_recovery.py): the four unsettled cases, offline players, preview, authorization, duplicates
+    conf = os.path.join(INST, "recovery.conf")
+    open(conf, "w").write("mysql_host: 127.0.0.1\nmysql_port: %d\nmysql_login: root\nmysql_password: %s_root\nmysql_database: %s\n" % (DB_PORT, PW, DB))
+    tool = os.path.join(REPO, "tools", "ah_recovery.py")
+
+    def rec(*args):
+        p = subprocess.run([sys.executable, tool, "--conf", conf] + list(args), capture_output=True, text=True)
+        try:
+            return p.returncode, json.loads(p.stdout)
+        except ValueError:
+            return p.returncode, {"error": p.stderr[-300:]}
+
+    def auth(kind, lid, action, refund=False):
+        extra = (["--refund"] if refund else []) + ["--authorize", "%s:%d:%s%s" % (kind, lid, action, ":refund" if refund else ""),
+                                                   "--operator", "qa", "--reason", "qualification"]
+        return rec("resolve", kind, str(lid), action, *extra)
+
+    def age_rows():
+        w = conn("ahq"); c = w.cursor()
+        c.execute("UPDATE ah_purchase_return SET updated_at=IF(updated_at>400,updated_at-400,0), created_at=created_at-400")
+        c.close(); w.close()
+
+    def snap():
+        return (obs("SELECT * FROM auction_house ORDER BY id"), obs("SELECT listing_id,state FROM ah_purchase_return ORDER BY 1"),
+                obs("SELECT charid,slot,quantity FROM delivery_box ORDER BY 1,2"), obs("SELECT COUNT(*) FROM ah_recovery_audit")[0][0])
+
+    mariadb([], sql_file(os.path.join(SQLDIR, "slices", "ah-rc", "ah_recovery_audit.sql")), db=DB)
+    # (die point, state, gil the buyer lost, item held) = the three crash points and the forced add failure
+    for sc, extra, gone, held, action, refund in (("before-debit", {"die": "before"}, 0, 0, "cancel", False),
+                                                  ("after-debit", {"die": "debit"}, 1000, 0, "cancel", True),
+                                                  ("after-item", {"die": "after"}, 1000, 1, "completed", False),
+                                                  ("failed-add", {"failadd": 1}, 1000, 0, "cancel", True)):
         reset()
         add_listing(100, 201, 4096, 0, 1000)
-        buy("PB19", 101, 1000, die="after" if action == "completed" else "before")
-        Run("PB19q", "recover", opts(id=100, buyer=101, item=4096, bid=1000, minage=0)).finish()
-        text = open(os.path.join(SQLDIR, "slices", "ah-gil-1", "operator_%s.sql" % action), encoding="utf8").read()
-        res = mariadb([], "SET @listing := 100;\n" + text, db=DB)
-        Run("PB19f", "finalize", opts(id=100)).finish()
+        buy("PB19-" + sc, 101, 1000, **extra)
+        if "die" in extra:
+            Run("PB19q", "recover", opts(id=100, buyer=101, item=4096, bid=1000, minage=0)).finish()
+        tag = "PB19-" + sc
+        check(tag, "quarantined", ob(100)[0] == 4 and gil(101) == 10000 - gone and inv(101, 4096) == held, (ob(100), gil(101)))
+        code, out = auth("purchase", 100, action, refund)
+        check(tag, "young_row_refused", code == 2 and ob(100)[0] == 4, out)
+        age_rows()
+        before = snap()
+        code, out = rec("report")
+        check(tag, "report_lists_it_read_only", code == 0 and [x["listing_id"] for x in out["purchase"]] == [100] and snap() == before, out)
+        code, out = rec("resolve", "purchase", "100", action, *(["--refund"] if refund else []))
+        check(tag, "preview_changes_nothing", code == 0 and out["applied"] is False and out["changes"] and snap() == before, out)
+        code, out = rec("resolve", "purchase", "100", action, "--authorize", "purchase:100:wrong", "--operator", "qa", "--reason", "x")
+        check(tag, "wrong_authorization_refused", code == 2 and snap() == before, out)
+        code, out = auth("purchase", 100, action, refund)
+        refunded = int(obs("SELECT IFNULL(SUM(quantity),0) FROM delivery_box WHERE charid=101 AND itemid=65535")[0][0])
         if action == "completed":
-            ok = ob(100)[0] == 3 and ah(100) == ("Buyerone", 1000, 1000) and proceeds(201) == 1000 and gil(101) == 9000
+            ok = ob(100)[0] == 3 and ah(100) == ("Buyerone", 1000, 1000) and proceeds(201) == 1000 and refunded == 0
         else:
-            ok = ob(100) is None and ah(100) == ("", 0, 1000) and proceeds(201) == 0 and obs("SELECT COUNT(*) FROM ah_purchase_abort")[0][0] == 1
-        check("PB19", action, res.returncode == 0 and ok, (res.stderr[:150], ob(100), ah(100)))
-        conserve("PB19-" + action)
+            ok = ob(100) is None and ah(100) == ("", 0, 1000) and proceeds(201) == 0 and refunded == (1000 if refund else 0)
+        check(tag, "applied_once_with_audit", code == 0 and out["applied"] and ok and obs("SELECT COUNT(*) FROM ah_recovery_audit WHERE listing_id=100")[0][0] >= 1,
+              (out, ah(100), ob(100), refunded))
+        after = snap()
+        code, out = auth("purchase", 100, action, refund)
+        check(tag, "repeat_refused_no_double_pay_or_refund", code == 2 and snap() == after, out)
+        check(tag, "value_conserved", gil(101) + gil(102) + gil(103) + proceeds(201) + refunded == S_TOTAL - (gone if (action == "cancel" and not refund) else 0))
+
+    # settle a delivered purchase; an online player blocks resolution of an unfinished one; cancellation obligations
+    reset()
+    add_listing(100, 201, 4096, 0, 1000)
+    buy("PB19s", 101, 1000, die="beforefinalize")
+    code, out = auth("purchase", 100, "settle")
+    check("PB19s", "settle_pays_once", code == 0 and proceeds(201) == 1000 and auth("purchase", 100, "settle")[0] == 2 and proceeds(201) == 1000, out)
+    reset()
+    add_listing(100, 201, 4096, 0, 1000)
+    buy("PB19o", 101, 1000, die="aftersale")
+    age_rows()
+    mariadb([], "CREATE TABLE IF NOT EXISTS accounts_sessions (charid int unsigned NOT NULL); INSERT INTO accounts_sessions VALUES (101);", db=DB)
+    code, out = auth("purchase", 100, "cancel")
+    check("PB19o", "online_player_blocks_unfinished", code == 2 and "online" in out.get("refused", ""), out)
+    mariadb([], "DELETE FROM accounts_sessions;", db=DB)
+    code, out = auth("purchase", 100, "cancel")
+    check("PB19o", "offline_player_resolved", code == 0 and ah(100) == ("", 0, 1000), out)
+    for action, want in (("delivered", 3), ("redeliver", 0)):
+        reset()
+        cols = [r[0] for r in obs("SELECT column_name FROM information_schema.columns WHERE table_schema=%s AND table_name='ah_cancel_return' "
+                                  "AND (is_nullable='NO' AND column_default IS NULL OR column_name='state')", (DB,))]
+        vals = {"listing_id": 300, "seller": 201, "itemid": 4096, "stack": 0, "price": 1000, "state": 4}
+        r = mariadb([], "INSERT INTO ah_cancel_return (%s) VALUES (%s);" % (",".join(cols), ",".join(str(vals.get(k, 1)) for k in cols)), db=DB)
+        assert r.returncode == 0, r.stderr
+        code, out = auth("cancel", 300, action)
+        state = obs("SELECT state FROM ah_cancel_return WHERE listing_id=300")[0][0]
+        check("PB19c", action, code == 0 and state == want and auth("cancel", 300, action)[0] == 2, (out, state))
+    reset()
+    code, out = rec("drain")
+    check("PB19d", "drain_clean", code == 0 and out["safe_to_disable"], out)
+    add_listing(100, 201, 4096, 0, 1000)
+    buy("PB19d", 101, 1000, die="aftersale")
+    code, out = rec("drain")
+    check("PB19d", "drain_blocks_while_open", code == 1 and not out["safe_to_disable"], out)
+    code, out = rec("preflight")
+    check("PB19p", "preflight_admits_healthy", code == 0, out)
 
     # PB14 the ledger connection never names the MyISAM inventory table
     touched = [ln for ln in PX.log if " q: " in ln and "char_inventory" in ln]

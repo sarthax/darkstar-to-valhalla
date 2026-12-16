@@ -111,7 +111,7 @@ namespace
 
         const struct { const char* table; const char* columns[14]; } required[] = {
             { "auction_house", { "id", "itemid", "stack", "seller", "price", "buyer_name", "sale", "sell_date", "date", nullptr } },
-            { "ah_purchase_return", { "listing_id", "seller", "itemid", "stack", "price", "asking", "vendor", "listed_at", "state", "created_at", "open_buyer", nullptr } },
+            { "ah_purchase_return", { "listing_id", "seller", "itemid", "stack", "price", "asking", "vendor", "listed_at", "state", "created_at", "open_buyer", "settled", nullptr } },
         };
         for (const auto& want : required)
         {
@@ -293,6 +293,8 @@ Settle Repository::finalize(uint32 listingId)
     uint64 rows = 0;
     if (!s.execf("UPDATE auction_house SET sale = %u, sell_date = UNIX_TIMESTAMP() WHERE id = %u AND sale = 0", bid, listingId) ||
         !s.affected(&rows) || rows != 1)
+    { s.rollback(); return Settle::Failed; }
+    if (!s.execf("UPDATE ah_purchase_return SET settled = 1 WHERE listing_id = %u AND state = 3", listingId) || !s.affected(&rows) || rows > 1)
     { s.rollback(); return Settle::Failed; }
     // An unresolved COMMIT is reported as Failed; a later call reads the truth and does nothing if it committed.
     return s.commit() == SqlCommitResult::Committed ? Settle::Done : Settle::Failed;

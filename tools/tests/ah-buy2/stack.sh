@@ -6,7 +6,7 @@ set -e
 H=tmp/hl2; BIN="/c/Program Files/MariaDB 12.3/bin"
 pidof_port() { netstat -ano | grep -E "[:.]$1 .*LISTEN" | awk '{print $NF}' | head -1; }
 if [ "$1" = down ]; then
-  for p in $(cat $H/pids.txt 2>/dev/null); do taskkill //PID $p //F >/dev/null 2>&1 || true; done
+  for p in $(tr -d '\r' < $H/pids.txt 2>/dev/null); do taskkill //PID $p //F >/dev/null 2>&1 || true; done
   sleep 3; echo "listeners left: $(netstat -ano | grep LISTEN | grep -cE ':(33931|55330|55331|55101|55102|55103) ')"; exit 0
 fi
 EXTRA=$2
@@ -25,6 +25,7 @@ echo "CREATE DATABASE dsph CHARACTER SET utf8mb3;" | $H/mq.sh ""
 for f in sql/*.sql; do $H/mq.sh dsph < $f > $H/evidence/imp.tmp 2>&1 || echo "ERR $f: $(head -c 150 $H/evidence/imp.tmp)" >> $H/evidence/import_errors.txt; done
 $H/mq.sh dsph < sql/slices/ah-cancel-consumer/ah_cancel_return_v2.sql
 $H/mq.sh dsph < sql/slices/ah-buy-1/ah_purchase_return.sql
+$H/mq.sh dsph < sql/slices/ah-rc/ah_recovery_audit.sql
 R=$H/run
 for f in login_darkstar map_darkstar search_server lan_config packet_darkstar_tcp packet_darkstar_udp server_message server_message_fr; do cp conf/$f.conf $R/conf/; done
 python - <<PY
@@ -42,7 +43,7 @@ edit("search_server.conf",dict(db,expire_auctions=1,expire_days=30,expire_interv
 edit("lan_config.conf",dict(map_lan_port=55999,login_lan_port=55998))
 PY
 cat "$EXTRA" >> $R/conf/map_darkstar.conf
-cp tmp/mapbuild/out/DSGame-server_64.exe $R/; cp /d/Claude/dsp-branches/DSConnect-server_64.exe tmp/searchbuild/out/DSSearch-server_64.exe $R/
+cp ${MAP_EXE:-tmp/mapbuild/out/DSGame-server_64.exe} $R/DSGame-server_64.exe; cp /d/Claude/dsp-branches/DSConnect-server_64.exe $R/; cp ${SEARCH_EXE:-tmp/searchbuild/out/DSSearch-server_64.exe} $R/DSSearch-server_64.exe
 cp libmariadb64.dll lua51_64.dll libzmq_64.dll libzmq-d_64.dll compress.dat decompress.dat $R/
 cmd //c "mklink /J tmp\\hl2\\run\\scripts scripts" >/dev/null; cmd //c "mklink /J tmp\\hl2\\run\\navmeshes navmeshes" >/dev/null
 echo "UPDATE zone_settings SET zoneip='127.0.0.1', zoneport=56335;" | $H/mq.sh dsph

@@ -1,0 +1,153 @@
+{
+ "summary": {
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "unsettled_scenarios": 0
+ },
+ "results": [
+  {
+   "scenario": "pre",
+   "check": "database_identity",
+   "pass": true,
+   "detail": "('D:\\\\Claude\\\\dsp-wt-ah-integration-1\\\\tmp\\\\hl2\\\\data\\\\', 33931, '12.3.2-MariaDB')"
+  },
+  {
+   "scenario": "pre",
+   "check": "ledger_tables_innodb",
+   "pass": true,
+   "detail": "{'ah_cancel_return': 'InnoDB', 'ah_purchase_abort': 'InnoDB', 'ah_purchase_return': 'InnoDB', 'auction_house': 'InnoDB', 'chars': 'MyISAM', 'char_inventory': 'MyISAM', 'delivery_box': 'InnoDB'}"
+  },
+  {
+   "scenario": "pre",
+   "check": "required_triggers",
+   "pass": true,
+   "detail": "['account_delete', 'auction_house_buy', 'char_delete', 'char_insert', 'delivery_box_insert', 'ensure_ingredients_are_ordered', 'session_delete']"
+  },
+  {
+   "scenario": "pre",
+   "check": "config_points_only_at_disposable",
+   "pass": true,
+   "detail": "['map_port: 56335', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'ah_readonly_pages: 0', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph', 'expire_auctions: 1', 'expire_days: 30', 'expire_interval: 5', 'login_auth_port: 55331', 'mysql_host:      127.0.0.1', 'mysql_port:      33931', 'mysql_database:  dsph']"
+  },
+  {
+   "scenario": "pre",
+   "check": "ports_owned_by_our_processes",
+   "pass": true,
+   "detail": "({'0.0.0.0:55102': '58128', '127.0.0.1:33931': '61180', '127.0.0.1:55331': '43892'}, ['43892', '58128', '61180'])"
+  },
+  {
+   "scenario": "PAG",
+   "check": "page_one_of_two",
+   "pass": true,
+   "detail": "[{'Kind': 6, 'Sender': 'Sheshi', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 1 of 2 - Showing listings 1-7 of 10.', 'Ms': 28256}]"
+  },
+  {
+   "scenario": "PAG",
+   "check": "page_two_after_cooldown",
+   "pass": true,
+   "detail": "he last page is shown if there are fewer).', 'Ms': 32358}, {'Kind': 6, 'Sender': 'Sheshi', 'Message': 'Auction House (EXPERIMENTAL WRITABLE): Page 2 of 2 - Showing listings 8-10 of 10.', 'Ms': 34000}]"
+  },
+  {
+   "scenario": "PAG",
+   "check": "unarmed_cancel_refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "PAG",
+   "check": "page_two_cancel_exact_listing",
+   "pass": true,
+   "detail": "[7]"
+  },
+  {
+   "scenario": "PAG",
+   "check": "disabled_shows_no_page_notice",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "notes": {
+  "engines": {
+   "ah_cancel_return": "InnoDB",
+   "ah_purchase_abort": "InnoDB",
+   "ah_purchase_return": "InnoDB",
+   "auction_house": "InnoDB",
+   "chars": "MyISAM",
+   "char_inventory": "MyISAM",
+   "delivery_box": "InnoDB"
+  },
+  "binaries": {
+   "DSGame-server_64.exe": "bff6cb70968f650b6b27b4b9683519721086a999bb35ed113aff953da79f1846",
+   "DSConnect-server_64.exe": "ab61a85ac0a2b362333122f0d3b58dc375e8af7b456ae05f7753af175ecdeece",
+   "DSSearch-server_64.exe": "9c1cbedd8599828ae083a77a429903276f694b51e94c5c46aa98f841f1e4745a",
+   "XiHeadless.dll": "9c26aaa0e3238633f82dea369aff3b69451a9b515707227fd2d59fd0acafd99f"
+  },
+  "git_head": "977c8814433daaff1378f97961a53e6e0be713be",
+  "git_dirty": [
+   "M",
+   "docs/slices/ah-gil-1/README.md",
+   "M",
+   "sql/slices/ah-buy-1/ah_purchase_return.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_cancel.sql",
+   "D",
+   "sql/slices/ah-gil-1/operator_completed.sql",
+   "M",
+   "src/map/entities/charentity.h",
+   "M",
+   "src/map/packet_system.cpp",
+   "M",
+   "src/map/utils/ah_purchase_adapter.cpp",
+   "M",
+   "src/map/utils/ah_purchase_repository.cpp",
+   "M",
+   "tools/tests/ah-buy/ah_purchase_live.py",
+   "M",
+   "tools/tests/ah-buy2/ah_buy2_headless.py",
+   "M",
+   "tools/tests/ah-buy2/stack.sh"
+  ],
+  "config": [
+   "map_port: 56335",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "ah_readonly_pages: 0",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph",
+   "expire_auctions: 1",
+   "expire_days: 30",
+   "expire_interval: 5",
+   "login_auth_port: 55331",
+   "mysql_host:      127.0.0.1",
+   "mysql_port:      33931",
+   "mysql_database:  dsph"
+  ],
+  "indexes": [
+   "PRIMARY",
+   "itemid"
+  ],
+  "char_inventory_engine": "MyISAM",
+  "characters": {
+   "A": {
+    "id": 21830,
+    "name": "Guzou"
+   },
+   "B": {
+    "id": 21831,
+    "name": "Grendia"
+   },
+   "S": {
+    "id": 21829,
+    "name": "Sheshi"
+   },
+   "F": {
+    "id": 21828,
+    "name": "Narto"
+   }
+  }
+ },
+ "unsettled": []
+}

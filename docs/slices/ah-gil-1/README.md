@@ -80,8 +80,7 @@ Limits:
   a power or host failure a debit can be lost while the InnoDB records survive, leaving the seller paid and the buyer
   uncharged.
 - State 2 or 4 keeps the listing reserved and the seller unpaid until an operator acts. A stale state 2 becomes 4 only
-  when the buyer returns. Operator statements: `sql/slices/ah-gil-1/operator_completed.sql` and `operator_cancel.sql`
-  (set `@listing` first).
+  when the buyer returns. Resolve with `tools/ah_recovery.py` (`docs/slices/ah-rc-1`).
 - A reserved listing still shows in the seller's own list and counts toward the listing limit.
 - Deploy DSGame and DSSearch together: an old DSSearch shows a reserved listing in sale history.
 - Before setting `ah_purchase_ledger=0` again, let open rows drain: the sweeps stop with the switch (reservations stay
