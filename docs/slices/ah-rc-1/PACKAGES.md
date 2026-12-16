@@ -79,7 +79,11 @@ recovery; concurrency and replayed packets; crowded delivery box; seller deletio
 tool; drain and preflight. Scenarios marked unsettled are intentional uncertain outcomes held for an operator.
 Not covered: retail client, host power loss, multiple map servers, a trade-reserved or in-use item on a real server.
 
+## Production acceptance requirements
+Retail-client checklist for the adopted option; target-server compatibility (the target may not be this DSP build);
+deployment approval; for C, written acceptance of the residual MyISAM risk. AH architecture is frozen.
+
 ## Backlog (not release blocking)
 Retail-client acceptance; Sell-blocked-until-zoning; multi-map-server; version handshake; augment/signature loss on
-listing; `0x04` commission request sets a bazaar price in memory; listing limit under writable paging; delivery-box
+listing; `0x04` commission request sets a bazaar price in memory; listing limit under writable paging (and, in A, limits above 7 or before Sales Status is opened); delivery-box
 capacity; `char_inventory` InnoDB (research preserved, not authorized).
