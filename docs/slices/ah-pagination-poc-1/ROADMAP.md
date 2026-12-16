@@ -66,3 +66,27 @@ priority. Chocobo Raising and Racing development is deferred.**
   `ah_listing_limit` regardless of `ah_unlimited_listings`. Documented; a
   limit-honouring writable mode would be a code change under its own issue.
 - **Missing `seller` index** on `auction_house` (performance, #88).
+
+## Auction House transaction roadmap and backlog (updated 2026-12-16)
+
+Canonical AH status. All items are draft PRs on `valhalla`; nothing is merged or deployed, and every switch is off by default.
+
+| Item | State |
+|---|---|
+| AH-TXN-1A/1B/1C, ah-integration (PR #97), AH-SAFE-1 (#98), AH-EXP-1 (#99) | qualified on disposable stacks |
+| AH-BUY-1 (#100) blind-auction purchase with durable obligation | qualified (model adapter) |
+| AH-BUY-2 real-server purchase qualification (`docs/slices/ah-buy-2`) | qualified except E2/E3 below |
+
+**Blocking before enabling `ah_purchase_ledger` anywhere**
+- AH-GIL-1 (owner architectural decision): the seller is credited at sale commit, the buyer is debited after it. After a fault the buyer can spend the gil (E2) and the seller can withdraw it (E3). Options: gil reservation, or escrow of proceeds until the debit.
+- AH-QUAR-1: tooling to inspect and resolve state 4 obligations. Without it a quarantined buyer cannot bid again.
+- AH-PREFLIGHT-1: production engine and schema preflight (`docs/slices/ah-exp-1/DEPLOYMENT-PREREQUISITES.md`; also apply `sql/slices/ah-buy-1/ah_purchase_return.sql`).
+
+**Open**
+- AH-IDX-1: indexes (existing-table migration, needs approval).
+- AH-DBOX-1: delivery-box capacity.
+- AH-PAGE-1: purchase from the paged display (currently refused by design).
+- AH-PERF-1: performance, large listing counts and large expiry backlogs (issue #88).
+- AH-CRASH-1: database-process death, unknown COMMIT on the real server, multiple map processes.
+- AH-SELL-1: sell handler accepts slot 0 (gil) and does not check the item id; sell is also not atomic.
+- AH-CANCEL-LEGACY: rows already sold at 0 remain cancelable on the legacy cancel path.

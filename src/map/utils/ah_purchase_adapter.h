@@ -17,15 +17,16 @@ namespace ah_purchase
 
     enum class BuyResult
     {
-        Bought,     // sold at the bid, gil debited and item in the inventory
-        Pending,    // sold and recorded; the buyer's debit and item arrive on a later sweep
-        Refused,    // nothing changed (no listing at or below the bid, validation, schema, SQL trouble)
-        Unresolved  // the sale's commit outcome is unknown; the sweep/reconcile settles it
+        Bought,           // sold at the bid, gil debited and item in the inventory, obligation recorded as granted
+        NotComplete,      // a purchase (this one or an earlier one) is open; the buyer has been told its real status
+        RefusedInventory, // nothing changed: bag full or Rare item already owned
+        Refused           // nothing changed (no listing at or below the bid, validation, schema, SQL trouble)
     };
 
     // bid is the client-submitted transaction price; stack = 1 for a full stack, 0 for a single item.
     BuyResult buyItem(CCharEntity* PChar, uint16 itemId, uint8 stack, uint32 bid);
 
-    // Grants obligations still owed to this buyer and releases their stale claims (called from the buyer's own AH open).
+    // Grants obligations still owed to this buyer, releases their stale claims and tells the buyer what remains open
+    // (called when the buyer enters a zone and when the buyer opens the AH).
     void sweepBuyer(CCharEntity* PChar);
 }
