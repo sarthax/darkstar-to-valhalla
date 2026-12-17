@@ -1,5 +1,5 @@
 ---------------------------------------------------------------------------------------------------
--- func: chocorace [entrants <race number> | results]
+-- func: chocorace [entrants <race number> | results | recover]
 -- desc: Upcoming chocobo races, a race's entrants, or recent results (issue #87).
 ---------------------------------------------------------------------------------------------------
 
@@ -17,7 +17,19 @@ function onTrigger(player, what, raceNo)
     end
 
     local lines;
-    if (what == "results") then
+    if (what == "recover") then
+        if (not circuit.betting) then
+            player:PrintToPlayer("Chocobo betting is not available.");
+            return;
+        end
+        local ok, paid, refunded = pcall(circuit.betting.recover, player);
+        if (not ok) then
+            player:PrintToPlayer("Could not check your chocobets right now. Try again shortly.");
+        else
+            player:PrintToPlayer(("Finished payouts: %d gil. Refunds: %d gil."):format(paid, refunded));
+        end
+        return;
+    elseif (what == "results") then
         lines = circuit.results(5);
     elseif (what == "entrants" and raceNo) then
         lines = circuit.entrants(raceNo);

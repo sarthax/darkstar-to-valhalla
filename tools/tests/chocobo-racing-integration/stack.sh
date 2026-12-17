@@ -46,6 +46,7 @@ cp libmariadb64.dll lua51_64.dll libzmq_64.dll libzmq-d_64.dll compress.dat deco
 cmd //c "mklink /J tmp\\hl2\\run\\scripts scripts" >/dev/null; cmd //c "mklink /J tmp\\hl2\\run\\navmeshes navmeshes" >/dev/null
 $H/mq.sh dsph < sql/slices/chocobo-racing/001_create_runtime_schema.sql
 $H/mq.sh dsph < sql/slices/chocobo-racing/002_announcer_npcs.sql
+$H/mq.sh dsph < sql/slices/chocobo-racing/003_betting.sql
 echo "UPDATE zone_settings SET zoneip='127.0.0.1', zoneport=56335;" | $H/mq.sh dsph
 ( cd $R && (nohup ./DSConnect-server_64.exe > ../evidence/connect.log 2>&1 &) && (nohup ./DSSearch-server_64.exe > ../evidence/search.log 2>&1 &) )
 # patched private copy of the bot (the user's repo is only read)

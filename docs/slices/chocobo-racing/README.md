@@ -67,6 +67,12 @@ To remove the tables (a separate, deliberate step, after a backup): `circuit_rac
 - Clean shutdown was not exercised (the test server is killed). No MariaDB failover or power-loss test.
 - Internal race numbers, grades and timings come from the pinned LandSandBoat model (`0e8e276fd7`) and are not client ids.
 
+## Betting (phase 3)
+
+Import `003_betting.sql` too. Rules, odds, ticket format, states and recovery: [BETTING.md](BETTING.md). What upstream has for Chocobucks,
+the grandstand and the pads, and why they are not ported: [PHASE3C-ASSESSMENT.md](PHASE3C-ASSESSMENT.md).
+Test: `test_betting.py` (private database, real Lua modules, 63 checks) and `live_betting.py` (real servers and a test client).
+
 ## Release backlog
 
 - [ ] Linux HMAC with identical persisted signatures (the codec uses Windows CNG)
@@ -78,4 +84,7 @@ To remove the tables (a separate, deliberate step, after a backup): `circuit_rac
 - [ ] Retail-client acceptance: announcements, boards, paddock, entrant list, odds screen (the headless client checks packets, not rendering)
 - [ ] Base SQL files that fail to import into an empty database (unrelated to racing)
 - [ ] Release build with redirected output fails its version-stamp step (`get_git_ver_win.bat` not found, exit 9009)
-- [ ] Grandstand entrance, gates and teleport pads; signup and betting calls (with their features)
+- [ ] Grandstand entrance, gates, teleport pads, grandstand pass key item, Chocobuck exchange (see PHASE3C-ASSESSMENT.md); signup calls
+- [ ] Map-server crash between taking gil and recording the charge loses that purchase (BETTING.md)
+- [ ] Wager and pool rows are not MAC-signed
+- [ ] Retail text for refunds and payouts (chat lines are used)
