@@ -326,10 +326,10 @@ function M.new(deps)
 
     -- the ticket counter's reply: startEvent parameters, or nil to say nothing (not decided yet)
     function api.ticketEvent(player, counter, trade)
+        stash[player:getID()] = nil
         local read = api.read(player, trade)
         if not read then return nil end
         local wager, verdict = read.wager, read.verdict
-        stash[player:getID()] = nil
         if verdict == 'undecided' then return 'undecided' end
         local status, first, second, winnings = M.STATUS.ERROR, 0, 0, 0
         if verdict == 'expired' then
@@ -340,14 +340,14 @@ function M.new(deps)
         end
         local race = wager and schedule.race(wager.race_no)
         if wager and (verdict == 'void' or verdict == 'expired' or type(verdict) == 'table') then
-            stash[player:getID()] = { serial = wager.serial, verdict = verdict, counter = counter }
+            stash[player:getID()] = { serial = wager.serial, verdict = verdict, counterMenu = counter.menu }
         end
         return { counter.ticket, winnings, race and race.displayId or 0, first, second, status }, verdict, wager
     end
 
-    function api.ticketResult(player)
+    function api.ticketResult(player, counter)
         local held = stash[player:getID()]
-        local read = held and currentTicket(player, held.serial)
+        local read = held and held.counterMenu == counter.menu and currentTicket(player, held.serial)
         if not read then return nil end
         local verdict = read.verdict
         if type(verdict) ~= 'table' then return nil end
@@ -358,7 +358,7 @@ function M.new(deps)
     function api.ticketFinish(player, option, counter)
         local held = stash[player:getID()]
         stash[player:getID()] = nil
-        if not held or held.counter ~= counter then return end
+        if not held or held.counterMenu ~= counter.menu then return end
         local read = currentTicket(player, held.serial)
         if not read or read.wager.state ~= 'issued' then return end
         local wager, verdict = read.wager, read.verdict
@@ -388,7 +388,7 @@ function M.new(deps)
         local quills = math.floor(option / 2048) % 4096
         local race, raceNo = selling(counter.color)
         local menu = menus[player:getID()]
-        if not race or not menu or menu.counter ~= counter or menu.raceNo ~= raceNo then
+        if not race or not menu or menu.counterMenu ~= counter.menu or menu.raceNo ~= raceNo then
             if op == OP.BUY then player:updateEvent(M.BUY.CLOSED) elseif op == OP.LEAVE then player:updateEvent(-1) end
             return
         end
@@ -417,13 +417,14 @@ function M.new(deps)
         menus[player:getID()] = nil
         local race, raceNo = selling(counter.color)
         if not race then player:startEvent(counter.closed); return end
-        menus[player:getID()] = { counter = counter, raceNo = raceNo }
+        menus[player:getID()] = { counterMenu = counter.menu, raceNo = raceNo }
         player:startEvent(counter.menu, race.displayId, math.floor(player:getXPos() * 1000), math.floor(player:getZPos() * 1000),
             math.floor(player:getYPos() * 1000), player:getRotPos() * 16, 0, field(raceNo).weather, counter.color)
     end
 
-    function api.closeMenu(player)
-        menus[player:getID()] = nil
+    function api.closeMenu(player, counter)
+        local menu = menus[player:getID()]
+        if menu and menu.counterMenu == counter.menu then menus[player:getID()] = nil end
     end
 
     return api
