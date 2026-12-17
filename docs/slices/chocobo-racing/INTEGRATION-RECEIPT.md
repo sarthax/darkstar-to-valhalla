@@ -119,3 +119,9 @@ Closeout: resources were one Release x64 build and two private MariaDB instances
 56345), all removed, as was the worktree `tmp/`. Only processes started by the tests were stopped. Retained: this
 receipt and the test scripts. Left alone: the uncommitted work in `dsp-wt-chocobo-racing-persistence-1` and the
 pre-issue-87 stash. Cleanup owner for those: repository owner.
+
+## Continuation 3 (2026-12-16): Phase 2
+
+- 2A/2B (PR stacked on #107): `live_circuit.py` 20/20 on a disposable stack with the headless client; `test_circuit.py` pass; Release x64 builds.
+- 2C: the event 210 probe was recovered from `codex/55-chocobo-racing-native-playback-1` (cherry-picked unchanged except the test character is now named by `DSP_CHOC_PLAYBACK_CHAR` instead of a fixed id). `live_playback.py` 11/11 (start event and six frames, replies to options 5/274/530, no reply to 17, one-shot, unchanged character, restart recovery). Native test and fixture check pass. No rendering was observed: see `PLAYBACK-ACCEPTANCE.md`.
+- Closeout: disposable stacks (db 33931, auth 55331, data 55330, view 55101, search 55102, msg 55103, map udp 56335) were stopped by recorded pid and removed with the worktree `tmp/`. Retained: scripts, docs and this receipt.

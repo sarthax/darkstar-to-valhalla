@@ -527,6 +527,7 @@
     <ClCompile Include="..\..\src\map\char_recast_container.cpp" />
     <ClCompile Include="..\..\src\map\guild.cpp" />
     <ClCompile Include="..\..\src\map\message.cpp" />
+    <ClCompile Include="..\..\src\map\chocobo_playback.cpp" />
     <ClCompile Include="..\..\src\map\commandhandler.cpp" />
     <ClCompile Include="..\..\src\map\conquest_system.cpp" />
     <ClCompile Include="..\..\src\map\enmity_container.cpp" />

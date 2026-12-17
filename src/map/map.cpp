@@ -723,6 +723,8 @@ int32 send_parse(int8 *buff, size_t* buffsize, sockaddr_in* from, map_session_da
             }
         }
     } while (PacketSize == static_cast<uint32>(-1));
+    chocobo_playback::TraceOutgoing(*PChar, reinterpret_cast<uint8*>(buff + FFXI_HEADER_SIZE),
+                                    *buffsize - FFXI_HEADER_SIZE);
     PChar->erasePackets(packets);
 
     //Запись размера данных без учета заголовка
