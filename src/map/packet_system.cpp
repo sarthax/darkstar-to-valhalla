@@ -3736,6 +3736,17 @@ void SmallPacket0x085(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 *                                                                       *
 ************************************************************************/
 
+// Chocobo racing: tote board odds (kind 1) and entrant list (kind 2), Chocobo Circuit only (XiPackets c2s 0x009B)
+void SmallPacket0x09B(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    const uint32 param = RBUFL(data, (0x04));
+    const uint32 kind = RBUFL(data, (0x08));
+    if (PChar->getZone() == 70 && param <= 3 && (kind == 1 || kind == 2))
+    {
+        luautils::OnChocoboRaceRequest(PChar, param, kind);
+    }
+}
+
 void SmallPacket0x096(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
     if (jailutils::InPrison(PChar))
@@ -6177,6 +6188,7 @@ void PacketParserInitialize()
     PacketSize[0x084] = 0x06; PacketParser[0x084] = &SmallPacket0x084;
     PacketSize[0x085] = 0x04; PacketParser[0x085] = &SmallPacket0x085;
     PacketSize[0x096] = 0x12; PacketParser[0x096] = &SmallPacket0x096;
+    PacketSize[0x09B] = 0x00; PacketParser[0x09B] = &SmallPacket0x09B;
     PacketSize[0x0A0] = 0x00; PacketParser[0x0A0] = &SmallPacket0xFFF;    // not implemented
     PacketSize[0x0A1] = 0x00; PacketParser[0x0A1] = &SmallPacket0xFFF;    // not implemented
     PacketSize[0x0A2] = 0x00; PacketParser[0x0A2] = &SmallPacket0x0A2;

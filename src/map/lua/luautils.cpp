@@ -191,6 +191,55 @@ namespace luautils
         lua_pop(LuaHandle, 1);
     }
 
+    class CChocoboRacePacket : public CBasicPacket
+    {
+    public:
+        CChocoboRacePacket(uint8 packetType, const char* payload, size_t length)
+        {
+            this->type = packetType;
+            this->size = (uint8)((length + 4) / 2);
+            memcpy(reinterpret_cast<uint8*>(this->data) + 4, payload, length);
+        }
+    };
+
+    // Packet 0x09B: the Lua circuit returns the answer's type and its payloads (the bytes after the header).
+    void OnChocoboRaceRequest(CCharEntity* PChar, uint32 param, uint32 kind)
+    {
+        if (chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        const int top = lua_gettop(LuaHandle);
+        lua_getglobal(LuaHandle, "chocoboRacingCircuit");
+        if (lua_istable(LuaHandle, -1))
+        {
+            lua_getfield(LuaHandle, -1, "request");
+            lua_pushinteger(LuaHandle, param);
+            lua_pushinteger(LuaHandle, kind);
+            if (lua_pcall(LuaHandle, 2, 2, 0) != 0)
+            {
+                ShowError("Chocobo racing request failed: %s\n", lua_tostring(LuaHandle, -1));
+            }
+            else if (lua_istable(LuaHandle, -1))
+            {
+                const uint16 type = (uint16)lua_tointeger(LuaHandle, -2);
+                const size_t count = lua_objlen(LuaHandle, -1);
+                for (size_t i = 1; i <= count; ++i)
+                {
+                    lua_rawgeti(LuaHandle, -1, (int)i);
+                    size_t length = 0;
+                    const char* payload = lua_tolstring(LuaHandle, -1, &length);
+                    if (payload && length % 4 == 0 && length <= 176)
+                    {
+                        PChar->pushPacket(new CChocoboRacePacket((uint8)type, payload, length));
+                    }
+                    lua_pop(LuaHandle, 1);
+                }
+            }
+        }
+        lua_settop(LuaHandle, top);
+    }
+
     void ShutdownChocoboRacing()
     {
         if (!LuaHandle || chocoboRacingServiceRef == LUA_NOREF)
