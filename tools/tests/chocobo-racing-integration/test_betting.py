@@ -56,7 +56,7 @@ def main():
                 lines = [l for l in statement.splitlines() if not l.startswith("--")]
                 if "".join(lines).strip():
                     cur.execute("\n".join(lines))
-        cur.execute("CREATE TABLE char_inventory (charid INT, location TINYINT, slot TINYINT, itemId SMALLINT, extra BLOB)")
+        cur.execute("CREATE TABLE char_inventory (charid INT, location TINYINT, slot BIGINT, itemId SMALLINT UNSIGNED, extra BLOB, quantity INT UNSIGNED, PRIMARY KEY (charid,location,slot))")
         run(db, cur)
     finally:
         server.terminate()
@@ -70,7 +70,7 @@ def main():
 def run(db, cur):
     lua = LuaRuntime(unpack_returned_tuples=True, encoding="latin-1")
     lua.execute("package.path = '%s/?.lua;' .. package.path" % ROOT.as_posix())
-    fault = {"sql": None}
+    fault = {"sql": None, "after": None}
 
     def query(sql):
         if fault["sql"] and fault["sql"] in sql:
@@ -85,15 +85,33 @@ def run(db, cur):
                 rows.append({n: bytes(v).decode("latin-1") for n, v in zip(names, row) if v is not None})
         affected = max(c.rowcount, 0)
         c.close()
+        if fault['after'] and fault['after'] in sql:
+            fault['after'] = None
+            raise RuntimeError('injected lost acknowledgement after commit')
         return lua.table_from([lua.table_from(r) for r in rows]), affected
 
     def inventory(charid, extra):
+        data = bytes(int(extra[i]) for i in range(1, 25))
+        serial = int.from_bytes(data[8:12], "little")
         c = db.cursor()
-        c.execute("INSERT INTO char_inventory VALUES (%s,0,1,2479,%s)", (charid, bytes(int(extra[i]) for i in range(1, 25))))
+        c.execute("INSERT INTO char_inventory VALUES (%s,0,%s,2479,%s,1)", (charid, serial, data))
+        c.close()
+
+    def set_gil(charid, amount):
+        c = db.cursor()
+        c.execute("INSERT INTO char_inventory VALUES (%s,0,0,65535,NULL,%s) ON DUPLICATE KEY UPDATE quantity=VALUES(quantity)", (charid, amount))
+        c.close()
+
+    def remove_ticket(charid, extra):
+        data = bytes(int(extra[i]) for i in range(1, 25))
+        c = db.cursor()
+        c.execute("DELETE FROM char_inventory WHERE charid=%s AND location=0 AND slot=%s", (charid, int.from_bytes(data[8:12], "little")))
         c.close()
 
     lua.globals().pyquery = query
     lua.globals().pyinventory = inventory
+    lua.globals().pygil = set_gil
+    lua.globals().pyremove = remove_ticket
     schedules = lua.globals().dofile(G + "/recurring/schedule.lua")
     fields = lua.globals().dofile(G + "/recurring/field.lua")
     betting = lua.globals().dofile(G + "/betting.lua")
@@ -113,8 +131,16 @@ def run(db, cur):
             local p = { id = id, gil = gil, slots = slots, items = {}, events = {} }
             function p:getID() return self.id end
             function p:getGil() return self.gil end
-            function p:delGil(n) self.gil = self.gil - n end
-            function p:addGil(n) if W.crash.addGil then W.crash.addGil = nil; error('crash in addGil') end self.gil = self.gil + n end
+            pygil(id, gil)
+            function p:delGil(n)
+                if W.crash.debitRefused then W.crash.debitRefused = nil; return false end
+                self.gil = self.gil - n; pygil(self.id, self.gil); return true
+            end
+            function p:addGil(n)
+                if W.crash.addGil then W.crash.addGil = nil; error('crash in addGil') end
+                self.gil = self.gil + n; pygil(self.id, self.gil)
+                if W.crash.afterGil then W.crash.afterGil = nil; error('crash after addGil') end
+            end
             function p:getFreeSlotsCount() return self.slots - #self["items"] end
             function p:addItemExData(id, data)
                 if W.crash.addItem then W.crash.addItem = nil; error('crash in addItem') end
@@ -127,7 +153,10 @@ def run(db, cur):
             function p:getXPos() return 0 end function p:getYPos() return 0 end function p:getZPos() return 0 end function p:getRotPos() return 0 end
             function p:tradeComplete()
                 if W.crash.confirm then W.crash.confirm = nil; error('crash in confirmTrade') end
-                if self.traded then table.remove(self["items"], self.traded); self.traded = nil end
+                if self.traded then pyremove(self.id, self["items"][self.traded].data); table.remove(self["items"], self.traded); self.traded = nil end
+            end
+            function p:getChocobetTrade()
+                return self.traded and self["items"][self.traded] and self["items"][self.traded].data
             end
             function p.tradeOf(index)
                 p.traded = index
@@ -151,6 +180,10 @@ def run(db, cur):
     def sql(text, args=()):
         cur.execute(text, args)
         return cur.fetchall() if cur.description else []
+
+    def seed_ticket(player, data):
+        player["items"] = lua.table_from([lua.table_from({"id": 2479, "data": data})])
+        inventory(player.id, data)
 
     # --- ticket format, pairs, wrapped numbers ------------------------------------------------------------------
     data = betting.encodeTicket(262143, 15, 2, 6, 999, 4000000000)
@@ -223,54 +256,55 @@ def run(db, cur):
     refused = W.newPlayer(8, 5000, 3)
     res = first(api.buy(refused, c, 1, 2, 3))
     W.refuseItem = None
-    check("item_refused_returns_gil", res == betting.BUY.ERROR and refused.gil == 5000)
+    check("item_refusal_is_held_not_blindly_refunded", res == betting.BUY.ERROR and refused.gil == 4700
+          and sql("SELECT state FROM circuit_wager WHERE buyer=8")[0][0] == "issue_try")
     fault["sql"] = "SET state = 'charged'"
     unrecorded = W.newPlayer(9, 5000, 3)
-    check("charge_record_failure_returns_gil", first(api.buy(unrecorded, c, 1, 2, 3)) == betting.BUY.ERROR and unrecorded.gil == 5000)
-    check("failed_sales_never_in_pool", sql("SELECT COUNT(*) FROM circuit_wager WHERE state IN ('issued')")[0][0] == rows_before)
+    check("charge_record_failure_is_held", first(api.buy(unrecorded, c, 1, 2, 3)) == betting.BUY.ERROR and unrecorded.gil == 4700
+          and sql("SELECT state FROM circuit_wager WHERE buyer=9")[0][0] == "charge_try")
+    W.crash.debitRefused = True
+    refused_debit = W.newPlayer(14, 5000, 3)
+    check("failed_debit_never_issues", first(api.buy(refused_debit, c, 1, 2, 3)) == betting.BUY.ERROR
+          and refused_debit.gil == 5000 and len(refused_debit["items"]) == 0)
+    check("failed_sales_never_in_pool", sql("SELECT COUNT(*) FROM circuit_wager WHERE state='issued'")[0][0] == rows_before)
 
-    # --- interrupted purchase: crash after the charge, before the ticket exists --------------------------------
+    # A confirmed charge with no issue intent can be refunded; an intent is never repeated.
     crashed = W.newPlayer(10, 5000, 3)
-    W.crash.addItem = True
-    try:
-        api.buy(crashed, c, 1, 2, 4)
-    except Exception:
-        pass
-    check("crash_leaves_charge_recorded", crashed.gil == 4600 and sql("SELECT state FROM circuit_wager WHERE buyer = 10")[0][0] == "charged")
-    paid, refunded = api.recover(crashed)
-    check("recovery_waits_for_the_grace_age", refunded == 0 and crashed.gil == 4600)
+    fault["sql"] = "SET state = 'issue_try'"
+    api.buy(crashed, c, 1, 2, 4)
+    check("no_issue_intent_leaves_confirmed_charge", crashed.gil == 4600 and sql("SELECT state FROM circuit_wager WHERE buyer=10")[0][0] == "charged")
+    paid, refunded, unresolved = api.recover(crashed)
+    check("recovery_waits_for_grace_age", refunded == 0 and crashed.gil == 4600)
     now[0] += 61
-    paid, refunded = api.recover(crashed)
-    check("recovery_refunds_charge_without_ticket", refunded == 400 and crashed.gil == 5000, (paid, refunded))
-    paid, refunded = api.recover(crashed)
+    paid, refunded, unresolved = api.recover(crashed)
+    check("recovery_refunds_confirmed_charge_once", refunded == 400 and crashed.gil == 5000 and unresolved == 0)
+    paid, refunded, unresolved = api.recover(crashed)
     check("recovery_is_idempotent", refunded == 0 and crashed.gil == 5000)
 
-    # crash after the ticket exists but before the issue record: recovered to issued while the race is open
+    # A lost acknowledgement after a committed charge must not refund immediately.
+    ack = W.newPlayer(15, 5000, 3)
+    fault["after"] = "SET state = 'charged'"
+    check("lost_charge_ack_no_immediate_refund", first(api.buy(ack, c, 5, 6, 2)) == betting.BUY.ERROR and ack.gil == 4800)
+    now[0] += 61
+    paid, refunded, unresolved = api.recover(ack)
+    check("lost_charge_ack_reconciles_confirmed_unattempted_issue", refunded == 200 and ack.gil == 5000)
+
     now[0] = race.bettingOpensAt + 300
     half = W.newPlayer(11, 5000, 3)
     fault["sql"] = "SET state = 'issued'"
     res = first(api.buy(half, c, 5, 6, 2))
-    check("issue_record_failure_keeps_ticket_and_charge", res == betting.BUY.SOLD and half.gil == 4800 and len(half["items"]) == 1)
+    check("issue_record_failure_keeps_ticket_and_charge_held", res == betting.BUY.ERROR and half.gil == 4800 and len(half["items"]) == 1)
     pool_before = api.totals(race_no)
     now[0] += 61
-    api.recover(half)
-    check("recovery_issues_ticket_while_open", sql("SELECT state FROM circuit_wager WHERE buyer = 11")[0][0] == "issued"
-          and api.totals(race_no)[0] == pool_before[0] + 2)
-    # same crash, but found after betting closed: refunded, ticket worthless, pool unchanged
-    now[0] = race.bettingOpensAt + 400
-    late_half = W.newPlayer(12, 5000, 3)
-    fault["sql"] = "SET state = 'issued'"
-    api.buy(late_half, c, 6, 7, 5)
-    pool_total = api.totals(race_no)
+    paid, refunded, unresolved = api.recover(half)
+    check("uncertain_issue_never_replayed_or_counted", unresolved == 1 and refunded == 0 and api.totals(race_no)[0] == pool_before[0])
     now[0] = closes + 5
-    api.recover(late_half)
-    check("recovery_after_close_refunds_and_keeps_pool", late_half.gil == 5000 and api.totals(race_no)[0] == pool_total[0])
-    t = late_half.tradeOf(1)
-    read = api.read(late_half, t)
-    check("refunded_ticket_is_worthless", read.verdict == "error", read.verdict)
+    paid, refunded, unresolved = api.recover(half)
+    check("uncertain_issue_after_close_never_refunded", unresolved == 1 and half.gil == 4800 and refunded == 0)
+    check("unconfirmed_ticket_not_redeemable", api.read(half, half.tradeOf(1)).verdict == "error")
 
     # --- settlement --------------------------------------------------------------------------------------------
-    pool = sql("SELECT pair, SUM(quills) FROM circuit_wager WHERE state NOT IN ('pending','charged','void') GROUP BY pair")
+    pool = sql("SELECT pair, SUM(quills) FROM circuit_wager WHERE state IN ('issued','paywin_try','payref_try','dispose_try','paid','refunded','disposed') GROUP BY pair")
     total_quills = sum(int(q) for _, q in pool)
     pair_26 = betting.pairOf(2, 6)
     now[0] = race.startsAt + 5
@@ -285,68 +319,70 @@ def run(db, cur):
     per_quill = int(75 * total_quills // sql("SELECT SUM(quills) FROM circuit_wager WHERE pair = %s AND state = 'issued'", (pair_26,))[0][0])
     check("winner_shown_with_winnings", params[1] == c["ticket"] and params[2] == per_quill * 10 and params[6] == betting.STATUS.WINNER
           and params[4] == 2 and params[5] == 6, list(params.values()))
-    update = api.ticketResult(sold)
+    update = api.ticketResult(sold, c)
     check("ticket_update_reports_payout_per_quill", update[0] == per_quill if isinstance(update, tuple) else True)
     # keeping a ticket changes nothing
-    api.ticketFinish(sold, betting.OPTION.KEEP)
+    api.ticketFinish(sold, betting.OPTION.KEEP, c)
     check("keep_changes_nothing", sql("SELECT state FROM circuit_wager WHERE buyer = 1")[0][0] == "issued" and sold.gil == 99000)
     sold_data = [int(sold["items"][1].data[i]) for i in range(1, 25)]
     api.ticketEvent(sold, c, sold.tradeOf(1))
-    api.ticketFinish(sold, betting.OPTION.COLLECT)
+    api.ticketFinish(sold, betting.OPTION.COLLECT, c)
     check("collect_pays_once_and_consumes_ticket", sold.gil == 99000 + per_quill * 10 and len(sold["items"]) == 0
           and sql("SELECT state, payout, redeemer FROM circuit_wager WHERE buyer = 1")[0] == ("paid", per_quill * 10, 1), sold.gil)
     # a copy of the spent ticket (item duplicated by some other defect) cannot pay again
     dup = W.newPlayer(13, 0, 3)
-    dup["items"] = lua.table_from([lua.table_from({"id": 2479, "data": lua.table_from(sold_data)})])
+    seed_ticket(dup, lua.table_from(sold_data))
     again = api.ticketEvent(dup, c, dup.tradeOf(1))
     check("spent_ticket_cannot_redeem_again", again[0][6] == betting.STATUS.ERROR, again)
-    api.ticketFinish(dup, betting.OPTION.COLLECT)
+    api.ticketFinish(dup, betting.OPTION.COLLECT, c)
     check("spent_ticket_pays_nothing", dup.gil == 0)
     # losers dispose, winners cannot be disposed
     api.ticketEvent(other, c, other.tradeOf(1))
-    api.ticketFinish(other, betting.OPTION.COLLECT)
+    api.ticketFinish(other, betting.OPTION.COLLECT, c)
     check("loser_cannot_collect", other.gil == 50000 - 3000 and len(other["items"]) == 1)
     api.ticketEvent(other, c, other.tradeOf(1))
-    api.ticketFinish(other, betting.OPTION.DISPOSE)
+    api.ticketFinish(other, betting.OPTION.DISPOSE, c)
     check("loser_disposes", len(other["items"]) == 0 and sql("SELECT state FROM circuit_wager WHERE buyer = 4")[0][0] == "disposed")
 
     # --- interrupted redemption ---------------------------------------------------------------------------------
-    for crash in ("confirm", "addGil"):
+    for i, crash in enumerate(("confirm", "addGil", "afterGil", "finalize", "finalize_ack")):
         now[0] = race.endsAt + 3
-        winner = W.newPlayer(20 if crash == "confirm" else 21, 1000, 3)
+        winner = W.newPlayer(20 + i, 1000, 3)
         cur.execute("INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (%s,%s,5,500,%s,'issued',1,1)",
                     (race_no, pair_26, winner.id))
         serial = cur.lastrowid
-        winner["items"] = lua.table_from([lua.table_from({"id": 2479, "data": betting.encodeTicket(race.displayNo, race.grade, 2, 6, 5, serial)})])
-        before = winner.gil
-        W.crash[crash] = True
+        seed_ticket(winner, betting.encodeTicket(race.displayNo, race.grade, 2, 6, 5, serial))
+        if crash == "finalize":
+            fault["sql"] = "SET state = 'paid'"
+        elif crash == "finalize_ack":
+            fault["after"] = "SET state = 'paid'"
+        else:
+            W.crash[crash] = True
         api.ticketEvent(winner, c, winner.tradeOf(1))
-        try:
-            api.ticketFinish(winner, betting.OPTION.COLLECT)
-        except Exception:
-            pass
+        api.ticketFinish(winner, betting.OPTION.COLLECT, c)
         state = sql("SELECT state FROM circuit_wager WHERE serial = %s", (serial,))[0][0]
-        check("crash_in_%s_leaves_claim" % crash, state == "claimwin" and winner.gil == before, state)
-        paid, _ = api.recover(winner)
-        check("recovery_pays_claim_once_after_%s_crash" % crash, paid > 0 and winner.gil == before + paid, (paid, winner.gil))
-        again, _ = api.recover(winner)
-        check("recovery_does_not_pay_twice_after_%s" % crash, again == 0 and winner.gil == before + paid)
-        if crash == "confirm":  # the ticket survived the crash: it must not pay a second time
+        expected = "paid" if crash == "finalize_ack" else "paywin_try"
+        check("crash_%s_has_durable_nonreplay_state" % crash, state == expected, state)
+        after = winner.gil
+        paid, refunded, unresolved = api.recover(winner)
+        check("crash_%s_recovery_never_pays_again" % crash, paid == 0 and refunded == 0 and winner.gil == after
+              and unresolved == (0 if expected == "paid" else 1))
+        if len(winner["items"]):
             api.ticketEvent(winner, c, winner.tradeOf(1))
-            api.ticketFinish(winner, betting.OPTION.COLLECT)
-            check("surviving_ticket_cannot_pay_again", winner.gil == before + paid)
+            api.ticketFinish(winner, betting.OPTION.COLLECT, c)
+            check("surviving_ticket_cannot_pay_again", winner.gil == after)
 
     # --- expired, void races -----------------------------------------------------------------------------------
     now[0] = race.endsAt + 673 * 900 + 10
     stale = W.newPlayer(30, 0, 3)
     cur.execute("INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (%s,%s,5,500,30,'issued',1,1)", (race_no, pair_26))
-    stale["items"] = lua.table_from([lua.table_from({"id": 2479, "data": betting.encodeTicket(race.displayNo, race.grade, 2, 6, 5, cur.lastrowid)})])
+    seed_ticket(stale, betting.encodeTicket(race.displayNo, race.grade, 2, 6, 5, cur.lastrowid))
     expired = api.ticketEvent(stale, c, stale.tradeOf(1))
     check("old_ticket_expired", expired[0][6] == betting.STATUS.EXPIRED, expired)
-    api.ticketFinish(stale, betting.OPTION.COLLECT)
+    api.ticketFinish(stale, betting.OPTION.COLLECT, c)
     check("expired_ticket_never_pays", stale.gil == 0 and len(stale["items"]) == 1)
     api.ticketEvent(stale, c, stale.tradeOf(1))
-    api.ticketFinish(stale, betting.OPTION.DISPOSE)
+    api.ticketFinish(stale, betting.OPTION.DISPOSE, c)
     check("expired_ticket_disposes", len(stale["items"]) == 0)
 
     # a race that was missed, quarantined or unavailable refunds the whole cost, once
@@ -356,11 +392,11 @@ def run(db, cur):
         buyer = W.newPlayer(40 + len(status), 0, 3)
         cur.execute("INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (1010,4,7,700,%s,'issued',1,1)", (buyer.id,))
         r10 = schedule.race(1010)
-        buyer["items"] = lua.table_from([lua.table_from({"id": 2479, "data": betting.encodeTicket(r10.displayNo, r10.grade, 0, 4, 7, cur.lastrowid)})])
+        seed_ticket(buyer, betting.encodeTicket(r10.displayNo, r10.grade, 0, 4, 7, cur.lastrowid))
         # pair 4 = lanes (0,4)
         outcome = api.ticketEvent(buyer, counter(r10.color), buyer.tradeOf(1))
         check("void_%s_race_flagged_for_refund" % status, outcome[1] == "void", outcome)
-        api.ticketFinish(buyer, 0)
+        api.ticketFinish(buyer, 0, counter(r10.color))
         check("void_%s_race_refunds_once" % status, buyer.gil == 700 and len(buyer["items"]) == 0, buyer.gil)
     W.status[1010] = None
 
@@ -387,7 +423,7 @@ def run(db, cur):
         for index in range(len(p["items"]), 0, -1):
             before = p.gil
             res = api.ticketEvent(p, cc, p.tradeOf(index))
-            api.ticketFinish(p, betting.OPTION.COLLECT)
+            api.ticketFinish(p, betting.OPTION.COLLECT, cc)
             paid_out += p.gil - before
     check("payouts_never_exceed_the_pool_share", paid_out <= intake * 75 // 100, (paid_out, intake))
     check("conserved_gil_accounts_for_every_transaction",

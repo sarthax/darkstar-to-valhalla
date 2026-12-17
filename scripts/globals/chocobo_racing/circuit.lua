@@ -240,12 +240,16 @@ function M.new(schedule, service, clock, options)
 
     -- Betting needs its table (sql/slices/chocobo-racing/003_betting.sql). Without it counters stay closed.
     if options and options.query then
-        local ok = pcall(options.query, 'SELECT 1 AS x FROM circuit_wager LIMIT 1')
-        if ok then
+        local ok, admitted = pcall(function()
+            local version = options.query("SELECT schema_version FROM circuit_schema_version WHERE component = 'chocobo-betting'")
+            local engine = options.query("SELECT ENGINE AS engine FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'circuit_wager'")
+            return version[1] and tonumber(version[1].schema_version) == 2 and engine[1] and engine[1].engine == 'InnoDB'
+        end)
+        if ok and admitted then
             api.betting = betting.new({ schedule = schedule, field = field, service = service, clock = clock, query = options.query,
                 showPaddock = M.showPaddock, epoch = VANADIEL_EPOCH, print = print })
         else
-            print('Chocobo racing: circuit_wager is missing, betting counters stay closed (import 003_betting.sql)')
+            print('Chocobo racing: betting schema v2 or InnoDB admission failed; counters stay closed (do not upgrade unresolved v1 rows)')
         end
     end
 
@@ -302,7 +306,7 @@ function M.onCounterTrade(player, npc, trade, index)
     if params == 'undecided' then
         player:messageText(npc, TEXT.RACE_NOT_DECIDED, true, 2)
     elseif verdict == 'void' then
-        guarded('refund', api.ticketFinish, player, 0)
+        guarded('refund', api.ticketFinish, player, 0, counter)
     else
         player:startEvent(params[1], params[2], params[3], params[4], params[5], params[6])
     end
@@ -312,7 +316,7 @@ function M.onCounterEventUpdate(player, csid, option, index)
     local counter, api = betting.COUNTERS[index], bettingApi()
     if not api then return end
     if csid == counter.ticket then
-        local ok, payout, first, second, runnerUp, status = guarded('ticket', api.ticketResult, player)
+        local ok, payout, first, second, runnerUp, status = guarded('ticket', api.ticketResult, player, counter)
         if ok and payout then
             player:updateEvent(payout, first, second, runnerUp, status, 0, 0, 0)
         else
@@ -327,7 +331,9 @@ end
 
 function M.onCounterEventFinish(player, csid, option, index)
     local api = bettingApi()
-    if api and csid == betting.COUNTERS[index].ticket then guarded('finish', api.ticketFinish, player, option) end
+    local counter = betting.COUNTERS[index]
+    if api and csid == counter.ticket then guarded('finish', api.ticketFinish, player, option, counter)
+    elseif api and csid == counter.menu then api.closeMenu(player, counter) end
 end
 
 return M

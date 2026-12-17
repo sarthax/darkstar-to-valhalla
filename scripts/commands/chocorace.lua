@@ -22,11 +22,11 @@ function onTrigger(player, what, raceNo)
             player:PrintToPlayer("Chocobo betting is not available.");
             return;
         end
-        local ok, paid, refunded = pcall(circuit.betting.recover, player);
+        local ok, paid, refunded, unresolved = pcall(circuit.betting.recover, player);
         if (not ok) then
             player:PrintToPlayer("Could not check your chocobets right now. Try again shortly.");
         else
-            player:PrintToPlayer(("Finished payouts: %d gil. Refunds: %d gil."):format(paid, refunded));
+            player:PrintToPlayer(("Finished payouts: %d gil. Refunds: %d gil. Uncertain operations: %d."):format(paid, refunded, unresolved));
         end
         return;
     elseif (what == "results") then

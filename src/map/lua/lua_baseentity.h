@@ -280,6 +280,7 @@ public:
     int32 isMaskFull(lua_State*);           // Checks if a bitmask stored in a character varable of a specified size contains all set bits
 
     int32 setHomePoint(lua_State*);         // Sets character's homepoint
+    int32 getChocobetTrade(lua_State*);     // Read-only validated current ticket exdata snapshot
     int32 tradeComplete(lua_State*);        // Complete trade with an npc
     int32 confirmTrade(lua_State*);         // Complete trade with an npc, only removing confirmed items
 
