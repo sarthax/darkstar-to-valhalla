@@ -7,22 +7,24 @@
 
 using namespace chocobo_playback;
 
+constexpr std::uint32_t CharacterId = 7;
+
 namespace
 {
 void TestOneShot()
 {
     OneShot shot;
-    assert(!shot.consume(false, 1, CharacterId, true, true, -59, -14, -124));
-    assert(!shot.consume(true, 0, CharacterId, true, true, -59, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId + 1, true, true, -59, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId, false, true, -59, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId, true, false, -59, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId, true, true, -4, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId, true, true, -59, -8, -124));
-    assert(!shot.consume(true, 1, CharacterId, true, true, -59, -14, -146));
-    assert(!shot.consume(true, 1, CharacterId, true, true, -59, -14, std::numeric_limits<float>::quiet_NaN()));
-    assert(shot.consume(true, 1, CharacterId, true, true, -59, -14, -124));
-    assert(!shot.consume(true, 1, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(false, 1, CharacterId, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(true, 0, CharacterId, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId + 1, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, false, true, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, false, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -4, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -8, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -14, -146));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -14, std::numeric_limits<float>::quiet_NaN()));
+    assert(shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -14, -124));
 
     // The one-shot token is independent of the character and its connections.
     Session firstConnection;
@@ -30,7 +32,7 @@ void TestOneShot()
     firstConnection = {};
     const Session reconnected;
     assert(!firstConnection.active() && !reconnected.active());
-    assert(!shot.consume(true, 1, CharacterId, true, true, -59, -14, -124));
+    assert(!shot.consume(true, 1, CharacterId, CharacterId, true, true, -59, -14, -124));
 }
 
 void TestCallbacks()

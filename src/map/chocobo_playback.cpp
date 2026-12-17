@@ -45,7 +45,10 @@ void HandleCommand(CCharEntity& character, bool hasArguments)
     const bool idle = character.status == STATUS_NORMAL && character.animation == ANIMATION_NONE &&
                       character.m_event.EventID == -1 && !character.m_event.playback.active();
 
-    if (hasArguments || !oneShot.consume(enabled, character.m_GMlevel, character.id,
+    // The single test character is named by the operator: there is no default.
+    const char* allowed = std::getenv("DSP_CHOC_PLAYBACK_CHAR");
+    const auto allowedId = static_cast<std::uint32_t>(allowed ? std::strtoul(allowed, nullptr, 10) : 0);
+    if (hasArguments || !oneShot.consume(enabled, character.m_GMlevel, character.id, allowedId,
                                          character.getZone() == ZONE_CHOCOBO_CIRCUIT, idle,
                                          position.x, position.y, position.z))
     {

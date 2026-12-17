@@ -16,7 +16,7 @@ def edit(name, anchor, text):
 
 edit("Game/PacketParsers.cs", "    static void DispatchInner(int id, ReadOnlySpan<byte> sub, WorldState w)\n    {\n",
      "    static void DispatchInner(int id, ReadOnlySpan<byte> sub, WorldState w)\n    {\n"
-     "        if (id is 0x2A or 0x36 or 0x5C or 0x5D or 0x69 or 0x73 or 0x74)\n"
+     "        if (id is 0x2A or 0x36 or 0x52 or 0x5C or 0x5D or 0x69 or 0x73 or 0x74)\n"
      "            w.AddEventTrace(\"in\", id, 0, 0, 0, Array.Empty<uint>(), sub);\n")
 edit("Capabilities/Events.cs", "    public async Task UpdateEvent(",
      "    public void SendRaw(byte[] packet) => s.Enqueue(packet);\n\n    public async Task UpdateEvent(")

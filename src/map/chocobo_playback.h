@@ -10,7 +10,6 @@ namespace chocobo_playback
 {
 constexpr std::uint16_t EventId = 210;
 constexpr std::uint16_t StartFlags = 9;
-constexpr std::uint32_t CharacterId = 21829;
 constexpr std::uint32_t Filler = 10;
 constexpr std::uint32_t Showing = static_cast<std::uint32_t>(-5);
 
@@ -23,12 +22,12 @@ constexpr auto PlaybackLimit = std::chrono::seconds(240);
 class OneShot
 {
 public:
-    bool consume(bool enabled, int gmLevel, std::uint32_t characterId, bool inCircuit,
+    bool consume(bool enabled, int gmLevel, std::uint32_t characterId, std::uint32_t allowedId, bool inCircuit,
                  bool idle, float x, float y, float z)
     {
         // Pinned LSB broadcast.lua grandstand filter.
         const bool grandstand = x >= -125 && x <= -5 && y >= -20 && y <= -9 && z >= -145 && z <= -98;
-        if (!enabled || gmLevel < 1 || characterId != CharacterId || !inCircuit || !idle ||
+        if (!enabled || gmLevel < 1 || allowedId == 0 || characterId != allowedId || !inCircuit || !idle ||
             !grandstand || used)
         {
             return false;
