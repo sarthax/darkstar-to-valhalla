@@ -299,19 +299,21 @@ try:
     game.kill()
     game.wait(30)
 
-    # recovery across a restart: a claimed payout survives, then is paid once
+    # Recovery across a restart: a confirmed charge with no issue intent may be
+    # refunded; a payout attempt is held because its effect is ambiguous.
     time.sleep(100)
     q("DELETE FROM circuit_wager")
     game = start_map(2)
     time.sleep(45)
     bot = McpBot(*ACCT, tag="C", unpooled=True)
     bot.start(settle=30)
-    q("INSERT INTO circuit_wager (race_no,pair,quills,cost,buyer,state,payout,redeemer,created,updated) VALUES (1,1,5,500,%s,'claimwin',1234,%s,1,1)", (charid, charid))
+    q("INSERT INTO circuit_wager (race_no,pair,quills,cost,buyer,state,payout,redeemer,created,updated) VALUES (1,1,5,500,%s,'paywin_try',1234,%s,1,1)", (charid, charid))
+    q("INSERT INTO circuit_wager (race_no,pair,quills,cost,buyer,state,created,updated) VALUES (1,1,5,500,%s,'charged',1,1)", (charid,))
     g0 = inv_gil()
     chat("!chocorace recover")
-    check("claimed_payout_survives_restart_and_pays", inv_gil() - g0 == 1234 and wagers()[0][6] == "paid", (inv_gil() - g0, wagers()))
+    check("confirmed_charge_refunded_uncertain_payout_held", inv_gil() - g0 == 500 and [r[6] for r in wagers()] == ["paywin_try", "void"], (inv_gil() - g0, wagers()))
     chat("!chocorace recover")
-    check("recover_is_repeat_safe", inv_gil() - g0 == 1234, inv_gil() - g0)
+    check("recover_is_repeat_safe", inv_gil() - g0 == 500, inv_gil() - g0)
     bot.close()
     game.kill()
     game.wait(30)
@@ -327,7 +329,7 @@ try:
     check("without_betting_table_counter_is_closed", r.get("started") and r.get("eventId") in (217, 218, 219, 220), r)
     bot.tool("event_select", selection=0)
     log3 = open(os.path.join(OUT, "map3.log"), errors="replace").read()
-    check("without_betting_table_server_says_so", "circuit_wager is missing" in log3 and game.poll() is None)
+    check("without_betting_table_server_says_so", "betting schema v2 or InnoDB admission failed" in log3 and game.poll() is None)
 except Exception as e:
     import traceback
     traceback.print_exc()
