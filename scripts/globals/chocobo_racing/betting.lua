@@ -176,10 +176,18 @@ function M.new(deps)
             :format(int(charid), M.TICKET_ITEM, at, bytes)) > 0
     end
 
+    local function ticketMatches(charid, serial, data)
+        local hex = {}
+        for i = 1, #data do hex[i] = ('%02x'):format(data[i]) end
+        local found = rows(("SELECT quantity FROM char_inventory WHERE charid = %s AND location = 0 AND itemId = %d AND extra = X'%s'")
+            :format(int(charid), M.TICKET_ITEM, table.concat(hex)))
+        return #found == 1 and tonumber(found[1].quantity) == 1 and ticketExists(charid, serial)
+    end
+
     -- Compare both authoritative online memory and persisted gil. DSP's delGil Boolean alone
     -- does not prove the database write succeeded (UpdateItem returns the item ID on SQL failure).
     local function gilMatches(player, amount)
-        local row = rows(('SELECT quantity FROM char_inventory WHERE charid = %s AND location = 0 AND slot = 0')
+        local row = rows(('SELECT quantity FROM char_inventory WHERE charid = %s AND location = 0 AND slot = 0 AND itemId = 65535')
             :format(int(player:getID())))[1]
         return row ~= nil and tonumber(row.quantity) == amount and player:getGil() == amount
     end
@@ -215,6 +223,11 @@ function M.new(deps)
         if player:getFreeSlotsCount() < 1 then return M.BUY.ERROR, M.TICKET_ITEM end
         local pair, charid, before = M.pairOf(laneA, laneB), player:getID(), player:getGil()
         if not gilMatches(player, before) then return M.BUY.ERROR end
+        local unresolved = rows(('SELECT 1 AS x FROM circuit_wager WHERE buyer = %s AND state IN %s LIMIT 1'):format(int(charid), UNCERTAIN))
+        if #unresolved > 0 then
+            player:PrintToPlayer('Chocobo betting: an uncertain purchase needs administrator review before another wager.')
+            return M.BUY.ERROR
+        end
         local ok, serial = pcall(function()
             query(('INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (%s,%d,%d,%d,%s,\'pending\',%s,%s)')
                 :format(int(raceNo), pair, quills, cost, int(charid), int(now), int(now)))
@@ -233,13 +246,11 @@ function M.new(deps)
         -- A charged row has never attempted issuance, so it alone can be safely refunded.
         if clock() >= race.bettingClosesAt then return M.BUY.CLOSED end
         invalidatePool(raceNo)
+        local data = M.encodeTicket(race.displayNo, race.grade, math.min(laneA, laneB), math.max(laneA, laneB), quills, serial)
         if not mutate(serial, 'charged', 'issue_try', 'issued', nil,
-            function()
-                return player:addItemExData(M.TICKET_ITEM, M.encodeTicket(race.displayNo, race.grade, math.min(laneA, laneB),
-                    math.max(laneA, laneB), quills, serial))
-            end,
+            function() return player:addItemExData(M.TICKET_ITEM, data) end,
             function(result)
-                return result == true and ticketExists(charid, serial) and clock() < race.bettingClosesAt
+                return result == true and ticketMatches(charid, serial, data) and clock() < race.bettingClosesAt
             end) then
             return M.BUY.ERROR
         end
