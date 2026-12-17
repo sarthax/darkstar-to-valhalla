@@ -82,6 +82,7 @@ namespace luautils
     bool InitializeChocoboRacing(const ChocoboRacingConfig& config);
     void TickChocoboRacing(int64_t unixSeconds);
     void ShutdownChocoboRacing();
+    void OnChocoboRaceRequest(CCharEntity* PChar, uint32 param, uint32 kind);
     int32 garbageCollect(); // performs a full garbage collecting cycle
     int register_fp(int index);
     void unregister_fp(int);
