@@ -123,7 +123,7 @@ try:
     heard = [raw(e) for e in packets()]
     texts = sorted({int.from_bytes(d[0x0A:0x0C], "little") & 0x7FFF for d in heard if d[0] == 0x36})
     specials = [d for d in heard if d[0] == 0x2A]
-    check("announcements_text", {9183, 9292, 9293} <= set(texts), texts)
+    check("announcements_text", {9183, 9288, 9290, 9291, 9292, 9293} <= set(texts), texts)
     named = [(u32(d, 0x08), int.from_bytes(d[0x1A:0x1C], "little") & 0x7FFF) for d in specials]
     check("announcements_race_name", named and all(9482 <= m <= 9512 for _, m in named), named[:3])
 
@@ -162,7 +162,7 @@ try:
     number = int(board.split("Race ")[-1].split(" ")[0]) if "Race " in board else 0
     entrants = chat("!chocorace entrants %d" % number, 5)
     check("command_entrants", "STR " in entrants, entrants[-300:])
-    check("no_bets_stored_or_tables_added", len(q("SHOW TABLES LIKE 'circuit%'")) == 4)
+    check("no_bets_stored_or_tables_added", len(q("SHOW TABLES LIKE 'circuit%'")) == 5)
 
     # outside the circuit the request is ignored
     bot.gm("!pos 129 -5.35 -117 241", settle=15)

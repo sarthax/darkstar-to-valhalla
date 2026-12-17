@@ -125,3 +125,10 @@ pre-issue-87 stash. Cleanup owner for those: repository owner.
 - 2A/2B (PR stacked on #107): `live_circuit.py` 20/20 on a disposable stack with the headless client; `test_circuit.py` pass; Release x64 builds.
 - 2C: the event 210 probe was recovered from `codex/55-chocobo-racing-native-playback-1` (cherry-picked unchanged except the test character is now named by `DSP_CHOC_PLAYBACK_CHAR` instead of a fixed id). `live_playback.py` 11/11 (start event and six frames, replies to options 5/274/530, no reply to 17, one-shot, unchanged character, restart recovery). Native test and fixture check pass. No rendering was observed: see `PLAYBACK-ACCEPTANCE.md`.
 - Closeout: disposable stacks (db 33931, auth 55331, data 55330, view 55101, search 55102, msg 55103, map udp 56335) were stopped by recorded pid and removed with the worktree `tmp/`. Retained: scripts, docs and this receipt.
+
+## Continuation 4 (2026-12-16): Phase 3A/3B betting
+
+- `test_betting.py` 63/63 (private database, real Lua modules): purchase validation, ticket encoding, odds, settlement (win, loss, expired, undecided, missed/unavailable/quarantined refund), duplicate redemption, interrupted purchases and redemptions, wrapped race numbers, conservation over 300 random purchases.
+- `live_betting.py` 26/26 on real DSConnect + DSGame with the headless client: 28 tickets bought in one event, odds on the 0x073 packet, close boundary, redemption of every ticket (one winner paid 2100 of 2800 bet), restart recovery of a claimed payout, betting table missing.
+- Fixes found by live runs: pool double count on cache miss (offline), tickets must be consumed with `tradeComplete` (not `confirmTrade`, which needs per-slot confirmation).
+- Disposable stack (db 33931, auth 55331, data 55330, view 55101, search 55102, msg 55103, map 56335) stopped by recorded pid; `tmp/` of the worktree kept until final closeout.

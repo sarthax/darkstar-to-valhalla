@@ -12,7 +12,7 @@ function M.new(config)
     repo.init()
     local instance = service.new(config, repo, os.time)
     local tick = instance.tick
-    local api = circuit.new((service.validate(config)), instance, os.time)
+    local api = circuit.new((service.validate(config)), instance, os.time, { query = chocoboRacingQuery })
     chocoboRacingCircuit = api
     local close = instance.close
     instance.close = function()

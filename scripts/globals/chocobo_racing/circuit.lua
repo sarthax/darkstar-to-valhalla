@@ -5,6 +5,8 @@
 -- Client ids were checked against the installed client's zone 70 files (dialog ROM4/1/15.DAT, events ROM4/0/75.DAT):
 -- every text id is LandSandBoat's minus 33; events 333-337 are on the five tote board npcs.
 local bit = require('bit')
+local dir = debug.getinfo(1, 'S').source:sub(2):match('^(.*[/\\])') or './'
+local betting = dofile(dir .. 'betting.lua')
 
 local M = {}
 
@@ -12,8 +14,13 @@ local VANADIEL_EPOCH = 1009810800
 local NO_BET = 50000
 local TEXT = {
     PROCEED_TO_GRANDSTAND = 9183,
+    BETS_OPEN             = 9288, -- client ids: LandSandBoat 9321-9324 minus 33
+    BETS_ATTENDANT        = 9289,
+    BETS_CLOSING          = 9290,
+    BETS_CLOSING_END      = 9291,
     RACE_STARTING         = 9292,
     RACE_STARTING_END     = 9293,
+    RACE_NOT_DECIDED      = 9455,
     RACE_NAME_OFFSET      = 9482, -- + 2 * grade
 }
 local NPC = {
@@ -68,13 +75,20 @@ function M.listPayloads(param, weather, chocobos)
     return out
 end
 
--- 0x073, the 68 bytes after the header: 28 quinella pairs, all "no bet"
-function M.oddsPayload(param, grade, shownNo)
-    return u32(param) .. u32(grade * 0x40000 + shownNo % 0x40000) .. zeros(4) .. string.rep(u16(NO_BET), 28)
+-- 0x073, the 68 bytes after the header: 28 quinella pairs. odds (1..28) default to "no bet"
+function M.oddsPayload(param, grade, shownNo, odds)
+    local words = {}
+    for i = 1, 28 do words[i] = u16(odds and odds[i] or NO_BET) end
+    return u32(param) .. u32(grade * 0x40000 + shownNo % 0x40000) .. zeros(4) .. table.concat(words)
+end
+
+function M.showPaddock(player, bird, first, weather, last)
+    player:updateEventString(bird.name, bird.name, bird.name, bird.name)
+    player:updateEvent(first, 0, bird.orders, bird.item, statWord(bird.stats), dnaWord(bird), weather, last)
 end
 
 -- schedule: recurring/schedule.lua instance. service: getRace/getResult. clock: unix seconds.
-function M.new(schedule, service, clock)
+function M.new(schedule, service, clock, options)
     local api = {}
     local fields, cached = {}, {}
 
@@ -120,9 +134,7 @@ function M.new(schedule, service, clock)
         local lane = math.floor(option / 8)
         local current = option % 8 == 0 and lane >= 0 and lane < 8 and field(raceNo)
         if not current then return end
-        local bird = current.chocobos[lane + 1]
-        player:updateEventString(bird.name, bird.name, bird.name, bird.name)
-        player:updateEvent(6, 0, bird.orders, bird.item, statWord(bird.stats), dnaWord(bird), 1, lane * 2)
+        M.showPaddock(player, current.chocobos[lane + 1], 6, 1, lane * 2)
     end
 
     -- packet 0x09B: kind 1 asks for odds (answer 0x073), kind 2 for the entrant list (answer 0x074)
@@ -130,7 +142,8 @@ function M.new(schedule, service, clock)
         if param < 0 or param > 3 then return nil end
         local race = schedule.race(raceOfColor(param))
         if kind == 1 then
-            return 0x73, { M.oddsPayload(param, race.grade, race.displayNo) }
+            local odds = api.betting and api.betting.odds(race.raceNo)
+            return 0x73, { M.oddsPayload(param, race.grade, race.displayNo, odds) }
         elseif kind == 2 then
             local current = field(race.raceNo)
             return 0x74, M.listPayloads(param, current and current.weather or 1, current and current.chocobos)
@@ -147,8 +160,14 @@ function M.new(schedule, service, clock)
                 player:messageText(master, TEXT.RACE_STARTING, false, 5)
                 player:messageSpecialFrom(master, nameId, race.displayNo, nameId, 0, 0, false)
                 player:messageText(master, TEXT.RACE_STARTING_END, false, 5)
+            elseif event.kind == 'betting_opened' then
+                player:messageText(master, TEXT.BETS_OPEN, false, 5)
+                player:messageSpecialFrom(master, nameId, race.displayNo, nameId, (race.raceNo + 1) % 4, 0, false)
+                player:messageSpecialFrom(master, TEXT.BETS_ATTENDANT, race.displayNo, nameId, race.color, 0, false)
             else
+                player:messageText(master, TEXT.BETS_CLOSING, false, 5)
                 player:messageSpecialFrom(master, nameId, race.displayNo, nameId, 0, 0, false)
+                player:messageText(master, TEXT.BETS_CLOSING_END, false, 5)
                 player:messageText(master, TEXT.PROCEED_TO_GRANDSTAND, false, 5)
             end
         end
@@ -157,7 +176,9 @@ function M.new(schedule, service, clock)
     -- Zone-wide calls for the two edges that do not invite betting or signups, which do not exist yet.
     function api.announce(events)
         for _, event in ipairs(events) do
-            if (event.kind == 'race_started' or event.kind == 'betting_closing_notice')
+            local bettingCall = api.betting and event.kind == 'betting_opened'
+            local closingCall = event.kind == 'betting_closing_notice'
+            if (event.kind == 'race_started' or closingCall or bettingCall)
                 and not event.recovered and event.observedAt - event.at <= 5 then
                 local anchor = GetNPCByID(NPC.TIMEKEEPER)
                 if anchor then say(anchor:getZone():getPlayers(), event) end
@@ -217,6 +238,17 @@ function M.new(schedule, service, clock)
         return lines
     end
 
+    -- Betting needs its table (sql/slices/chocobo-racing/003_betting.sql). Without it counters stay closed.
+    if options and options.query then
+        local ok = pcall(options.query, 'SELECT 1 AS x FROM circuit_wager LIMIT 1')
+        if ok then
+            api.betting = betting.new({ schedule = schedule, field = field, service = service, clock = clock, query = options.query,
+                showPaddock = M.showPaddock, epoch = VANADIEL_EPOCH, print = print })
+        else
+            print('Chocobo racing: circuit_wager is missing, betting counters stay closed (import 003_betting.sql)')
+        end
+    end
+
     return api
 end
 
@@ -242,6 +274,60 @@ end
 
 function M.onEventUpdate(player, option)
     if chocoboRacingCircuit then chocoboRacingCircuit.toteboardUpdate(player, option) end
+end
+
+-- betting counter npc entry points. index is the counter's place in betting.COUNTERS. Any failure leaves the counter
+-- closed or the sale refused; nothing is charged unless the wager was recorded.
+local function bettingApi()
+    return chocoboRacingCircuit and chocoboRacingCircuit.betting
+end
+
+local function guarded(label, fn, ...)
+    local r = { pcall(fn, ...) }
+    if not r[1] then print(('Chocobo betting %s failed: %s'):format(label, tostring(r[2]))) end
+    return unpack(r, 1, 6)
+end
+
+function M.onCounterTrigger(player, index)
+    local counter = betting.COUNTERS[index]
+    local api = bettingApi()
+    if not (api and guarded('trigger', api.counterTrigger, player, counter)) then player:startEvent(counter.closed) end
+end
+
+function M.onCounterTrade(player, npc, trade, index)
+    local counter, api = betting.COUNTERS[index], bettingApi()
+    if not api then return end
+    local ok, params, verdict = guarded('trade', api.ticketEvent, player, counter, trade)
+    if not ok or params == nil then return end
+    if params == 'undecided' then
+        player:messageText(npc, TEXT.RACE_NOT_DECIDED, true, 2)
+    elseif verdict == 'void' then
+        guarded('refund', api.ticketFinish, player, 0)
+    else
+        player:startEvent(params[1], params[2], params[3], params[4], params[5], params[6])
+    end
+end
+
+function M.onCounterEventUpdate(player, csid, option, index)
+    local counter, api = betting.COUNTERS[index], bettingApi()
+    if not api then return end
+    if csid == counter.ticket then
+        local ok, payout, first, second, runnerUp, status = guarded('ticket', api.ticketResult, player)
+        if ok and payout then
+            player:updateEvent(payout, first, second, runnerUp, status, 0, 0, 0)
+        else
+            player:updateEvent(0, 0, 0, 0, 0, 0, 0, 1)
+        end
+    elseif csid == counter.menu then
+        if not guarded('menu', api.counterUpdate, player, counter, option) and option % 8 == 2 then
+            player:updateEvent(betting.BUY.ERROR, 0, 0, 0, 0, 0, 1, counter.color)
+        end
+    end
+end
+
+function M.onCounterEventFinish(player, csid, option, index)
+    local api = bettingApi()
+    if api and csid == betting.COUNTERS[index].ticket then guarded('finish', api.ticketFinish, player, option) end
 end
 
 return M
