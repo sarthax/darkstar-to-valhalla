@@ -316,7 +316,7 @@ function M.onCounterEventUpdate(player, csid, option, index)
     local counter, api = betting.COUNTERS[index], bettingApi()
     if not api then return end
     if csid == counter.ticket then
-        local ok, payout, first, second, runnerUp, status = guarded('ticket', api.ticketResult, player)
+        local ok, payout, first, second, runnerUp, status = guarded('ticket', api.ticketResult, player, counter)
         if ok and payout then
             player:updateEvent(payout, first, second, runnerUp, status, 0, 0, 0)
         else
@@ -333,7 +333,7 @@ function M.onCounterEventFinish(player, csid, option, index)
     local api = bettingApi()
     local counter = betting.COUNTERS[index]
     if api and csid == counter.ticket then guarded('finish', api.ticketFinish, player, option, counter)
-    elseif api and csid == counter.menu then api.closeMenu(player) end
+    elseif api and csid == counter.menu then api.closeMenu(player, counter) end
 end
 
 return M
