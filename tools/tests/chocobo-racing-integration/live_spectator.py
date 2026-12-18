@@ -35,7 +35,7 @@ talks = []
 
 def q(sql, args=()):
     k = db.cursor()
-    k.execute(sql, args)
+    k.execute(sql, args or None)
     r = k.fetchall() if k.description else []
     k.close()
     return r
@@ -197,11 +197,11 @@ try:
     result_word = u32(replies[0], 4 + 4 * 4) if replies else None
     frame4 = int.from_bytes(frames[4][8:12], "little") if len(frames) == 6 else None
     check("result_word_matches_frame", result_word == frame4 and all(u32(r, 4 + 4 * 4) == frame4 for r in replies), (result_word, frame4))
-    names = [s[4 + i * 16: 4 + i * 16 + 15].split(b"\0")[0].decode("latin-1") for s in strings for i in range(4)] if len(strings) == 2 else []
+    names = [s[0x28 + i * 16: 0x28 + i * 16 + 15].split(b"\0")[0].decode("latin-1") for s in strings for i in range(4)] if len(strings) == 2 else []
     check("eight_names_in_two_halves", len([n for n in names if n]) == 8, names)
     # the session's race: wait for it to complete, find it, compare names, and check it is not the next race
     for _ in range(90):
-        rows = q("SELECT number, payload FROM circuit_race WHERE status='completed' AND number %% 262144 = %s", (shown_no,))
+        rows = q("SELECT number, payload FROM circuit_race WHERE status='completed' AND number % 262144 = %s", (shown_no,))
         if rows:
             break
         time.sleep(2)
@@ -214,38 +214,44 @@ try:
     bot.tool("event_select", selection=0)
     time.sleep(3)
 
-    # a second callback after the schedule moved on still reads the first race: start another session, stay in it across a race start
+    # the next race starts its own session, bound to that race
     clear()
     starts = wait_for(0x34, 70)
     check("next_race_starts_another_session", len(starts) >= 1)
-    first_display = int.from_bytes(starts[0][0x08:0x0C], "little") if starts else 0
-    time.sleep(40)                                           # the following race starts meanwhile; this player is busy in an event
-    again = [d for op, d in seen(0x34)]
-    check("busy_player_is_not_given_a_second_session", len(again) == 1, len(again))
-    clear()
+    second = int.from_bytes(starts[0][0x08:0x0C], "little") & 0x3FFFF if starts else 0
+    check("consecutive_race_numbers", second == (shown_no + 1) % 262144, (shown_no, second))
     burst([274])
     later = [d for op, d in seen(0x5D)]
-    names2 = [s[4 + i * 16: 4 + i * 16 + 15].split(b"\0")[0].decode("latin-1") for s in later for i in range(4)]
-    n2 = first_display & 0x3FFFF
+    names2 = [s[0x28 + i * 16: 0x28 + i * 16 + 15].split(b"\0")[0].decode("latin-1") for s in later for i in range(4)]
+    r2 = []
     for _ in range(60):
-        r2 = q("SELECT payload FROM circuit_race WHERE number %% 262144 = %s", (n2,))
+        r2 = q("SELECT payload FROM circuit_race WHERE number % 262144 = %s", (second,))
         if r2:
             break
         time.sleep(1)
-    check("late_callback_still_reads_its_own_race", bool(later) and r2 and all(n.encode() in r2[0][0] for n in names2 if n), names2[:2])
-    bot.tool("event_select", selection=0)
-    time.sleep(3)
+    check("second_session_reads_its_own_race", bool(names2) and r2 and all(n.encode() in r2[0][0] for n in names2 if n), names2)
+    time.sleep(8)
+    clear()
+    burst([274])
+    check("callback_after_session_end_gets_no_reply", not seen(0x5D, 0x5C))
     bot.close()
     game.kill()
     game.wait(30)
 
     # setting off: nothing starts
     time.sleep(100)
-    open(conf, "w", encoding="utf8").write(open(conf, encoding="utf8").read().replace("chocobo_racing_spectator: 1", "chocobo_racing_spectator: 0"))
+    text = open(conf, encoding="utf8").read()
+    assert "chocobo_racing_spectator: 1" in text
+    open(conf, "w", encoding="utf8").write(text.replace("chocobo_racing_spectator: 1", "chocobo_racing_spectator: 0"))
     game = start_map(2)
     time.sleep(45)
-    bot = McpBot(*ACCT, tag="C", unpooled=True)
-    bot.start(settle=30)
+    for attempt in range(3):
+        try:
+            bot = McpBot(*ACCT, tag="C%d" % attempt, unpooled=True)
+            bot.start(settle=30)
+            break
+        except Exception:
+            time.sleep(100)
     bot.gm(GRAND, settle=15)
     clear()
     time.sleep(70)

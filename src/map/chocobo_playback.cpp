@@ -25,11 +25,25 @@ constexpr auto Result = std::uint32_t(Frames[4][8]) | (std::uint32_t(Frames[4][9
 // The first two finishers are in zero-based lanes 2 and 1 for this fixture.
 constexpr auto TopLane = 2;
 
+constexpr std::uint8_t StringPacketSize = 0x34; // 0x68 bytes: eight parameters and four 16-byte names; length not retail-verified
+
+// The legacy packet size (0x58 bytes) cuts off the fourth name.
+class WideNamesPacket : public CEventUpdateStringPacket
+{
+public:
+    WideNamesPacket(std::string a, std::string b, std::string c, std::string d)
+        : CEventUpdateStringPacket(a, b, c, d)
+    {
+        size = StringPacketSize;
+    }
+};
+
 void SendRaceNames(CCharEntity& character, const RaceData& race, bool secondHalf)
 {
     const auto name = [&](std::size_t lane) { std::string s = race.names[lane]; s.resize(16, '\0'); return s; };
     const std::size_t first = secondHalf ? 4 : 0;
-    character.pushPacket(new CEventUpdateStringPacket(name(first), name(first + 1), name(first + 2), name(first + 3)));
+    auto packet = new WideNamesPacket(name(first), name(first + 1), name(first + 2), name(first + 3));
+    character.pushPacket(packet);
 }
 
 void SendNames(CCharEntity& character, bool secondHalf)
@@ -37,8 +51,8 @@ void SendNames(CCharEntity& character, bool secondHalf)
     // Legacy CEventUpdateStringPacket copies 15 bytes from each string.
     const auto name = [](char lane) { return std::string("Demo bird ") + lane + std::string(4, '\0'); };
     const char first = secondHalf ? '5' : '1';
-    character.pushPacket(new CEventUpdateStringPacket(
-        name(first), name(first + 1), name(first + 2), name(first + 3)));
+    auto packet = new WideNamesPacket(name(first), name(first + 1), name(first + 2), name(first + 3));
+    character.pushPacket(packet);
 }
 }
 
