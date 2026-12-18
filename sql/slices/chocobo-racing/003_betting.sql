@@ -20,6 +20,20 @@ CREATE TABLE IF NOT EXISTS circuit_wager (
     KEY wager_redeemer (redeemer, state)
 ) ENGINE=InnoDB;
 
+-- Append-only record of every operator resolution of an uncertain wager (!chocorace resolve). Rows are never updated.
+CREATE TABLE IF NOT EXISTS circuit_wager_audit (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    serial BIGINT UNSIGNED NOT NULL,
+    from_state VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    to_state VARCHAR(12) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    operator INT UNSIGNED NOT NULL,
+    operator_name VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    note VARCHAR(200) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (id),
+    KEY audit_serial (serial)
+) ENGINE=InnoDB;
+
 INSERT INTO circuit_schema_version (component, schema_version)
 VALUES ('chocobo-betting', 2)
 ON DUPLICATE KEY UPDATE schema_version = schema_version;

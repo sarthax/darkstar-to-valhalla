@@ -372,6 +372,32 @@ def run(db, cur):
             api.ticketFinish(winner, betting.OPTION.COLLECT, c)
             check("surviving_ticket_cannot_pay_again", winner.gil == after)
 
+    # --- operator resolution of uncertain states ---------------------------------------------------------------
+    uncertain = sql("SELECT serial, state FROM circuit_wager WHERE state IN ('charge_try','issue_try','void_try','paywin_try','payref_try','dispose_try') ORDER BY serial")
+    check("unresolved_lists_every_uncertain_wager", len(api.unresolved(100)) == len(uncertain) and len(uncertain) >= 3, len(uncertain))
+    op = {"id": 900, "name": "Admin"}
+    serial = int(uncertain[0][0]); state = uncertain[0][1]
+    ok, message = api.resolve(op, serial, "paid", "short")
+    check("resolve_requires_an_evidence_note", ok is False)
+    wrong = {"charge_try": "paid", "issue_try": "paid", "void_try": "paid", "paywin_try": "refunded", "payref_try": "paid", "dispose_try": "paid"}[state]
+    ok, message = api.resolve(op, serial, wrong, "checked inventory and gil history")
+    check("resolve_refuses_impossible_target", ok is False and sql("SELECT state FROM circuit_wager WHERE serial = %s", (serial,))[0][0] == state)
+    check("refused_resolution_writes_no_audit", sql("SELECT COUNT(*) FROM circuit_wager_audit")[0][0] == 0)
+    target = {"charge_try": "void", "issue_try": "issued", "void_try": "void", "paywin_try": "paid", "payref_try": "refunded", "dispose_try": "disposed"}[state]
+    ok, message = api.resolve(op, serial, target, "gil credit seen in character record")
+    audit = sql("SELECT from_state, to_state, operator, operator_name FROM circuit_wager_audit WHERE serial = %s", (serial,))
+    check("resolve_applies_and_audits", ok is True and sql("SELECT state FROM circuit_wager WHERE serial = %s", (serial,))[0][0] == target
+          and audit == [(state, target, 900, "Admin")], (audit, message))
+    ok, message = api.resolve(op, serial, target, "second attempt on the same wager")
+    check("resolve_is_not_repeatable", ok is False and sql("SELECT COUNT(*) FROM circuit_wager_audit")[0][0] == 1)
+    ok, message = api.resolve(op, 999999999, "paid", "no such wager at all here")
+    check("resolve_unknown_wager_refused", ok is False)
+    injected = int(uncertain[1][0])
+    ok, message = api.resolve(op, injected, {"charge_try": "void", "issue_try": "issued", "void_try": "void", "paywin_try": "paid", "payref_try": "refunded", "dispose_try": "disposed"}[uncertain[1][1]],
+                              "note with quote ' and ; DROP TABLE circuit_wager;-- text")
+    note = sql("SELECT note FROM circuit_wager_audit WHERE serial = %s", (injected,))
+    check("resolve_note_cannot_inject_sql", ok is True and note and "'" not in note[0][0] and sql("SELECT COUNT(*) FROM circuit_wager")[0][0] > 0, note)
+
     # --- expired, void races -----------------------------------------------------------------------------------
     now[0] = race.endsAt + 673 * 900 + 10
     stale = W.newPlayer(30, 0, 3)

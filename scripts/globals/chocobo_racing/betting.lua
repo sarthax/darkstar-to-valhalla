@@ -291,6 +291,55 @@ function M.new(deps)
         return 0, refunded, unresolved
     end
 
+    ---- operator resolution: the only write path out of an uncertain state ------------------------------------------------
+    -- An administrator who has checked the character's gil, inventory and the economic records states what actually
+    -- happened. Every attempt is written to circuit_wager_audit (append-only) before the guarded state change.
+    local RESOLUTIONS = {
+        charge_try = { void = true, charged = true },
+        issue_try = { issued = true, charged = true },
+        void_try = { void = true, charged = true },
+        paywin_try = { paid = true, issued = true },
+        payref_try = { refunded = true, issued = true },
+        dispose_try = { disposed = true, issued = true },
+    }
+
+    function api.unresolved(limit)
+        local lines = {}
+        for _, row in ipairs(rows(('SELECT serial, race_no, pair, quills, cost, buyer, state FROM circuit_wager WHERE state IN %s ORDER BY serial LIMIT %d')
+            :format(UNCERTAIN, int(limit or 20)))) do
+            lines[#lines + 1] = ('#%s race %s pair %s x%s cost %s buyer %s: %s'):format(row.serial, row.race_no, row.pair, row.quills, row.cost, row.buyer, row.state)
+        end
+        return lines
+    end
+
+    -- operator: { id, name }. Returns ok, message.
+    function api.resolve(operator, serial, to, note)
+        serial = tonumber(serial)
+        note = tostring(note or ''):gsub('[^%w%s%.,:;_%-]', ''):sub(1, 200)
+        if not serial or serial % 1 ~= 0 or serial < 1 or #note < 10 then
+            return false, 'Usage: resolve <serial> <new state> <note of at least 10 characters naming the evidence checked>.'
+        end
+        if not pcall(query, 'SELECT 1 FROM circuit_wager_audit LIMIT 1') then
+            return false, 'circuit_wager_audit is missing (import 003_betting.sql); nothing changed.'
+        end
+        local wager = rows(('SELECT state, race_no FROM circuit_wager WHERE serial = %s'):format(int(serial)))[1]
+        if not wager then return false, 'No such wager.' end
+        local from = wager.state
+        if not (RESOLUTIONS[from] and RESOLUTIONS[from][to]) then
+            return false, ('Wager %d is %s; it cannot be resolved to %s.'):format(serial, from, tostring(to))
+        end
+        local name = tostring(operator.name or ''):gsub('[^%w_]', ''):sub(1, 16)
+        local inserted = pcall(query, ('INSERT INTO circuit_wager_audit (serial, from_state, to_state, operator, operator_name, note, at) VALUES (%s,\'%s\',\'%s\',%s,\'%s\',\'%s\',%s)')
+            :format(int(serial), from, to, int(operator.id), name, note, int(clock())))
+        if not inserted then return false, 'Audit record could not be written; nothing changed.' end
+        if not transition(serial, from, to) then
+            return false, ('Wager %d changed since it was read; nothing changed (audit entry kept).'):format(serial)
+        end
+        invalidatePool(tonumber(wager.race_no))
+        log(('wager %d %s -> %s by operator %s: %s'):format(serial, from, to, name, note))
+        return true, ('Wager %d: %s -> %s recorded.'):format(serial, from, to)
+    end
+
     ---- redemption -------------------------------------------------------------------------------------------------
     -- What a traded ticket is. Returns nil when the trade is not exactly one ticket. Otherwise { serial, wager?, verdict }.
     function api.read(player, trade)
