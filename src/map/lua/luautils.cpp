@@ -43,6 +43,7 @@
 #include "../entities/baseentity.h"
 #include "../utils/battleutils.h"
 #include "../utils/chocoboracingutils.h"
+#include "../chocobo_playback.h"
 #include <ctime>
 #include "../entities/charentity.h"
 #include "../conquest_system.h"
@@ -119,6 +120,67 @@ namespace luautils
         return 1;
     }
 
+    // chocoboRacingSpectate(charid, { displayId, counter, result, topLane, payout, intro = {a, b}, frames = {6 x 200 bytes}, names = {8} })
+    int32 ChocoboRacingSpectate(lua_State* L)
+    {
+        auto number = [L](const char* field)
+        {
+            lua_getfield(L, 2, field);
+            const auto value = static_cast<uint32>(lua_tonumber(L, -1));
+            lua_pop(L, 1);
+            return value;
+        };
+        CCharEntity* PChar = lua_isnumber(L, 1) && lua_istable(L, 2) ? zoneutils::GetChar((uint32)lua_tointeger(L, 1)) : nullptr;
+        auto race = std::make_shared<chocobo_playback::RaceData>();
+        bool valid = PChar != nullptr;
+        if (valid)
+        {
+            race->displayId = number("displayId");
+            race->counter   = number("counter");
+            race->result    = number("result");
+            race->topLane   = number("topLane");
+            race->payout    = number("payout");
+            lua_getfield(L, 2, "intro");
+            for (int i = 0; i < 2; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                race->intro[i] = static_cast<uint32>(lua_tonumber(L, -1));
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+            lua_getfield(L, 2, "frames");
+            for (int i = 0; i < 6 && valid; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                size_t length = 0;
+                const char* bytes = lua_tolstring(L, -1, &length);
+                valid = bytes && length == 200 && static_cast<uint8>(bytes[0]) == 0x69 && static_cast<uint8>(bytes[1]) == 0x64;
+                if (valid)
+                {
+                    memcpy(race->frames[i].data(), bytes, length);
+                }
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+            lua_getfield(L, 2, "names");
+            for (int i = 0; i < 8 && valid; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                size_t length = 0;
+                const char* bytes = lua_tolstring(L, -1, &length);
+                valid = bytes && length > 0 && length <= 15;
+                if (valid)
+                {
+                    race->names[i].assign(bytes, length);
+                }
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+        }
+        lua_pushboolean(L, valid && chocobo_playback::StartRace(*PChar, race));
+        return 1;
+    }
+
     bool InitializeChocoboRacing(const ChocoboRacingConfig& config)
     {
         if (!LuaHandle)
@@ -127,6 +189,10 @@ namespace luautils
         }
         const int top = lua_gettop(LuaHandle);
         lua_register(LuaHandle, "chocoboRacingQuery", chocoboracingutils::Query);
+        if (config.spectator)
+        {
+            lua_register(LuaHandle, "chocoboRacingSpectate", ChocoboRacingSpectate);
+        }
         if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/runtime.lua") != 0)
         {
             ShowError("Chocobo racing runtime load failed: %s\n", lua_tostring(LuaHandle, -1));
@@ -137,6 +203,8 @@ namespace luautils
         lua_newtable(LuaHandle);
         lua_pushboolean(LuaHandle, config.enabled);
         lua_setfield(LuaHandle, -2, "enabled");
+        lua_pushboolean(LuaHandle, config.spectator);
+        lua_setfield(LuaHandle, -2, "spectator");
         lua_pushinteger(LuaHandle, config.period);
         lua_setfield(LuaHandle, -2, "period");
         lua_pushinteger(LuaHandle, config.epochOffset);

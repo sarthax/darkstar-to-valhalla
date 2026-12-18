@@ -25,6 +25,13 @@ constexpr auto Result = std::uint32_t(Frames[4][8]) | (std::uint32_t(Frames[4][9
 // The first two finishers are in zero-based lanes 2 and 1 for this fixture.
 constexpr auto TopLane = 2;
 
+void SendRaceNames(CCharEntity& character, const RaceData& race, bool secondHalf)
+{
+    const auto name = [&](std::size_t lane) { std::string s = race.names[lane]; s.resize(16, '\0'); return s; };
+    const std::size_t first = secondHalf ? 4 : 0;
+    character.pushPacket(new CEventUpdateStringPacket(name(first), name(first + 1), name(first + 2), name(first + 3)));
+}
+
 void SendNames(CCharEntity& character, bool secondHalf)
 {
     // Legacy CEventUpdateStringPacket copies 15 bytes from each string.
@@ -78,6 +85,35 @@ void HandleCommand(CCharEntity& character, bool hasArguments)
              unsigned(EventId), unsigned(StartFlags), DisplayId, character.id);
 }
 
+bool StartRace(CCharEntity& character, std::shared_ptr<const RaceData> race)
+{
+    const auto& position = character.loc.p;
+    const bool idle = character.status == STATUS_NORMAL && character.animation == ANIMATION_NONE &&
+                      character.m_event.EventID == -1 && !character.m_event.playback.active();
+    // Pinned LSB broadcast.lua grandstand filter.
+    const bool grandstand = position.x >= -125 && position.x <= -5 && position.y >= -20 && position.y <= -9 &&
+                            position.z >= -145 && position.z <= -98;
+    if (!race || !idle || !grandstand || character.getZone() != ZONE_CHOCOBO_CIRCUIT)
+    {
+        return false;
+    }
+
+    character.m_event.reset();
+    auto start = std::make_unique<CEventPacket>(&character, EventId, 8, race->displayId, race->displayId, Filler);
+    start->ref<uint16>(0x28) = character.targid;
+    start->ref<uint16>(0x2E) = StartFlags;
+    character.m_event.playback.begin(Clock::now(), race);
+    character.pushPacket(std::move(start));
+    for (const auto& frame : race->frames)
+    {
+        auto packet = std::make_unique<CBasicPacket>();
+        std::memcpy(static_cast<uint8*>(*packet), frame.data(), frame.size());
+        character.pushPacket(std::move(packet));
+    }
+    ShowInfo("[ChocoboPlayback] race session display=%u char=%u\n", race->displayId, character.id);
+    return true;
+}
+
 bool HandleEventCallback(CCharEntity& character, std::uint16_t eventId, std::uint16_t mode,
                          std::uint32_t option)
 {
@@ -97,12 +133,30 @@ bool HandleEventCallback(CCharEntity& character, std::uint16_t eventId, std::uin
             character.m_event.reset();
             return true;
         case Reply::Intro:
+            if (const auto* race = session.race())
+            {
+                character.pushPacket(new CEventUpdatePacket(race->counter, 0, Filler, 0, race->result, 0, 0, Showing));
+                break;
+            }
             character.pushPacket(new CEventUpdatePacket(Counter, 0, Filler, 0, Result, 0, 0, Showing));
+            break;
+        case Reply::Payout:
+            if (const auto* race = session.race())
+            {
+                character.pushPacket(new CEventUpdatePacket(0, 0, race->payout, 0, race->result, 0, 0, Showing));
+            }
             break;
         case Reply::FirstHalf:
         case Reply::SecondHalf:
         {
             const bool secondHalf = option == 530;
+            if (const auto* race = session.race())
+            {
+                SendRaceNames(character, *race, secondHalf);
+                character.pushPacket(new CEventUpdatePacket(race->intro[secondHalf ? 1 : 0], 0, race->topLane, 0,
+                                                            race->result, 0, 0, Showing));
+                break;
+            }
             // Use pinned race.lua's observed intro distribution: line 0, variant 0, step 3.
             SendNames(character, secondHalf);
             character.pushPacket(new CEventUpdatePacket(secondHalf ? 3 : 0, 0, TopLane, 0, Result, 0, 0, Showing));

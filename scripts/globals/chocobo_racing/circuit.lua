@@ -7,6 +7,7 @@
 local bit = require('bit')
 local dir = debug.getinfo(1, 'S').source:sub(2):match('^(.*[/\\])') or './'
 local betting = dofile(dir .. 'betting.lua')
+local playback = dofile(dir .. 'playback.lua')
 
 local M = {}
 
@@ -173,6 +174,22 @@ function M.new(schedule, service, clock, options)
         end
     end
 
+    -- Grandstand playback of the race that just started, for players already seated in the grandstand. Off unless the
+    -- chocobo_racing_spectator setting is on (the native binding does not exist otherwise). The session is built once
+    -- from this race's stored field and result, so no callback can read another race.
+    function api.spectate(raceNo, players)
+        if not (options and options.spectator and chocoboRacingSpectate) then return 0 end
+        local result, stored = service.getPlayback(raceNo)
+        if not result or not stored then return 0 end
+        local payout = api.betting and api.betting.quinellaPayout(raceNo, result) or 0
+        local session = playback.session(schedule.race(raceNo), stored, result, payout, options.simulatorSeed)
+        local started = 0
+        for _, player in pairs(players) do
+            if chocoboRacingSpectate(player:getID(), session) then started = started + 1 end
+        end
+        return started
+    end
+
     -- Zone-wide calls for the two edges that do not invite betting or signups, which do not exist yet.
     function api.announce(events)
         for _, event in ipairs(events) do
@@ -181,7 +198,14 @@ function M.new(schedule, service, clock, options)
             if (event.kind == 'race_started' or closingCall or bettingCall)
                 and not event.recovered and event.observedAt - event.at <= 5 then
                 local anchor = GetNPCByID(NPC.TIMEKEEPER)
-                if anchor then say(anchor:getZone():getPlayers(), event) end
+                if anchor then
+                    local players = anchor:getZone():getPlayers()
+                    say(players, event)
+                    if event.kind == 'race_started' then
+                        local ok, problem = pcall(api.spectate, event.raceNo, players)
+                        if not ok then print('Chocobo racing spectator failed: ' .. tostring(problem)) end
+                    end
+                end
             end
         end
     end

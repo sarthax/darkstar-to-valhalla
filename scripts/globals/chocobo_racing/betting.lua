@@ -166,6 +166,13 @@ function M.new(deps)
     end
     api.judge = judge
 
+    -- gil per quill on the winning pair of a result (0 when nobody bet it), for the spectator payout answer
+    function api.quinellaPayout(raceNo, result)
+        local winning = M.pairOf(result.finishOrder[1] - 1, result.finishOrder[2] - 1)
+        local odds = api.odds(raceNo)[winning]
+        return odds < M.NO_BET and odds or 0
+    end
+
     ---- purchase ---------------------------------------------------------------------------------------------------
     local function ticketExists(charid, serial)
         local at = M.SERIAL_AT

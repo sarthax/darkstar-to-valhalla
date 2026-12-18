@@ -1304,6 +1304,10 @@ int32 map_config_read(const int8* cfgName)
         {
             map_config.chocobo_racing.enabled = config_switch(w2);
         }
+        else if (strcmpi(w1, "chocobo_racing_spectator") == 0)
+        {
+            map_config.chocobo_racing.spectator = config_switch(w2);
+        }
         else if (strcmpi(w1, "chocobo_racing_period") == 0)
         {
             map_config.chocobo_racing.period = std::strtoul(w2, nullptr, 10);

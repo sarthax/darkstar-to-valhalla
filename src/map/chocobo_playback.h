@@ -2,7 +2,10 @@
 
 #include <chrono>
 #include <cstddef>
+#include <array>
 #include <cstdint>
+#include <memory>
+#include <string>
 
 class CCharEntity;
 
@@ -41,8 +44,22 @@ private:
     bool used = false; // The process must be restarted to rearm, even after logout.
 };
 
+// One recurring race, copied in when its session starts, so a callback can never read another race.
+struct RaceData
+{
+    std::uint32_t displayId = 0;
+    std::uint32_t counter = 0;
+    std::uint32_t result = 0;
+    std::uint32_t topLane = 0;
+    std::uint32_t payout = 0;
+    std::uint32_t intro[2] = {0, 0};
+    std::array<std::array<std::uint8_t, 200>, 6> frames{};
+    std::array<std::string, 8> names;
+};
+
 enum class Reply
 {
+    Payout,
     Halted,
     Finish,
     Intro,
@@ -60,6 +77,12 @@ class Session
 public:
     bool active() const { return deadline != Clock::time_point{}; }
     void begin(Clock::time_point now) { deadline = now + PlaybackLimit; }
+    void begin(Clock::time_point now, std::shared_ptr<const RaceData> data)
+    {
+        begin(now);
+        bound = std::move(data);
+    }
+    const RaceData* race() const { return bound.get(); }
 
     Reply callback(Clock::time_point now, std::uint16_t eventId, std::uint16_t mode, std::uint32_t option)
     {
@@ -69,6 +92,10 @@ public:
         }
         if (eventId == EventId && mode == 1 && option == 17)
         {
+            if (bound && !halted && now < deadline)
+            {
+                return once(8, Reply::Payout); // pinned LSB reply; client behavior afterwards is not retail-verified
+            }
             halted = true;
             return Reply::PayoutBoundary;
         }
@@ -109,11 +136,15 @@ private:
     }
 
     Clock::time_point deadline{};
+    std::shared_ptr<const RaceData> bound;
     std::uint8_t replied = 0;
     bool halted = false;
 };
 
 void HandleCommand(CCharEntity& character, bool hasArguments);
+// Recurring-race spectator session: only in the Circuit grandstand, only for an idle player, only while the
+// chocobo_racing_spectator setting is on (the Lua binding exists only then).
+bool StartRace(CCharEntity& character, std::shared_ptr<const RaceData> race);
 bool HandleEventCallback(CCharEntity& character, std::uint16_t eventId, std::uint16_t mode,
                          std::uint32_t option);
 bool IgnoreAlternateCallback(CCharEntity& character, std::uint16_t packetId,
