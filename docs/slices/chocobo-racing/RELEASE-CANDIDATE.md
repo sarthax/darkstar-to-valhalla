@@ -93,6 +93,8 @@ change; a stale or impossible request changes nothing. `charged` rows are then r
 - Spectator frames carry the race result to the seated client at race start (inherent to the upstream protocol); betting is closed before that, and every public query waits for completion.
 - Refund and payout text uses plain chat lines, not retail text.
 - Database failover and a lost COMMIT acknowledgement are not qualified; a failing racing database can block a map tick (about 3 s per attempt) until it recovers.
+- Clean shutdown: a graceful console Ctrl+C stop could not be driven headlessly here (the signal was delivered but the server kept running), so graceful-stop behaviour is **unqualified**. An abrupt stop (kill) mid-race was qualified: restart resumes, nothing is quarantined (`live_hardstop.py`).
+- Map-loop cost: the racing tick averaged 6-9 ms with a 30 s race period (worst 110 ms, over 300-tick windows, logged as `[ChocoboRacing] tick time ...`); a production 900 s period does far less work per tick. A failing racing database can still block a tick for about 3 s per attempt.
 - Linux: portable HMAC verified byte-identical on Windows; no Linux toolchain was available here, so a Linux compile and run are **unqualified**. The autotools sources list is generated from the Visual Studio projects and picks up the new files.
 
 ## Combined retail-client acceptance checklist

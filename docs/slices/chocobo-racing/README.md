@@ -72,11 +72,13 @@ Betting remains HOLD pending qualification of the [v2 safety candidate](BETTING-
 the grandstand and the pads, and why they are not ported: [PHASE3C-ASSESSMENT.md](PHASE3C-ASSESSMENT.md).
 Test: `test_betting.py` (private database, real Lua modules, 63 checks) and `live_betting.py` (real servers and a test client).
 
+Release candidate guide, operator recovery and the combined retail checklist: [RELEASE-CANDIDATE.md](RELEASE-CANDIDATE.md); evidence: [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md).
+
 ## Release backlog
 
-- [ ] Linux HMAC with identical persisted signatures (the codec uses Windows CNG)
+- [x] Linux HMAC: portable SHA-256 path, byte-identical to CNG on 168 vectors (Linux compile itself unqualified)
 - [ ] Linux/CMake build qualification
-- [ ] Clean server shutdown
+- [ ] Graceful (signal) server shutdown: not drivable headlessly here; abrupt-stop recovery qualified
 - [ ] Lost COMMIT acknowledgement
 - [ ] Map-loop responsiveness while the racing database is failing (a tick can block about 3 s per attempt)
 - [ ] Database failover
@@ -84,6 +86,6 @@ Test: `test_betting.py` (private database, real Lua modules, 63 checks) and `liv
 - [ ] Base SQL files that fail to import into an empty database (unrelated to racing)
 - [ ] Release build with redirected output fails its version-stamp step (`get_git_ver_win.bat` not found, exit 9009)
 - [ ] Grandstand entrance, gates, teleport pads, grandstand pass key item, Chocobuck exchange (see PHASE3C-ASSESSMENT.md); signup calls
-- [ ] Qualify v2 intent states, operator resolution and native trade snapshot; MyISAM host-failure durability remains limited. See BETTING-SAFETY.md.
+- [x] v2 intent states, operator resolution and native trade snapshot qualified on Windows (see RELEASE-EVIDENCE.md); MyISAM host-failure durability remains limited. See BETTING-SAFETY.md.
 - [ ] Wager and pool rows are not MAC-signed
 - [ ] Retail text for refunds and payouts (chat lines are used)
