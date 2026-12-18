@@ -292,6 +292,17 @@ function lifecycle.new(options)
         }
     end
 
+    -- For the grandstand playback only: the committed result of a race that has started. Never before its start time,
+    -- and never from a race whose record is not generated or completed. Everything else uses getResult.
+    function engine.getPlayback(raceNo)
+        local race = schedule.race(raceNo)
+        if clock() < race.startsAt or clock() >= race.endsAt then return nil end
+        local record = repository.load(race.key)
+        if record and (record.status == 'result_generated' or record.status == 'completed') then
+            return record.result, record.field
+        end
+    end
+
     function engine.getResult(raceNo)
         local record = repository.load(schedule.race(raceNo).key)
         if record and record.status == 'completed' then

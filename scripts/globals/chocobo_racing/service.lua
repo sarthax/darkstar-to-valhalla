@@ -21,7 +21,7 @@ function service.validate(config)
     assert(config.enabled == true or config.enabled == false, 'enabled must be boolean')
     local scheduleConfig = {}
     for key, value in pairs(config) do
-        if key ~= 'enabled' and key ~= 'fieldSeed' and key ~= 'simulatorSeed' then
+        if key ~= 'enabled' and key ~= 'spectator' and key ~= 'fieldSeed' and key ~= 'simulatorSeed' then
             scheduleConfig[key] = value
         end
     end
@@ -50,6 +50,7 @@ function service.new(config, repository, clock, simulate)
             tick = function() return {} end,
             getRace = function() return nil end,
             getResult = function() return nil end,
+            getPlayback = function() return nil end,
             close = function() end,
         }
     end
@@ -78,6 +79,10 @@ function service.new(config, repository, clock, simulate)
         getResult = function(raceNo)
             if closed then return nil end
             return engine.getResult(integer(raceNo, 0, 2147483647, 'race number'))
+        end,
+        getPlayback = function(raceNo)
+            if closed then return nil end
+            return engine.getPlayback(integer(raceNo, 0, 2147483647, 'race number'))
         end,
         close = function()
             closed = true

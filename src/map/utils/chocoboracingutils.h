@@ -14,6 +14,7 @@ struct lua_State;
 struct ChocoboRacingConfig
 {
     bool enabled = false;
+    bool spectator = false; // grandstand race playback for the recurring races; off until retail qualification
     uint32_t period = 900;
     int32_t epochOffset = 1848287;
     uint32_t registrationOpen = 23;
