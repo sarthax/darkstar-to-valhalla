@@ -88,14 +88,22 @@ change; a stale or impossible request changes nothing. `charged` rows are then r
 ## Known limitations and residual risks
 
 - Retail rendering of every screen, the playback frames and the odds/ticket menus is **not verified**; the headless client checks packets only.
-- Fourth entrant name per packet requires the widened 0x5D packet (0x68 bytes); the length is not retail-verified.
+- The spectator names packet (0x5D) is widened to 0x68 bytes so all four entrant names per half are sent; the legacy 0x58-byte size cut the fourth name off. The length is **not retail-verified**: confirm all eight names show (checklist step 7). Revert risk: shipping the legacy size would show three names per half.
 - A crash between the native gil debit and the `charge_try`→`charged` write is held for an operator, not auto-corrected; wager rows are not MAC-signed; MyISAM gameplay tables give no power-loss guarantee.
 - Spectator frames carry the race result to the seated client at race start (inherent to the upstream protocol); betting is closed before that, and every public query waits for completion.
 - Refund and payout text uses plain chat lines, not retail text.
 - Database failover and a lost COMMIT acknowledgement are not qualified; a failing racing database can block a map tick (about 3 s per attempt) until it recovers.
-- Clean shutdown: a graceful console Ctrl+C stop could not be driven headlessly here (the signal was delivered but the server kept running), so graceful-stop behaviour is **unqualified**. An abrupt stop (kill) mid-race was qualified: restart resumes, nothing is quarantined (`live_hardstop.py`).
-- Map-loop cost: the racing tick averaged 6-9 ms with a 30 s race period (worst 110 ms, over 300-tick windows, logged as `[ChocoboRacing] tick time ...`); a production 900 s period does far less work per tick. A failing racing database can still block a tick for about 3 s per attempt.
+- Graceful shutdown: a console Ctrl+C stop did not stop the server under the headless harness, **with racing disabled and with the pre-racing baseline binary (Oct 29) too**, so this is inherited from the baseline/harness, not introduced by racing. Graceful-stop behaviour remains unqualified; stop the map server with its normal operator procedure and rely on the qualified restart recovery. An abrupt stop (kill) mid-race was qualified: restart resumes, nothing is quarantined (`live_hardstop.py`).
+- Map-loop cost at the normal 900 s period, undisturbed: p50 1.4 ms, p95 3.1-3.5 ms, p99 5.8-9.6 ms, max 22-76 ms per tick (300-tick windows, `[ChocoboRacing] tick time ...`; ticks over 250 ms log `slow tick`). Demonstrated defect, now mitigated: with the racing table locked for 70 s, each failed attempt blocked the map loop about 9 s (the client library repeats a timed-out read) every ~19 s. The racing connection now uses 2 s timeouts and backs off 30 s doubling to 120 s after a failure (a stalled database costs a few seconds per minute, not half the time). The mitigated build did not reproduce a blocked tick in two later lock runs, so its stall behaviour is **not conclusively measured**; repeat `live_tickload.py` on the target host.
 - Linux: portable HMAC verified byte-identical on Windows; no Linux toolchain was available here, so a Linux compile and run are **unqualified**. The autotools sources list is generated from the Visual Studio projects and picks up the new files.
+
+## Linux qualification procedure (outstanding)
+
+No Linux or WSL distribution is installed on the qualification host, so none was run (nothing was installed). On a Linux build host:
+1. `./autogen.sh && ./configure && make` (this tree builds with autotools; sources come from the Visual Studio projects through `gensources.sh`, which already lists `racingpayloadcrypto.cpp`, `chocoboracingutils.cpp`, `chocobo_playback.cpp`). There is no CMake build in this repository.
+2. Build `tools/tests/chocobo-racing-integration/codec_probe.cpp` with `src/map/utils/racingpayloadcrypto.cpp` (no bcrypt) and run `test_hmac_portable.py <that binary>`; it must report all vectors equal.
+3. Run `test_service.py --native-probe <that binary>`.
+4. Point a disposable MariaDB at the racing SQL and repeat the live suites that apply (`live_racing.py` is Windows-launch specific; adapt its server start).
 
 ## Combined retail-client acceptance checklist
 
@@ -107,9 +115,9 @@ Run on a disposable server with the owner's retail client, racing + betting + sp
 4. Buy a ticket: gil drops by the exact price, one ticket arrives with the right race/pair, full bag refused cleanly.
 5. Trade a ticket to another character; it still redeems for its holder.
 6. After the race: winning ticket pays the quoted amount once, losing ticket can be disposed, an old ticket is refused, duplicate trade refused.
-7. Spectator: from the grandstand at race start the race plays through, intro halves and payout answer appear, the event ends on its own; walking out or zoning mid-playback releases the character; outside the grandstand nothing starts.
+7. Spectator (needs `chocobo_racing_spectator: 1`): from the grandstand at race start the race plays through; **all eight entrant names show (four per half)**; intro halves and payout answer appear; the event ends on its own. Repeat with two characters seated together (both see the same race), have one disconnect mid-playback (the other continues, the next race plays for both on re-entry), and zone away mid-playback (the character is released and can watch again next race). Outside the grandstand nothing starts. Playback recovery if a client sticks: see PLAYBACK-ACCEPTANCE.md.
 8. Restart the server mid-race and mid-betting: schedule resumes, no ticket or gil is duplicated or lost.
-9. Set `chocobo_racing_enabled: 0`: nothing racing-related appears.
+9. Safe disablement: with tickets held and unresolved nothing outstanding, set `chocobo_racing_spectator: 0` and restart (playback stops, betting continues); then `chocobo_racing_enabled: 0` and restart (nothing racing-related appears; tickets stay in bags and cannot be redeemed until racing is re-enabled). Re-enable and confirm held tickets still redeem.
 10. Record anything that differs from retail (text, timing, camera) in the issue; none of it is assumed correct.
 
 ## Evidence
