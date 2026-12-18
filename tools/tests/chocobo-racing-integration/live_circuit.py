@@ -125,7 +125,7 @@ try:
     specials = [d for d in heard if d[0] == 0x2A]
     check("announcements_text", {9183, 9288, 9290, 9291, 9292, 9293} <= set(texts), texts)
     named = [(u32(d, 0x08), int.from_bytes(d[0x1A:0x1C], "little") & 0x7FFF) for d in specials]
-    check("announcements_race_name", named and all(9482 <= m <= 9512 for _, m in named), named[:3])
+    check("announcements_race_name", named and all(9482 <= m <= 9512 or m == 9289 for _, m in named) and any(m == 9289 for _, m in named), named[:3])
 
     r, started = open_board()
     check("toteboard_event_opens", r.get("started") is True and started and int(json.dumps(r).count("335")) > 0, r)
