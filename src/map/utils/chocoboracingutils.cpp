@@ -4,6 +4,8 @@
 #include "chocoboracingutils.h"
 #include "racingpayloadcrypto.h"
 
+#include <algorithm>
+#include <chrono>
 #include <mutex>
 #include <ctime>
 
@@ -213,7 +215,21 @@ namespace chocoboracingutils
             ShowError("Chocobo racing storage is unreachable; retrying.\n");
             return;
         }
+        // Measure how long the racing tick holds the map loop; reported every 300 ticks.
+        const auto started = std::chrono::steady_clock::now();
         luautils::TickChocoboRacing(unixSeconds);
+        const double milliseconds = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
+        static uint32_t ticks = 0;
+        static double total = 0, worst = 0;
+        ++ticks;
+        total += milliseconds;
+        worst = std::max(worst, milliseconds);
+        if (ticks == 300)
+        {
+            ShowInfo("[ChocoboRacing] tick time over %u ticks: avg %.2f ms, max %.2f ms\n", ticks, total / ticks, worst);
+            ticks = 0;
+            total = worst = 0;
+        }
     }
 
     void Shutdown()

@@ -43,6 +43,7 @@
 #include "../entities/baseentity.h"
 #include "../utils/battleutils.h"
 #include "../utils/chocoboracingutils.h"
+#include "../utils/racingpayloadcrypto.h"
 #include "../chocobo_playback.h"
 #include <ctime>
 #include "../entities/charentity.h"
@@ -104,7 +105,7 @@ namespace luautils
             return luaL_error(L, "chocobo racing payload signing failed");
         }
         lua_pushlstring(L, reinterpret_cast<const char*>(signature), sizeof(signature));
-        SecureZeroMemory(signature, sizeof(signature));
+        racingpayloadcrypto::Wipe(signature, sizeof(signature));
         return 1;
     }
 
