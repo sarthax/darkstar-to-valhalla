@@ -347,7 +347,8 @@ finally:
     for name in ("map1.log", "map2.log", "map3.log"):
         if os.path.exists(os.path.join(OUT, name)):
             errors += [ln for ln in open(os.path.join(OUT, name), errors="replace")
-                       if ("racing" in ln.lower() or "choco" in ln.lower() or "betting" in ln.lower()) and ("[Error]" in ln or "failed" in ln.lower())]
+                       if ("racing" in ln.lower() or "choco" in ln.lower() or "betting" in ln.lower()) and ("[Error]" in ln or "failed" in ln.lower())
+                       and not (name == "map3.log" and "counters stay closed" in ln)]  # the induced refusal, asserted above
     check("no_racing_lua_errors", not errors, errors[:2])
     failed = sum(not r["pass"] for r in results)
     json.dump({"results": results, "failed": failed}, open(os.path.join(OUT, "results.json"), "w"), indent=1)
