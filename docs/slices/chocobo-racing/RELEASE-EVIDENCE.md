@@ -42,6 +42,21 @@ Fault edges (before/after effect and before/after commit acknowledgement for cha
 
 `[ChocoboRacing] tick time` log lines over 300-tick windows with a deliberately dense 30 s period: avg 6.05-9.04 ms, max 60-110 ms. The 900 s production period does one race-edge of work per 15 minutes. A failing racing database can still block a tick for about 3 s per attempt (unchanged, documented).
 
+## Successor (post-#115) results
+
+| Item | Result |
+| --- | --- |
+| Graceful shutdown (console Ctrl+C) | Server kept running for 40 s with racing **disabled** and with the pre-racing baseline `DSGame-server_64.exe` (Oct 29) alike: inherited from the baseline/harness, not racing. |
+| Spectator lifecycle (`live_spectator_lifecycle.py`) | 10/10: two simultaneous spectators get the same race with six frames each; the first is answered from its own copy; one disconnects mid-playback; the other still gets the next race's session; zoning to another zone mid-playback releases the player and later gets no stale reply; re-entering the grandstand yields a fresh, fully answered session; map server stays up, no racing errors. |
+| Tick time, normal 900 s period, undisturbed | windows: avg 1.69-2.01 ms, p50 1.36-1.46, p95 2.8-3.5, p99 5.8-9.6, max 22-114 ms |
+| Controlled database stall (table lock 70 s), pre-fix build | slow ticks of 9.0 s every ~19 s (up to 4.6 s partial), p99 4.6 s, max 9.03 s: defect demonstrated |
+| Same, after fix (2 s timeouts, 30-120 s backoff) | no tick over 250 ms logged in two runs; **not conclusive** that the stall was exercised; repeat on target host |
+| Linux CMake/HMAC | not run: no Linux/WSL distribution installed; exact procedure in RELEASE-CANDIDATE.md (and the repository has autotools, not CMake) |
+
+## Remaining database fault-injection gaps (reviewed, not built)
+
+Covered by the helper and model tests: all five mutation types at ten success/fault edges including before/after commit acknowledgement and before/after effect. Not covered by real-server injection: a lost acknowledgement on the real MariaDB connection, a connection reset between the gil debit and the `charged` write, and server failover. Existing infrastructure that could be reused later without a new framework: kill the racing connection from a second session (`KILL CONNECTION`) at a chosen moment in `live_betting.py`, and the 5-point `after`/`sql` fault hooks already in `test_betting.py`. These stay owner-acceptance and staging items.
+
 ## Not qualified
 
 Linux compile/run (no toolchain here); graceful signal shutdown; database failover and lost COMMIT acknowledgement; real-server fault injection of lost acknowledgements; retail rendering of any screen; retail text for refunds and payouts; multi-spectator, disconnect and zoning mid-playback beyond the post-end release check.

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 #include <mutex>
+#include <vector>
 #include <ctime>
 
 #ifndef CHOCOBO_RACING_CODEC_TEST
@@ -47,7 +48,7 @@ namespace
             return false;
         }
         // short timeouts: the tick runs on the main loop
-        const unsigned int seconds = 3;
+        const unsigned int seconds = 2; // the client library repeats a timed-out read, so one stall costs about three times this
         mysql_options(racingDb, MYSQL_OPT_CONNECT_TIMEOUT, reinterpret_cast<const char*>(&seconds));
         mysql_options(racingDb, MYSQL_OPT_READ_TIMEOUT, reinterpret_cast<const char*>(&seconds));
         mysql_options(racingDb, MYSQL_OPT_WRITE_TIMEOUT, reinterpret_cast<const char*>(&seconds));
@@ -154,8 +155,17 @@ namespace chocoboracingutils
     }
 
     // chocoboRacingQuery(sql) -> rows, affected. Any failure drops the connection and raises.
+    // After a failed or timed-out query nothing else touches the racing database for a while, so one stalled
+    // database costs the map loop one timeout (about 3 s), not one per query in the tick.
+    std::chrono::steady_clock::time_point backoffUntil{};
+    int failures = 0;
+
     int Query(lua_State* L)
     {
+        if (std::chrono::steady_clock::now() < backoffUntil)
+        {
+            return luaL_error(L, "racing storage is backing off after a failure");
+        }
         size_t length = 0;
         const char* sql = lua_tolstring(L, 1, &length);
         MYSQL_RES* result = nullptr;
@@ -170,8 +180,12 @@ namespace chocoboracingutils
             char message[256];
             snprintf(message, sizeof(message), "racing query failed: %s", racingDb ? mysql_error(racingDb) : "no connection");
             disconnect();
+            // 30 s, doubling to 120 s, so a database that stays down costs the map loop a few seconds per minute
+            failures = std::min(failures + 1, 3);
+            backoffUntil = std::chrono::steady_clock::now() + std::chrono::seconds(15 << failures);
             return luaL_error(L, "%s", message);
         }
+        failures = 0;
         lua_newtable(L);
         if (result)
         {
@@ -205,30 +219,37 @@ namespace chocoboracingutils
     void Tick(int64_t unixSeconds)
     {
         std::lock_guard<std::mutex> lock(serviceMutex);
-        if (!enabled || unixSeconds < retryAfter)
+        if (!enabled || unixSeconds < retryAfter || std::chrono::steady_clock::now() < backoffUntil)
         {
             return;
         }
+        const auto started = std::chrono::steady_clock::now();
         if (!connect())
         {
-            retryAfter = (time_t)unixSeconds + 10; // the lifecycle replays the last 60 seconds of edges
+            ShowInfo("[ChocoboRacing] slow tick: %.1f ms (connect failed)\n", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count());
+            failures = std::min(failures + 1, 3);
+            retryAfter = (time_t)unixSeconds + (15 << failures); // the lifecycle replays the last 60 seconds of edges
             ShowError("Chocobo racing storage is unreachable; retrying.\n");
             return;
         }
         // Measure how long the racing tick holds the map loop; reported every 300 ticks.
-        const auto started = std::chrono::steady_clock::now();
         luautils::TickChocoboRacing(unixSeconds);
         const double milliseconds = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
-        static uint32_t ticks = 0;
-        static double total = 0, worst = 0;
-        ++ticks;
-        total += milliseconds;
-        worst = std::max(worst, milliseconds);
-        if (ticks == 300)
+        static std::vector<double> window;
+        window.push_back(milliseconds);
+        if (milliseconds >= 250.0)
         {
-            ShowInfo("[ChocoboRacing] tick time over %u ticks: avg %.2f ms, max %.2f ms\n", ticks, total / ticks, worst);
-            ticks = 0;
-            total = worst = 0;
+            ShowInfo("[ChocoboRacing] slow tick: %.1f ms\n", milliseconds);
+        }
+        if (window.size() == 300)
+        {
+            std::vector<double> sorted(window);
+            std::sort(sorted.begin(), sorted.end());
+            double total = 0;
+            for (double v : sorted) total += v;
+            ShowInfo("[ChocoboRacing] tick time over 300 ticks: avg %.2f ms, p50 %.2f, p95 %.2f, p99 %.2f, max %.2f ms\n",
+                     total / 300, sorted[149], sorted[284], sorted[296], sorted.back());
+            window.clear();
         }
     }
 
