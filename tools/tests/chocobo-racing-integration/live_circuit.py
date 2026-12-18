@@ -162,7 +162,21 @@ try:
     number = int(board.split("Race ")[-1].split(" ")[0]) if "Race " in board else 0
     entrants = chat("!chocorace entrants %d" % number, 5)
     check("command_entrants", "STR " in entrants, entrants[-300:])
-    check("no_bets_stored_or_tables_added", len(q("SHOW TABLES LIKE 'circuit%'")) == 5)
+    check("no_bets_stored_or_tables_added", len(q("SHOW TABLES LIKE 'circuit%'")) == 6
+          and q("SELECT COUNT(*) FROM circuit_wager")[0][0] == 0 and q("SELECT COUNT(*) FROM circuit_wager_audit")[0][0] == 0)
+
+    # operator recovery through the real command (GM level 5 test character)
+    q("INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (1, 1, 1, 100, %s, 'paywin_try', 1, 1)", (charid,))
+    serial = q("SELECT serial FROM circuit_wager")[0][0]
+    listed = chat("!chocorace unresolved", 5)
+    check("command_unresolved_lists_the_wager", "paywin_try" in listed and ("#%d" % serial) in listed, listed[-200:])
+    refused = chat("!chocorace resolve %d refunded checked the inventory and gil records" % serial, 5)
+    check("command_resolve_refuses_impossible_state", q("SELECT state FROM circuit_wager")[0][0] == "paywin_try"
+          and q("SELECT COUNT(*) FROM circuit_wager_audit")[0][0] == 0, refused[-200:])
+    chat("!chocorace resolve %d paid checked the inventory and gil records" % serial, 5)
+    check("command_resolve_applies_and_audits", q("SELECT state FROM circuit_wager")[0][0] == "paid"
+          and q("SELECT from_state, to_state, operator FROM circuit_wager_audit") == [("paywin_try", "paid", charid)])
+    q("DELETE FROM circuit_wager"); q("DELETE FROM circuit_wager_audit")
 
     # outside the circuit the request is ignored
     bot.gm("!pos 129 -5.35 -117 241", settle=15)
