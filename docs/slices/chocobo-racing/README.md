@@ -2,7 +2,7 @@
 
 With `chocobo_racing_enabled: 1` the map server publishes a race field two slots ahead, runs each race at its
 start time, holds the result until the finish, stores everything in MariaDB and recovers after a restart.
-**Default off.** Players see announcements, tote boards, entrant lists and results (below). No betting, no spectator playback.
+**Default off.** Players see announcements, tote boards, entrant lists and results (below). Betting is a separate v2 safety candidate held for qualification; no normal spectator playback on this branch.
 
 ## Install
 
@@ -36,19 +36,18 @@ Enable it on **one** map process only.
 
 - Zone calls shortly before and at each race start: "proceed to the grandstand", "the following race will be starting", with the race name and number.
 - The five tote boards (events 333-337): countdown, paddock entrant details, the entrant list (packet 0x074) and the odds screen (0x073).
-  Every pair shows **no bet**: no betting exists, so no pool is invented.
+  When betting is not admitted every pair shows **no bet**; admitted betting uses issued wagers.
 - `!chocorace`, `!chocorace entrants <race>`, `!chocorace results` (completed races only). This command also works outside the Circuit.
 - Disabled or unavailable: the boards show "Preparations for the next race are underway", requests get no answer, the command says so.
 
 Client ids were checked against the installed client's zone 70 files: dialog ids are LandSandBoat's minus 33
 (`ROM4/1/15.DAT`), the board events are on their NPCs (`ROM4/0/75.DAT`), announcer ids and names match `ROM4/1/69.DAT`.
-The signup and betting calls are left out until those features exist. LandSandBoat reference: `5f77448970`.
+Signup calls remain out of scope; betting calls require admitted betting. LandSandBoat reference: `5f77448970`.
 
 ## Disable and rollback
 
 Set `chocobo_racing_enabled: 0` and restart the map server: no racing queries are made and history is kept.
-To remove the tables (a separate, deliberate step, after a backup): `circuit_race`, `circuit_clock`,
-`circuit_configuration`, `circuit_schema_version`. Changing the key requires emptying `circuit_race` and `circuit_configuration`.
+Preserve race and wager history. Before any future removal or integrity-key change, stop wagering and reconcile all open liabilities, back up the database, and review a separate administrator-approved migration/rollback; never discard outstanding wager or race records.
 
 ## Tests
 
@@ -69,7 +68,7 @@ To remove the tables (a separate, deliberate step, after a backup): `circuit_rac
 
 ## Betting (phase 3)
 
-Import `003_betting.sql` too. Rules, odds, ticket format, states and recovery: [BETTING.md](BETTING.md). What upstream has for Chocobucks,
+Betting remains HOLD pending qualification of the [v2 safety candidate](BETTING-SAFETY.md). On a fresh disposable database import `003_betting.sql` too; old v1 markers are deliberately refused. Rules, odds and ticket format: [BETTING.md](BETTING.md). What upstream has for Chocobucks,
 the grandstand and the pads, and why they are not ported: [PHASE3C-ASSESSMENT.md](PHASE3C-ASSESSMENT.md).
 Test: `test_betting.py` (private database, real Lua modules, 63 checks) and `live_betting.py` (real servers and a test client).
 
@@ -85,6 +84,6 @@ Test: `test_betting.py` (private database, real Lua modules, 63 checks) and `liv
 - [ ] Base SQL files that fail to import into an empty database (unrelated to racing)
 - [ ] Release build with redirected output fails its version-stamp step (`get_git_ver_win.bat` not found, exit 9009)
 - [ ] Grandstand entrance, gates, teleport pads, grandstand pass key item, Chocobuck exchange (see PHASE3C-ASSESSMENT.md); signup calls
-- [ ] Map-server crash between taking gil and recording the charge loses that purchase (BETTING.md)
+- [ ] Qualify v2 intent states, operator resolution and native trade snapshot; MyISAM host-failure durability remains limited. See BETTING-SAFETY.md.
 - [ ] Wager and pool rows are not MAC-signed
 - [ ] Retail text for refunds and payouts (chat lines are used)

@@ -2,6 +2,8 @@
 -- Rules and event layouts adapted from LandSandBoat scripts/globals/hobbies/chocobo_racing/betting.lua (GNU GPL, 5f77448970).
 -- The durable wager row (circuit_wager) is the authority for a ticket. The item only carries its serial plus the
 -- client-visible fields, which must match the row. Event ids are the client's own (zone 70 ROM4/0/75.DAT).
+local dir = debug.getinfo(1, 'S').source:sub(2):match('^(.*[/\\])') or './'
+local mutation = dofile(dir .. 'betting_mutation.lua')
 local M = {}
 
 M.TICKET_ITEM = 2479
@@ -35,8 +37,8 @@ M.BUY = { SOLD = 1, CLOSED = 2, ERROR = 3 }
 M.STATUS = { ERROR = 0, WINNER = 1, LOSER = 2, EXPIRED = 3 }
 M.OPTION = { COLLECT = 1, KEEP = 2, DISPOSE = 3 }
 local VOID_RACE = { missed = true, unavailable = true, quarantined = true }
-local LIVE = "('pending','charged','void','claimvoid')" -- states that were never part of the pool
-local FINAL = { claimwin = 'paid', claimrefund = 'refunded', claimvoid = 'void' }
+local POOL = "('issued','paywin_try','payref_try','dispose_try','paid','refunded','disposed')"
+local UNCERTAIN = "('charge_try','issue_try','void_try','paywin_try','payref_try','dispose_try')"
 
 local function int(value)
     assert(type(value) == 'number' and value % 1 == 0 and math.abs(value) < 2 ^ 53, 'integer out of range')
@@ -76,7 +78,7 @@ end
 function M.new(deps)
     local schedule, field, service, clock, query = deps.schedule, deps.field, deps.service, deps.clock, deps.query
     local api = {}
-    local pools, cached, stash = {}, {}, {}
+    local pools, cached, stash, menus = {}, {}, {}, {}
 
     local function rows(sql) return (query(sql)) end
     local function changed(sql) local _, n = query(sql); return n == 1 end
@@ -87,8 +89,8 @@ function M.new(deps)
         if pools[raceNo] then return pools[raceNo] end
         local pool = {}
         for pair = 1, M.PAIRS do pool[pair] = 0 end
-        for _, row in ipairs(rows(('SELECT pair, SUM(quills) AS q FROM circuit_wager WHERE race_no = %s AND state NOT IN %s GROUP BY pair')
-            :format(int(raceNo), LIVE))) do
+        for _, row in ipairs(rows(('SELECT pair, SUM(quills) AS q FROM circuit_wager WHERE race_no = %s AND state IN %s GROUP BY pair')
+            :format(int(raceNo), POOL))) do
             pool[tonumber(row.pair)] = tonumber(row.q)
         end
         pools[raceNo] = pool
@@ -97,10 +99,9 @@ function M.new(deps)
         return pool
     end
 
-    -- the wager is already in the table: a pool that is not cached will read it from there
-    local function addToPool(raceNo, pair, quills)
-        local pool = pools[raceNo]
-        if pool then pool[pair] = pool[pair] + quills end
+    -- Invalidate even when an issued-state acknowledgement is lost.
+    local function invalidatePool(raceNo)
+        pools[raceNo] = nil
     end
 
     -- gil paid per quill on each pair: 75% of the quills on the race, split between the quills on the pair
@@ -182,91 +183,112 @@ function M.new(deps)
             :format(int(charid), M.TICKET_ITEM, at, bytes)) > 0
     end
 
+    local function ticketMatches(charid, serial, data)
+        local hex = {}
+        for i = 1, #data do hex[i] = ('%02x'):format(data[i]) end
+        local found = rows(("SELECT quantity FROM char_inventory WHERE charid = %s AND location = 0 AND itemId = %d AND extra = X'%s'")
+            :format(int(charid), M.TICKET_ITEM, table.concat(hex)))
+        return #found == 1 and tonumber(found[1].quantity) == 1 and ticketExists(charid, serial)
+    end
+
+    -- Compare both authoritative online memory and persisted gil. DSP's delGil Boolean alone
+    -- does not prove the database write succeeded (UpdateItem returns the item ID on SQL failure).
+    local function gilMatches(player, amount)
+        local row = rows(('SELECT quantity FROM char_inventory WHERE charid = %s AND location = 0 AND slot = 0 AND itemId = 65535')
+            :format(int(player:getID())))[1]
+        return row ~= nil and tonumber(row.quantity) == amount and player:getGil() == amount
+    end
+
+    local function transition(serial, from, to, extra)
+        return changed(('UPDATE circuit_wager SET state = \'%s\', updated = %s%s WHERE serial = %s AND state = \'%s\'')
+            :format(to, int(clock()), extra or '', int(serial), from))
+    end
+
+    local function mutate(serial, from, intent, final, extra, effect, verify)
+        local ok, phase = mutation.run(
+            function() return transition(serial, from, intent, extra) end,
+            effect, verify,
+            function() return transition(serial, intent, final) end)
+        if not ok then
+            log(('wager %.0f %s failed at %s; do not replay an intent state'):format(serial, intent, phase))
+        end
+        return ok
+    end
+
     -- returns BUY result and an optional item id for a full inventory
-    function api.buy(player, counter, laneA, laneB, quills)
+    function api.buy(player, counter, laneA, laneB, quills, expectedRaceNo)
         local now = clock()
         local race, raceNo = selling(counter.color)
-        if not race or now >= race.bettingClosesAt then return M.BUY.CLOSED end
+        if not race or (expectedRaceNo and raceNo ~= expectedRaceNo) or now >= race.bettingClosesAt then
+            return M.BUY.CLOSED
+        end
         local cost = quills * M.QUILL_PRICE
         if laneA == laneB or laneA < 0 or laneB < 0 or laneA > 7 or laneB > 7 or quills < 1 or quills > M.MAX_QUILLS
-            or player:getGil() < cost then
+            or laneA % 1 ~= 0 or laneB % 1 ~= 0 or quills % 1 ~= 0 or player:getGil() < cost then
             return M.BUY.ERROR
         end
         if player:getFreeSlotsCount() < 1 then return M.BUY.ERROR, M.TICKET_ITEM end
-        local pair, charid = M.pairOf(laneA, laneB), player:getID()
+        local pair, charid, before = M.pairOf(laneA, laneB), player:getID(), player:getGil()
+        if not gilMatches(player, before) then return M.BUY.ERROR end
+        local unresolved = rows(('SELECT 1 AS x FROM circuit_wager WHERE buyer = %s AND state IN %s LIMIT 1'):format(int(charid), UNCERTAIN))
+        if #unresolved > 0 then
+            player:PrintToPlayer('Chocobo betting: an uncertain purchase needs administrator review before another wager.')
+            return M.BUY.ERROR
+        end
         local ok, serial = pcall(function()
             query(('INSERT INTO circuit_wager (race_no, pair, quills, cost, buyer, state, created, updated) VALUES (%s,%d,%d,%d,%s,\'pending\',%s,%s)')
                 :format(int(raceNo), pair, quills, cost, int(charid), int(now), int(now)))
             return tonumber(rows('SELECT LAST_INSERT_ID() AS id')[1].id)
         end)
-        if not ok then log('purchase refused, database: ' .. tostring(serial)); return M.BUY.ERROR end
-
-        local function unwind(state)
-            pcall(query, ('UPDATE circuit_wager SET state = \'%s\', updated = %s WHERE serial = %s AND state IN (\'pending\',\'charged\')')
-                :format(state, int(clock()), int(serial)))
-        end
-        player:delGil(cost)
-        local recorded = pcall(function()
-            assert(changed(('UPDATE circuit_wager SET state = \'charged\', updated = %s WHERE serial = %s AND state = \'pending\'')
-                :format(int(now), int(serial))))
-        end)
-        if not recorded then -- still here, so put the gil back before anything else
-            player:addGil(cost)
-            unwind('void')
+        if not ok or not serial or serial < 1 or serial > 4294967295 or serial % 1 ~= 0 then
+            log('purchase refused: database or unrepresentable ticket serial')
             return M.BUY.ERROR
         end
-        if not player:addItemExData(M.TICKET_ITEM, M.encodeTicket(race.displayNo, race.grade, math.min(laneA, laneB),
-            math.max(laneA, laneB), quills, serial)) then
-            player:addGil(cost)
-            unwind('void')
-            return M.BUY.ERROR, M.TICKET_ITEM
+        if clock() >= race.bettingClosesAt then return M.BUY.CLOSED end
+        if not mutate(serial, 'pending', 'charge_try', 'charged', nil,
+            function() return player:delGil(cost) end,
+            function(result) return result == true and gilMatches(player, before - cost) end) then
+            return M.BUY.ERROR
         end
-        local issued = pcall(function()
-            assert(changed(('UPDATE circuit_wager SET state = \'issued\', updated = %s WHERE serial = %s AND state = \'charged\'')
-                :format(int(now), int(serial))))
-        end)
-        if issued then
-            addToPool(raceNo, pair, quills)
-        else
-            log(('wager %.0f left charged for recovery'):format(serial)) -- api.recover settles it on the player's next visit
+        -- A charged row has never attempted issuance, so it alone can be safely refunded.
+        if clock() >= race.bettingClosesAt then return M.BUY.CLOSED end
+        invalidatePool(raceNo)
+        local data = M.encodeTicket(race.displayNo, race.grade, math.min(laneA, laneB), math.max(laneA, laneB), quills, serial)
+        if not mutate(serial, 'charged', 'issue_try', 'issued', nil,
+            function() return player:addItemExData(M.TICKET_ITEM, data) end,
+            function(result)
+                return result == true and ticketMatches(charid, serial, data) and clock() < race.bettingClosesAt
+            end) then
+            return M.BUY.ERROR
         end
         return M.BUY.SOLD
     end
 
-    ---- recovery (bounded): finish payouts that were claimed, settle sales that were interrupted ---------------------
+    ---- recovery: only a confirmed debit with no issuance intent is automatically refundable ------------------------
     function api.recover(player)
-        local charid, paid, refunded = player:getID(), 0, 0
-        local now = clock()
-        for _, row in ipairs(rows(('SELECT serial, state, payout FROM circuit_wager WHERE redeemer = %s AND state IN (\'claimwin\',\'claimrefund\',\'claimvoid\')')
-            :format(int(charid)))) do
-            local amount = tonumber(row.payout)
-            if player:getGil() + amount <= M.GIL_CAP
-                and changed(('UPDATE circuit_wager SET state = \'%s\', updated = %s WHERE serial = %s AND state = \'%s\'')
-                    :format(FINAL[row.state], int(now), row.serial, row.state)) then
-                player:addGil(amount)
-                if row.state == 'claimwin' then paid = paid + amount else refunded = refunded + amount end
-            end
-        end
-        for _, row in ipairs(rows(('SELECT serial, race_no, quills, cost, pair FROM circuit_wager WHERE buyer = %s AND state = \'charged\' AND created <= %s')
+        local charid, refunded, now = player:getID(), 0, clock()
+        for _, row in ipairs(rows(('SELECT serial, cost FROM circuit_wager WHERE buyer = %s AND state = \'charged\' AND created <= %s ORDER BY serial LIMIT 24')
             :format(int(charid), int(now - M.RECOVERY_AGE)))) do
-            local serial, raceNo = tonumber(row.serial), tonumber(row.race_no)
-            if ticketExists(charid, serial) and now < schedule.race(raceNo).bettingClosesAt then
-                if changed(('UPDATE circuit_wager SET state = \'issued\', updated = %s WHERE serial = %s AND state = \'charged\'')
-                    :format(int(now), int(serial))) then
-                    addToPool(raceNo, tonumber(row.pair), tonumber(row.quills))
-                end
-            elseif changed(('UPDATE circuit_wager SET state = \'claimvoid\', redeemer = %s, payout = cost, updated = %s WHERE serial = %s AND state = \'charged\'')
-                :format(int(charid), int(now), int(serial))) then
-                if player:getGil() + tonumber(row.cost) <= M.GIL_CAP then
-                    player:addGil(tonumber(row.cost))
-                    query(('UPDATE circuit_wager SET state = \'void\', updated = %s WHERE serial = %s AND state = \'claimvoid\''):format(int(now), int(serial)))
-                    refunded = refunded + tonumber(row.cost)
+            local serial, amount, before = tonumber(row.serial), tonumber(row.cost), player:getGil()
+            -- Presence of a ticket contradicts this state; keep it for operator inspection.
+            if not ticketExists(charid, serial) and before + amount <= M.GIL_CAP and gilMatches(player, before) then
+                if mutate(serial, 'charged', 'void_try', 'void',
+                    (', redeemer = %s, payout = %s'):format(int(charid), int(amount)),
+                    function() player:addGil(amount) end,
+                    function() return gilMatches(player, before + amount) end) then
+                    refunded = refunded + amount
                 end
             end
         end
         pcall(query, ('UPDATE circuit_wager SET state = \'void\', updated = %s WHERE buyer = %s AND state = \'pending\' AND created <= %s')
             :format(int(now), int(charid), int(now - 3600)))
-        return paid, refunded
+        local row = rows(('SELECT COUNT(*) AS n FROM circuit_wager WHERE (buyer = %s OR redeemer = %s) AND state IN %s')
+            :format(int(charid), int(charid), UNCERTAIN))[1]
+        local unresolved = tonumber(row.n)
+        if unresolved > 0 then
+            player:PrintToPlayer(('Chocobo betting: %d uncertain operation(s) need administrator review; no automatic replay.'):format(unresolved))
+        end
+        return 0, refunded, unresolved
     end
 
     ---- redemption -------------------------------------------------------------------------------------------------
@@ -276,8 +298,13 @@ function M.new(deps)
             return nil
         end
         local ticket = M.decodeTicket(trade:getItem(0):getExData())
-        local wager = ticket.serial > 0 and loadWager(ticket.serial) or nil
+        return api.readData(player, ticket)
+    end
+
+    function api.readData(player, ticket)
         local out = { ticket = ticket, serial = ticket.serial, verdict = 'error' }
+        if ticket.laneL > 7 or ticket.laneR > 7 or ticket.laneL == ticket.laneR or ticket.quills < 1 or ticket.quills > M.MAX_QUILLS then return out end
+        local wager = ticket.serial > 0 and loadWager(ticket.serial) or nil
         if not wager then return out end
         local race = schedule.race(wager.race_no)
         if wager.pair ~= M.pairOf(ticket.laneL, ticket.laneR) or wager.quills ~= ticket.quills
@@ -285,33 +312,42 @@ function M.new(deps)
             return out -- stale or altered: the row says something else
         end
         out.wager = wager
-        local mine = wager.state == 'issued' or ((wager.state == 'claimwin' or wager.state == 'claimrefund') and wager.redeemer == player:getID())
-        if mine then out.verdict = judge(wager) end
+        if wager.state == 'issued' then out.verdict = judge(wager) end
         return out
     end
 
-    -- claim, consume the ticket (tradeComplete: exactly one ticket was verified), pay, close; crashes between steps leave a claimed row that api.recover completes
-    local function settle(player, wager, claim, amount, final)
-        local charid, now = player:getID(), clock()
-        if wager.state == 'issued' then
-            if not changed(('UPDATE circuit_wager SET state = \'%s\', redeemer = %s, payout = %s, updated = %s WHERE serial = %s AND state = \'issued\'')
-                :format(claim, int(charid), int(amount), int(now), int(wager.serial))) then
-                return false -- somebody else got there first
-            end
-        end
-        player:tradeComplete()
-        player:addGil(amount)
-        query(('UPDATE circuit_wager SET state = \'%s\', updated = %s WHERE serial = %s AND state = \'%s\'')
-            :format(final, int(now), int(wager.serial), claim))
-        return true
+    -- The native read-only snapshot validates the current trade rather than keeping the
+    -- stack-local Lua trade userdata from onTrade. Re-check the exact serial and fields at finish.
+    local function currentTicket(player, serial)
+        local data = player:getChocobetTrade()
+        if not data then return nil end
+        local read = api.readData(player, M.decodeTicket(data))
+        if read.serial ~= serial or not read.wager or read.verdict == 'error' then return nil end
+        return read
+    end
+
+    local function settle(player, wager, intent, amount, final)
+        local charid, before = player:getID(), player:getGil()
+        if not gilMatches(player, before) or before + amount > M.GIL_CAP or not ticketExists(charid, wager.serial) then return false end
+        return mutate(wager.serial, 'issued', intent, final,
+            (', redeemer = %s, payout = %s'):format(int(charid), int(amount)),
+            function()
+                player:tradeComplete()
+                if ticketExists(charid, wager.serial) then return false end
+                if amount > 0 then player:addGil(amount) end
+                return true
+            end,
+            function(result)
+                return result == true and not ticketExists(charid, wager.serial) and gilMatches(player, before + amount)
+            end)
     end
 
     -- the ticket counter's reply: startEvent parameters, or nil to say nothing (not decided yet)
     function api.ticketEvent(player, counter, trade)
+        stash[player:getID()] = nil
         local read = api.read(player, trade)
         if not read then return nil end
         local wager, verdict = read.wager, read.verdict
-        stash[player:getID()] = nil
         if verdict == 'undecided' then return 'undecided' end
         local status, first, second, winnings = M.STATUS.ERROR, 0, 0, 0
         if verdict == 'expired' then
@@ -322,49 +358,44 @@ function M.new(deps)
         end
         local race = wager and schedule.race(wager.race_no)
         if wager and (verdict == 'void' or verdict == 'expired' or type(verdict) == 'table') then
-            stash[player:getID()] = { serial = wager.serial, verdict = verdict, counter = counter }
+            stash[player:getID()] = { serial = wager.serial, verdict = verdict, counterMenu = counter.menu }
         end
         return { counter.ticket, winnings, race and race.displayId or 0, first, second, status }, verdict, wager
     end
 
-    function api.ticketResult(player)
+    function api.ticketResult(player, counter)
         local held = stash[player:getID()]
-        local wager = held and loadWager(held.serial)
-        if not wager then return nil end
-        local verdict = judge(wager)
+        local read = held and held.counterMenu == counter.menu and currentTicket(player, held.serial)
+        if not read then return nil end
+        local verdict = read.verdict
         if type(verdict) ~= 'table' then return nil end
         return verdict.perQuill and verdict.perQuill or 0, verdict.first + 1, verdict.second + 1, verdict.second, verdict.status
     end
 
     -- the event is over: the player chose COLLECT, KEEP or DISPOSE
-    function api.ticketFinish(player, option)
+    function api.ticketFinish(player, option, counter)
         local held = stash[player:getID()]
         stash[player:getID()] = nil
-        local wager = held and loadWager(held.serial)
-        if not wager then return end
-        local verdict = judge(wager) -- decided again here: the stash only says which ticket, never what it is worth
-        if (wager.state ~= 'issued') and not ((wager.state == 'claimwin' or wager.state == 'claimrefund') and wager.redeemer == player:getID()) then
-            return
-        end
+        if not held or held.counterMenu ~= counter.menu then return end
+        local read = currentTicket(player, held.serial)
+        if not read or read.wager.state ~= 'issued' then return end
+        local wager, verdict = read.wager, read.verdict
         if verdict == 'void' then
             local cost = wager.cost
-            if player:getGil() + cost <= M.GIL_CAP and settle(player, wager, 'claimrefund', cost, 'refunded') then
+            if player:getGil() + cost <= M.GIL_CAP and settle(player, wager, 'payref_try', cost, 'refunded') then
                 player:PrintToPlayer(('The race was not run. Your %d gil was returned.'):format(cost))
             end
         elseif type(verdict) == 'table' and verdict.status == M.STATUS.WINNER and option == M.OPTION.COLLECT then
             local amount = verdict.perQuill * wager.quills
             if player:getGil() + amount <= M.GIL_CAP then
-                if settle(player, wager, 'claimwin', amount, 'paid') then
+                if settle(player, wager, 'paywin_try', amount, 'paid') then
                     player:PrintToPlayer(('You receive %d gil.'):format(amount))
                 end
             else
                 player:PrintToPlayer('You cannot carry that much gil.')
             end
         elseif (verdict == 'expired' or (type(verdict) == 'table' and verdict.status == M.STATUS.LOSER)) and option == M.OPTION.DISPOSE then
-            if wager.state == 'issued' and changed(('UPDATE circuit_wager SET state = \'disposed\', updated = %s WHERE serial = %s AND state = \'issued\'')
-                :format(int(clock()), int(wager.serial))) then
-                player:tradeComplete()
-            end
+            settle(player, wager, 'dispose_try', 0, 'disposed')
         end
     end
 
@@ -374,7 +405,8 @@ function M.new(deps)
         local laneA, laneB = math.floor(option / 8) % 16, math.floor(option / 128) % 16
         local quills = math.floor(option / 2048) % 4096
         local race, raceNo = selling(counter.color)
-        if not race then
+        local menu = menus[player:getID()]
+        if not race or not menu or menu.counterMenu ~= counter.menu or menu.raceNo ~= raceNo then
             if op == OP.BUY then player:updateEvent(M.BUY.CLOSED) elseif op == OP.LEAVE then player:updateEvent(-1) end
             return
         end
@@ -393,17 +425,24 @@ function M.new(deps)
         elseif op == OP.LEAVE then
             player:updateEvent(math.floor(closesIn / 60), closesIn % 60, 0, 0, 0, 0, weather, counter.color)
         elseif op == OP.BUY then
-            local result, extra = api.buy(player, counter, laneA, laneB, quills)
+            local result, extra = api.buy(player, counter, laneA, laneB, quills, menu.raceNo)
             player:updateEvent(extra or result, quills, quills * M.QUILL_PRICE, 0, 0, 0, weather, counter.color)
         end
     end
 
     function api.counterTrigger(player, counter)
         pcall(api.recover, player)
+        menus[player:getID()] = nil
         local race, raceNo = selling(counter.color)
         if not race then player:startEvent(counter.closed); return end
+        menus[player:getID()] = { counterMenu = counter.menu, raceNo = raceNo }
         player:startEvent(counter.menu, race.displayId, math.floor(player:getXPos() * 1000), math.floor(player:getZPos() * 1000),
             math.floor(player:getYPos() * 1000), player:getRotPos() * 16, 0, field(raceNo).weather, counter.color)
+    end
+
+    function api.closeMenu(player, counter)
+        local menu = menus[player:getID()]
+        if menu and menu.counterMenu == counter.menu then menus[player:getID()] = nil end
     end
 
     return api

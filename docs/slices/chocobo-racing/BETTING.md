@@ -1,6 +1,6 @@
 # Chocobo Circuit betting (issue #87, phase 3A/3B)
 
-Off with racing. Betting also needs `sql/slices/chocobo-racing/003_betting.sql`; without that table the counters stay on their
+Off with racing. Betting schema v2 is required (v1 is refused). Betting also needs `sql/slices/chocobo-racing/003_betting.sql`; without that table the counters stay on their
 "not accepting chocobets" event and the log says so. Reference: LandSandBoat `betting.lua` (`5f77448970`, GNU GPL); client event ids
 were read from the installed zone 70 events (`ROM4/0/75.DAT`, NPCs 17064070-17064089, which exist in `npc_list.sql`).
 
@@ -23,31 +23,11 @@ were read from the installed zone 70 events (`ROM4/0/75.DAT`, NPCs 17064070-1706
   purchases and the live test checks it end to end. The tote board's odds packet (0x073) now carries these values.
 - No synthetic money: when nobody bets, every pair reads "no bet".
 
-## Wager states
+## Wager states and interruptions (v2 candidate)
 
-`pending` -> `charged` (gil taken) -> `issued` (ticket in the bag, counted in the pool) -> `claimwin` / `claimrefund` -> `paid` /
-`refunded`, or `disposed`. `void` and `claimvoid` are sales that never completed and are never in the pool.
+See [BETTING-SAFETY.md](BETTING-SAFETY.md) for the new conditional intent state machine. Only a confirmed debit with no issue attempt can be refunded automatically. An uncertain charge, issuance, payout, disposal or refund is held for administrator review, not automatically replayed. `!chocorace recover` reports those holds. This replaces the v1 recovery described in the #110 receipt; the earlier model and runtime passes do not qualify v2.
 
-- **Win:** ticket traded after the race completes, winning pair, "collect" -> state `claimwin` (one atomic update; a second
-  attempt finds it taken), ticket removed, gil added, state `paid`.
-- **Loss / expired:** "dispose" removes the ticket (`disposed`). A ticket is good for 672 races (a week); after that it never pays.
-- **Not decided:** before the race ends, or while its result is not completed, the counter says the race is not decided.
-- **Missed, unavailable or quarantined race:** the whole cost is refunded once, without an event (chat line, not retail text).
-- **Gil cap:** a payout that would pass 999,999,999 gil is not paid or claimed.
-
-## Interruptions (bounded recovery)
-
-| Interrupted at | Result | Recovery |
-|---|---|---|
-| before the wager row exists | nothing charged | none needed |
-| after charge record fails | gil returned in the same call | none |
-| after gil is taken, before the ticket exists | row `charged`, no ticket | after 60 s the player's next counter visit or `!chocorace recover` refunds it (via `claimvoid`) |
-| ticket exists, row still `charged` | ticket held, charged | next visit: becomes `issued` if betting is still open; after close it is refunded and the ticket is worthless |
-| after claim, before the ticket is removed | `claimwin`, ticket still there | trading it again completes once; or recovery pays once |
-| after the ticket is removed, before the gil | `claimwin`, no ticket | next visit / `!chocorace recover` pays once |
-
-Window with no automatic recovery: a map-server crash in the single database statement between taking gil and recording the charge
-loses that purchase's gil, because without a `charged` record a refund could be forged. It is recorded in the release backlog.
+Normal winning/losing/expired ticket rules, grace period (672 races), and missed/unavailable/quarantined race refund policy are retained. Payouts above the gil cap are refused before a claim. Full economic and runtime qualification of the new candidate remains outstanding.
 
 ## Not covered here (owner decision or evidence needed)
 

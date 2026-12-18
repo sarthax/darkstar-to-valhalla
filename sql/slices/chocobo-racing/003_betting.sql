@@ -1,5 +1,6 @@
 -- Chocobo racing bets: additive, racing-only, InnoDB. One row per ticket sold; the row, not the item, is the authority.
--- States: pending -> charged -> issued -> (claimwin | claimrefund -> paid | refunded) | disposed;  void = never sold.
+-- v2: pending -> charge_try -> charged -> issue_try -> issued -> paywin_try/payref_try/dispose_try -> terminal.
+-- charged -> void_try -> void. An intent state is uncertain; never automatically replay it.
 -- Reads and alters no gameplay table. Re-running is harmless.
 CREATE TABLE IF NOT EXISTS circuit_wager (
     serial BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -20,5 +21,6 @@ CREATE TABLE IF NOT EXISTS circuit_wager (
 ) ENGINE=InnoDB;
 
 INSERT INTO circuit_schema_version (component, schema_version)
-VALUES ('chocobo-betting', 1)
-ON DUPLICATE KEY UPDATE schema_version = VALUES(schema_version);
+VALUES ('chocobo-betting', 2)
+ON DUPLICATE KEY UPDATE schema_version = schema_version;
+-- Existing v1 rows may contain ambiguous paid/claimed effects. Do not silently upgrade or drop them.
