@@ -18,3 +18,8 @@ gameplay tables. It performs no destructive operation.
    retention plan is approved.
 4. Do not drop tables as rollback. A later cleanup is a separately authorized,
    reviewed operation after retention and backups are established.
+
+## NPC rows
+
+`004_circuit_npcs.sql` replaces the zone 70 NPC rows used by the circuit grounds. See
+`docs/slices/chocobo-racing/CIRCUIT-GROUNDS.md`.

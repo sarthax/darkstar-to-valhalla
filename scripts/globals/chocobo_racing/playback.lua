@@ -47,6 +47,10 @@ local function frame(mode, payload, index)
 end
 
 -- field: published entrants; result: the committed simulator result; counter: attendant color 0-3
+-- Weather the race viewing is told. A rainy viewing left the client's rain running until the player zoned, so every
+-- viewing is shown dry (1, sunshine). The simulation and the betting boards still use field.weather.
+local VIEW_WEATHER = 1
+
 function M.frames(field, result, counter)
     assert(#field.chocobos == 8 and #result.sections == 32, 'full field and 32 sections required')
     local birds, keys = {}, {}
@@ -55,7 +59,7 @@ function M.frames(field, result, counter)
     local places = {}
     for lane = 1, 8 do places[lane] = result.places[lane] end
     return {
-        frame(1, u32(field.weather * 32 + 8) .. u32(2147483648 + counter)),
+        frame(1, u32(VIEW_WEATHER * 32 + 8) .. u32(2147483648 + counter)),
         frame(2, table.concat(birds)),
         frame(3, table.concat(keys, '', 1, 16), 0),
         frame(3, table.concat(keys, '', 17, 32), 16),

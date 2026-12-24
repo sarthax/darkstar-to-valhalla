@@ -202,12 +202,24 @@ function M.new(schedule, service, clock, options)
                     local players = anchor:getZone():getPlayers()
                     say(players, event)
                     if event.kind == 'race_started' then
+                        if chocoboSpectators then
+                            local cheered, why = pcall(chocoboSpectators.cheer)
+                            if not cheered then print('Chocobo racing cheers failed: ' .. tostring(why)) end
+                        end
                         local ok, problem = pcall(api.spectate, event.raceNo, players)
                         if not ok then print('Chocobo racing spectator failed: ' .. tostring(problem)) end
                     end
                 end
             end
         end
+    end
+
+    -- The race the grandstand spectators talk about, and its finish order once it has ended.
+    function api.spectatorRace()
+        local raceNo = schedule.raceNoAt(clock())
+        local race = schedule.race(raceNo)
+        local result = clock() >= race.endsAt and service.getResult(raceNo)
+        return raceNo, race.displayNo, result and result.finishOrder
     end
 
     -- Plain-text summaries for the player command.
