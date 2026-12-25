@@ -6,6 +6,7 @@ package.loaded["scripts/zones/La_Theine_Plateau/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/keyitems");
+require("scripts/globals/nantoto");
 require("scripts/zones/La_Theine_Plateau/TextIDs");
 
 -----------------------------------
@@ -33,6 +34,10 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    if (teleportsByTwilightOnTrigger(player)) then
+        return;
+    end
+
     
     if (player:hasKeyItem(HOLLA_GATE_CRYSTAL) == false) then
         player:addKeyItem(HOLLA_GATE_CRYSTAL);
@@ -57,6 +62,7 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    teleportsByTwilightOnEventFinish(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;

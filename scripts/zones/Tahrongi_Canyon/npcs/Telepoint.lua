@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Tahrongi_Canyon/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/keyitems");
+require("scripts/globals/nantoto");
 require("scripts/zones/Tahrongi_Canyon/TextIDs");
 
 -----------------------------------
@@ -34,6 +35,10 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    if (teleportsByTwilightOnTrigger(player)) then
+        return;
+    end
+
 
     if (player:hasKeyItem(MEA_GATE_CRYSTAL) == false) then
         player:addKeyItem(MEA_GATE_CRYSTAL);
@@ -58,6 +63,7 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    teleportsByTwilightOnEventFinish(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;

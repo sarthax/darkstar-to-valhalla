@@ -456,6 +456,7 @@ MARTIAL_MASTERY                 = 167;
 VW_OP_115_VALKURM_DUSTER        = 168;
 VW_OP_118_BUBURIMU_SQUALL       = 169;
 PRELUDE_TO_PUISSANCE            = 170;
+TELEPORTS_BY_TWILIGHT           = 176;
 
 -----------------------------------
 --  Other Areas - 4
