@@ -73,3 +73,12 @@ Live probe 2026-10-27 (`guild_probe` scenario, headless client, seeded chick): t
 
 ## Stable clerks: complete (2026-10-26)
 LSB's three clerks only start the review event (846/534/761) with the dig-skill and clue params; they have no onEventUpdate/onEventFinish, so the client handles the menu itself. DSP matches that. Server-side tests pass for all three; real-client check of Gonija is pending.
+
+## Crying handkerchief (2026-12-16)
+Ported from LSB `model.lua`/`event_vm.lua`: given on day 7 (chick cries at night, 15% per later day to day 14), handed back
+at the trainer (command 214) after a report day and a zone, cured scene on the next report, taken back on day 15 or when
+the chocobo leaves. A cured chick's whistle search finds the dirty handkerchief. State: char var `ChocoboHandkerchief`.
+Key item 806 is DSP's `WHITE_HANDKERCHIEF` (LSB uses 589). No migration or C++ change.
+- Offline: `py -3.11 tools/tests/chocobo-raising/test_handkerchief.py` (7 tests).
+- Real servers, test client, disposable database: `tools/tests/chocobo-raising/live_handkerchief.py`, 11/11.
+- Not checked: retail client (scenes 53, 54, 69, 84 and the key item text); no capture exists, numbers are LSB's.
