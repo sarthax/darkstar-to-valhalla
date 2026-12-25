@@ -133,7 +133,9 @@ enum MSGBASIC_ID : uint16
 	MSGBASIC_DEBUG_SUCCESS_CHANCE	= 255, /* DEBUG: ..% chance of success */
 	MSGBASIC_GARDENING_SEED_SOWN	= 256, /* Topaz-derived id, unverified for DSP client */
 	MSGBASIC_GARDENING_CRYSTAL_NONE	= 257, /* Topaz-derived id, unverified for DSP client */
-	MSGBASIC_GARDENING_CRYSTAL_USED	= 258 /* Topaz-derived id, unverified for DSP client */
+	MSGBASIC_GARDENING_CRYSTAL_USED	= 258, /* Topaz-derived id, unverified for DSP client */
+	MSGBASIC_ROE_START				= 704, /* You have undertaken "<record>". */
+	MSGBASIC_ROE_UNABLE				= 742  /* You are currently unable to undertake this objective. */
 };
 
 /************************************************************************

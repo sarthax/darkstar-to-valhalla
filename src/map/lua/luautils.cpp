@@ -28,6 +28,7 @@
 #include <unordered_map>
 
 #include "luautils.h"
+#include "../roe.h"
 #include "lua_action.h"
 #include "lua_battlefield.h"
 #include "lua_region.h"
@@ -381,6 +382,7 @@ namespace luautils
         lua_register(LuaHandle, "GetCampaignValue", luautils::GetCampaignValue);
         lua_register(LuaHandle, "SetCampaignValue", luautils::SetCampaignValue);
         lua_register(LuaHandle, "clearVarFromAll", luautils::clearVarFromAll);
+        lua_register(LuaHandle, "RoeParseRecords", luautils::RoeParseRecords);
         lua_register(LuaHandle, "SendEntityVisualPacket", luautils::SendEntityVisualPacket);
         lua_register(LuaHandle, "UpdateServerMessage", luautils::UpdateServerMessage);
         lua_register(LuaHandle, "UpdateTreasureSpawnPoint", luautils::UpdateTreasureSpawnPoint);
@@ -3768,6 +3770,31 @@ namespace luautils
         int32 retVal = (!lua_isnil(LuaHandle, -1) && lua_isnumber(LuaHandle, -1) ? (int32)lua_tonumber(LuaHandle, -1) : 0);
         lua_pop(LuaHandle, 1);
         return retVal;
+    }
+
+    int32 RoeParseRecords(lua_State* L)
+    {
+        if (lua_isnil(L, 1) || !lua_istable(L, 1))
+        {
+            return 0;
+        }
+
+        lua_pushnil(L);
+        while (lua_next(L, 1))
+        {
+            uint16 recordID = (uint16)lua_tointeger(L, -2);
+
+            lua_getfield(L, -1, "trigger");
+            uint8 trigger = (uint8)lua_tointeger(L, -1);
+            lua_pop(L, 1);
+
+            lua_getfield(L, -1, "repeatable");
+            bool repeatable = lua_toboolean(L, -1) != 0;
+            lua_pop(L, 2);
+
+            roe::Register(recordID, trigger, repeatable);
+        }
+        return 0;
     }
 
     int32 clearVarFromAll(lua_State *L)

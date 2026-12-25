@@ -50,6 +50,11 @@ function onEffectTick(target,effect)
                 healHP = 10+(healtime-2)+(target:getMod(MOD_HPHEAL));
             end
 
+            -- Records of Eminence 4: Heal without magic
+            if (healHP > 0 and target:getObjType() == TYPE_PC and target:getEminenceProgress(4) and target:getHPP() < 100) then
+                roeOnRecordTrigger(target, 4);
+            end
+
             target:addHP(healHP);
             target:updateEnmityFromCure(target, healHP);
 

@@ -28,6 +28,7 @@
 #include <math.h>
 
 #include "lua_baseentity.h"
+#include "../roe.h"
 #include "lua_instance.h"
 #include "lua_item.h"
 #include "lua_statuseffect.h"
@@ -6367,6 +6368,64 @@ inline int32 CLuaBaseEntity::delMobMod(lua_State *L)
     return 0;
 }
 
+//==========================================================//
+// Records of Eminence
+
+inline int32 CLuaBaseEntity::getEminenceProgress(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
+
+    // nil when the objective has not been taken
+    int64 progress = roe::GetProgress((CCharEntity*)m_PBaseEntity, (uint16)lua_tointeger(L, 1));
+    if (progress < 0)
+    {
+        lua_pushnil(L);
+    }
+    else
+    {
+        lua_pushinteger(L, (lua_Integer)progress);
+    }
+    return 1;
+}
+
+inline int32 CLuaBaseEntity::setEminenceProgress(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
+
+    CCharEntity* PChar = (CCharEntity*)m_PBaseEntity;
+    uint16 recordID = (uint16)lua_tointeger(L, 1);
+    uint32 progress = (uint32)lua_tointeger(L, 2);
+    uint32 goal = (uint32)lua_tointeger(L, 3); // optional; shows the progress messages
+
+    if (roe::SetProgress(PChar, recordID, progress) && goal)
+    {
+        PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, recordID, 0, 697)); // Records of Eminence: <record>.
+        PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, progress, goal, 698)); // Progress: n/goal.
+    }
+    return 0;
+}
+
+inline int32 CLuaBaseEntity::getEminenceCompleted(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
+
+    lua_pushboolean(L, roe::GetCompleted((CCharEntity*)m_PBaseEntity, (uint16)lua_tointeger(L, 1)));
+    return 1;
+}
+
+// (record, keepTaken): keepTaken leaves a repeatable objective on the list with progress reset
+inline int32 CLuaBaseEntity::setEminenceCompleted(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
+
+    roe::SetCompleted((CCharEntity*)m_PBaseEntity, (uint16)lua_tointeger(L, 1), lua_toboolean(L, 2) != 0);
+    return 0;
+}
+
 /************************************************************************
 *                                                                       *
 *  Добавляем очки опыта персонажу                                       *
@@ -12425,6 +12484,10 @@ Lunar<CLuaBaseEntity>::Register_t CLuaBaseEntity::methods[] =
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,delGil),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,setGil),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,addExp),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getEminenceProgress),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,setEminenceProgress),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getEminenceCompleted),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,setEminenceCompleted),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,delExp),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,createShop),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,addShopItem),

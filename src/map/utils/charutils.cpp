@@ -90,6 +90,7 @@ This file is part of DarkStar-server source code.
 
 #include "battleutils.h"
 #include "charutils.h"
+#include "../roe.h"
 #include "itemutils.h"
 #include "blueutils.h"
 #include "puppetutils.h"
@@ -436,6 +437,7 @@ namespace charutils
             PChar->setStyleLocked(Sql_GetIntData(SqlHandle, 27) == 1 ? true : false);
         }
 
+        roe::Load(PChar);
         LoadSpells(PChar);
 
         fmtQuery =

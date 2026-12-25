@@ -214,6 +214,8 @@
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\src\map\roe.h" />
+    <ClInclude Include="..\..\src\map\packets\roe_packets.h" />
     <ClInclude Include="..\..\src\common\blowfish.h" />
     <ClInclude Include="..\..\src\common\cbasetypes.h" />
     <ClInclude Include="..\..\src\common\detour\DetourAlloc.h" />
@@ -528,6 +530,8 @@
     <ClCompile Include="..\..\src\map\guild.cpp" />
     <ClCompile Include="..\..\src\map\message.cpp" />
     <ClCompile Include="..\..\src\map\chocobo_playback.cpp" />
+    <ClCompile Include="..\..\src\map\roe.cpp" />
+    <ClCompile Include="..\..\src\map\packets\roe_packets.cpp" />
     <ClCompile Include="..\..\src\map\commandhandler.cpp" />
     <ClCompile Include="..\..\src\map\conquest_system.cpp" />
     <ClCompile Include="..\..\src\map\enmity_container.cpp" />

@@ -174,6 +174,7 @@ namespace luautils
     int32 SetServerVariable(lua_State *);
     int32 GetCampaignValue(lua_State*);
     int32 SetCampaignValue(lua_State*);
+    int32 RoeParseRecords(lua_State *);                                         // Registers Records of Eminence objectives
     int32 clearVarFromAll(lua_State *);                                         // Deletes a specific player variable from all players
     int32 terminate(lua_State*);                                                // Logs off all characters and terminates the server
 

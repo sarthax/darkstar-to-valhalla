@@ -22,6 +22,7 @@
 */
 
 #include "mobentity.h"
+#include "../roe.h"
 
 #include <string.h>
 #include "../../common/timer.h"
@@ -804,6 +805,7 @@ void CMobEntity::DropItems()
         {
             blueutils::TryLearningSpells(PChar, this);
             m_UsedSkillIds.clear();
+            roe::OnMobKill(PChar, this);
 
             if (m_giveExp)
             {

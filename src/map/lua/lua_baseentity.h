@@ -388,6 +388,10 @@ public:
 
     int32 hasTrait(lua_State*);
 
+    int32 getEminenceProgress(lua_State*);
+    int32 setEminenceProgress(lua_State*);
+    int32 getEminenceCompleted(lua_State*);
+    int32 setEminenceCompleted(lua_State*);
     int32 addExp(lua_State*);                // Add to Character Experience
     int32 delExp(lua_State*);                // Subtracts from Character Experience
 

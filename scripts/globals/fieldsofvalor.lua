@@ -411,6 +411,10 @@ function writeRegime(player, rid, msg_accept, msg_jobs, regrepeat)
     player:showText(player, msg_accept);
     player:showText(player, msg_jobs);
 
+    -- Records of Eminence 3: undertake a FoV training regime
+    if (player:getEminenceProgress(3)) then
+        roeOnRecordTrigger(player, 3);
+    end
 end
 
 -----------------------------------

@@ -458,6 +458,11 @@ function writeRegime(player,rid,msg_accept,msg_jobs,regrepeat)
 
     player:showText(player,msg_accept);
     player:showText(player,msg_jobs);
+
+    -- Records of Eminence 11: undertake a GoV training regime
+    if (player:getEminenceProgress(11)) then
+        roeOnRecordTrigger(player, 11);
+    end
 end
 
 -----------------------------------

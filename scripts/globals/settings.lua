@@ -27,6 +27,7 @@ ENABLE_MOG_HOUSE_2F = 1; -- Mog House 2F unlock + remodel + Mog Patio
 ENABLE_ABYSSEA = 0;
 ENABLE_SOA     = 0;
 ENABLE_ROV     = 0;
+ENABLE_ROE     = 1; -- Records of Eminence (needs chars.eminence)
 
 ENABLE_VOIDWATCH = 0; -- Not an expansion, but has its own storyline.
 

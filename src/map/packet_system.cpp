@@ -41,6 +41,7 @@ This file is part of DarkStar-server source code.
 #include "utils/blueutils.h"
 #include "party.h"
 #include "packet_system.h"
+#include "roe.h"
 #include "conquest_system.h"
 #include "utils/battleutils.h"
 #include "utils/blacklistutils.h"
@@ -463,6 +464,7 @@ void SmallPacket0x00F(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 {
     charutils::SendKeyItems(PChar);
     charutils::SendQuestMissionLog(PChar);
+    roe::SendLog(PChar);
 
     PChar->pushPacket(new CCharSpellsPacket(PChar));
     PChar->pushPacket(new CCharMountsPacket(PChar));
@@ -6074,6 +6076,42 @@ void SmallPacket0x10B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 }
 
 /************************************************************************
+*                                                                       *
+*  Records of Eminence: take, drop and claim an objective               *
+*                                                                       *
+************************************************************************/
+
+void SmallPacket0x10C(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    if (PChar->m_event.EventID == -1 && roe::Take(PChar, RBUFW(data, (0x04))))
+    {
+        roe::SendUnity(PChar);
+    }
+    else
+    {
+        PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, 0, 0, MSGBASIC_ROE_UNABLE));
+    }
+}
+
+void SmallPacket0x10D(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    if (roe::Drop(PChar, RBUFW(data, (0x04))))
+    {
+        roe::SendUnity(PChar);
+    }
+}
+
+void SmallPacket0x10E(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    if (PChar->m_event.EventID != -1 || !roe::Enabled())
+    {
+        return;
+    }
+    roe::Claim(PChar, RBUFW(data, (0x04)));
+    PChar->pushPacket(new CCurrencyPacket1(PChar));
+}
+
+/************************************************************************
 *                                                                        *
 *  Request Currency1 tab                                                  *
 *                                                                        *
@@ -6247,6 +6285,9 @@ void PacketParserInitialize()
     PacketSize[0x109] = 0x00; PacketParser[0x109] = &SmallPacket0x109;
     PacketSize[0x10A] = 0x06; PacketParser[0x10A] = &SmallPacket0x10A;
     PacketSize[0x10B] = 0x00; PacketParser[0x10B] = &SmallPacket0x10B;
+    PacketSize[0x10C] = 0x04; PacketParser[0x10C] = &SmallPacket0x10C; // RoE take
+    PacketSize[0x10D] = 0x04; PacketParser[0x10D] = &SmallPacket0x10D; // RoE drop
+    PacketSize[0x10E] = 0x04; PacketParser[0x10E] = &SmallPacket0x10E; // RoE claim
     PacketSize[0x10F] = 0x02; PacketParser[0x10F] = &SmallPacket0x10F;
     PacketSize[0x110] = 0x0A; PacketParser[0x110] = &SmallPacket0x110;
     PacketSize[0x111] = 0x00; PacketParser[0x111] = &SmallPacket0x111; // Lock Style Request

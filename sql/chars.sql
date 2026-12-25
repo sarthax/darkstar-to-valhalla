@@ -32,6 +32,7 @@ CREATE TABLE `chars` (
   `home_z` float(7,3) NOT NULL DEFAULT '0.000',
   `missions` blob,
   `assault` blob,
+  `eminence` blob,
   `campaign` blob,
   `quests` blob,
   `keyitems` blob,
