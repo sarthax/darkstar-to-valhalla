@@ -26,6 +26,7 @@
 
 #include <optional>
 #include "../../common/cbasetypes.h"
+#include "../utils/chocoboracingutils.h"
 #include "../../common/lua/lunar.h"
 #include "../../common/taskmgr.h"
 #include "../spell.h"
@@ -78,6 +79,10 @@ namespace luautils
 
     int32 init();
     int32 free();
+    bool InitializeChocoboRacing(const ChocoboRacingConfig& config);
+    void TickChocoboRacing(int64_t unixSeconds);
+    void ShutdownChocoboRacing();
+    void OnChocoboRaceRequest(CCharEntity* PChar, uint32 param, uint32 kind);
     int32 garbageCollect(); // performs a full garbage collecting cycle
     int register_fp(int index);
     void unregister_fp(int);

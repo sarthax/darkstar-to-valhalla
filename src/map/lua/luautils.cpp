@@ -42,6 +42,10 @@
 #include "../ability.h"
 #include "../entities/baseentity.h"
 #include "../utils/battleutils.h"
+#include "../utils/chocoboracingutils.h"
+#include "../utils/racingpayloadcrypto.h"
+#include "../chocobo_playback.h"
+#include <ctime>
 #include "../entities/charentity.h"
 #include "../conquest_system.h"
 #include "../map.h"
@@ -89,6 +93,240 @@ namespace luautils
 
     bool contentRestrictionEnabled;
     std::unordered_map<std::string, bool> contentEnabledMap;
+    int chocoboRacingServiceRef = LUA_NOREF;
+
+    int32 ChocoboRacingSign(lua_State* L)
+    {
+        size_t payloadLength = 0;
+        const char* payload = lua_tolstring(L, 1, &payloadLength);
+        unsigned char signature[32] = {};
+        if (!payload || !chocoboracingutils::SignConfiguredPayload(payload, payloadLength, signature))
+        {
+            return luaL_error(L, "chocobo racing payload signing failed");
+        }
+        lua_pushlstring(L, reinterpret_cast<const char*>(signature), sizeof(signature));
+        racingpayloadcrypto::Wipe(signature, sizeof(signature));
+        return 1;
+    }
+
+    int32 ChocoboRacingVerify(lua_State* L)
+    {
+        size_t payloadLength = 0;
+        size_t signatureLength = 0;
+        const char* payload = lua_tolstring(L, 1, &payloadLength);
+        const char* signature = lua_tolstring(L, 2, &signatureLength);
+        lua_pushboolean(L, payload && signature
+            && chocoboracingutils::VerifyConfiguredPayload(
+                payload, payloadLength, reinterpret_cast<const unsigned char*>(signature), signatureLength));
+        return 1;
+    }
+
+    // chocoboRacingSpectate(charid, { displayId, counter, result, topLane, payout, intro = {a, b}, frames = {6 x 200 bytes}, names = {8} })
+    int32 ChocoboRacingSpectate(lua_State* L)
+    {
+        auto number = [L](const char* field)
+        {
+            lua_getfield(L, 2, field);
+            const auto value = static_cast<uint32>(lua_tonumber(L, -1));
+            lua_pop(L, 1);
+            return value;
+        };
+        CCharEntity* PChar = lua_isnumber(L, 1) && lua_istable(L, 2) ? zoneutils::GetChar((uint32)lua_tointeger(L, 1)) : nullptr;
+        auto race = std::make_shared<chocobo_playback::RaceData>();
+        bool valid = PChar != nullptr;
+        if (valid)
+        {
+            race->displayId = number("displayId");
+            race->counter   = number("counter");
+            race->result    = number("result");
+            race->topLane   = number("topLane");
+            race->payout    = number("payout");
+            lua_getfield(L, 2, "intro");
+            for (int i = 0; i < 2; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                race->intro[i] = static_cast<uint32>(lua_tonumber(L, -1));
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+            lua_getfield(L, 2, "frames");
+            for (int i = 0; i < 6 && valid; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                size_t length = 0;
+                const char* bytes = lua_tolstring(L, -1, &length);
+                valid = bytes && length == 200 && static_cast<uint8>(bytes[0]) == 0x69 && static_cast<uint8>(bytes[1]) == 0x64;
+                if (valid)
+                {
+                    memcpy(race->frames[i].data(), bytes, length);
+                }
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+            lua_getfield(L, 2, "names");
+            for (int i = 0; i < 8 && valid; ++i)
+            {
+                lua_rawgeti(L, -1, i + 1);
+                size_t length = 0;
+                const char* bytes = lua_tolstring(L, -1, &length);
+                valid = bytes && length > 0 && length <= 15;
+                if (valid)
+                {
+                    race->names[i].assign(bytes, length);
+                }
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+        }
+        lua_pushboolean(L, valid && chocobo_playback::StartRace(*PChar, race));
+        return 1;
+    }
+
+    bool InitializeChocoboRacing(const ChocoboRacingConfig& config)
+    {
+        if (!LuaHandle)
+        {
+            return false;
+        }
+        const int top = lua_gettop(LuaHandle);
+        lua_register(LuaHandle, "chocoboRacingQuery", chocoboracingutils::Query);
+        if (config.spectator)
+        {
+            lua_register(LuaHandle, "chocoboRacingSpectate", ChocoboRacingSpectate);
+        }
+        if (luaL_dofile(LuaHandle, "scripts/globals/chocobo_racing/runtime.lua") != 0)
+        {
+            ShowError("Chocobo racing runtime load failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_settop(LuaHandle, top);
+            return false;
+        }
+        lua_getfield(LuaHandle, -1, "new");
+        lua_newtable(LuaHandle);
+        lua_pushboolean(LuaHandle, config.enabled);
+        lua_setfield(LuaHandle, -2, "enabled");
+        lua_pushboolean(LuaHandle, config.spectator);
+        lua_setfield(LuaHandle, -2, "spectator");
+        lua_pushinteger(LuaHandle, config.period);
+        lua_setfield(LuaHandle, -2, "period");
+        lua_pushinteger(LuaHandle, config.epochOffset);
+        lua_setfield(LuaHandle, -2, "epochOffset");
+        lua_pushinteger(LuaHandle, config.registrationOpen);
+        lua_setfield(LuaHandle, -2, "registrationOpen");
+        lua_pushinteger(LuaHandle, config.registrationClose);
+        lua_setfield(LuaHandle, -2, "registrationClose");
+        lua_pushinteger(LuaHandle, config.bettingClose);
+        lua_setfield(LuaHandle, -2, "bettingClose");
+        lua_pushinteger(LuaHandle, config.bettingCloseNotice);
+        lua_setfield(LuaHandle, -2, "bettingCloseNotice");
+        lua_pushinteger(LuaHandle, config.start);
+        lua_setfield(LuaHandle, -2, "start");
+        lua_pushinteger(LuaHandle, config.finish);
+        lua_setfield(LuaHandle, -2, "finish");
+        lua_pushinteger(LuaHandle, config.fieldSeed);
+        lua_setfield(LuaHandle, -2, "fieldSeed");
+        lua_pushinteger(LuaHandle, config.simulatorSeed);
+        lua_setfield(LuaHandle, -2, "simulatorSeed");
+
+        if (lua_pcall(LuaHandle, 1, 1, 0) != 0)
+        {
+            ShowError("Chocobo racing service initialization failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_settop(LuaHandle, top);
+            return false;
+        }
+        chocoboRacingServiceRef = luaL_ref(LuaHandle, LUA_REGISTRYINDEX);
+        lua_settop(LuaHandle, top);
+        return true;
+    }
+
+    void TickChocoboRacing(int64_t unixSeconds)
+    {
+        if (chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        lua_rawgeti(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        lua_getfield(LuaHandle, -1, "tick");
+        lua_pushvalue(LuaHandle, -2);
+        lua_pushinteger(LuaHandle, static_cast<lua_Integer>(unixSeconds));
+        if (lua_pcall(LuaHandle, 2, 1, 0) != 0)
+        {
+            ShowError("Chocobo racing tick failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_pop(LuaHandle, 1);
+        }
+        else
+        {
+            lua_pop(LuaHandle, 1);
+        }
+        lua_pop(LuaHandle, 1);
+    }
+
+    class CChocoboRacePacket : public CBasicPacket
+    {
+    public:
+        CChocoboRacePacket(uint8 packetType, const char* payload, size_t length)
+        {
+            this->type = packetType;
+            this->size = (uint8)((length + 4) / 2);
+            memcpy(reinterpret_cast<uint8*>(this->data) + 4, payload, length);
+        }
+    };
+
+    // Packet 0x09B: the Lua circuit returns the answer's type and its payloads (the bytes after the header).
+    void OnChocoboRaceRequest(CCharEntity* PChar, uint32 param, uint32 kind)
+    {
+        if (chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        const int top = lua_gettop(LuaHandle);
+        lua_getglobal(LuaHandle, "chocoboRacingCircuit");
+        if (lua_istable(LuaHandle, -1))
+        {
+            lua_getfield(LuaHandle, -1, "request");
+            lua_pushinteger(LuaHandle, param);
+            lua_pushinteger(LuaHandle, kind);
+            if (lua_pcall(LuaHandle, 2, 2, 0) != 0)
+            {
+                ShowError("Chocobo racing request failed: %s\n", lua_tostring(LuaHandle, -1));
+            }
+            else if (lua_istable(LuaHandle, -1))
+            {
+                const uint16 type = (uint16)lua_tointeger(LuaHandle, -2);
+                const size_t count = lua_objlen(LuaHandle, -1);
+                for (size_t i = 1; i <= count; ++i)
+                {
+                    lua_rawgeti(LuaHandle, -1, (int)i);
+                    size_t length = 0;
+                    const char* payload = lua_tolstring(LuaHandle, -1, &length);
+                    if (payload && length % 4 == 0 && length <= 176)
+                    {
+                        PChar->pushPacket(new CChocoboRacePacket((uint8)type, payload, length));
+                    }
+                    lua_pop(LuaHandle, 1);
+                }
+            }
+        }
+        lua_settop(LuaHandle, top);
+    }
+
+    void ShutdownChocoboRacing()
+    {
+        if (!LuaHandle || chocoboRacingServiceRef == LUA_NOREF)
+        {
+            return;
+        }
+        lua_rawgeti(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        lua_getfield(LuaHandle, -1, "close");
+        lua_pushvalue(LuaHandle, -2);
+        if (lua_pcall(LuaHandle, 1, 0, 0) != 0)
+        {
+            ShowError("Chocobo racing shutdown failed: %s\n", lua_tostring(LuaHandle, -1));
+            lua_pop(LuaHandle, 1);
+        }
+        lua_pop(LuaHandle, 1);
+        luaL_unref(LuaHandle, LUA_REGISTRYINDEX, chocoboRacingServiceRef);
+        chocoboRacingServiceRef = LUA_NOREF;
+    }
 
     /************************************************************************
     *                                                                       *
@@ -103,6 +341,8 @@ namespace luautils
         luaL_openlibs(LuaHandle);
 
         lua_register(LuaHandle, "print", luautils::print);
+        lua_register(LuaHandle, "chocoboRacingSign", luautils::ChocoboRacingSign);
+        lua_register(LuaHandle, "chocoboRacingVerify", luautils::ChocoboRacingVerify);
         lua_register(LuaHandle, "GetNPCByID", luautils::GetNPCByID);
         lua_register(LuaHandle, "GetMobByID", luautils::GetMobByID);
         lua_register(LuaHandle, "GetMobIDByJob", luautils::GetMobIDByJob);

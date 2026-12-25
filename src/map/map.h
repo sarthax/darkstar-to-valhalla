@@ -39,6 +39,7 @@
 
 #include "zone.h"
 #include "commandhandler.h"
+#include "utils/chocoboracingutils.h"
 
 enum SKILLUP_STYLE
 {
@@ -137,6 +138,7 @@ struct map_config_t
     uint8  healing_tick_delay;
     uint16 msg_server_port;           // central message server port
     std::string msg_server_ip;        // central message server IP
+    ChocoboRacingConfig chocobo_racing;
 };
 
 /************************************************************************

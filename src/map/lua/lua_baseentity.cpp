@@ -4217,6 +4217,45 @@ inline int32 CLuaBaseEntity::setHomePoint(lua_State *L)
 
 //==========================================================//
 
+// Return a copy of the exact current trade's ticket bytes, not a pointer to the
+// stack-local CLuaTradeContainer passed to onTrade. Check the actual bag slot.
+int32 CLuaBaseEntity::getChocobetTrade(lua_State* L)
+{
+    constexpr uint16 TicketItem = 2479; // sql/item_basic.sql; phase 3 ticket
+    if (!m_PBaseEntity || m_PBaseEntity->objtype != TYPE_PC)
+    {
+        lua_pushnil(L);
+        return 1;
+    }
+    auto* character = static_cast<CCharEntity*>(m_PBaseEntity);
+    auto* trade = character->TradeContainer;
+    if (!trade || trade->getSlotCount() != 1 || trade->getTotalQuantity() != 1 ||
+        trade->getItemID(0) != TicketItem || trade->getQuantity(0) != 1)
+    {
+        lua_pushnil(L);
+        return 1;
+    }
+    const auto slot = trade->getInvSlotID(0);
+    if (slot == 0 || slot == 0xFF)
+    {
+        lua_pushnil(L);
+        return 1;
+    }
+    auto* item = character->getStorage(LOC_INVENTORY)->GetItem(slot);
+    if (!item || item != trade->getItem(0) || item->getID() != TicketItem || item->getQuantity() != 1)
+    {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_createtable(L, sizeof(item->m_extra), 0);
+    for (uint32 i = 0; i < sizeof(item->m_extra); ++i)
+    {
+        lua_pushinteger(L, item->m_extra[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
 inline int32 CLuaBaseEntity::tradeComplete(lua_State *L)
 {
     DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
@@ -10345,7 +10384,7 @@ inline int32 CLuaBaseEntity::pathThrough(lua_State* L)
         lua_rawgeti(L, 1, i + 1);
         lua_rawgeti(L, 1, i + 2);
 
-        points.push_back({0, (float)lua_tointeger(L, -3), (float)lua_tointeger(L, -2), (float)lua_tointeger(L, -1), 0});
+        points.push_back({0, (float)lua_tonumber(L, -3), (float)lua_tonumber(L, -2), (float)lua_tonumber(L, -1), 0});
 
         lua_pop(L, 3);
     }
@@ -12373,6 +12412,7 @@ Lunar<CLuaBaseEntity>::Register_t CLuaBaseEntity::methods[] =
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getCurrentGPItem),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,addGuildPoints),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,setHomePoint),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getChocobetTrade),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,tradeComplete),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,confirmTrade),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,hasTitle),

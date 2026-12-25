@@ -521,6 +521,13 @@ void CZoneEntities::SpawnNPCs(CCharEntity* PChar)
                     }
                 }
             }
+            else if (PCurrentNpc->status == STATUS_DISAPPEAR && NPC != PChar->SpawnNPCList.end() &&
+                !(PChar->SpawnNPCList.key_comp()(PCurrentNpc->id, NPC->first)))
+            {
+                // hidden while this client had it: forget it so it spawns again in full when shown
+                PChar->SpawnNPCList.erase(NPC);
+                PChar->pushPacket(new CEntityUpdatePacket(PCurrentNpc, ENTITY_DESPAWN, UPDATE_NONE));
+            }
         }
     }
 }
