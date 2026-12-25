@@ -6101,6 +6101,15 @@ void SmallPacket0x10D(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     }
 }
 
+void SmallPacket0x117(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    // The client asks for the current sparks and unity values when these menus open (also id 0x116)
+    if (roe::Enabled())
+    {
+        roe::SendUnity(PChar);
+    }
+}
+
 void SmallPacket0x10E(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
     if (PChar->m_event.EventID != -1 || !roe::Enabled())
@@ -6294,6 +6303,8 @@ void PacketParserInitialize()
     PacketSize[0x112] = 0x00; PacketParser[0x112] = &SmallPacket0xFFF;
     PacketSize[0x114] = 0x00; PacketParser[0x114] = &SmallPacket0xFFF;
     PacketSize[0x115] = 0x02; PacketParser[0x115] = &SmallPacket0x115;
+    PacketSize[0x116] = 0x00; PacketParser[0x116] = &SmallPacket0x117; // Unity menu
+    PacketSize[0x117] = 0x00; PacketParser[0x117] = &SmallPacket0x117; // Unity and RoE values
 }
 
 /************************************************************************

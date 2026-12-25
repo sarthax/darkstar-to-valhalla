@@ -238,6 +238,8 @@ namespace roe
 
         PChar->m_eminenceLog.complete[recordID / 8] |= (1 << (recordID % 8));
 
+        // completing pays sparks, and the menu only shows the total it was last sent
+        SendUnity(PChar);
         SendActive(PChar);
         for (uint8 part = 0; part < 4; ++part)
         {
