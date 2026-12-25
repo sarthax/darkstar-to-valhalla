@@ -107,3 +107,5 @@ FERDOULEMIONT_SHOP_DIALOG = 7957; -- Hello!
 -- conquest Base
 CONQUEST_BASE = 7030; -- Tallying conquest results...
 
+-- Sparks of Eminence shop
+          NOT_ENOUGH_SPARKS = 15397; -- You do not possess enough sparks of eminence to complete the transaction.

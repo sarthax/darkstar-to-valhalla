@@ -28,6 +28,7 @@ ENABLE_ABYSSEA = 0;
 ENABLE_SOA     = 0;
 ENABLE_ROV     = 0;
 ENABLE_ROE     = 1; -- Records of Eminence (needs chars.eminence)
+WEEKLY_SPARKS_LIMIT = 100000; -- sparks that can be exchanged per week, 0 for no limit
 
 ENABLE_VOIDWATCH = 0; -- Not an expansion, but has its own storyline.
 

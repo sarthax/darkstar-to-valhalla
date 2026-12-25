@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Bastok_Markets/TextIDs"] = nil;
 -----------------------------------
 require("scripts/zones/Bastok_Markets/TextIDs");
 require("scripts/globals/keyitems");
+require("scripts/globals/sparkshop");
 
 function onTrade(player,npc,trade)
 end;
@@ -17,11 +18,16 @@ function onTrigger(player,npc)
         player:startEvent(24); -- First Step Forward: speaking with the guide completes it
     elseif (not player:hasKeyItem(MEMORANDOLL)) then
         player:startEvent(25); -- how to begin
+    else
+        player:messageSpecial(TURNING_IN_SPARKS);
+        sparkShopOnTrigger(player, 26);
     end
-    -- the sparks exchange menu is not implemented yet
 end;
 
 function onEventUpdate(player,csid,option)
+    if (csid == 26) then
+        sparkShopOnEventUpdate(player, option);
+    end
 end;
 
 function onEventFinish(player,csid,option)

@@ -67,3 +67,7 @@ CHARGINGCHOKOBO_SHOP_DIALOG =  7681; --Hello. What piece of armor are you missin
 
 -- Porter Moogle
          RETRIEVE_DIALOG_ID = 12878; -- You retrieve$ from the porter moogle's care.
+
+-- Sparks of Eminence shop
+          NOT_ENOUGH_SPARKS = 14225; -- You do not possess enough sparks of eminence to complete the transaction.
+          TURNING_IN_SPARKS = 14200; -- Ohohoho... Turning in sparks, I see.

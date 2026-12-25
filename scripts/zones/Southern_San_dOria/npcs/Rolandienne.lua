@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Southern_San_dOria/TextIDs"] = nil;
 -----------------------------------
 require("scripts/zones/Southern_San_dOria/TextIDs");
 require("scripts/globals/keyitems");
+require("scripts/globals/sparkshop");
 
 function onTrade(player,npc,trade)
 end;
@@ -17,11 +18,15 @@ function onTrigger(player,npc)
         player:startEvent(993); -- First Step Forward: speaking with the guide completes it
     elseif (not player:hasKeyItem(MEMORANDOLL)) then
         player:startEvent(994); -- how to begin
+    else
+        sparkShopOnTrigger(player, 995);
     end
-    -- the sparks exchange menu is not implemented yet
 end;
 
 function onEventUpdate(player,csid,option)
+    if (csid == 995) then
+        sparkShopOnEventUpdate(player, option);
+    end
 end;
 
 function onEventFinish(player,csid,option)
