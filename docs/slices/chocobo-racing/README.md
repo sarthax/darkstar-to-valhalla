@@ -1,5 +1,7 @@
 # Chocobo Racing: recurring NPC races (issue #87)
 
+> **Current state (2026-12-24):** this branch now includes betting, grandstand spectator playback (`chocobo_racing_spectator`, off by default) and the Circuit grounds ([CIRCUIT-GROUNDS.md](CIRCUIT-GROUNDS.md)). Checked in the retail client on a combined Auction House and racing build, including a winning payout. Not yet built or run on its own. Where the text below says playback, the grandstand, gates or pads are absent, or that retail acceptance has not happened, it describes earlier phases.
+
 With `chocobo_racing_enabled: 1` the map server publishes a race field two slots ahead, runs each race at its
 start time, holds the result until the finish, stores everything in MariaDB and recovers after a restart.
 **Default off.** Players see announcements, tote boards, entrant lists and results (below). Betting is a separate v2 safety candidate held for qualification; no normal spectator playback on this branch.
