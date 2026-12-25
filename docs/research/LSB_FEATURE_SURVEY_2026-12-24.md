@@ -33,3 +33,28 @@ Fishing is larger upstream (3,400 lines of C++ against 450 here) but ships disab
 
 Suggested order: a small one first to measure porting cost (Linkshell concierge or Gobbie box), then Garrison or Hunt
 registry, then chocobo digging.
+
+## Update: compared with upstream `7d61e2cbd9` (2026-12-23)
+
+The local checkout `D:\Claude\landsandboat-latest` was fast-forwarded from `5f77448970` (kept as tag
+`snapshot-2026-10-17`). 3,292 files changed; 312 pull requests merged since 2026-10-17. Much of it is not features:
+spells, abilities, mob skills, weapon skills, weather and more moved from SQL to `data/*.yaml`, and upstream now
+targets client `30261204_0`. Port data from the YAML files and check all IDs and text offsets against our client.
+
+### New or reworked features (finish judged from size, TODOs and tests; not run)
+
+| Feature | Upstream now | DSP now | Verdict |
+|---|---|---|---|
+| Gold World Pass | ~490 lines, no TODOs | basic world pass packet with fixed values | Complete-looking; check login server needs and client support |
+| ASA missions | 15 mission files with a test each | mission IDs and a few zone hooks | Complete-looking and the best content candidate |
+| A.M.A.N. Trove | ~1,100 lines, Mars and Venus battlefields, tests, 11 TODOs | none | Mostly complete; check the client has it |
+| Get the Picture, Bait and Switch, A Moral Manifest, It's Not Your Vault | full quest files (300 to 840 lines, no TODOs in the three checked); tests for two | no script found for the first three | Complete-looking; rewrite from the interaction framework |
+| ZNM soul plate scoring and payout | `znm.lua` ~680 lines, 2 TODOs | stub | Now the better half of the Soultrapper work |
+| Besieged | Al Zahbi cutscenes and Imperial defense donations | ~420 line script | Partial; take pieces only |
+| Fishing | 3,570 lines C++, reworked | 450 lines | "Starts the implementation"; still disabled by default |
+
+Also many fixes worth mining individually: weapon skill audits for every weapon type, Expeditionary Force pet
+confrontation flag, Einherjar lamp ejection, transport and level sync fixes.
+
+Garrison, Hunt registry, Linkshell concierge and Gobbie Mystery Box are unchanged since our copy; the ratings above
+stand. The Pankration verdict also stands (no Pankration file changed).
