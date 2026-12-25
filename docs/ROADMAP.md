@@ -2,15 +2,15 @@
 
 Remote audit: 2026-12-11, main [f1b568a](https://github.com/sarthax/darkstar-to-valhalla/commit/f1b568a47d21e45942e701f164b2566d379e20d5). This is a proposed restart sequence, not a release decision, live test authorization or assertion about the deployed Valhalla server.
 
-## Status update 2026-12-24
+## Status update 2026-12-25
 
-This section supersedes the dated snapshots below where they differ. `main` is still `f1b568a` (2026-10-29): nothing listed here has been merged.
+This section supersedes the dated snapshots below where they differ. `main` is `9bc91eb` (2026-12-25): Chocobo Racing is merged; the other work listed as draft or branch-only is not.
 
 | Work | Where | State | Next step |
 |---|---|---|---|
 | Chocobo Raising (slices 1-5) and mounts | `main` | Merged; partial runtime evidence | Six guild-shop Lost Chick owners; retail-client checks; [current list](slices/chocobo-raising-core/ROADMAP.md) |
 | Crying handkerchief | `feature/chocobo-raising-core`, [#106](https://github.com/sarthax/darkstar-to-valhalla/pull/106) (draft) | 7 offline and 11 test-client checks reported passing; no retail-client check | Retail check, then merge decision |
-| Chocobo Racing: schedule, boards, betting, spectating, Circuit grounds | [`feature/chocobo-racing`](https://github.com/sarthax/darkstar-to-valhalla/tree/feature/chocobo-racing) `7887bd294a` (contains [#107](https://github.com/sarthax/darkstar-to-valhalla/pull/107)-[#116](https://github.com/sarthax/darkstar-to-valhalla/pull/116)) | Tested in the retail client on a combined Auction House and racing test build, including a winning payout | Build and run the branch on its own, then a merge decision |
+| Chocobo Racing: schedule, boards, betting, spectating, Circuit grounds | `main` (merge `3b29c2c`, [#107](https://github.com/sarthax/darkstar-to-valhalla/pull/107)) | Merged; off by default. Tested in the retail client on a combined Auction House and racing build; the merged build compiles and passes the offline tests but has not run against a server | Import the racing SQL, set the config, run `main` |
 | Auction House safety and pagination | [#89](https://github.com/sarthax/darkstar-to-valhalla/pull/89)-[#105](https://github.com/sarthax/darkstar-to-valhalla/pull/105) (drafts) | Conditional; three adoption options in #104 | Owner choice of package and retail acceptance |
 | Trust research and adapters | [#65](https://github.com/sarthax/darkstar-to-valhalla/pull/65)-[#75](https://github.com/sarthax/darkstar-to-valhalla/pull/75) (drafts) | Offline and source-only | Unchanged |
 | Housekeeping review of #104-#116 | [#117](https://github.com/sarthax/darkstar-to-valhalla/pull/117) (draft) | Ancestry and two offline suites checked | Review |
@@ -58,7 +58,7 @@ These are proposed planning items; reuse existing cards and issue numbers where 
 | 4 | SURVIVAL-GUIDES-COLLAB-1 | [#40](https://github.com/sarthax/darkstar-to-valhalla/issues/40), [#42](https://github.com/sarthax/darkstar-to-valhalla/issues/42), [slice](slices/survival-guides/README.md) | Core integrated; retain historical closed issues, track new collaboration and qualification separately. Reconcile local test/server-sync fixes first; obtain contributor's exact base, three arrival fixes, payment fix and 98-destination evidence |
 | 5 | MOG-TABLETS-CLOSEOUT-1 | [#24](https://github.com/sarthax/darkstar-to-valhalla/issues/24), [#25](https://github.com/sarthax/darkstar-to-valhalla/issues/25), [status](slices/mog-tablets-super-kupowers/KUPOPOWER_STATUS.md) | Integrated; additional historical captures located, coordinate mining and qualification pending |
 | 6 | CHOCOBO-RAISING-CLOSEOUT-1 | [#55](https://github.com/sarthax/darkstar-to-valhalla/issues/55), [#83](https://github.com/sarthax/darkstar-to-valhalla/issues/83), [roadmap](slices/chocobo-raising-core/ROADMAP.md) | Integrated; partial historical runtime evidence; close remaining trainer/client gaps and mount regression |
-| 7 | CHOCOBO-RACING-PREP-1 | [#87](https://github.com/sarthax/darkstar-to-valhalla/issues/87), feature/chocobo-racing | Superseded: built and pushed, not merged (see 2026-12-24 update) |
+| 7 | CHOCOBO-RACING-PREP-1 | [#87](https://github.com/sarthax/darkstar-to-valhalla/issues/87), `main` | Superseded: built and merged (see 2026-12-25 update) |
 | 8 | FURNISHING-ACQUISITION-1 | feature/furnishing-acquisition-audit | Preserve drafts; review missing items/recipes and source gaps before applying any SQL |
 | 9 | DSP-TRUST-RECON-1 | #61–75, #57–59, #76–84 (see [issues](https://github.com/sarthax/darkstar-to-valhalla/issues)) | Reconcile with newer Toolkit and XIHeadless work; keep research and gameplay backports separate |
 | Deferred | WARDROBE5-8 | feature/wardrobe5-8-v1 | Owner-paused client work; server-side historical tests are not permission to merge/deploy |

@@ -1,6 +1,6 @@
 {
   "_readme": "Tagged feature-slice catalog. status describes work disposition: active (ongoing), review (requires reconciliation or qualification, regardless of merge), final (historically closed; not proof of deployment or full testing). mergedToMain describes integration of slice functionality, not exact retained-head ancestry; any discrepancy is recorded in integrationNote. finalTag is the latest recorded immutable slice tag, not a gameplay acceptance or release authorization. Preserve tags and branches; see docs/ROADMAP.md for untagged work and follow-ups.",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "slices": {
     "abyssea-lights-pyxis": {
       "status": "active",
@@ -568,11 +568,11 @@
       "branch": "feature/chocobo-racing",
       "finalTag": null,
       "finalDate": null,
-      "mergedToMain": false,
+      "mergedToMain": true,
       "versions": 0,
       "supersededTags": [],
-      "integrationNote": "Head 7887bd294a: PRs 107-116 plus Circuit grounds. Not merged, no tag.",
-      "qualification": "partial: retail-client checks on a combined AH and racing build (2026-12-24)"
+      "integrationNote": "Merged to main 9bc91eb (merge 3b29c2c of b8a1e685f4). No tag.",
+      "qualification": "partial: retail-client checks on a combined AH and racing build; merged build not yet run on a server"
     }
   },
   "auditMain": "f1b568a47d21e45942e701f164b2566d379e20d5"

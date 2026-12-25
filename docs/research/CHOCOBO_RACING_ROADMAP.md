@@ -2,9 +2,9 @@
 
 Status: LOCAL OFFLINE POC / PARTIAL PACKET CONTRACT (2026-12-12). No racing implementation has been published or integrated. Linked to [repository roadmap](../ROADMAP.md), [upstream research](LSB_UPSTREAM_REVIEW_2026-12-11.md), DSP Raising #55, PR #86. Baselines: DSP f1b568a47d21e45942e701f164b2566d379e20d5; LSB 0e8e276fd77cb84387d2706c7b8729290aa57edc. Client 30191204_1 must be confirmed locally. Racing is distinct from the raising care-action competition. Historical local audit found no prior racing implementation in the inspected locations; per-feature upstream reference and omitted directories still need reconciliation.
 
-## Status 2026-12-24
+## Status 2026-12-25
 
-The 2026-12-12 status line and local receipts below are history. Racing is built on [`feature/chocobo-racing`](https://github.com/sarthax/darkstar-to-valhalla/tree/feature/chocobo-racing) `7887bd294a`, not merged. Design and limits are in `docs/slices/chocobo-racing/` on that branch.
+The 2026-12-12 status line and local receipts below are history. Racing is merged into `main` (`9bc91eb`, off by default). Design and limits are in `docs/slices/chocobo-racing/` on `main`.
 
 | Phase | State |
 |---|---|
@@ -14,7 +14,7 @@ The 2026-12-12 status line and local receipts below are history. Racing is built
 | 5 betting | Done; winning and losing tickets redeemed in the retail client (winning case used an edited ticket pair) |
 | 6 player-owned chocobos | Not started |
 | 7 Chocobucks and rewards | Not started (the city NPCs only open their event) |
-| 8 qualification | Partial: branch not yet built on its own; Linux, fault-injection and two-viewer checks open |
+| 8 qualification | Partial: merged build compiles and passes offline tests, not yet run on a server; Linux, fault-injection and two-viewer checks open |
 
 ## Upstream implementation and evidence
 
