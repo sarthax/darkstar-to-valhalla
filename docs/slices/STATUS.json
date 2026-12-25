@@ -1,6 +1,6 @@
 {
   "_readme": "Tagged feature-slice catalog. status describes work disposition: active (ongoing), review (requires reconciliation or qualification, regardless of merge), final (historically closed; not proof of deployment or full testing). mergedToMain describes integration of slice functionality, not exact retained-head ancestry; any discrepancy is recorded in integrationNote. finalTag is the latest recorded immutable slice tag, not a gameplay acceptance or release authorization. Preserve tags and branches; see docs/ROADMAP.md for untagged work and follow-ups.",
-  "generated": "2026-12-11",
+  "generated": "2026-12-24",
   "slices": {
     "abyssea-lights-pyxis": {
       "status": "active",
@@ -559,9 +559,20 @@
       "mergedToMain": true,
       "versions": 1,
       "supersededTags": [],
-      "integrationNote": "Retained branch be9e866 is an ancestor of audit main; v1 tag is Phase 0 only (d45c6f5). Later raising work is integrated but not represented by a newer tag.",
+      "integrationNote": "Slices 1-5 and mounts are in main f1b568a. Branch head 99879842c5 adds the crying handkerchief (PR 106, not merged). v1 tag is Phase 0 only.",
       "qualification": "partial historical runtime evidence",
       "portabilityNote": "Retained branch is 81 commits ahead of annotated v1 tag (109 compare files); v1 covers Phase 0 only. Later raising functionality requires a separately qualified distribution."
+    },
+    "chocobo-racing": {
+      "status": "review",
+      "branch": "feature/chocobo-racing",
+      "finalTag": null,
+      "finalDate": null,
+      "mergedToMain": false,
+      "versions": 0,
+      "supersededTags": [],
+      "integrationNote": "Head 7887bd294a: PRs 107-116 plus Circuit grounds. Not merged, no tag.",
+      "qualification": "partial: retail-client checks on a combined AH and racing build (2026-12-24)"
     }
   },
   "auditMain": "f1b568a47d21e45942e701f164b2566d379e20d5"

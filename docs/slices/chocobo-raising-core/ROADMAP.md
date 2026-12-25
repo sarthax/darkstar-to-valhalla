@@ -1,8 +1,27 @@
 # Chocobo Raising roadmap (audit 2026-10-25)
 
-> **Current reconciliation (2026-12-11):** Read the dated slice updates below in chronological order; earlier NPC and 'Not ported' lists are historical, not current blockers. Raising and Mounts heads are integrated. Remaining: six guild-shop Lost Chick owners; real-client appearance and menu/cutscene verification; LSB-derived mechanics; full regression; full Chocobo Racing/Chocobucks (distinct from competing care action). The [repository roadmap](../../ROADMAP.md) tracks the proposed closeout and racing research. Initial local recovery reported; see dated closeout below.
-
 Compared against landsandboat-latest `hobbies/chocobo_raising`, `quests/hiddenQuests`, and the zone NPC scripts.
+
+## Current state (2026-12-24)
+
+The tables and "Suggested order" further down are the 2026-10-25 audit, kept as history. Most of what they list as missing was ported by the slices recorded after them.
+
+**In `main`:** trainers, eggs, care, walks, retirement and cards; stable clerks and Lost Chick; telling stories; Chocobo Whistle quest and trainer trades; Finbarr breeding; competing and Dietmund; naming; registered-mount riding.
+
+**Not yet in `main`:** crying handkerchief (PR 106).
+
+**Open**
+
+| Item | What is needed |
+|---|---|
+| Guild-shop Lost Chick owners (Abd-al-Raziq, Azima, Kyaa Taali, Kopuro-Popuro, Peshi Yohnts, Ponono) | A retail-client trace or capture of each ask/guess option value |
+| Own-chocobo mount appearance | Ride a registered chocobo in the retail client |
+| Bastok and Windurst clerks, trainers and whistle scenes | Retail-client pass |
+| Handkerchief scenes 53, 54, 69, 84 and key item text | Retail-client pass |
+| LSB-derived numbers (learn chance, breeding price and odds, win chance, item find odds) | Captures; marked as guesses in the Lua |
+| ADULT_4 scene (cs 38) | Never captured |
+| Silks bonuses (speed, duration, care energy, digging) | Not implemented |
+| Entering your own chocobo in a race | Not built; belongs to Racing phase 6 |
 
 ## Done and live-tested
 Trainer (Hantileon/Zopago/Pulonono) event, eggs, aging to adult 3, menu and event playout, growth report, feeding, walks, Watch Over, retirement card/plaque/chococard.
