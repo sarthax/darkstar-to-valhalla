@@ -31,3 +31,7 @@ ITEM_CANNOT_BE_OBTAINED_3 = 6383; -- You cannot obtain the %. Come back after so
 
 -- Job unlock quests (client dialog.yml 7009; param 0 = geomancer, 1 = rune fencer)
       YOU_CAN_NOW_BECOME = 7009; -- You can now become a geomancer/rune fencer!
+
+-- Sparks of Eminence shop
+          NOT_ENOUGH_SPARKS = 11342; -- You do not possess enough sparks of eminence to complete the transaction.
+          TURNING_IN_SPARKS = 11328; -- Hm? Oh, spark exchange... Of course.

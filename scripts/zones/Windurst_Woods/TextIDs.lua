@@ -80,3 +80,7 @@ PERIH_VASHAI_DIALOG = 8255; -- You can now become a ranger!
 
 -- conquest Base
 CONQUEST_BASE = 0;
+
+-- Sparks of Eminence shop
+          NOT_ENOUGH_SPARKS = 13841; -- You do not possess enough sparks of eminence to complete the transaction.
+          TURNING_IN_SPARKS = 13821; -- You want to trrrade in sparks, do you?
