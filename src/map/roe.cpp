@@ -357,6 +357,10 @@ namespace roe
                 lua_newtable(L);
                 lua_pushboolean(L, xp);
                 lua_setfield(L, -2, "mobXP");
+                lua_pushstring(L, (const char*)PMob->GetName());
+                lua_setfield(L, -2, "mobName");
+                lua_pushinteger(L, PMob->m_Family);
+                lua_setfield(L, -2, "mobFamily");
                 CallTrigger(PChar, recordID);
             }
         });

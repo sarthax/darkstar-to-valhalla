@@ -4,6 +4,8 @@
 -- Surrounds the user (and space in front of them) with falling cherry blossoms
 -----------------------------------------
 
+require("scripts/globals/roe");
+
 -----------------------------------------
 -- OnItemCheck
 -----------------------------------------
@@ -17,4 +19,6 @@ end;
 -----------------------------------------
 
 function onItemUse(target)
+    -- Records of Eminence: Petals of Recollection
+    roeOnRecordTrigger(target, 388);
 end;

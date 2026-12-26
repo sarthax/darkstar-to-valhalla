@@ -12,6 +12,7 @@ require("scripts/globals/settings");
 require("scripts/globals/status");
 require("scripts/zones/Lower_Jeuno/NPCIDs");
 require("scripts/zones/Lower_Jeuno/TextIDs");
+require("scripts/globals/nantoto");
 
 -----------------------------------
 -- onInitialize
@@ -50,6 +51,7 @@ function onZoneIn(player,prevZone)
         cs = 0x276E;
     end
 
+    cs = mockingBirdsOnZoneIn(player) or cs;
     return cs;
 end;
 -----------------------------------
@@ -134,6 +136,7 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
+    mockingBirdsOnEventUpdate(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;
@@ -143,6 +146,7 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    mockingBirdsOnEventFinish(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x7534 and option == 0) then

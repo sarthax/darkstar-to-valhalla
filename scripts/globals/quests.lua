@@ -457,6 +457,8 @@ VW_OP_115_VALKURM_DUSTER        = 168;
 VW_OP_118_BUBURIMU_SQUALL       = 169;
 PRELUDE_TO_PUISSANCE            = 170;
 TELEPORTS_BY_TWILIGHT           = 176;
+SHIFTY_SHADES_OF_PREY           = 177;
+TO_KILL_MOCKING_BIRDS           = 178;
 
 -----------------------------------
 --  Other Areas - 4

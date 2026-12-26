@@ -68,6 +68,9 @@ roeRecords =
     [308] = { goal = 10, trigger = 1, repeatable = true, zone = { [158] = true }, reward = { sparks = 14, exp = 100, item = { 5757, 12 } } }, -- Conflict: Upper Delkfutt's Tower
     [380] = { goal = 10, trigger = 1, repeatable = true, zone = { [127] = true }, reward = { sparks = 14, exp = 100, item = { 4398, 12 } } }, -- Conflict: Behemoth's Dominion
     [386] = { goal = 1, reward = { sparks = 500, exp = 2500 } }, -- Telepoint Pilgrimage (hand-added, see nantoto.lua)
+    [387] = { goal = 10, trigger = 1, zone = { [195] = true }, mobFamily = { [221] = true }, reward = { sparks = 500, exp = 2500 } }, -- Culling the Darkness (hand-added, see nantoto.lua)
+    [388] = { goal = 1, reward = { sparks = 3, exp = 10 } }, -- Petals of Recollection (hand-added, see items/ouka_ranman.lua)
+    [527] = { goal = 1, trigger = 1, zone = { [151] = true }, mobName = { ['Yagudo_High_Priest'] = true }, reward = { sparks = 500, exp = 2500 } }, -- Grudge (hand-added, see nantoto.lua)
     [390] = { goal = 10, trigger = 1, repeatable = true, zone = { [121] = true }, reward = { sparks = 12, exp = 600, item = { 4151, 12 } } }, -- Conflict: Sanctuary of Zi'Tah
     [392] = { goal = 10, trigger = 1, repeatable = true, zone = { [122] = true }, reward = { sparks = 16, exp = 800, item = { 4156, 12 } } }, -- Conflict: Ro'Maeve
     [394] = { goal = 10, trigger = 1, repeatable = true, zone = { [153] = true }, reward = { sparks = 16, exp = 100, item = { 4166, 12 } } }, -- Conflict: Boyahda Tree

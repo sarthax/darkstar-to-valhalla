@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Castle_Oztroja/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/zone");
 require("scripts/zones/Castle_Oztroja/TextIDs");
+require("scripts/globals/nantoto");
 
 -----------------------------------
 -- onInitialize
@@ -31,6 +32,7 @@ function onZoneIn(player,prevZone)
     if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         player:setPos(-162.895,22.136,-139.923,2);
     end
+    cs = mockingBirdsOnZoneIn(player) or cs;
     return cs;
 end;
 
@@ -58,6 +60,7 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
+    mockingBirdsOnEventUpdate(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;
@@ -67,6 +70,7 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    mockingBirdsOnEventFinish(player, csid);
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;

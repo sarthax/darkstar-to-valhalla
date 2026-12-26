@@ -31,6 +31,12 @@ local function meetsRequirements(entry, player, params)
     if (entry.zone and not entry.zone[player:getZoneID()]) then
         return false;
     end
+    if (entry.mobName and not (params.mobName and entry.mobName[params.mobName])) then
+        return false;
+    end
+    if (entry.mobFamily and not (params.mobFamily and entry.mobFamily[params.mobFamily])) then
+        return false;
+    end
     if (entry.zoneNot and entry.zoneNot[player:getZoneID()]) then
         return false;
     end
@@ -84,7 +90,7 @@ local function completeRecord(player, recordID, entry)
     return true;
 end
 
--- Advances one objective the player has taken. params: mobXP (kills), claim (from the menu)
+-- Advances one objective the player has taken. params: mobXP, mobName, mobFamily (kills), claim (from the menu)
 function roeOnRecordTrigger(player, recordID, params)
     params = params or {};
 
