@@ -59,6 +59,7 @@ namespace roe
 
     void  OnMobKill(CCharEntity* PKiller, CMobEntity* PMob); // every alliance member in the zone
     void  OnExpChain(CCharEntity* PChar);
+    void  OnRaceViewed(CCharEntity* PChar);
 }
 
 #endif

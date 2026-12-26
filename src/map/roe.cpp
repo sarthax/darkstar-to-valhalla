@@ -360,6 +360,34 @@ namespace roe
         }
     }
 
+    void OnRaceViewed(CCharEntity* PChar)
+    {
+        if (!Enabled())
+        {
+            return;
+        }
+
+        CheckMonthly(PChar);
+
+        lua_State* L = luautils::LuaHandle;
+        lua_getglobal(L, "roeOnEvent");
+        if (lua_isnil(L, -1))
+        {
+            lua_pop(L, 1);
+            return;
+        }
+
+        CLuaBaseEntity LuaPlayer(PChar);
+        Lunar<CLuaBaseEntity>::push(L, &LuaPlayer);
+        lua_pushstring(L, "chocoboRace");
+
+        if (lua_pcall(L, 2, 0, 0))
+        {
+            ShowError("roe::OnRaceViewed: %s\n", lua_tostring(L, -1));
+            lua_pop(L, 1);
+        }
+    }
+
     void Claim(CCharEntity* PChar, uint16 recordID)
     {
         if (!Enabled() || !HasRecord(PChar, recordID))

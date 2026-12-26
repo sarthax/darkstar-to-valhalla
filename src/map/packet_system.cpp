@@ -2693,6 +2693,11 @@ void SmallPacket0x05B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     uint32 Result = RBUFL(data, (0x08));
     if (chocobo_playback::HandleEventCallback(*PChar, EventID, RBUFW(data, (0x0E)), Result))
     {
+        // Objectives are credited after the viewer is released, so their messages are not lost to the race scene
+        if (!PChar->m_event.playback.active())
+        {
+            roe::OnRaceViewed(PChar);
+        }
         return;
     }
 
