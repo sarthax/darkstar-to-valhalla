@@ -71,3 +71,8 @@ CHARGINGCHOKOBO_SHOP_DIALOG =  7681; --Hello. What piece of armor are you missin
 -- Sparks of Eminence shop
           NOT_ENOUGH_SPARKS = 14225; -- You do not possess enough sparks of eminence to complete the transaction.
           TURNING_IN_SPARKS = 14200; -- Ohohoho... Turning in sparks, I see.
+
+
+-- A.M.A.N. Reclaimer
+RECLAIM_REFUSED = 14250; -- You are unable to trade that item at present.
+RECLAIM_NOT_PARTICIPATING = 14252; -- Only those participating in Records of Eminence may trade in items.

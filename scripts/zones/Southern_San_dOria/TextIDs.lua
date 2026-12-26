@@ -109,3 +109,8 @@ CONQUEST_BASE = 7030; -- Tallying conquest results...
 
 -- Sparks of Eminence shop
           NOT_ENOUGH_SPARKS = 15397; -- You do not possess enough sparks of eminence to complete the transaction.
+
+
+-- A.M.A.N. Reclaimer
+RECLAIM_REFUSED = 15422; -- You are unable to trade that item at present.
+RECLAIM_NOT_PARTICIPATING = 15424; -- Only those participating in Records of Eminence may trade in items.
