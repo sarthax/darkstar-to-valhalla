@@ -24,7 +24,8 @@ class CMobEntity;
 enum ROE_EVENT
 {
     ROE_NONE    = 0,
-    ROE_MOBKILL = 1
+    ROE_MOBKILL  = 1,
+    ROE_EXPCHAIN = 2 // experience chain #5 or higher
 };
 
 // Stored as-is in chars.eminence
@@ -38,7 +39,8 @@ struct eminence_log_t
 namespace roe
 {
     bool  Enabled();
-    void  Register(uint16 recordID, uint8 trigger, bool repeatable);
+    void  Register(uint16 recordID, uint8 trigger, bool repeatable, bool monthly);
+    void  CheckMonthly(CCharEntity* PChar); // clears monthly objectives when the JST month has changed
 
     void  Load(CCharEntity* PChar);
     void  SendLog(CCharEntity* PChar);
@@ -56,6 +58,7 @@ namespace roe
     uint16 GetNumCompleted(CCharEntity* PChar);
 
     void  OnMobKill(CCharEntity* PKiller, CMobEntity* PMob); // every alliance member in the zone
+    void  OnExpChain(CCharEntity* PChar);
 }
 
 #endif

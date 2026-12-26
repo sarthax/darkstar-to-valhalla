@@ -74,6 +74,13 @@ local function completeRecord(player, recordID, entry)
         player:messageBasic(item[2] > 1 and MSG_BONUS_ITEM_PLURAL or MSG_BONUS_ITEM, item[1], item[2]);
     end
 
+    if (reward.deeds) then
+        -- Deeds of Heroism, spent nowhere: the A.M.A.N. Validator compares the total with each reward
+        local deeds = player:getVar("AMANDeeds") + reward.deeds;
+        player:setVar("AMANDeeds", deeds);
+        player:PrintToPlayer(string.format("You receive %d deeds of heroism (total: %d).", reward.deeds, deeds));
+    end
+
     if (entry.repeatable) then
         player:messageBasic(MSG_REPEAT_OR_CANCEL);
     end
@@ -124,6 +131,18 @@ function roeOnRecordTrigger(player, recordID, params)
         player:setEminenceProgress(recordID, progress, entry.goal);
     elseif (not completeRecord(player, recordID, entry)) then
         player:setEminenceProgress(recordID, entry.goal);
+    end
+end
+
+-- Advances taken objectives that count an activity rather than a kill, e.g. "chocoboRace"
+function roeOnEvent(player, event)
+    if (ENABLE_ROE ~= 1) then
+        return;
+    end
+    for recordID, entry in pairs(roeRecords) do
+        if (entry.event == event and player:getEminenceProgress(recordID)) then
+            roeOnRecordTrigger(player, recordID, {});
+        end
     end
 end
 

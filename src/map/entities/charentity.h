@@ -216,6 +216,7 @@ public:
     assaultlog_t			m_assaultLog;					// список assault миссий
     eminence_log_t          m_eminenceLog{};                // Records of Eminence (chars.eminence)
     bool                    m_eminenceLoaded{ false };      // only save a log that was read
+    uint32                  m_eminenceMonth{ 0 };           // JST yyyymm the monthly objectives were last checked
     campaignlog_t			m_campaignLog;					// список campaing миссий
     uint32					m_lastBcnmTimePrompt;			// the last message prompt in seconds
     PetInfo_t				petZoningInfo;					// used to repawn dragoons pets ect on zone

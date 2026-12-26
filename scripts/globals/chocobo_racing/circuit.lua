@@ -185,7 +185,11 @@ function M.new(schedule, service, clock, options)
         local session = playback.session(schedule.race(raceNo), stored, result, payout, options.simulatorSeed)
         local started = 0
         for _, player in pairs(players) do
-            if chocoboRacingSpectate(player:getID(), session) then started = started + 1 end
+            if chocoboRacingSpectate(player:getID(), session) then
+                started = started + 1
+                -- Records of Eminence "Chocobo Races": a race shown to a player in the stands counts
+                if roeOnEvent then roeOnEvent(player, 'chocoboRace') end
+            end
         end
         return started
     end

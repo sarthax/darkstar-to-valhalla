@@ -3604,6 +3604,10 @@ namespace charutils
                         PChar->pushPacket(new CMessageDebugPacket(PChar, PChar, exp, 0, 8));
                     }
                 }
+                if (PChar->expChain.chainNumber >= 5)
+                {
+                    roe::OnExpChain(PChar);
+                }
                 PChar->expChain.chainNumber++;
             }
             else if (exp > 0)

@@ -153,4 +153,7 @@ roeRecords =
     [619] = { goal = 30, trigger = 1, repeatable = true, zone = { [218] = true }, reward = { sparks = 80, exp = 900, item = { 10968, 1 } } }, -- Conflict: Abyssea - Altepa
     [620] = { goal = 30, trigger = 1, repeatable = true, zone = { [253] = true }, reward = { sparks = 80, exp = 900, item = { 11644, 1 } } }, -- Conflict: Abyssea - Uleguerand
     [621] = { goal = 30, trigger = 1, repeatable = true, zone = { [254] = true }, reward = { sparks = 80, exp = 900, item = { 11644, 1 } } }, -- Conflict: Abyssea - Grauberg
+    -- Monthly Deeds of Heroism objectives (hand-added). trigger 2 = experience chain #5 (roe.cpp)
+    [3782] = { goal = 1, monthly = true, event = "chocoboRace", reward = { sparks = 100, exp = 1000, deeds = 10 } }, -- Chocobo Races (M)
+    [3783] = { goal = 1, trigger = 2, monthly = true, reward = { sparks = 100, exp = 1000, deeds = 10 } }, -- Experience Chains (M)
 };

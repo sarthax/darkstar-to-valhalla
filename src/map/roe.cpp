@@ -7,6 +7,7 @@
 */
 
 #include <string.h>
+#include <time.h>
 #include <array>
 
 #include "../common/showmsg.h"
@@ -27,6 +28,7 @@ namespace roe
         bool  implemented;
         bool  repeatable;
         uint8 trigger;
+        bool  monthly;
     };
 
     static std::array<record_t, ROE_MAX_RECORD> Records{};
@@ -58,7 +60,7 @@ namespace roe
         return NumRecords > 0;
     }
 
-    void Register(uint16 recordID, uint8 trigger, bool repeatable)
+    void Register(uint16 recordID, uint8 trigger, bool repeatable, bool monthly)
     {
         if (recordID == 0 || recordID >= ROE_MAX_RECORD)
         {
@@ -68,12 +70,13 @@ namespace roe
         {
             ++NumRecords;
         }
-        Records[recordID] = { true, repeatable, trigger };
+        Records[recordID] = { true, repeatable, trigger, monthly };
     }
 
     void Load(CCharEntity* PChar)
     {
         PChar->m_eminenceLoaded = false;
+        PChar->m_eminenceMonth  = 0;
         memset(&PChar->m_eminenceLog, 0, sizeof(PChar->m_eminenceLog));
 
         if (!Enabled())
@@ -109,6 +112,49 @@ namespace roe
         Sql_Query(SqlHandle, "UPDATE chars SET eminence = '%s' WHERE charid = %u;", blob, PChar->id);
     }
 
+    // Retail resets monthly objectives with a version update; the first of the JST month stands in for it
+    void CheckMonthly(CCharEntity* PChar)
+    {
+        if (!Enabled() || !PChar->m_eminenceLoaded)
+        {
+            return;
+        }
+
+        time_t jst  = time(nullptr) + 9 * 60 * 60;
+        tm*    date = gmtime(&jst);
+        uint32 month = (date->tm_year + 1900) * 100 + date->tm_mon + 1;
+
+        if (PChar->m_eminenceMonth == month)
+        {
+            return;
+        }
+        PChar->m_eminenceMonth = month;
+
+        if ((uint32)charutils::GetVar(PChar, "RoeMonth") == month)
+        {
+            return;
+        }
+
+        eminence_log_t& log = PChar->m_eminenceLog;
+        for (uint16 id = 1; id < ROE_MAX_RECORD; ++id)
+        {
+            if (Records[id].monthly)
+            {
+                log.complete[id / 8] &= ~(1 << (id % 8));
+            }
+        }
+        for (int slot = 0; slot < ROE_SLOTS; ++slot)
+        {
+            uint16 id = log.active[slot];
+            if (id < ROE_MAX_RECORD && Records[id].monthly)
+            {
+                log.progress[slot] = 0;
+            }
+        }
+        Save(PChar);
+        Sql_Query(SqlHandle, "REPLACE INTO char_vars VALUES (%u, 'RoeMonth', %u);", PChar->id, month);
+    }
+
     static void SendActive(CCharEntity* PChar)
     {
         PChar->pushPacket(new CRoeActiveLogPacket(PChar));
@@ -126,6 +172,7 @@ namespace roe
             return;
         }
 
+        CheckMonthly(PChar);
         SendUnity(PChar);
         SendActive(PChar);
         for (uint8 part = 0; part < 4; ++part)
@@ -153,6 +200,7 @@ namespace roe
 
     int64 GetProgress(CCharEntity* PChar, uint16 recordID)
     {
+        CheckMonthly(PChar);
         int slot = FindSlot(PChar, recordID);
         return slot < 0 ? -1 : (int64)PChar->m_eminenceLog.progress[slot];
     }
@@ -250,6 +298,7 @@ namespace roe
 
     bool Take(CCharEntity* PChar, uint16 recordID)
     {
+        CheckMonthly(PChar);
         if (!Enabled() || !PChar->m_eminenceLoaded || recordID >= ROE_MAX_RECORD || !Records[recordID].implemented)
         {
             return false;
@@ -340,6 +389,8 @@ namespace roe
             }
             CCharEntity* PChar = static_cast<CCharEntity*>(PEntity);
 
+            CheckMonthly(PChar);
+
             // Completing an objective changes the list, so walk a copy
             uint16 taken[ROE_SLOTS];
             memcpy(taken, PChar->m_eminenceLog.active, sizeof(taken));
@@ -364,5 +415,28 @@ namespace roe
                 CallTrigger(PChar, recordID);
             }
         });
+    }
+
+    void OnExpChain(CCharEntity* PChar)
+    {
+        if (!Enabled())
+        {
+            return;
+        }
+
+        CheckMonthly(PChar);
+
+        uint16 taken[ROE_SLOTS];
+        memcpy(taken, PChar->m_eminenceLog.active, sizeof(taken));
+
+        for (uint16 recordID : taken)
+        {
+            if (recordID == 0 || recordID >= ROE_MAX_RECORD || Records[recordID].trigger != ROE_EXPCHAIN)
+            {
+                continue;
+            }
+            lua_newtable(luautils::LuaHandle);
+            CallTrigger(PChar, recordID);
+        }
     }
 }

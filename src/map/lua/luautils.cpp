@@ -3790,9 +3790,13 @@ namespace luautils
 
             lua_getfield(L, -1, "repeatable");
             bool repeatable = lua_toboolean(L, -1) != 0;
+            lua_pop(L, 1);
+
+            lua_getfield(L, -1, "monthly");
+            bool monthly = lua_toboolean(L, -1) != 0;
             lua_pop(L, 2);
 
-            roe::Register(recordID, trigger, repeatable);
+            roe::Register(recordID, trigger, repeatable, monthly);
         }
         return 0;
     }
