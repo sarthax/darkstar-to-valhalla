@@ -19,6 +19,8 @@
 #include "../utils/charutils.h"
 #include "../vana_time.h"
 
+#include <algorithm>
+
 CRoeUnityPacket::CRoeUnityPacket(CCharEntity* PChar)
 {
     this->type = 0x10;
@@ -27,7 +29,8 @@ CRoeUnityPacket::CRoeUnityPacket(CCharEntity* PChar)
     uint32 vanaDays = CVanaTime::getInstance()->getVanaTime() / 86400;
 
     WBUFL(data, (0x04)) = charutils::GetPoints(PChar, "spark_of_eminence") & 0xFFFFFF;
-    // 0x08 deeds, 0x0A plaudits: not tracked
+    WBUFW(data, (0x08)) = std::min<int32>(charutils::GetVar(PChar, "AMANDeeds"), 0xFFFF);
+    // 0x0A plaudits: not tracked
     WBUFB(data, (0x0C)) = vanaDays % 6;
     WBUFB(data, (0x0D)) = (vanaDays / 7) % 4;
     memset(data + 0x0E, 0xFF, 6);

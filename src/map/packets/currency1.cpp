@@ -26,11 +26,12 @@
 #include "currency1.h"
 
 #include "../entities/charentity.h"
+#include "../utils/charutils.h"
 
 CCurrencyPacket1::CCurrencyPacket1(CCharEntity* PChar)
 {
 	this->type = 0x13;
-	this->size = 0x6F;
+	this->size = 0x7F;
 
     const char* query = "SELECT sandoria_cp, bastok_cp, windurst_cp, beastman_seal, kindred_seal, kindred_crest, \
                         high_kindred_crest, sacred_kindred_crest, ancient_beastcoin, valor_point, scyld, \
@@ -138,4 +139,7 @@ CCurrencyPacket1::CCurrencyPacket1(CCharEntity* PChar)
 
         WBUFB(data, (0xCC)) = Sql_GetUIntData(SqlHandle, 69);
     }
+
+    WBUFL(data, (0xE0)) = charutils::GetVar(PChar, "AMANReclaimMarks");
+    WBUFL(data, (0xF8)) = charutils::GetVar(PChar, "AMANDeeds");
 }
