@@ -8,6 +8,9 @@ labels: ready
 ## Goal
 <!-- One paragraph: what should exist when this is done. -->
 
+## Base branch
+<!-- feature/<name> this work belongs to, or `main` for a standalone fix. The branch must already exist. -->
+
 ## Files owned
 <!-- Exact paths this task may create or edit. Other tasks must not touch these. -->
 -
