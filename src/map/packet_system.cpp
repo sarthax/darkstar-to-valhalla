@@ -2689,6 +2689,10 @@ void SmallPacket0x05B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 {
     uint16 EventID = RBUFW(data, (0x12));
     uint32 Result = RBUFL(data, (0x08));
+    if (chocobo_playback::HandleEventCallback(*PChar, EventID, RBUFW(data, (0x0E)), Result))
+    {
+        return;
+    }
 
     if (PChar->m_event.EventID == EventID)
     {
@@ -2722,6 +2726,10 @@ void SmallPacket0x05B(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 void SmallPacket0x05C(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
     uint16 EventID = RBUFW(data, (0x1A));
+    if (chocobo_playback::IgnoreAlternateCallback(*PChar, 0x05C, EventID, RBUFB(data, (0x1E))))
+    {
+        return;
+    }
 
     if (PChar->m_event.EventID == EventID)
     {
@@ -2916,6 +2924,11 @@ void SmallPacket0x05E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
 void SmallPacket0x060(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
+    if (chocobo_playback::IgnoreAlternateCallback(*PChar, 0x060, 0, 0))
+    {
+        return;
+    }
+
     uint32 charid = RBUFL(data, 0x04);
     int8* string = data[12];
     luautils::OnEventUpdate(PChar, string);
@@ -3735,6 +3748,17 @@ void SmallPacket0x085(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 *  Begin Synthesis                                                      *
 *                                                                       *
 ************************************************************************/
+
+// Chocobo racing: tote board odds (kind 1) and entrant list (kind 2), Chocobo Circuit only (XiPackets c2s 0x009B)
+void SmallPacket0x09B(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
+{
+    const uint32 param = RBUFL(data, (0x04));
+    const uint32 kind = RBUFL(data, (0x08));
+    if (PChar->getZone() == 70 && param <= 3 && (kind == 1 || kind == 2))
+    {
+        luautils::OnChocoboRaceRequest(PChar, param, kind);
+    }
+}
 
 void SmallPacket0x096(map_session_data_t* session, CCharEntity* PChar, CBasicPacket data)
 {
@@ -6177,6 +6201,7 @@ void PacketParserInitialize()
     PacketSize[0x084] = 0x06; PacketParser[0x084] = &SmallPacket0x084;
     PacketSize[0x085] = 0x04; PacketParser[0x085] = &SmallPacket0x085;
     PacketSize[0x096] = 0x12; PacketParser[0x096] = &SmallPacket0x096;
+    PacketSize[0x09B] = 0x00; PacketParser[0x09B] = &SmallPacket0x09B;
     PacketSize[0x0A0] = 0x00; PacketParser[0x0A0] = &SmallPacket0xFFF;    // not implemented
     PacketSize[0x0A1] = 0x00; PacketParser[0x0A1] = &SmallPacket0xFFF;    // not implemented
     PacketSize[0x0A2] = 0x00; PacketParser[0x0A2] = &SmallPacket0x0A2;
