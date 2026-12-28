@@ -23,7 +23,8 @@
 <!-- Be explicit. Coordinates for !checknav, dialog text, cutscene behaviour, etc. -->
 
 ## Checklist
-- [ ] Branch is `codex/<issue>-<name>`, cut from `main`, pushed to `valhalla`
+- [ ] Branch is `codex/<issue>-<name>`, cut from the issue's base branch, pushed to `valhalla`
+- [ ] PR targets that same base branch (`feature/<name>`, or `main` for a standalone fix)
 - [ ] No `conf/*.conf`, `version.info`, `navmeshes`, build artifacts or debug code
 - [ ] `check_sql_id_collisions.py` run on any pool/group/droplist SQL
 - [ ] Labeled `needs-local-test`

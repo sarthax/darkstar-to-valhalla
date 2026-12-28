@@ -42,7 +42,8 @@ for raceNo in (1000, 58067600, 262143, 262144):
         if s.trigger is not None:
             sec["trigger"] = dict(s.trigger.items())
         sections.append(sec)
-    reference = serialize({"weather": field.weather, "chocobos": birds, "sections": sections,
+    # viewings are always shown dry (playback.lua VIEW_WEATHER); the simulation still uses field.weather
+    reference = serialize({"weather": 1, "chocobos": birds, "sections": sections,
                            "places": [result.places[l] for l in range(1, 9)]}, counter=race.color)
     assert len(mine) == 6 and all(len(f) == 200 for f in mine)
     for index, (a, b) in enumerate(zip(mine, reference)):
