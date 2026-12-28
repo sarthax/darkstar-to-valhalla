@@ -7,11 +7,20 @@ Your job is to hand it a small, correct, reviewable branch. Read this whole file
 ## Workflow
 
 1. Take ONE issue labeled `ready`. Do only what its spec says, touching only the files it lists under "Files owned".
-2. Cut your branch from `main` and name it `codex/<issue-number>-<short-name>`. (`main` is the single source; `master-dsp` is only for packaging clean diffs for the original dev. Do not base work on it.)
-3. Commit, push the branch to `valhalla` (never `origin`), and open a PR into `main` using the PR template. Fill in every section, especially **ID sources** and **Local test checklist**.
+2. Find the issue's **Base branch** (see Feature branches below). Cut your branch from it and name it `codex/<issue-number>-<short-name>`. (`master-dsp` is only for packaging clean diffs for the original dev. Do not base work on it.)
+3. Commit, push the branch to `valhalla` (never `origin`), and open a PR into that same base branch using the PR template. Fill in every section, especially **ID sources** and **Local test checklist**.
 4. Never merge your own PR. Never push to `main`, `feature/**`, `base/**` or any tag. Never delete branches. Never force-push a branch someone else may have pulled.
 5. If CI fails, read the log and fix it on your branch. If the failure needs the live server or client DATs, say so in the PR instead of guessing.
 6. If a spec is ambiguous or needs an ID you cannot source, stop and ask on the issue. Do not fill the gap with a guess.
+
+## Feature branches
+
+All work for one feature lives on one `feature/<name>` branch (for example `feature/auction-house`). Task branches are short-lived and feed into it.
+
+- The issue names the base branch: `feature/<name>`, or `main` only for a standalone fix that belongs to no feature. If it names none, or the branch does not exist, stop and ask on the issue. Do not create `feature/**` branches yourself and do not fall back to `main`.
+- Follow-up work on a feature already merged into `main` still goes to its feature branch. Ask Claude to bring the branch up to date with `main` first.
+- Never cut a task branch from another `codex/**` branch or open a PR into one. If your task needs another task's unmerged work, wait until that work is in the feature branch.
+- Claude Code merges tested task PRs into the feature branch, and merges the feature branch into `main` when the owner says so.
 
 ## Hard rules (non-negotiable)
 
