@@ -482,6 +482,17 @@ int32 CBattleEntity::addHP(int32 hp)
         return 0; //if the entity is already dead, skip the rest to prevent killing it again
     }
 
+    if (hp < 0 && StatusEffectContainer->HasStatusEffect(EFFECT_EARTHEN_ARMOR))
+    {
+        int32 maxHp = GetMaxHP();
+        if (maxHp > 0 && (-hp) * 100 > maxHp * 75)
+        {
+            CStatusEffect* PEffect = StatusEffectContainer->GetStatusEffect(EFFECT_EARTHEN_ARMOR);
+            int32 power = dsp_cap(PEffect ? static_cast<int32>(PEffect->GetPower()) : 45, 0, 95);
+            hp = static_cast<int32>(hp * (100 - power) / 100);
+        }
+    }
+
     int32 cap = dsp_cap(health.hp + hp, 0, GetMaxHP());
     hp = health.hp - cap;
     health.hp = cap;

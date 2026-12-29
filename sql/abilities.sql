@@ -333,6 +333,7 @@ INSERT INTO `abilities` VALUES (499,'glittering_ruby',15,44,1,60,174,0,0,62,2000
 INSERT INTO `abilities` VALUES (500,'meteorite',15,55,4,60,173,0,0,108,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (501,'healing_ruby_ii',15,65,1,60,174,0,0,124,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (502,'searing_light',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (503,'holy_mist',15,76,4,60,173,0,0,152,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (512,'moonlit_charge',15,5,4,60,173,0,0,17,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (513,'crescent_fang',15,10,4,60,173,0,0,19,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (514,'lunar_cry',15,21,4,60,174,0,0,41,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -341,6 +342,7 @@ INSERT INTO `abilities` VALUES (516,'ecliptic_growl',15,43,1,60,174,0,0,46,2000,
 INSERT INTO `abilities` VALUES (517,'ecliptic_howl',15,54,1,60,174,0,0,57,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (518,'eclipse_bite',15,65,4,60,173,0,0,109,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (520,'howling_moon',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (521,'lunar_bay',15,78,4,60,173,0,0,174,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (528,'punch',15,1,4,60,173,0,0,9,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (529,'fire_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (530,'burning_strike',15,23,4,60,173,0,0,48,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -350,6 +352,7 @@ INSERT INTO `abilities` VALUES (533,'fire_iv',15,60,4,60,173,0,0,118,2000,0,6,18
 INSERT INTO `abilities` VALUES (534,'flaming_crush',15,70,4,60,173,0,0,164,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (535,'meteor_strike',15,75,4,60,173,0,0,182,2000,0,6,18.0,0,1,60,2944,1,'TOAU');
 INSERT INTO `abilities` VALUES (536,'inferno',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (537,'inferno_howl',15,88,1,60,174,0,0,72,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (544,'rock_throw',15,1,4,60,173,0,0,10,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (545,'stone_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (546,'rock_buster',15,21,4,60,173,0,0,39,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -359,6 +362,7 @@ INSERT INTO `abilities` VALUES (549,'stone_iv',15,60,4,60,173,0,0,118,2000,0,6,1
 INSERT INTO `abilities` VALUES (550,'mountain_buster',15,70,4,60,173,0,0,164,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (551,'geocrush',15,75,4,60,173,0,0,182,2000,0,6,18.0,0,1,60,2950,1,'TOAU');
 INSERT INTO `abilities` VALUES (552,'earthen_fury',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (553,'earthen_armor',15,82,1,60,174,0,0,156,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (560,'barracuda_dive',15,1,4,60,173,0,0,8,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (561,'water_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (562,'tail_whip',15,26,4,60,173,0,0,49,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -368,6 +372,7 @@ INSERT INTO `abilities` VALUES (565,'water_iv',15,60,4,60,173,0,0,118,2000,0,6,1
 INSERT INTO `abilities` VALUES (566,'spinning_dive',15,70,4,60,173,0,0,164,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (567,'grand_fall',15,75,4,60,173,0,0,182,2000,0,6,18.0,0,1,60,2954,1,'TOAU');
 INSERT INTO `abilities` VALUES (568,'tidal_wave',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (569,'tidal_roar',15,84,4,60,174,0,0,138,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (576,'claw',15,1,4,60,173,0,0,7,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (577,'aero_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (578,'whispering_wind',15,36,1,60,174,0,0,119,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -377,6 +382,7 @@ INSERT INTO `abilities` VALUES (581,'aero_iv',15,60,4,60,173,0,0,118,2000,0,6,18
 INSERT INTO `abilities` VALUES (582,'predator_claws',15,70,4,60,173,0,0,164,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (583,'wind_blade',15,75,4,60,173,0,0,182,2000,0,6,18.0,0,1,60,2948,1,'TOAU');
 INSERT INTO `abilities` VALUES (584,'aerial_blast',15,1,4,60,173,0,0,0,2000,0,6,18.0,1,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (585,'fleet_wind',15,86,1,60,174,0,0,114,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (592,'axe_kick',15,1,4,60,173,0,0,10,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (593,'blizzard_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (594,'frost_armor',15,28,1,60,174,0,0,63,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -386,6 +392,7 @@ INSERT INTO `abilities` VALUES (597,'blizzard_iv',15,60,4,60,173,0,0,118,2000,0,
 INSERT INTO `abilities` VALUES (598,'rush',15,70,4,60,173,0,0,164,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (599,'heavenly_strike',15,75,4,60,173,0,0,182,2000,0,6,18.0,0,1,60,2946,1,'TOAU');
 INSERT INTO `abilities` VALUES (600,'diamond_dust',15,1,4,60,173,0,0,0,2000,0,6,18.0,0,1,60,0,2,NULL);
+INSERT INTO `abilities` VALUES (601,'diamond_storm',15,90,4,60,174,0,0,138,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (608,'shock_strike',15,1,4,60,173,0,0,6,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (609,'thunder_ii',15,10,4,60,173,0,0,24,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (610,'rolling_thunder',15,31,1,60,174,0,0,52,2000,0,6,18.0,0,1,60,0,0,NULL);
@@ -418,6 +425,7 @@ INSERT INTO `abilities` VALUES (643,'ultimate_terror',15,37,4,60,174,0,0,27,2000
 INSERT INTO `abilities` VALUES (644,'noctoshield',15,49,1,60,174,0,0,92,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (645,'dream_shroud',15,56,1,60,174,0,0,121,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (646,'nether_blast',15,65,4,60,173,0,0,109,2000,0,6,18.0,0,1,60,0,0,NULL);
+INSERT INTO `abilities` VALUES (649,'night_terror',15,80,4,60,173,0,0,177,2000,0,6,18.0,0,1,60,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (656,'foot_kick',9,25,257,1,102,0,0,0,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (657,'dust_cloud',9,25,257,1,102,0,0,0,2000,0,6,18.0,0,1,60,0,0,NULL);
 INSERT INTO `abilities` VALUES (658,'whirl_claws',9,25,257,1,102,0,0,0,2000,0,6,18.0,0,1,60,0,0,NULL);
