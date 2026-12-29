@@ -28,6 +28,9 @@ function onTrigger(player, npc)
     npc:lookAt(player:getPos())
 
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     ----------------------------------------------------------------
     -- Assault already completed.

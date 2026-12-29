@@ -522,6 +522,9 @@ local START_DELAY_MS = 20000
 local function startMoving(mob)
     dbg("startMoving: called")
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:completed() then
         dbg("startMoving: ABORT instance=%s", tostring(instance))
         return
@@ -553,6 +556,9 @@ local INCAPACITATE_EFFECTS =
 
 tick = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         dbg("tick gate: mob:getInstance() is nil")
         return
@@ -921,6 +927,9 @@ function onMobSpawn(mob)
     -- for any player sharing that allegiance, blocking the standard hostile-mob Attack action.
     mob:setAllegiance(1)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         dbg("onMobSpawn: mob:getInstance() is NIL -- runtime never created, AI can never start")
         return

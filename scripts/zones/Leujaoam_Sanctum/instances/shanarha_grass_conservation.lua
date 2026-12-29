@@ -49,6 +49,9 @@ local VEGETATION_IDS =
 
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(ID.text.ASSAULT_04_START, 4)
     player:messageSpecial(ID.text.TIME_TO_COMPLETE, instance:getTimeLimit())
 end

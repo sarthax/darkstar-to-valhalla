@@ -79,6 +79,9 @@ end
 
 local function resolveMining(player, npc)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     -- 1. Tool Break Roll
     if math.random(100) <= MISSION_MINING_BREAK_CHANCE then
@@ -183,6 +186,9 @@ local function tryMine(player, npc)
     local npcId = npc:getID()
     player:timer(2000, function(player)
         local instance = player:getInstance()
+        if (instance == nil) then
+            return
+        end
         local liveNpc = instance and instance:getEntity(bit.band(npcId, 0xFFF), TYPE_NPC)
         if liveNpc then
             resolveMining(player, liveNpc)

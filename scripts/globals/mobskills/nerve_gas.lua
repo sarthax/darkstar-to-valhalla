@@ -44,6 +44,9 @@ function onMobSkillCheck(target, mob, skill)
         end
 
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
         local floor = instance and instance:getLocalVar("Nyzul_Current_Floor")
         if (not floor or floor ~= 100) then
             return 1

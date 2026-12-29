@@ -11,6 +11,9 @@ require("scripts/globals/status")
 -----------------------------------
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     instance:getEntity(bit.band(SilverSea.npcs.SOCKET, 0xFFF), TYPE_NPC):setStatus(STATUS_DISAPPEAR)
 end
 

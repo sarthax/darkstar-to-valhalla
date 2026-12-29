@@ -296,6 +296,9 @@ end
 
 tpz.heroines.randomKeyDeath = function(mob, groupKey, candidateIds, tier)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end
@@ -333,6 +336,9 @@ end
 -- fire their group-completion effects (door open, rune activation, etc.) without double-firing.
 tpz.heroines.groupKillGate = function(mob, groupKey, totalCount)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return false
     end
@@ -405,6 +411,9 @@ end
 -- Broadcasts a mob's own battle-skill "voice line" to every player in its instance.
 tpz.heroines.mobSay = function(mob, textid)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end
@@ -814,6 +823,9 @@ MUMOR_DEATH_POSE_BYTE = true
 
 tpz.heroines.mumorFakeDeath = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:getLocalVar("HH_MumorReviving") == 1 then
         return
     end

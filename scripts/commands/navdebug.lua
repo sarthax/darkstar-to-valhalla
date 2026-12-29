@@ -50,6 +50,9 @@ end
 
 local function scan(player, radius, namefilter)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         player:PrintToPlayer("You must be inside an instance for this (uses instance:getNpcs()).")
         return {}

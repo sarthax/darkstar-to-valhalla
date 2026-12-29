@@ -21,6 +21,9 @@ end;
 function onMobFight(mob, target)
     -- The captain gives up at <= 20% HP. Everyone disengages
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     if (mob:getHPP() <= 20 and instance:completed() == false) then
         instance:complete();
     end

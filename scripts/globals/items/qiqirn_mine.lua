@@ -42,6 +42,9 @@ function onItemUse(target)
     end
 
     local instance = target:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end
