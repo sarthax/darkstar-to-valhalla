@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Bostaunieux Obliette
 -- NPC:  Novalmauge
--- Starts and Finishes Quest: The Rumor
+-- Starts and Finishes Quest: The Rumor, Souls in Shadow
 -- Involved in Quest: The Holy Crest, Trouble at the Sluice
 -- !pos 70 -24 21 167
 -----------------------------------
@@ -12,6 +12,8 @@ require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/shop");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/zones/Bostaunieux_Oubliette/TextIDs");
 require("scripts/globals/pathfind");
 
@@ -41,6 +43,15 @@ end;
 
 function onTrade(player,npc,trade)
 
+    -- Souls in Shadow (LSB ee1f794 events 0-5)
+    if (player:getQuestStatus(SANDORIA,SOULS_IN_SHADOW) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_SCYTHE_OF_TRIALS, 2, 1)) then
+            npc:wait(-1);
+            return;
+        end
+    end
+
     if (player:getVar("troubleAtTheSluiceVar") == 2) then
         if (trade:hasItemQty(959,1) and trade:getItemCount() == 1) then -- Trade Dahlia
             player:startEvent(0x0011);
@@ -63,13 +74,14 @@ end;
 
 function onTrigger(player,npc)
 
+    local souls = player:getQuestStatus(SANDORIA, SOULS_IN_SHADOW);
+    npc:wait(-1);
+
     local troubleAtTheSluice = player:getQuestStatus(SANDORIA,TROUBLE_AT_THE_SLUICE);
     local TheHolyCrest = player:getVar("TheHolyCrest_Event");
     local tatsVar = player:getVar("troubleAtTheSluiceVar");
     local theRumor = player:getQuestStatus(SANDORIA,THE_RUMOR);
     local crestCheck = player:getVar("theHolyCrestCheck");
-
-    npc:wait(-1);
 
     -- The Holy Crest Quest
     if (TheHolyCrest == 1) then
@@ -83,11 +95,27 @@ function onTrigger(player,npc)
         player:setVar("troubleAtTheSluiceVar",2);
     elseif (tatsVar == 2) then
         player:startEvent(0x0010);
-    -- The rumor Quest
+    -- The rumor Quest (active / offer)
     elseif (theRumor == QUEST_AVAILABLE and player:getFameLevel(SANDORIA) >= 3 and player:getMainLvl() >= 10) then
         player:startEvent(0x000d);
     elseif (theRumor == QUEST_ACCEPTED) then
         player:startEvent(0x000b);
+    -- Souls in Shadow (WS) above completed-quest defaults
+    elseif (souls == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(5);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(4);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(3, hasItem);
+        end
+    elseif (souls == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_SYH, wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
+        player:startEvent(0);
     elseif (theRumor == QUEST_COMPLETED) then
         player:startEvent(0x000e); -- Standard dialog after "The Rumor"
         player:setVar("theHolyCrestCheck",0);
@@ -113,7 +141,15 @@ function onEventFinish(player,csid,option,npc)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x0006) then
+    if (csid == 0) then
+        wsQuest.begin(player, SANDORIA, SOULS_IN_SHADOW, wsQuest.ITEM_SCYTHE_OF_TRIALS, option);
+    elseif (csid == 3) then
+        wsQuest.onContEvent(player, SANDORIA, SOULS_IN_SHADOW, wsQuest.ITEM_SCYTHE_OF_TRIALS, option);
+    elseif (csid == 1) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 5) then
+        wsQuest.complete(player, SANDORIA, SOULS_IN_SHADOW, wsQuest.UNLOCK_SPIRAL_HELL, SANDORIA, 20, SPIRAL_HELL_LEARNED);
+    elseif (csid == 0x0006) then
         player:setVar("TheHolyCrest_Event",2);
     elseif (csid == 0x0011) then
         player:tradeComplete();

@@ -11,4 +11,5 @@ ITEM_CANNOT_BE_OBTAINED = 6382; -- You cannot obtain the item <item> come back a
 CONQUEST_BASE = 7047; -- Tallying conquest results...
 
 NOTHING_OUT_OF_ORDINARY = 6400; -- There is nothing out of the ordinary here
+SENSE_OMINOUS_PRESENCE = 7309; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 10662; -- new survival guide registered (client DAT, verified)

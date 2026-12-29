@@ -2,7 +2,9 @@
 -- Area: Norg
 -- NPC:  Jaucribaix
 -- Starts and Finishes Quest: Forge Your Destiny, The Sacred Katana, Yomi Okuri, A Thief in Norg!?
+-- Starts and Finishes: The Potential Within (Tachi: Kasha)
 -- !pos 91 -7 -8 252
+-- WS events 178-183 from LSB ee1f794 The_Potential_Within.lua
 -----------------------------------
 package.loaded["scripts/zones/Norg/TextIDs"] = nil;
 -----------------------------------
@@ -11,6 +13,8 @@ require("scripts/globals/shop");
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/zones/Norg/TextIDs");
 
 -----------------------------------
@@ -18,6 +22,13 @@ require("scripts/zones/Norg/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(OUTLANDS,THE_POTENTIAL_WITHIN) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_TACHI_OF_TRIALS, 180, 181)) then
+            return;
+        end
+    end
+
     local count = trade:getItemCount();
     if (player:getQuestStatus(OUTLANDS,FORGE_YOUR_DESTINY) == QUEST_ACCEPTED) then
         if (trade:hasItemQty(1153,1) and trade:hasItemQty(1152,1) and count == 2) then -- Trade Sacred branch and Bomb Steel
@@ -45,6 +56,7 @@ end;
 
 function onTrigger(player,npc)
 
+    local potentialStatus = player:getQuestStatus(OUTLANDS, THE_POTENTIAL_WITHIN);
     local ForgeYourDestiny = player:getQuestStatus(OUTLANDS, FORGE_YOUR_DESTINY);
     local theSacredKatana = player:getQuestStatus(OUTLANDS,THE_SACRED_KATANA);
     local yomiOkuri = player:getQuestStatus(OUTLANDS,YOMI_OKURI);
@@ -125,6 +137,23 @@ function onTrigger(player,npc)
         elseif (aThiefinNorgCS == 9) then
             player:startEvent(0x00a4); -- Finish Quest "A Thief in Norg!?"
         end
+    -- The Potential Within (WS) above completed-quest defaults
+    elseif (potentialStatus == QUEST_ACCEPTED) then
+        -- The Potential Within (Tachi: Kasha) -- events from LSB ee1f794
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(183); -- complete
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(182); -- cont 2
+        else
+            local hasTachi = 0;
+            if (player:hasItem(wsQuest.ITEM_TACHI_OF_TRIALS)) then
+                hasTachi = 1;
+            end
+            player:startEvent(179, hasTachi); -- cont 1
+        end
+    elseif (potentialStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_GKT, wsQuest.ITEM_TACHI_OF_TRIALS, 250)) then
+        player:startEvent(178); -- start
     elseif (aThiefinNorg == QUEST_COMPLETED) then
         player:startEvent(0x00a5); -- New Standard dialog
     else
@@ -149,7 +178,16 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x0019 and option == 1) then
+    if (csid == 178) then
+        wsQuest.begin(player, OUTLANDS, THE_POTENTIAL_WITHIN, wsQuest.ITEM_TACHI_OF_TRIALS, option, true);
+    elseif (csid == 179) then
+        -- LSB: option 2 abandons; otherwise reissue if missing item
+        wsQuest.onContEvent(player, OUTLANDS, THE_POTENTIAL_WITHIN, wsQuest.ITEM_TACHI_OF_TRIALS, option, 2, true);
+    elseif (csid == 181) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 183) then
+        wsQuest.complete(player, OUTLANDS, THE_POTENTIAL_WITHIN, wsQuest.UNLOCK_TACHI_KASHA, NORG, 20, TACHI_KASHA_LEARNED);
+    elseif (csid == 0x0019 and option == 1) then
         player:addQuest(OUTLANDS,FORGE_YOUR_DESTINY);
     elseif (csid == 0x001b) then
         player:tradeComplete();
