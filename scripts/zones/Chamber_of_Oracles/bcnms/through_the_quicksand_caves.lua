@@ -1,15 +1,15 @@
 -----------------------------------
--- Area: Qu'Bia Arena
--- Name: Zilart Mission 6
--- !pos -221 -24 19 206
+-- Area: Chamber of Oracles
+-- Name: Through the Quicksand Caves (Zilart Mission 6)
+-- !pos -221 -24 19 168
 -----------------------------------
-package.loaded["scripts/zones/Sacrificial_Chamber/TextIDs"] = nil;
+package.loaded["scripts/zones/Chamber_of_Oracles/TextIDs"] = nil;
 -------------------------------------
 
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/missions");
-require("scripts/zones/Sacrificial_Chamber/TextIDs");
+require("scripts/zones/Chamber_of_Oracles/TextIDs");
 
 -----------------------------------
 
