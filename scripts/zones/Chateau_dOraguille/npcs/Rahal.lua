@@ -115,10 +115,10 @@ function onEventFinish(player,csid,option)
     elseif (csid == 118) then
         player:setVar("KnightStalker_Option2",0);
     elseif (csid == 0x006A) then
-        if (player:hasKeyItem(CRYSTAL_DOWSER)) then
-            player:delKeyItem(CRYSTAL_DOWSER); -- To prevent them getting a message about already having the keyitem
-        else
-            player:setVar("MissionStatus",2);
+        -- Lightbringer: always advance MissionStatus to 2; grant Crystal Dowser if missing (LSB CS 106).
+        -- Do not delete an existing Dowser — that soft-locked players mid-mission.
+        player:setVar("MissionStatus",2);
+        if (player:hasKeyItem(CRYSTAL_DOWSER) == false) then
             player:addKeyItem(CRYSTAL_DOWSER);
             player:messageSpecial(KEYITEM_OBTAINED,CRYSTAL_DOWSER);
         end

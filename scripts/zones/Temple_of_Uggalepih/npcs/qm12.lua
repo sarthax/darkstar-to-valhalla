@@ -22,8 +22,11 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    if (player:getCurrentMission(SANDORIA) == LIGHTBRINGER and player:getVar("MissionStatus") == 3) then
-        player:setVar("MissionStatus",4);
+    -- Lightbringer: any-order key pieces once MissionStatus >= 2 (LSB 8_2_Lightbringer)
+    if (player:getCurrentMission(SANDORIA) == LIGHTBRINGER
+        and player:getVar("MissionStatus") >= 2
+        and player:hasKeyItem(PIECE_OF_A_BROKEN_KEY2) == false) then
+        player:setVar("MissionStatus", player:getVar("MissionStatus") + 1);
         player:addKeyItem(PIECE_OF_A_BROKEN_KEY2);
         player:messageSpecial(KEYITEM_OBTAINED,PIECE_OF_A_BROKEN_KEY2);
     else
