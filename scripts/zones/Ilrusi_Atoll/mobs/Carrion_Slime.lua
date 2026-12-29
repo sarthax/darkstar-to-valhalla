@@ -10,6 +10,9 @@ end
 function onMobDespawn(mob)
     local instance = mob:getInstance()
     local SLIME = GetMobByID(17002543, instance)
+    if (SLIME == nil) then
+        return
+    end
     local RAND = math.random(1, 5)
     local alreadySpawned = SLIME:getLocalVar("SlimeSpawned")
 

@@ -47,7 +47,7 @@ function onTrigger(player,npc)
     local allLampsLit = true;
     for i=0,11 do
         local lamp = GetNPCByID(lampIdOffset + i);
-        if lamp:getAnimation() == ANIMATION_CLOSE_DOOR then
+        if lamp ~= nil and lamp:getAnimation() == ANIMATION_CLOSE_DOOR then
             allLampsLit = false;
             break;
         end

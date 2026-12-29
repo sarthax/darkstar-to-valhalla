@@ -24,6 +24,9 @@ local SCORE_PENALTY_PER_REPLACEMENT = 2
 local function issueAutomaton(player, instance)
     local pos = player:getPos()
     local automaton = GetMobByID(AUTOMATON_ID, instance)
+    if (automaton == nil) then
+        return
+    end
     automaton:setSpawn(pos.x, pos.y, pos.z, pos.rot)
     SpawnMob(AUTOMATON_ID, instance)
     automaton:setPos(pos.x, pos.y, pos.z, pos.rot)

@@ -54,9 +54,18 @@ end;
 function onRegionEnter(player,region)
     local circle= 17563861;
     local red   = GetNPCByID(circle);
+    if (red == nil) then
+        return
+    end
     local white = GetNPCByID(circle+1);
+    if (white == nil) then
+        return
+    end
     local black = GetNPCByID(circle+2);
 
+    if (black == nil) then
+        return
+    end
     -- Prevent negatives..
     if (region:GetCount() < 0) then
         region:AddCount( math.abs( region:GetCount() ) );
@@ -68,8 +77,18 @@ function onRegionEnter(player,region)
             if (player:getMainJob() == JOBS.RDM and region:AddCount(1) == 1) then
                 red:setAnimation(8);
                 if (white:getAnimation() == 8 and black:getAnimation() == 8) then
-                    GetNPCByID(circle+3):openDoor(30);
-                    GetNPCByID(circle+4):openDoor(30);
+                    do
+                        local _e = GetNPCByID(circle+3)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
+                    do
+                        local _e = GetNPCByID(circle+4)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
                 end
             end
         end,
@@ -77,8 +96,18 @@ function onRegionEnter(player,region)
             if (player:getMainJob() == JOBS.WHM and region:AddCount(1) == 1) then
                 white:setAnimation(8);
                 if (red:getAnimation() == 8 and black:getAnimation() == 8) then
-                    GetNPCByID(circle+3):openDoor(30);
-                    GetNPCByID(circle+4):openDoor(30);
+                    do
+                        local _e = GetNPCByID(circle+3)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
+                    do
+                        local _e = GetNPCByID(circle+4)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
                 end
             end
         end,
@@ -86,8 +115,18 @@ function onRegionEnter(player,region)
             if (player:getMainJob() == JOBS.BLM and region:AddCount(1) == 1) then
                 black:setAnimation(8);
                 if (red:getAnimation() == 8 and white:getAnimation() == 8) then
-                    GetNPCByID(circle+3):openDoor(30);
-                    GetNPCByID(circle+4):openDoor(30);
+                    do
+                        local _e = GetNPCByID(circle+3)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
+                    do
+                        local _e = GetNPCByID(circle+4)
+                        if (_e ~= nil) then
+                            _e:openDoor(30);
+                        end
+                    end
                 end
             end
         end,
@@ -105,9 +144,18 @@ end;
 function onRegionLeave(player,region)
     local circle= 17563860;
     local red   = GetNPCByID(circle);
+    if (red == nil) then
+        return
+    end
     local white = GetNPCByID(circle+1);
+    if (white == nil) then
+        return
+    end
     local black = GetNPCByID(circle+2);
 
+    if (black == nil) then
+        return
+    end
     switch (region:GetRegionID()): caseof
     {
         [1] = function (x)  -- Red Circle

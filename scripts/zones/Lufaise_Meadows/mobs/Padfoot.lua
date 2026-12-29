@@ -38,6 +38,9 @@ function onMobSpawn(mob)
                 mob:setPos(position.x, position.y, position.z);
 
                 local otherMob = GetMobByID(myPadfoot);
+                if (otherMob == nil) then
+                    return
+                end
                 SpawnMob(myPadfoot);
 
                 position = mob:getSpawnPos()
@@ -93,7 +96,12 @@ function onMobDespawn(mob)
         end
 
         UpdateNMSpawnPoint(16875578);
-        GetMobByID(16875578):setRespawnTime(math.random(75600,86400)); -- 21-24 hours
+        do
+            local _e = GetMobByID(16875578)
+            if (_e ~= nil) then
+                _e:setRespawnTime(math.random(75600,86400)); -- 21-24 hours
+            end
+        end
     end
 
 end;

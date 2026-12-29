@@ -27,6 +27,9 @@ function onTrade(player,npc,trade)
     local z = npc:getZPos();
     local mob = GetMobByID(Phantom_Worm);
 
+    if (mob == nil) then
+        return
+    end
     -- Trade Darksteel ore
     if (GetMobAction(Phantom_Worm) == 0 and trade:hasItemQty(645,1) and trade:getItemCount() == 1) then
         player:tradeComplete();
