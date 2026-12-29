@@ -1,27 +1,22 @@
 -----------------------------------
 -- Area: Ordelles Caves
 --   NM: Agar Agar
--- Ported from LSB ee1f794 scripts/zones/Ordelles_Caves/mobs/Agar_Agar.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Paralyze
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
+require("scripts/globals/msg");
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
-
------------------------------------
--- onMobDeath
------------------------------------
+function onAdditionalEffect(mob, target, damage)
+    if ((math.random(1,100) > 25) or target:hasStatusEffect(EFFECT_PARALYSIS)) then
+        return 0,0,0;
+    end
+    target:addStatusEffect(EFFECT_PARALYSIS, 20, 0, 30);
+    return SUBEFFECT_PARALYSIS, msgBasic.ADD_EFFECT_STATUS, EFFECT_PARALYSIS;
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

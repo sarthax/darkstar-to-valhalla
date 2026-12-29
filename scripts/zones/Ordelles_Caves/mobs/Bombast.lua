@@ -1,25 +1,18 @@
 -----------------------------------
 -- Area: Ordelles Caves
 --   NM: Bombast
--- Ported from LSB ee1f794 scripts/zones/Ordelles_Caves/mobs/Bombast.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: AUTO_SPIKES + Blaze Spikes 15
 -----------------------------------
 require("scripts/globals/status");
 
------------------------------------
--- onMobInitialize
------------------------------------
-
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_AUTO_SPIKES, 1);
+    mob:addStatusEffect(EFFECT_BLAZE_SPIKES, 15, 0, 0);
+    local effect = mob:getStatusEffect(EFFECT_BLAZE_SPIKES);
+    if (effect ~= nil) then
+        effect:setFlag(32); -- EFFECTFLAG_DEATH (Ramponneau pattern)
+    end
 end;
 
------------------------------------
--- onMobDeath
------------------------------------
-
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

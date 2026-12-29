@@ -1,27 +1,23 @@
 -----------------------------------
 -- Area: Uleguerand Range
 --   NM: Bonnacon
--- Ported from LSB ee1f794 scripts/zones/Uleguerand_Range/mobs/Bonnacon.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Stun ~65%
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
+require("scripts/globals/msg");
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
-
------------------------------------
--- onMobDeath
------------------------------------
+function onAdditionalEffect(mob, target, damage)
+    if ((math.random(1,100) > 65) or target:hasStatusEffect(EFFECT_STUN)) then
+        return 0,0,0;
+    end
+    local duration = math.random(5, 15);
+    target:addStatusEffect(EFFECT_STUN, 1, 0, duration);
+    return SUBEFFECT_STUN, msgBasic.ADD_EFFECT_STATUS, EFFECT_STUN;
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
