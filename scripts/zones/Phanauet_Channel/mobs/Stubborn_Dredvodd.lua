@@ -22,6 +22,11 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
+    -- Burn the 21–24 hour window the instant it appears, so a pop that nobody
+    -- stays aboard to kill still consumes the cooldown until it can show again.
+    -- Zone.lua rolls against this local var (LSB ee1f794).
+    mob:setLocalVar("cooldown", os.time() + math.random(75600, 86400));
+
     -- Emerge onto the barge: invisible/untargetable + stunned 3s, then targetable
     mob:hideName(true);
     mob:untargetable(true);
@@ -63,13 +68,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-end;
-
------------------------------------
--- onMobDespawn
------------------------------------
-
-function onMobDespawn(mob)
-    -- 21–24 hour cooldown (LSB ee1f794)
-    mob:setRespawnTime(math.random(75600, 86400));
 end;
