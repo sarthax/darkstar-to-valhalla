@@ -287,6 +287,7 @@ INSERT INTO `abilities` VALUES (334,'blaze_of_glory',21,60,1,600,247,100,0,308,2
 INSERT INTO `abilities` VALUES (335,'dematerialize',21,70,1,600,248,319,0,310,2000,0,6,0.0,0,1,300,1736,0,'SOA');
 INSERT INTO `abilities` VALUES (336,'theurgic_focus',21,80,1,300,249,100,0,305,2000,0,6,0.0,0,1,300,0,0,'SOA');
 INSERT INTO `abilities` VALUES (337,'concentric_pulse',21,90,4,300,250,0,0,94,2000,0,6,10.0,0,1,300,0,0,'SOA');
+INSERT INTO `abilities` VALUES (238,'mana_wall',4,76,1,600,39,100,0,222,2000,0,6,20.0,0,1,0,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (338,'mending_halation',21,75,3,300,251,0,0,94,2000,0,6,0.0,0,1,0,3392,0,'SOA');
 INSERT INTO `abilities` VALUES (339,'radial_arcana',21,75,3,300,252,0,0,94,2000,0,6,0.0,0,1,0,3394,0,'SOA');
 INSERT INTO `abilities` VALUES (340,'elemental_sforzo',22,0,1,3600,0,0,0,302,2000,0,6,0.0,0,1800,7200,0,0,'SOA');
