@@ -3,6 +3,9 @@
 --  MOB: Noctonberry Ninja
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/tonberry") }
+
+
 require("scripts/globals/fieldsofvalor");
 
 -----------------------------------
