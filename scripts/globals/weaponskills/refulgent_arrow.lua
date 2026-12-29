@@ -8,7 +8,7 @@
 -- Element: None
 -- Modifiers: STR: 60% http://www.bg-wiki.com/bg/Refulgent_Arrow
 -- 100%TP    200%TP    300%TP
--- 3.00      4.25      7.00
+-- 3.00      4.25      5.00 (pre-Adoulin); Adoulin 300%TP = 7.00
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/settings");
@@ -18,9 +18,11 @@ require("scripts/globals/weaponskills");
 function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
+    -- numHits: FFO=1, BG=twofold; keep DSP twofold / list as ambiguous
     params.numHits = 2;
     params.ftp100 = 3; params.ftp200 = 4.25; params.ftp300 = 5;
-    params.str_wsc = 0.16; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.25; params.int_wsc = 0.0; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
+    -- Pre-Adoulin STR 60% only (LSB ee1f794); was 16% STR / 25% AGI
+    params.str_wsc = 0.6; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.0; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
     params.crit100 = 0.0; params.crit200 = 0.0; params.crit300 = 0.0;
     params.canCrit = false;
     params.acc100 = 0.0; params.acc200= 0.0; params.acc300= 0.0;
@@ -28,7 +30,6 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
         params.ftp100 = 3; params.ftp200 = 4.25; params.ftp300 = 7;
-        params.str_wsc = 0.6;
     end
 
     local damage, criticalHit, tpHits, extraHits = doRangedWeaponskill(player, target, wsID, params, tp, primary, action);

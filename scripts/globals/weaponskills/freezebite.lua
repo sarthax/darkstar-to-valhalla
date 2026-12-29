@@ -6,7 +6,7 @@
 -- Aligned with the Snow Gorget & Breeze Gorget.
 -- Aligned with the Snow Belt & Breeze Belt.
 -- Element: Ice
--- Modifiers: STR:30% ; INT:20%
+-- Modifiers: STR:30% ; INT:30%
 -- 100%TP    200%TP    300%TP
 -- 1.00      1.50      3.00
 -----------------------------------
@@ -20,7 +20,8 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
     params.ftp100 = 1; params.ftp200 = 1.5; params.ftp300 = 3;
-    params.str_wsc = 0.3; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.2; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
+    -- Pre-Adoulin INT 30% (LSB ee1f794); was 20% in DSP
+    params.str_wsc = 0.3; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.3; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
     params.ele = ELE_ICE;
     params.skill = SKILL_GSD;
     params.includemab = true;
