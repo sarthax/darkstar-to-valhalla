@@ -81,8 +81,10 @@ function onEventFinish(player,csid,option)
         player:messageSpecial(KEYITEM_OBTAINED,LIGHT_OF_ALTAIEU);
         player:addTitle(SEEKER_OF_THE_LIGHT);    
     elseif (csid == 0x00A5) then
-        -- TODO(ID needs Claude lookup): MYSTERIOUS_AMULET_PRISHE + RETURN_AMULET_TO_PRISHE TextID
-        -- DSP keyitems.lua has no distinct Prishe-amulet constant; Garden zone-in also omits the grant.
+        -- LSB CS 165: return Prishe's amulet (708); TextID RETURN_AMULET_TO_PRISHE needs Claude if distinct
+        if (player:hasKeyItem(MYSTERIOUS_AMULET_PRISHE)) then
+            player:delKeyItem(MYSTERIOUS_AMULET_PRISHE);
+        end
         player:setVar("PromathiaStatus",0);
         player:completeMission(COP,WHEN_ANGELS_FALL);
         player:addMission(COP,DAWN);

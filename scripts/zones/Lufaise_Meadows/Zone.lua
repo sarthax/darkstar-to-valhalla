@@ -99,8 +99,14 @@ function onEventFinish(player,csid,option)
         player:delKeyItem(MYSTERIOUS_AMULET);
         player:setVar("PromathiaStatus",1);
     elseif (csid == 0x006F) then
-        player:addItem(14657);
-        player:setVar("PromathiaStatus",1);
+        -- LSB 7_1_Chains_and_Bonds: refuse status advance if inventory full
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED,14657);
+        else
+            player:addItem(14657);
+            player:messageSpecial(ITEM_OBTAINED,14657);
+            player:setVar("PromathiaStatus",1);
+        end
      elseif (csid == 0x0074) then
      player:setVar("PromathiaStatus",7);
      player:addTitle(BANISHER_OF_EMPTINESS);
