@@ -47,8 +47,7 @@ if (cop >= 40) then
         local stock = {0x05f3,290,  --Apple Mint
                  0x142c,1945, --Ground Wasabi
                  0x426d,99,   --Lufaise Fly
-                 0x144b,233,  --Misareaux Parsley
-                 1695,1050}  --BUNCH_OF_HABANERO_PEPPERS (LSB ee1f794)
+                 0x144b,233}  --Misareaux Parsley
                  
         showShop(player,SANDORIA,stock);
     end
