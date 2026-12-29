@@ -49,6 +49,7 @@ function onBcnmLeave(player,instance,leavecode)
         if (player:getCurrentMission(COP) == THE_WARRIOR_S_PATH) then
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,0);
             player:setVar("PromathiaStatus",0);
+            player:setVar("WarriorsPathGate",0);
             player:completeMission(COP,THE_WARRIOR_S_PATH);
             player:addMission(COP,GARDEN_OF_ANTIQUITY);
         else

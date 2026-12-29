@@ -93,6 +93,8 @@ function onTrigger(player,npc)
             player:startEvent(0x0352); -- COP event
     elseif (currentCOPMission == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus")==1) then
             player:startEvent(0x0351); -- COP event
+    elseif (currentCOPMission == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus") > 1) then
+            player:startEvent(0x035F); -- LSB CS 863 reminder
     elseif (currentCOPMission == THE_CALL_OF_THE_WYRMKING and player:getVar("PromathiaStatus")==1) then
             player:startEvent(0x034D); -- COP event
     elseif (currentCOPMission == THE_ROAD_FORKS and player:getVar("EMERALD_WATERS_Status")== 7 and player:getVar("MEMORIES_OF_A_MAIDEN_Status")== 12) then --two paths are finished ?
@@ -190,7 +192,7 @@ function onEventFinish(player,csid,option)
             player:completeMission(COP,THE_CALL_OF_THE_WYRMKING);
             player:addMission(COP,A_VESSEL_WITHOUT_A_CAPTAIN);
     elseif (csid == 0x034F) then
-            -- finishing mission 3.3 and all sub missions
+            -- Valhalla: finish Road Forks and mark side missions complete
             player:setVar("EMERALD_WATERS_Status",0);
             player:setVar("MEMORIES_OF_A_MAIDEN_Status",0);
             player:completeMission(COP,THE_ROAD_FORKS);
@@ -198,7 +200,7 @@ function onEventFinish(player,csid,option)
             player:completeMission(COP,DESCENDANTS_OF_A_LINE_LOST);
             player:addMission(COP,COMEDY_OF_ERRORS_ACT_I);
             player:completeMission(COP,COMEDY_OF_ERRORS_ACT_I);
-            player:addMission(COP,TENDING_AGED_WOUNDS ); --starting 3.4 COP mission
+            player:addMission(COP,TENDING_AGED_WOUNDS); -- starting 3.4 COP mission
     elseif (csid == 0x02f8) then
         player:addQuest(BASTOK,DARK_PUPPET);
         player:setVar("darkPuppetCS",1);

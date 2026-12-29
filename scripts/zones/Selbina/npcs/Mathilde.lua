@@ -10,6 +10,7 @@ package.loaded["scripts/zones/Selbina/TextIDs"] = nil;
 require("scripts/zones/Selbina/TextIDs");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

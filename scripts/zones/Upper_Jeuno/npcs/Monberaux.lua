@@ -47,6 +47,8 @@ function onTrigger(player,npc)
      -- COP mission 3-5
     elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 0) then
         player:startEvent(0x0052);-- 82
+    elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 1) then
+        player:startEvent(0x0003); -- reminder (does not change PromathiaStatus)
     elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 3) then
         player:startEvent(0x004B); --75
     elseif (player:getCurrentMission(COP) == THREE_PATHS  and  player:getVar("COP_Tenzen_s_Path") == 2) then
@@ -113,7 +115,14 @@ function onEventFinish(player,csid,option)
         player:addMission(COP,BELOW_THE_ARKS); -- start the mission 1-2
         player:startEvent(0x00cf);  --207
     elseif (csid == 0x0052) then
+        -- LSB 3_5_Darkness_Named CS 82: lend Prishe the Mysterious Amulet
+        -- TODO(ID needs Claude lookup): LEND_PRISHE_AMULET TextID for messageSpecial
+        -- Delete KI 579 (Mysterious Amulet); do not touch MYSTERIOUS_AMULET_PRISHE (708)
+        if (player:hasKeyItem(579)) then
+            player:delKeyItem(579);
+        end
         player:setVar("PromathiaStatus",1);
+        -- Do not clear PXPassGetGems here — gem/pass ladder is independent of CS 82.
     elseif (csid == 0x004B) then
         player:setVar("PromathiaStatus",0);
         player:completeMission(COP,DARKNESS_NAMED);

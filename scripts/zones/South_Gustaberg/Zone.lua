@@ -72,6 +72,7 @@ function onZoneIn(player,prevZone)
         player:setPos(-601.433,35.204,-520.031,1);
     end
 
+    -- Valhalla: CS 906 after Ancient Vows sets VowsDone; finish completes A_TRANSIENT_DREAM → WYRMKING
     if (player:getCurrentMission(COP) == THE_CALL_OF_THE_WYRMKING and player:getVar("VowsDone") == 1) then
         cs= 0x038A;
     elseif (triggerLightCutscene(player)) then -- Quest: I Can Hear A Rainbow
