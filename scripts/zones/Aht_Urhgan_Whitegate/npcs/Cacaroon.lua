@@ -64,11 +64,10 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 3035) then
-        -- LSB: option 0 accepts Cacaroon's lead (status 1); other options skip ahead (status 2)
-        if (option == 0) then
+        -- DSP trade path is at AhtUrganStatus == 1: nonzero option enables gil/bronze trade;
+        -- option 0 leaves status 0 (review kickback vs LSB option polarity)
+        if (option ~= 0) then
             player:setVar("AhtUrganStatus", 1);
-        else
-            player:setVar("AhtUrganStatus", 2);
         end
     elseif (csid == 3022) then
         player:tradeComplete();
