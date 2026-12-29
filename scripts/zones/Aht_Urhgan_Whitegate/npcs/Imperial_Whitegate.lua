@@ -68,17 +68,23 @@ function onEventUpdate(player,csid,option)
     printf("Update RESULT: %u",option);
 
     if(csid == 3140 or csid == 3155) then
-        if (option == 1) then
-            player:setVar("TOAU_RINGTIME", os.time());
-            player:addItem(15807);
-        elseif (option == 2) then
-            player:setVar("TOAU_RINGTIME", os.time());
-            player:addItem(15808);
-        elseif (option == 3) then
-            player:setVar("TOAU_RINGTIME", os.time());
-            player:addItem(15809);
+        if (option == 1 or option == 2 or option == 3) then
+            local ringItems = {[1]=15807, [2]=15808, [3]=15809};
+            local ringId = ringItems[option];
+            if (player:getFreeSlotsCount() == 0) then
+                player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, ringId);
+            else
+                player:setVar("TOAU_RINGTIME", os.time());
+                player:addItem(ringId);
+                player:messageSpecial(ITEM_OBTAINED, ringId);
+            end
         elseif (option == 4) then
-            player:addItem(129);
+            if (player:getFreeSlotsCount() == 0) then
+                player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, 129);
+            else
+                player:addItem(129);
+                player:messageSpecial(ITEM_OBTAINED, 129);
+            end
         elseif (option == 99) then
             player:updateEvent(15807,15808,15809);
         end
@@ -97,7 +103,12 @@ function onEventFinish(player,csid,option)
         player:completeMission(TOAU,GUESTS_OF_THE_EMPIRE);
         player:setVar("AhtUrganStatus",0);
         player:addTitle(OVJANGS_ERRAND_RUNNER);
-        player:addItem(2186) -- Imperial Mythril Piece Reward
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, 2186);
+        else
+            player:addItem(2186); -- Imperial Mythril Piece Reward
+            player:messageSpecial(ITEM_OBTAINED, 2186);
+        end
         player:needToZone(true);
         player:setVar("TOAUM18_STARTDAY", VanadielDayOfTheYear());
         player:addMission(TOAU,PASSING_GLORY);
@@ -108,7 +119,12 @@ function onEventFinish(player,csid,option)
         player:completeMission(TOAU,IMPERIAL_CORONATION);
         player:addMission(TOAU,THE_EMPRESS_CROWNED);
     elseif (csid == 3155 and option == 6) then
-        player:addItem(129);
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, 129);
+        else
+            player:addItem(129);
+            player:messageSpecial(ITEM_OBTAINED, 129);
+        end
     end
 end;
 
