@@ -49,6 +49,19 @@ function onTrigger(player,npc)
         player:startEvent(40, 89, 10, 1, 0, 0, 0, 0, 0);
         return;
     end
+    -- WotG46 When Wills Collide — warp to Walk of Echoes (LSB CS 29)
+    if (player:getCurrentMission(WOTG) == WHEN_WILLS_COLLIDE
+        and player:hasKeyItem(BOTTLED_PUNCH_BUG)) then
+        player:startEvent(29, 89, 6);
+        return;
+    end
+    -- WotG51 Maiden of the Dusk — enter Walk of Echoes (LSB CS 38)
+    if (player:getCurrentMission(WOTG) == MAIDEN_OF_THE_DUSK
+        and player:getVar("MaidenOfDuskStatus") == 0) then
+        local hasDeclined = player:getVar("MaidenOfDuskOption");
+        player:startEvent(38, 89, 23, 1756, 0, 0, 0, hasDeclined, 0);
+        return;
+    end
     -- WotG mission 47 (#176)
     if (player:getCurrentMission(WOTG) == WHISPERS_OF_DAWN) then
         local hasWeapons = (player:getEquipID(0) ~= 0 or player:getEquipID(1) ~= 0) and 1 or 0;
@@ -103,6 +116,16 @@ function onEventFinish(player,csid,option)
         player:tradeComplete();
         player:addKeyItem(BOTTLED_PUNCH_BUG);
         player:messageSpecial(KEYITEM_OBTAINED, BOTTLED_PUNCH_BUG);
+    elseif (csid == 29 and option == 99
+        and player:getCurrentMission(WOTG) == WHEN_WILLS_COLLIDE) then
+        player:setPos(-700.042, 0.4, -441.301, 192, 182);
+    elseif (csid == 38 and player:getCurrentMission(WOTG) == MAIDEN_OF_THE_DUSK) then
+        if (option == 1) then
+            player:setVar("MaidenOfDuskStatus", 1);
+            player:setPos(-700.042, 0.399, -441.301, 192, 182);
+        else
+            player:setVar("MaidenOfDuskOption", 1);
+        end
     elseif (csid == 26 and player:getCurrentMission(WOTG) == WHISPERS_OF_DAWN) then
         if (option == 1) then
             player:setVar("Wotg48Timer", (VanadielYear() * 360 + VanadielDayOfTheYear()) + 1);
