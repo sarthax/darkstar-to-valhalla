@@ -105,17 +105,24 @@ function doPhysicalWeaponskill(attacker, target, wsID, tp, primary, action, taCh
         if flourisheffect ~= nil and flourisheffect:getPower() > 1 then
             critrate = critrate + (10 + flourisheffect:getSubPower()/2)/100;
         end
-        nativecrit = (attacker:getStat(MOD_DEX) - target:getStat(MOD_AGI))*0.005; -- assumes +0.5% crit rate per 1 dDEX
-        
-        if (nativecrit > 0.2) then -- caps only apply to base rate, not merits and mods
-            nativecrit = 0.2;
-        elseif (nativecrit < 0.05) then
-            nativecrit = 0.05;
+        local dDEX = utils.clamp(attacker:getStat(MOD_DEX) - target:getStat(MOD_AGI), 0, 50);
+        local dDexCrit = 0;
+        if (dDEX > 39) then
+            dDexCrit = dDEX - 35;
+        elseif (dDEX > 29) then
+            dDexCrit = 4;
+        elseif (dDEX > 19) then
+            dDexCrit = 3;
+        elseif (dDEX > 13) then
+            dDexCrit = 2;
+        elseif (dDEX > 6) then
+            dDexCrit = 1;
         end
-        
+        nativecrit = (5 + dDexCrit) / 100;
+
         nativecrit = nativecrit + (attacker:getMod(MOD_CRITHITRATE)/100) + attacker:getMerit(MERIT_CRIT_HIT_RATE)/100 - target:getMerit(MERIT_ENEMY_CRIT_RATE)/100;
-        if (attacker:hasStatusEffect(EFFECT_INNIN) and attacker:isBehind(target, 23)) then -- Innin acc boost attacker is behind target
-            nativecrit = nativecrit + attacker:getStatusEffect(EFFECT_INNIN):getPower();
+        if (attacker:hasStatusEffect(EFFECT_INNIN) and attacker:isBehind(target, 23)) then -- Innin crit boost if attacker is behind target
+            nativecrit = nativecrit + (attacker:getStatusEffect(EFFECT_INNIN):getPower() / 100);
         end
 
         critrate = critrate + nativecrit;
@@ -180,7 +187,7 @@ function doPhysicalWeaponskill(attacker, target, wsID, tp, primary, action, taCh
                 pdif = generatePdif (cratio[1], cratio[2], true);
                 if (params.canCrit) then
                     critchance = math.random();
-                    if (critchance <= nativecrit or hasMightyStrikes) then -- crit hit!
+                    if (critchance <= critrate or hasMightyStrikes) then -- crit hit!
                         criticalHit = true;
                         cpdif = generatePdif (ccritratio[1], ccritratio[2], true);
                         finaldmg = finaldmg + dmg * cpdif;
@@ -215,7 +222,7 @@ function doPhysicalWeaponskill(attacker, target, wsID, tp, primary, action, taCh
                     pdif = generatePdif (cratio[1], cratio[2], true);
                     if (params.canCrit) then
                         critchance = math.random();
-                        if (critchance <= nativecrit or hasMightyStrikes) then -- crit hit!
+                        if (critchance <= critrate or hasMightyStrikes) then -- crit hit!
                             criticalHit = true;
                             cpdif = generatePdif (ccritratio[1], ccritratio[2], true);
                             finaldmg = finaldmg + dmg * cpdif;
@@ -382,7 +389,7 @@ function getHitRate(attacker,target,capHitRate,bonus)
     if (attacker:hasStatusEffect(EFFECT_INNIN) and attacker:isBehind(target, 23)) then -- Innin acc boost if attacker is behind target
         bonus = bonus + attacker:getStatusEffect(EFFECT_INNIN):getPower();
     end
-    if (target:hasStatusEffect(EFFECT_YONIN) and attacker:isFacing(target, 23)) then -- Yonin evasion boost if attacker is facing target
+    if (target:hasStatusEffect(EFFECT_YONIN) and target:isFacing(attacker, 23)) then -- Yonin evasion boost if defender is facing attacker
         bonus = bonus - target:getStatusEffect(EFFECT_YONIN):getPower();
     end
     if (attacker:hasTrait(76) and attacker:isBehind(target, 23)) then --TRAIT_AMBUSH
@@ -499,7 +506,7 @@ function cMeleeRatio(attacker, defender, params, ignoredDef)
     if flourisheffect ~= nil and flourisheffect:getPower() > 1 then
         attacker:addMod(MOD_ATTP, 25 + flourisheffect:getSubPower()/2)
     end
-    local cratio = (attacker:getStat(MOD_ATT) * params.atkmulti) / (defender:getStat(MOD_DEF) - ignoredDef);
+    local cratio = (attacker:getStat(MOD_ATT) * params.atkmulti) / math.max(defender:getStat(MOD_DEF) - ignoredDef, 1);
     cratio = utils.clamp(cratio, 0, 2.25);
     if flourisheffect ~= nil and flourisheffect:getPower() > 1 then
         attacker:delMod(MOD_ATTP, 25 + flourisheffect:getSubPower()/2)
