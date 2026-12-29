@@ -22,4 +22,5 @@ NOTHING_OUT_OF_ORDINARY = 6400; -- There is nothing out of the ordinary here.
 
 -- conquest Base
 CONQUEST_BASE = 7047; -- Tallying conquest results...
+SENSE_OMINOUS_PRESENCE = 7329; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 10472; -- new survival guide registered (client DAT, verified)

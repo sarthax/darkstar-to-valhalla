@@ -37,4 +37,6 @@ CONQUEST_BASE = 6497; -- Tallying conquest results...
 
 -- Porter Moogle
     RETRIEVE_DIALOG_ID = 11274; -- You retrieve$ from the porter moogle's care.
+TACHI_KASHA_LEARNED = 10796; -- You have learned the weapon skill Tachi: Kasha! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
+BLADE_KU_LEARNED = 10821; -- You have learned the weapon skill Blade: Ku! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 12286; -- new survival guide registered (client DAT, verified)
