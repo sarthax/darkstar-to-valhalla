@@ -11,10 +11,8 @@ require("scripts/globals/status");
 require("scripts/globals/monstertpmoves");
 ---------------------------------------------
 function onMobSkillCheck(target,mob,skill)
-    if (target:isInDynamis()) then
-        return 0;
-    end
-    return 1;
+    -- Dynamis-only gate blocked LIVE Balaur lists (790/791); allow outdoors too.
+    return 0;
 end;
 
 function onMobWeaponSkill(target, mob, skill)
