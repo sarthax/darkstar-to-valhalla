@@ -5099,6 +5099,79 @@ namespace battleutils
         }
     }
 
+    namespace
+    {
+        constexpr float worldAngleMinDistance = 0.5f;
+        constexpr uint8 worldAngleMaxDeviance = 8;
+
+        inline uint8 coverWorldAngle(const position_t& A, const position_t& B)
+        {
+            if (distance(A, B) <= 0.1f)
+            {
+                return A.rotation;
+            }
+            float radians = atan2f(B.z - A.z, B.x - A.x);
+            int16 rawAngle = static_cast<int16>(radians * -(128.0f / static_cast<float>(M_PI)));
+            return static_cast<uint8>((rawAngle % 256 + 256) % 256);
+        }
+
+        inline int16 coverAngleDifference(uint8 worldAngleA, uint8 worldAngleB)
+        {
+            int16 degreeDiff = static_cast<int16>(worldAngleA) - static_cast<int16>(worldAngleB);
+            if (degreeDiff > 128)
+            {
+                degreeDiff -= 256;
+            }
+            else if (degreeDiff < -128)
+            {
+                degreeDiff += 256;
+            }
+            return degreeDiff;
+        }
+
+        inline bool coverAreInLine(uint8 firstEntityWorldAngle, CBattleEntity* anchorEntity, CBattleEntity* otherEntity)
+        {
+            int16 angleDiff = coverAngleDifference(firstEntityWorldAngle, coverWorldAngle(anchorEntity->loc.p, otherEntity->loc.p));
+            return std::abs(angleDiff) <= worldAngleMaxDeviance;
+        }
+    } // namespace
+
+    CBattleEntity* GetCoverAbilityUser(CBattleEntity* PCoverAbilityTarget, CBattleEntity* PMob)
+    {
+        CBattleEntity* PCoverAbilityUser = nullptr;
+        uint32 coverAbilityTargetID = PCoverAbilityTarget->id;
+
+        if (PCoverAbilityTarget->PParty != nullptr)
+        {
+            for (auto* PMember : PCoverAbilityTarget->PParty->members)
+            {
+                if (coverAbilityTargetID == PMember->GetLocalVar("COVER_ABILITY_TARGET") &&
+                    PMember->StatusEffectContainer->HasStatusEffect(EFFECT_COVER) &&
+                    !PMember->isDead())
+                {
+                    PCoverAbilityUser = PMember;
+                    break;
+                }
+            }
+
+            if (PCoverAbilityUser != nullptr)
+            {
+                uint8 angleTAmob = coverWorldAngle(PMob->loc.p, PCoverAbilityUser->loc.p);
+                float distTAmob = distance(PCoverAbilityUser->loc.p, PMob->loc.p);
+
+                // Check cover user is within melee range, >= 0.5 yalms from mob, closer than covered target, and in-line (LSB battleutils.cpp:6295)
+                if (distTAmob <= PMob->GetMeleeRange() &&
+                    distTAmob >= worldAngleMinDistance &&
+                    distTAmob < distance(PCoverAbilityTarget->loc.p, PMob->loc.p) &&
+                    coverAreInLine(angleTAmob, PMob, PCoverAbilityTarget))
+                {
+                    return PCoverAbilityUser;
+                }
+            }
+        }
+        return nullptr;
+    }
+
     bool HasClaim(CBattleEntity* PEntity, CBattleEntity* PTarget)
     {
         DSP_DEBUG_BREAK_IF(PTarget == nullptr);
