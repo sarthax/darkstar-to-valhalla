@@ -381,6 +381,21 @@ INSERT INTO `mob_skill_lists` VALUES ('Dragon',87,648);
 INSERT INTO `mob_skill_lists` VALUES ('Dragon',87,649);
 INSERT INTO `mob_skill_lists` VALUES ('Dragon',87,650);
 INSERT INTO `mob_skill_lists` VALUES ('Dragon',87,651);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,624); -- vulture_1
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,625); -- vulture_2
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,626); -- vulture_3
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,627); -- vulture_4
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,642);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,643);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,644);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,645);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,646);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,647);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,648);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,649);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,650);
+INSERT INTO `mob_skill_lists` VALUES ('Galarhigg',1154,651);
+
 INSERT INTO `mob_skill_lists` VALUES ('Dvergr',90,2113);
 INSERT INTO `mob_skill_lists` VALUES ('Dvergr',90,2114);
 INSERT INTO `mob_skill_lists` VALUES ('Dvergr',90,2115);
