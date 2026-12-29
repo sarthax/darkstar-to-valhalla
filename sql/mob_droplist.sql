@@ -33023,6 +33023,47 @@ INSERT INTO `mob_droplist` VALUES (4766,0,0,1000,1616,50);
 INSERT INTO `mob_droplist` VALUES (4766,0,0,1000,1649,10);
 INSERT INTO `mob_droplist` VALUES (4766,4,0,1000,1616,0);
 
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 12 (LSB ee1f794 leftovers)
+-- In-dump (DBtool imports sql/mob_droplist.sql; slices are not imported)
+-- ------------------------------------------------------------
+
+-- Odin (Hazhalm_Testing_Grounds) dropId 4768 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/hazhalm_testing_grounds/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4768,0,1,1000,1325,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,1,1000,1320,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,1,1000,1330,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,1,1000,1335,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1326,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1328,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1318,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1321,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1322,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1332,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1333,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1339,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1342,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,2,1000,1334,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2434,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2435,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2436,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2437,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2438,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2429,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2430,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2431,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2432,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,3,1000,2433,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,1325,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,1320,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,1330,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,1335,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,2435,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,4,240,2430,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,5,240,17745,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,5,240,18121,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,5,240,16117,1);
+INSERT INTO `mob_droplist` VALUES (4768,0,5,240,14577,1);
 
 
 /*!40000 ALTER TABLE `mob_droplist` ENABLE KEYS */;
