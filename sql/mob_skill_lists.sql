@@ -505,6 +505,7 @@ INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,923);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,924);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,402);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,926);
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,403); -- stormwind: LSB giant_bird
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,662);
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,663);
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,664);
@@ -579,6 +580,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Gorger',137,750);
 INSERT INTO `mob_skill_lists` VALUES ('Gorger',137,752);
 -- INSERT INTO `mob_skill_lists` VALUES ('Gorger',393,?);
 -- INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',395,?);
+-- feat/mob-skill-lists-1: fill empty list 138 (Gorger_NM) from LSB ee1f794
+INSERT INTO `mob_skill_lists` VALUES ('Gorger_NM',138,750); -- stygian_flatus: LSB gorger_nm; empty list; pools are Gorgers
 INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',139,437);
 INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',139,438);
 INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',139,440);
@@ -746,6 +749,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Marid',180,1707);
 INSERT INTO `mob_skill_lists` VALUES ('MemoryReceptacle',181,542);
 INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1758);
 INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1771);
+INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1752); -- gusting_gouge: LSB merrow gusting_gouge_1765 commented; active DSP 1752
+INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1753); -- hysteric_barrage: LSB hysteric_barrage_1766 commented; active DSP 1753
 -- INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1772);
 -- INSERT INTO `mob_skill_lists` VALUES ('Mimic',439,?);
 INSERT INTO `mob_skill_lists` VALUES ('Mimic',183,588);
@@ -954,6 +959,10 @@ INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',224,671);
 INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',224,672);
 INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',224,673);
 INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',225,669);
+INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',225,668); -- kick_back: LSB shadow_lord
+INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',225,671); -- umbra_smash: LSB shadow_lord
+INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',225,672); -- giga_slash: LSB shadow_lord
+INSERT INTO `mob_skill_lists` VALUES ('ShadowLord',225,673); -- dark_nova: LSB shadow_lord
 INSERT INTO `mob_skill_lists` VALUES ('Sheep',226,260);
 INSERT INTO `mob_skill_lists` VALUES ('Sheep',226,261);
 INSERT INTO `mob_skill_lists` VALUES ('Sheep',226,262);
@@ -1130,6 +1139,8 @@ INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1040); -- Outside allian
 INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,953);
 INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,957);
 INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1046);
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1039); -- hurricane_wing: LSB nidhogg_wyrm
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1041); -- dragon_breath: LSB nidhogg_wyrm
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,813);
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,814);
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,815);
@@ -1202,6 +1213,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Seiryu',278,816);
 INSERT INTO `mob_skill_lists` VALUES ('Seiryu',278,817);
 INSERT INTO `mob_skill_lists` VALUES ('Seiryu',278,818);
 INSERT INTO `mob_skill_lists` VALUES ('Seiryu',278,821);
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',278,813); -- dispelling_wind: LSB seiryu
 INSERT INTO `mob_skill_lists` VALUES ('Byakko',279,270);
 INSERT INTO `mob_skill_lists` VALUES ('Byakko',279,271);
 INSERT INTO `mob_skill_lists` VALUES ('Byakko',279,273);
@@ -1228,6 +1240,9 @@ INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,920);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,921);
 -- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1724);
 -- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723);
+-- feat/mob-skill-lists-1: fill empty list 285 (Gulool) from LSB ee1f794
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',285,1797); -- pw_rushing_slash: LSB gulool rushing_slash id 1797
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',285,1798); -- pw_decussate: LSB gulool decussate id 1798
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1722);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1721);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1720);
@@ -1412,19 +1427,24 @@ INSERT INTO `mob_skill_lists` VALUES ('Avatar-Shiva',319,881);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Shiva',319,882);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Shiva',319,883);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Shiva',319,884);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Shiva',319,880); -- double_slap: LSB avatar_shiva_tbi
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,890);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,891);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,892);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,893);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,888); -- thunderspark: LSB avatar_ramuh_tbl
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ramuh',320,889); -- lightning_armor: LSB avatar_ramuh_tbl
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,853);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,854);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,855);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,856);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,857);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Titan',321,852); -- megalith_throw: LSB avatar_titan_tbe
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ifrit',322,845);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ifrit',322,846);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ifrit',322,847);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ifrit',322,848);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Ifrit',322,844); -- crimson_howl: LSB avatar_ifrit_tbf
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Leviathan',323,861);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Leviathan',323,863);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Leviathan',323,864);
@@ -1434,6 +1454,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,872);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,873);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,874);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,875);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,869); -- whispering_wind: LSB avatar_garuda_tbw
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Garuda',324,871); -- aerial_armor: LSB avatar_garuda_tbw
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Fenrir',325,833);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Fenrir',325,835);
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Fenrir',325,836);
@@ -1735,6 +1757,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1106);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1107);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1108);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1109);
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,592); -- bomb_toss_suicide: LSB goblin
 INSERT INTO `mob_skill_lists` VALUES ('Fly',374,660);
 INSERT INTO `mob_skill_lists` VALUES ('FlyDark',375,318);
 INSERT INTO `mob_skill_lists` VALUES ('FlyDark',375,659);
@@ -2187,6 +2210,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,982); -- Abyssal Drain
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,983); -- Abyssal strike
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,695); -- Blood Weapon
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,1002); -- Summonshadows
+INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,986); -- vortex: LSB zeid vortex_1; DSP id 987 is shockwave — use active vortex 986
 -- INSERT INTO `mob_skill_lists` VALUES ('Ajido-Marujido',481,970); -- Why is Savage Blade here? .. Wrong ID
 -- INSERT INTO `mob_skill_lists` VALUES ('Ajido-Marujido',481,971); -- Why is Royal Bash here?   .. Wrong ID
 INSERT INTO `mob_skill_lists` VALUES ('Volker',482,973); -- Red Lotus Blade
