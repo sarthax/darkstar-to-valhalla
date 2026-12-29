@@ -42,7 +42,10 @@ function onMobRoam(mob)
     local wait = mob:getLocalVar("wait");
     local ready = mob:getLocalVar("ready");
     if (ready == 0 and wait > 40) then
-        local baseID = 17453064 + (mob:getBattlefield():getBattlefieldNumber() - 1) * 4;
+        local bf = mob:getBattlefield();
+        if (bf ~= nil) then
+            local baseID = 17453064 + (bf:getBattlefieldNumber() - 1) * 4;
+        end
         mob:setLocalVar("ready", bit.band(baseID, 0xFFF));
         mob:setLocalVar("wait", 0);
     elseif (ready > 0) then
@@ -57,5 +60,8 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    mob:getBattlefield():lose();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        bf:lose();
+    end
 end;

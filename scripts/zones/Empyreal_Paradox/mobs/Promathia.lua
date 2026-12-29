@@ -22,7 +22,10 @@ end;
 -----------------------------------
 
 function onMobEngaged(mob,target)
-    local bcnmAllies = mob:getBattlefield():getAllies();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        local bcnmAllies = bf:getAllies();
+    end
     for i,v in pairs(bcnmAllies) do
         if (v:getName() == "Prishe") then
             if not v:getTarget() then
@@ -46,7 +49,10 @@ function onMobFight(mob,target)
         mob:stun(1500);
     end
 
-    local bcnmAllies = mob:getBattlefield():getAllies();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        local bcnmAllies = bf:getAllies();
+    end
     for i,v in pairs(bcnmAllies) do
         if not v:getTarget() then
             v:addEnmity(mob,0,1);
@@ -94,7 +100,10 @@ function onEventFinish(player,csid,option,target)
     if (csid == 0x7d04) then
         DespawnMob(target:getID());
         mob = SpawnMob(target:getID()+1);
-        local bcnmAllies = mob:getBattlefield():getAllies();
+        local bf = mob:getBattlefield();
+        if (bf ~= nil) then
+            local bcnmAllies = bf:getAllies();
+        end
         for i,v in pairs(bcnmAllies) do
             v:resetLocalVars();
             local spawn = v:getSpawnPos();
