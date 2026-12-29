@@ -1,25 +1,21 @@
 -----------------------------------
 -- Area: Vunkerl Inlet [S]
 --   NM: Warabouc
--- Ported from LSB ee1f794 scripts/zones/Vunkerl_Inlet_[S]/mobs/Warabouc.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: despawn respawn 7200 + random(0,600)
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
-end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
+end;
+
+-----------------------------------
+-- onMobDespawn
+-----------------------------------
+
+function onMobDespawn(mob)
+    mob:setRespawnTime(7200 + math.random(0, 600)); -- LSB 2h + 10m window
 end;
