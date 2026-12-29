@@ -32870,7 +32870,7 @@ INSERT INTO `mob_droplist` VALUES (4563,0,0,1000,18604,426);
 INSERT INTO `mob_droplist` VALUES (4564,0,0,1000,15850,50);
 INSERT INTO `mob_droplist` VALUES (4565,0,0,1000,15851,50);
 INSERT INTO `mob_droplist` VALUES (4566,0,0,1000,15941,384);
-INSERT INTO `mob_droplist` VALUES (4567,0,0,1000,16037,59); 
+INSERT INTO `mob_droplist` VALUES (4567,0,0,1000,16037,59);
 INSERT INTO `mob_droplist` VALUES (4568,0,0,1000,16038,70);
 INSERT INTO `mob_droplist` VALUES (4569,0,0,1000,15943,140);
 INSERT INTO `mob_droplist` VALUES (4570,0,0,1000,18841,100);
@@ -33117,6 +33117,55 @@ INSERT INTO `mob_droplist` VALUES (2664,0,0,1000,2428,80);
 INSERT INTO `mob_droplist` VALUES (2805,2,0,1000,842,0);
 INSERT INTO `mob_droplist` VALUES (2805,0,0,1000,842,100);
 INSERT INTO `mob_droplist` VALUES (2805,0,0,1000,5581,80);
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 10 (LSB ee1f794)
+-- In-dump (DBtool imports sql/mob_droplist.sql; slices are not imported)
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 10 (battlefields) from LSB ee1f794
+
+-- Angra_Mainyu (Dynamis-Beaucedine) dropId 4599 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_beaucedine/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4599,0,0,1000,3424,1000);
+INSERT INTO `mob_droplist` VALUES (4599,0,0,1000,3493,50);
+INSERT INTO `mob_droplist` VALUES (4599,0,1,10,1450,1);
+INSERT INTO `mob_droplist` VALUES (4599,0,1,10,1453,1);
+INSERT INTO `mob_droplist` VALUES (4599,0,1,10,1456,1);
+
+-- Maat (Waughroon_Shrine) dropId 4600 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/waughroon_shrine/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4600,2,0,1000,4181,0);
+
+-- Vanguard_Dragontamer (Dynamis-Jeuno) dropId 4601 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_jeuno/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4601,0,0,1000,1470,10);
+INSERT INTO `mob_droplist` VALUES (4601,0,0,1000,1520,10);
+INSERT INTO `mob_droplist` VALUES (4601,0,1,10,15066,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,1,10,18326,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,1,10,18338,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,1,10,18344,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,2,10,3497,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,2,10,3495,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,2,10,3496,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15102,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15144,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15082,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15103,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15119,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15121,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15124,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15135,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15137,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15141,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15143,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,3,50,15115,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,4,10,16352,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,4,10,15028,1);
+INSERT INTO `mob_droplist` VALUES (4601,0,4,10,11396,1);
+INSERT INTO `mob_droplist` VALUES (4601,2,0,1000,1449,0);
+INSERT INTO `mob_droplist` VALUES (4601,2,0,1000,1452,0);
+INSERT INTO `mob_droplist` VALUES (4601,2,0,1000,1455,0);
+
 INSERT INTO `mob_droplist` VALUES (2828,0,0,1000,2633,1000);
 INSERT INTO `mob_droplist` VALUES (2828,0,0,1000,16152,290);
 INSERT INTO `mob_droplist` VALUES (2828,0,0,1000,16174,340);
