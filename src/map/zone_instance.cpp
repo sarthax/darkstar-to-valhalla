@@ -165,16 +165,20 @@ void CZoneInstance::DecreaseZoneCounter(CCharEntity* PChar)
         PChar->StatusEffectContainer->DelStatusEffectSilent(EFFECT_LEVEL_RESTRICTION);
         PChar->PInstance = nullptr;
 
+        // Do NOT delete Failed/Completed instances here. Zone-out (0x00D) and the matching
+        // zone-in (0x00A) share one packet-handler turn; freeing the CInstance (and its mobs/
+        // NPCs) mid-turn use-after-frees any Lua userdata / entity timers still live for that
+        // Assault/Nyzul run. SIGSEGV then hits kernel.cpp's handler -> do_abort -> luautils::free.
+        // LSB #6404 / ee1f794: only mark a wipe for still-active empties; ZoneServer() reaps
+        // Failed/Completed + CharListEmpty on a later tick once the zone transition has finished.
         if (instance->CharListEmpty())
         {
-            if (instance->Failed() || instance->Completed())
+            if (!(instance->Failed() || instance->Completed()))
             {
-                instanceList.erase(std::find(instanceList.begin(), instanceList.end(), instance));
-                delete instance;
-            }
-            else
-            {
-                instance->SetWipeTime(server_clock::now());
+                // Match lua_instance setWipeTime: store start + elapsed so getWipeTime returns
+                // the elapsed ms scripts expect (not wall-clock now, which made empty leaves
+                // look like an aged wipe and fail on the next OnInstanceTimeUpdate).
+                instance->SetWipeTime(get_server_start_time() + instance->GetElapsedTime(server_clock::now()));
             }
         }
     }
