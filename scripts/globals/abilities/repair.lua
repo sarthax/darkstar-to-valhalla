@@ -76,7 +76,7 @@ function onUseAbility(player,target,ability)
         if pet:delStatusEffect(EFFECT_SILENCE) then return true end
         if pet:delStatusEffect(EFFECT_BANE) then return true end
         if pet:delStatusEffect(EFFECT_CURSE_II) then return true end
-        if pet:delStatusEffect(EFFECT_CURSE) then return true end
+        if pet:delStatusEffect(EFFECT_CURSE_I) then return true end
         if pet:delStatusEffect(EFFECT_PARALYSIS) then return true end
         if pet:delStatusEffect(EFFECT_PLAGUE) then return true end
         if pet:delStatusEffect(EFFECT_POISON) then return true end

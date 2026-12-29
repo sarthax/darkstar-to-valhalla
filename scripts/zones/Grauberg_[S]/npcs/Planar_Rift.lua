@@ -71,7 +71,7 @@ function onEventFinish(player,csid,option,npc)
     end
     local mob = GetMobByID(MOB_FIRST + idx);
     local rift = GetNPCByID(RIFT_FIRST + idx);
-    if (mob == nil or mob:isSpawned() or rift:getStatus() ~= STATUS_NORMAL) then return; end
+    if (rift == nil or mob == nil or mob:isSpawned() or rift:getStatus() ~= STATUS_NORMAL) then return; end
     player:delKeyItem(VOIDSTONES[voidstoneCount(player)]); -- [D] stock semantics unverified
     vwSpawnAtRift(rift, MOB_FIRST + idx, player, function(mob)
         for _, m in pairs(player:getAlliance()) do
