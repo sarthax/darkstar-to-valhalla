@@ -114,6 +114,13 @@ function onEventUpdate( player, csid, option)
     -- printf("RESULT: %u",option);
     if (csid == 0x0385) then
         lightCutsceneUpdate(player); -- Quest: I Can Hear A Rainbow
+    elseif (csid == 0x0387) then
+        -- LSB 8_1_Vain: tracking CS updates during onEventUpdate (was wrongly in onEventFinish)
+        if (player:getZPos() >  -331) then
+            player:updateEvent(0,0,0,0,0,3);
+        else
+            player:updateEvent(0,0,0,0,0,2);
+        end
     end
 end;
 
@@ -126,11 +133,5 @@ function onEventFinish( player, csid, option)
     -- printf("RESULT: %u",option);
     if (csid == 0x0385) then
         lightCutsceneFinish(player); -- Quest: I Can Hear A Rainbow
-    elseif (csid == 0x0387) then
-        if (player:getZPos() >  -331) then
-            player:updateEvent(0,0,0,0,0,3);
-        else
-            player:updateEvent(0,0,0,0,0,2);
-        end
     end
 end;

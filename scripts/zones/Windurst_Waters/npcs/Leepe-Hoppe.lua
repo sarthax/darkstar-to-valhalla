@@ -21,9 +21,10 @@ function onTrigger(player,npc)
     local realday = tonumber(os.date("%j")); -- %M for next minute, %j for next day
     local MissionStatus = player:getVar("MissionStatus");
 
-    -- Check if we are on Windurst Mission 1-3 and haven't already delivered both offerings.
+    -- Windurst Mission 1-3: CS 140 only before offerings are issued (status 0).
+    -- After Giddeus delivery (status 2, KIs gone) the old check re-fired 140 and rewound status.
     if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and MissionStatus < 3) then
-        if (player:hasKeyItem(FOOD_OFFERINGS) == false and player:hasKeyItem(DRINK_OFFERINGS) == false) then
+        if (MissionStatus == 0 and player:hasKeyItem(FOOD_OFFERINGS) == false and player:hasKeyItem(DRINK_OFFERINGS) == false) then
             player:startEvent(140);
         elseif (MissionStatus >= 1) then
             player:startEvent(142); -- Keep displaying the instructions
@@ -33,7 +34,8 @@ function onTrigger(player,npc)
         player:startEvent(734);
     elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 1) then
         player:startEvent(735);
-    elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 2) then
+    elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and MissionStatus >= 2 and MissionStatus <= 4) then
+        -- LSB reminder covers status 2–4 (Jakoh no longer advances status)
         player:startEvent(739);
     elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 5 and player:hasKeyItem(BOOK_OF_THE_GODS)) then
         player:startEvent(742);

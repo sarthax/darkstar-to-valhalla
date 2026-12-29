@@ -34,7 +34,8 @@ function onTrigger(player,npc)
     teacherstatus = player:getQuestStatus(WINDURST,TEACHER_S_PET);
 
     if (player:getCurrentMission(WINDURST) == VAIN and player:getVar("MissionStatus") == 0) then
-        player:startEvent(0x02F0,0,STAR_SEEKER);
+        -- LSB CS 752 param is Aurastery Ring (Star Seeker is still granted on finish)
+        player:startEvent(0x02F0,0,AURASTERY_RING);
     elseif (player:getCurrentMission(WINDURST) == VAIN and player:getVar("MissionStatus") >= 1) then
         if (player:getVar("MissionStatus") < 4) then
             player:startEvent(0x02F1);
@@ -191,6 +192,10 @@ function onEventFinish(player,csid,option)
         player:addTitle(FUGITIVE_MINISTER_BOUNTY_HUNTER);
 
     elseif (csid == 0x02F6) then
+        -- LSB 8_1_Vain: remove Magic Drained Star Seeker on complete
+        if (player:hasKeyItem(MAGIC_DRAINED_STAR_SEEKER)) then
+            player:delKeyItem(MAGIC_DRAINED_STAR_SEEKER);
+        end
         finishMissionTimeline(player,3,csid,option);
     end
 end;

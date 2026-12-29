@@ -121,6 +121,7 @@ function onEventUpdate( player, csid, option)
     if (csid == 0x0003) then
         lightCutsceneUpdate(player); -- Quest: I Can Hear A Rainbow
     elseif (csid == 0x0005) then
+        -- Keep base DSP / LSB z>45 gate (review: no sourced threshold/value change)
         if (player:getZPos() > 45) then
             if (player:getZPos() > -301) then
             player:updateEvent(0,0,0,0,0,1);

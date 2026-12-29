@@ -52,7 +52,9 @@ function onEventFinish(player,csid,option)
 
     if (csid == 0x7d01) then
         if (player:getCurrentMission(WINDURST) == SAINTLY_INVITATION) then
+            -- LSB 6_2_Saintly_Invitation: certificate replaces Holy One's Invitation
             player:addTitle(VICTOR_OF_THE_BALGA_CONTEST);
+            player:delKeyItem(HOLY_ONES_INVITATION);
             player:addKeyItem(BALGA_CHAMPION_CERTIFICATE);
             player:messageSpecial(KEYITEM_OBTAINED,BALGA_CHAMPION_CERTIFICATE);
             player:setVar("MissionStatus",2);

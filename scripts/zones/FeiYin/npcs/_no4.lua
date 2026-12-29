@@ -11,6 +11,7 @@ package.loaded["scripts/zones/FeiYin/TextIDs"] = nil;
 
 require("scripts/globals/quests");
 require("scripts/globals/settings");
+require("scripts/globals/missions");
 require("scripts/zones/FeiYin/TextIDs");
 require("scripts/globals/keyitems");
 
@@ -27,8 +28,9 @@ end;
 
 function onTrigger(player,npc)
 
-    -- Windurst 8-2
-    if (player:getCurrentMission(WINDURST) == THE_JESTER_WHO_D_BE_KING and player:getVar("MissionStatus") == 1) then
+    -- Windurst 8-2 (skip if Rhinostery Ring already held)
+    if (player:getCurrentMission(WINDURST) == THE_JESTER_WHO_D_BE_KING and player:getVar("MissionStatus") == 1
+        and player:hasKeyItem(RHINOSTERY_RING) == false) then
         player:startEvent(0x0016);
 
     -- Curses, Foiled A_Golem!?

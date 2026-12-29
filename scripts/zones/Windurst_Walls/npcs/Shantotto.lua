@@ -11,6 +11,7 @@ require("scripts/globals/settings");
 require("scripts/globals/quests");
 require("scripts/globals/keyitems");
 require("scripts/globals/titles");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action
@@ -195,6 +196,12 @@ function onEventFinish(player,csid,option)
     elseif (csid == 0x01f2) then
         player:setMaskBit(player:getVar("WildcatWindurst"),"WildcatWindurst",6,true);
     elseif (csid == 0x018D) then
+        -- LSB 8_2: glove replaces the five Jester rings
+        player:delKeyItem(MANUSTERY_RING);
+        player:delKeyItem(OPTISTERY_RING);
+        player:delKeyItem(AURASTERY_RING);
+        player:delKeyItem(RHINOSTERY_RING);
+        player:delKeyItem(ORASTERY_RING);
         player:addKeyItem(GLOVE_OF_PERPETUAL_TWILIGHT)
         player:messageSpecial(KEYITEM_OBTAINED,GLOVE_OF_PERPETUAL_TWILIGHT);
         player:setVar("MissionStatus",8)

@@ -7,6 +7,8 @@ package.loaded["scripts/zones/Inner_Horutoto_Ruins/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Inner_Horutoto_Ruins/TextIDs");
+require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action
@@ -45,6 +47,10 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x004B) then
-        player:setVar("MissionStatus",10)
+        -- LSB CS 75: clear Book of the Gods mid-mission
+        player:setVar("MissionStatus",10);
+        if (player:hasKeyItem(BOOK_OF_THE_GODS)) then
+            player:delKeyItem(BOOK_OF_THE_GODS);
+        end
     end
 end;
