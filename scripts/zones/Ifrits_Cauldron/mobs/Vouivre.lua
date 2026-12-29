@@ -27,6 +27,8 @@ end;
 function onMobSpawn(mob)
     mob:setMod(MOD_REGEN, 50);
     -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
+    mob:setMod(MOD_TRIPLE_ATTACK, 30);
+
 end;
 
 -----------------------------------

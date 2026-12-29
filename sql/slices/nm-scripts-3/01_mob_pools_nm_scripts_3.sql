@@ -1,3 +1,7 @@
+-- SHARED-POOL NOTE: some pools also appear on Nyzul_Isle (zone 77) under the same
+-- mob name with spawntype SCRIPTED. Immunity/cmb fills still match those copies.
+-- Do not UPDATE a pool used by a differently different mob in another zone.
+
 -- nm-scripts-3: mob_pools fills ONLY when currently 0 / default
 -- immunity: fill only if immunity = 0
 -- cmbDmgMult: fill only if cmbDmgMult = 100 (schema default)

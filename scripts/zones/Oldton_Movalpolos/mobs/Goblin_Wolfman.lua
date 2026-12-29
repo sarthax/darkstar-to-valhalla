@@ -22,6 +22,7 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    mob:setMod(MOD_DELAYP, 0);
     -- LSB BASE_DAMAGE_MULTIPLIER 200 -> cmbDmgMult SQL if default 100
     -- TODO(DSP): LSB *_RES_RANK mods — no MOD_*_RES_RANK in status.lua
 end;
