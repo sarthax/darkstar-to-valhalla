@@ -164,5 +164,15 @@ function onEventFinish(player,csid,option)
     elseif (csid == 143) then
         player:completeQuest(JEUNO,STORMS_OF_FATE);
         player:setVar('StormsOfFate',0);
+        -- CoP Dawn → The Last Verse
+        -- LSB: scripts/missions/cop/8_4_Dawn.lua completes on Norg CS 232/234
+        -- (Apocalypse Nigh) when Status==8. DSP has no Apocalypse Nigh wiring;
+        -- Storms of Fate completion (CS 143 at PromathiaStatus==7) is the
+        -- nearest wired post-Dawn beat, so complete here and add THE_LAST_VERSE.
+        if (player:getCurrentMission(COP) == DAWN and player:getVar("PromathiaStatus") == 7) then
+            player:completeMission(COP, DAWN);
+            player:addMission(COP, THE_LAST_VERSE);
+            player:setVar("PromathiaStatus", 0);
+        end
     end
 end;
