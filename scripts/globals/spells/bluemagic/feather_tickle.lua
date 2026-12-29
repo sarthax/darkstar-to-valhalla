@@ -39,10 +39,10 @@ function onSpellCast(caster,target,spell)
     
     if (target:getTP() == 0) then
         spell:setMsg(75);
-    else
-        target:delTP(power);
-        spell:setMsg(431);
+        return 0;
     end
-    
-    return tp;
+
+    target:delTP(power);
+    spell:setMsg(431);
+    return power;
 end;
