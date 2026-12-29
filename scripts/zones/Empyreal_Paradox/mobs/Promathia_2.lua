@@ -22,7 +22,10 @@ end;
 -----------------------------------
 
 function onMobEngaged(mob,target)
-    local bcnmAllies = mob:getBattlefield():getAllies();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        local bcnmAllies = bf:getAllies();
+    end
     for i,v in pairs(bcnmAllies) do
         if (v:getName() == "Prishe") then
             if not v:getTarget() then
@@ -50,7 +53,10 @@ function onMobFight(mob,target)
         mob:AnimationSub(0);
     end
 
-    local bcnmAllies = mob:getBattlefield():getAllies();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        local bcnmAllies = bf:getAllies();
+    end
     for i,v in pairs(bcnmAllies) do
         if not v:getTarget() then
             v:addEnmity(mob,0,1);

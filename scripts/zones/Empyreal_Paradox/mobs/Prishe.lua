@@ -31,7 +31,10 @@ function onMobRoam(mob)
     local wait = mob:getLocalVar("wait");
     local ready = mob:getLocalVar("ready");
     if (ready == 0 and wait > 240) then
-        local baseID = 16924673 + (mob:getBattlefield():getBattlefieldNumber() - 1) * 2
+        local bf = mob:getBattlefield();
+        if (bf ~= nil) then
+            local baseID = 16924673 + (bf:getBattlefieldNumber() - 1) * 2
+        end
         if (GetMobAction(baseID) ~= ACTION_NONE) then
             mob:entityAnimationPacket("prov");
             mob:messageText(mob, PRISHE_TEXT);

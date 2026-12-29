@@ -37,7 +37,10 @@ function onMobFight(mob,target)
         end
 
         if (mob:getHPP() <= 15) then
-            mob:getBattlefield():win();
+            local bf = mob:getBattlefield();
+            if (bf ~= nil) then
+                bf:win();
+            end
         end
     else
         local count = mob:getLocalVar("DespawnCount");

@@ -61,7 +61,10 @@ function onMonsterMagicPrepare(mob, target)
         mob:setLocalVar("warp",2);
         return 261;
     elseif (mob:getLocalVar("warp") == 2) then
-        mob:getBattlefield():lose();
+        local bf = mob:getBattlefield();
+        if (bf ~= nil) then
+            bf:lose();
+        end
         return -1;
     elseif (rnd == 1) then
         mob:showText(mob,KARABARA_FIRE);
@@ -90,7 +93,10 @@ end;
 -----------------------------------
 
 function onMobDespawn(mob, player, isKiller)
-    mob:getBattlefield():lose();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        bf:lose();
+    end
 end;
 
 -----------------------------------
@@ -98,5 +104,8 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    mob:getBattlefield():lose();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        bf:lose();
+    end
 end;

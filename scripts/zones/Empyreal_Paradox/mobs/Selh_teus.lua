@@ -60,5 +60,8 @@ end;
 
 function onMobDeath(mob, player, isKiller)
     mob:messageText(mob, SELHTEUS_TEXT);
-    mob:getBattlefield():lose();
+    local bf = mob:getBattlefield();
+    if (bf ~= nil) then
+        bf:lose();
+    end
 end;
