@@ -51,7 +51,8 @@ end;
 function onEventFinish(player,csid,option)
 -- print(bc finish csid ..csid.. and option ..option);
 
-    if (csid == 0x7d01 and option == 0 and player:getCurrentMission(SANDORIA) == SAVE_THE_CHILDREN and player:getVar("MissionStatus") == 2) then
+    -- Match other nation BCNMs: grant on win CS regardless of option (option==0 soft-locked some clients).
+    if (csid == 0x7d01 and player:getCurrentMission(SANDORIA) == SAVE_THE_CHILDREN and player:getVar("MissionStatus") == 2) then
         player:setTitle(FODDERCHIEF_FLAYER);
         player:addKeyItem(ORCISH_HUT_KEY);
         player:messageSpecial(KEYITEM_OBTAINED,ORCISH_HUT_KEY);

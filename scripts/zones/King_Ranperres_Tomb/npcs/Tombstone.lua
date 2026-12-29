@@ -37,7 +37,8 @@ function onTrigger(player,npc)
     local Z = npc:getZPos();
 
     if (X >= -1 and X <= 1 and Z >= -106 and Z <= -102) then
-        if (currentMission == BAT_HUNT and MissionStatus <= 1) then
+        -- First Bat Hunt only: repeat trades Bat Fang at the gate (do not re-play tomb CS).
+        if (currentMission == BAT_HUNT and BatHuntCompleted == false and MissionStatus <= 1) then
             player:startEvent(0x0004);
         else
             player:startEvent(0x0002);

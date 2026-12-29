@@ -6,6 +6,8 @@
 package.loaded["scripts/zones/Waughroon_Shrine/TextIDs"] = nil;
 -----------------------------------
 
+require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/zones/Waughroon_Shrine/TextIDs");
 
 -----------------------------------
