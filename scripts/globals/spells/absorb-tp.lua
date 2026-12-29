@@ -43,7 +43,6 @@ function onSpellCast(caster,target,spell)
         spell:setMsg(454);
 
         dmg = dmg * ((100 + caster:getMod(MOD_AUGMENTS_ABSORB)) / 100)
-        dmg = applyNetherVoid(caster, dmg);
 
         if ((target:getTP()) < dmg) then
             dmg = target:getTP();

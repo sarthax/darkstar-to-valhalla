@@ -65,8 +65,8 @@ INSERT INTO `traits` VALUES ('2','evasion bonus','19','75','3','68','35','WOTG')
 INSERT INTO `traits` VALUES ('2','evasion bonus','19','86','4','68','48','ABYSSEA');
 INSERT INTO `traits` VALUES ('3','attack bonus','1','30','1','23','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','1','30','1','24','10',null);
-INSERT INTO `traits` VALUES ('3','attack bonus','1','90','2','23','22','ABYSSEA');
-INSERT INTO `traits` VALUES ('3','attack bonus','1','90','2','24','22','ABYSSEA');
+INSERT INTO `traits` VALUES ('3','attack bonus','1','91','2','23','22','ABYSSEA');
+INSERT INTO `traits` VALUES ('3','attack bonus','1','91','2','24','22','ABYSSEA');
 INSERT INTO `traits` VALUES ('3','attack bonus','8','10','1','23','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','8','10','1','24','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','8','30','2','23','22',null);

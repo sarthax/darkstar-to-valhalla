@@ -367,16 +367,6 @@ function applyResistanceAbility(player,target,element,skill,bonus)
     return getMagicResist(p);
 end;
 
--- Nether Void: % bonus to dark absorb/drain potency; consumed on use.
-function applyNetherVoid(caster, amount)
-    local effect = caster:getStatusEffect(EFFECT_NETHER_VOID);
-    if (effect ~= nil) then
-        amount = math.floor(amount * (1 + effect:getPower() / 100));
-        caster:delStatusEffect(EFFECT_NETHER_VOID);
-    end
-    return amount;
-end;
-
 -- Applies resistance for additional effects
 function applyResistanceAddEffect(player,target,element,bonus)
 
