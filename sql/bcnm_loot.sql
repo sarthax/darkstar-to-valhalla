@@ -942,25 +942,6 @@ INSERT INTO `bcnm_loot` VALUES ('110', '1955', '200', '5');  --  NIN,
 INSERT INTO `bcnm_loot` VALUES ('110', '2659', '62', '5');  --  COR,
 INSERT INTO `bcnm_loot` VALUES ('110', '2715', '407', '5');  --  DNC
 
--- fix/bcnm-five-custom-and-loot box 865
-INSERT INTO `bcnm_loot` VALUES (865,5287,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5286,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5288,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5293,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5289,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5292,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5291,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,5290,1250,1);
-INSERT INTO `bcnm_loot` VALUES (865,1794,3334,2);
-INSERT INTO `bcnm_loot` VALUES (865,1793,3333,2);
-INSERT INTO `bcnm_loot` VALUES (865,1795,3333,2);
-INSERT INTO `bcnm_loot` VALUES (865,1796,5000,3);
-INSERT INTO `bcnm_loot` VALUES (865,1797,5000,3);
-INSERT INTO `bcnm_loot` VALUES (865,0,7000,4);
-INSERT INTO `bcnm_loot` VALUES (865,1790,1500,4);
-INSERT INTO `bcnm_loot` VALUES (865,1792,1000,4);
-INSERT INTO `bcnm_loot` VALUES (865,1791,500,4);
-
 -- -------------------------------------
 -- SE Appollyon Second floor
 -- -------------------------------------
