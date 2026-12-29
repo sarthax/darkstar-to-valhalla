@@ -769,8 +769,8 @@ EFFECT_CHAINBOUND               = 798
 EFFECT_SKILLCHAIN               = 799
 EFFECT_DYNAMIS                  = 800
 EFFECT_MEDITATE                 = 801 -- Dummy effect for SAM Meditate JA
--- EFFECT_PLACEHOLDER              = 802 -- Description
--- 802-1022
+EFFECT_TOMAHAWK                 = 802 -- WAR Tomahawk merit JA (unused slot; LSB uses 805)
+-- 803-1022
 -- EFFECT_PLACEHOLDER             = 1023 -- The client dat file seems to have only this many "slots", results of exceeding that are untested.
 
 ----------------------------------
