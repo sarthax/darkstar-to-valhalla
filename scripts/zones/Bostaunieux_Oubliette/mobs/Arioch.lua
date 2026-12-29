@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Bostaunieux Oubliette
 --   NM: Arioch
--- Ported from LSB ee1f794 (ADD_EFFECT HP Drain)
+-- Ported from LSB ee1f794 (ADD_EFFECT HP Drain at 10%)
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/magic");
@@ -12,7 +12,7 @@ require("scripts/globals/msg");
 -----------------------------------
 
 function onMobInitialize(mob)
-    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
 -----------------------------------
@@ -20,7 +20,8 @@ end;
 -----------------------------------
 
 function onAdditionalEffect(mob, target, damage)
-    local chance = 15;
+    -- LSB ee1f794 xi.mob.ae.HP_DRAIN default chance 10%
+    local chance = 10;
     if (math.random(0, 99) >= chance) then
         return 0, 0, 0;
     end

@@ -2,10 +2,12 @@
 -- Area: Arrapago Reef
 --   NM: Bukki
 -- Ported from LSB ee1f794: Manafont hpp 10-50, TP 3000 at start, GIL_MAX -1,
--- low-HP switches to skill spam (BAKKA_LOW_HP approximated by disabling magic).
+-- low-HP switches to skill-list Bukki_Low_HP (787: Frenetic Rip 1711).
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
+
+local BUKKI_LOW_HP = 787; -- sql/mob_skill_lists.sql (Frenetic Rip only)
 
 -----------------------------------
 -- onMobInitialize
@@ -50,8 +52,8 @@ function onMobFight(mob, target)
     if (threshold > 0 and mob:getHPP() <= threshold) then
         mob:setLocalVar("tp_spam", 0);
         mob:SetMagicCastingEnabled(false);
-        -- LSB: setMobSkillAttack(BAKKA_LOW_HP) — no DSP skill-list swap binding; keep melee TP spam
-        mob:setMod(MOD_REGAIN, 500);
+        -- LSB setMobSkillAttack(BAKKA_LOW_HP) → DSP ATTACK_SKILL_LIST
+        mob:setMobMod(MOBMOD_ATTACK_SKILL_LIST, BUKKI_LOW_HP);
     end
 end;
 

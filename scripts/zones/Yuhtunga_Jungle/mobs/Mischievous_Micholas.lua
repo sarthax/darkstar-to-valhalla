@@ -1,28 +1,10 @@
 -----------------------------------
 -- Area: Yuhtunga Jungle
 --   NM: Mischievous Micholas
--- Ported from LSB ee1f794. Pool 2677 shared with Nyzul — no pool UPDATE;
--- immunities / damage via script setMobMod / setMod only.
+-- Ported from LSB ee1f794. Own pool 6997 (immunity 17, cmbDmgMult 150);
+-- shared pool 2677 remains for Nyzul Isle.
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- LSB immunities SLEEP+SILENCE (=17); apply per-instance (shared pool)
-    mob:setMobMod(MOBMOD_IMMUNITY, 17);
-end;
-
------------------------------------
--- onMobSpawn
------------------------------------
-
-function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 — no DSP mobmod; approximate with ATT
-    mob:addMod(MOD_ATT, 50);
-end;
 
 -----------------------------------
 -- onMobDeath
