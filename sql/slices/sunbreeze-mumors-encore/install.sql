@@ -12,12 +12,14 @@
 -- battlefield ---------------------------------------------------------------
 REPLACE INTO `bcnm_info` VALUES (534,206,'mumors_encore','',0,0,1800,99,6,181,5);
 -- (bcnmId,area,mobid,condition) 1=spawned at start, 2=win requirement
+DELETE FROM `bcnm_battlefield` WHERE `bcnmId` = 534;
 REPLACE INTO `bcnm_battlefield` VALUES (534,1,17621560,1);
 REPLACE INTO `bcnm_battlefield` VALUES (534,1,17621561,2);
 -- Mumor is NOT a battlefield mob: the bcnm Lua spawns her as an ally via battlefield:insertAlly(18814) (allegiance 1)
 
 -- loot: 6x Ullegore Statue ----------------------------------------------------
 REPLACE INTO `item_basic` VALUES (3728,0,'ullegore_statue','ullegore_statue',1,49152,0,0,0);
+DELETE FROM `bcnm_loot` WHERE `LootDropId` = 181;
 REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,1);
 REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,2);
 REPLACE INTO `bcnm_loot` VALUES (181,3728,1000,3);
