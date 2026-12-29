@@ -15,7 +15,7 @@ function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_GIL_MIN, 3600);
     mob:setMobMod(MOBMOD_GIL_MAX, 3600);
     -- LSB immunities: DARK_SLEEP
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    -- Shared Nyzul/DadoughVanguar pool — no pool UPDATE.
 end;
 
 -----------------------------------
@@ -23,7 +23,7 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
+    -- Shared pool — cmbDmgMult not updated pool-wide.
 end;
 
 -----------------------------------

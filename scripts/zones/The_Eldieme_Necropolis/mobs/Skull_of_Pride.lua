@@ -1,9 +1,7 @@
 -----------------------------------
 -- Area: The Eldieme Necropolis
 --   NM: Skull of Pride
--- Ported from LSB ee1f794 scripts/zones/The_Eldieme_Necropolis/mobs/Skull_of_Pride.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: NO_STANDBACK 1.
 -----------------------------------
 require("scripts/globals/status");
 
@@ -12,9 +10,7 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    mob:setMod(MOD_TRIPLE_ATTACK, 5);
-    -- LSB immunities: DARK_SLEEP
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    mob:setMobMod(MOBMOD_NO_STANDBACK, 1);
 end;
 
 -----------------------------------
@@ -22,6 +18,7 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
+    mob:setMod(MOD_TRIPLE_ATTACK, 5);
     mob:setMod(MOD_STORETP, 50);
 end;
 
@@ -30,5 +27,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

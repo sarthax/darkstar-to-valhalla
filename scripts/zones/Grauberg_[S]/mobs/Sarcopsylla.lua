@@ -1,11 +1,10 @@
 -----------------------------------
 -- Area: Grauberg [S]
 --   NM: Sarcopsylla
--- Ported from LSB ee1f794 scripts/zones/Grauberg_[S]/mobs/Sarcopsylla.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: fire additional effect (damage/2).
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 mixins = { require("scripts/mixins/families/chigoe") }
 
 -----------------------------------
@@ -14,17 +13,31 @@ mixins = { require("scripts/mixins/families/chigoe") }
 
 function onMobInitialize(mob)
     mob:setMod(MOD_TRIPLE_ATTACK, 100);
-    -- LSB immunities: GRAVITY, BIND, SILENCE, LIGHT_SLEEP, DARK_SLEEP, PETRIFY
-    -- No DSP IMMUNITY bit for: PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 23)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_FIRE, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_FIRE, 0);
+    dmg = adjustForTarget(target, dmg, ELE_FIRE);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_FIRE, dmg);
+    if (dmg < 0) then
+        dmg = 0;
+    end
+    return SUBEFFECT_FIRE_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

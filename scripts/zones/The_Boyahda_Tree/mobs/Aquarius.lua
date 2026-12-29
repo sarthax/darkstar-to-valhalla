@@ -1,21 +1,20 @@
 -----------------------------------
 -- Area: The Boyahda Tree
 --   NM: Aquarius
--- Ported from LSB ee1f794 scripts/zones/The_Boyahda_Tree/mobs/Aquarius.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: water additional effect (damage/2).
+-- Pool 206 shared with Nyzul Isle — no pool UPDATE.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
     mob:setMobMod(MOBMOD_GIL_MIN, 18000);
     mob:setMobMod(MOBMOD_GIL_MAX, 18000);
-    -- LSB immunities: LIGHT_SLEEP, DARK_SLEEP, POISON
-    -- SQL immunity fill only if pool currently 0 (desired mask 257)
 end;
 
 -----------------------------------
@@ -23,18 +22,35 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
-    -- TODO(DSP): LSB *_RES_RANK mods — no MOD_*_RES_RANK in status.lua
     mob:setMod(MOD_DEF, 1100);
-
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local chance = 25;
+    if (math.random(0, 99) >= chance) then
+        return 0, 0, 0;
+    end
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_WATER, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_WATER, 0);
+    dmg = adjustForTarget(target, dmg, ELE_WATER);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_WATER, dmg);
+    if (dmg < 0) then
+        dmg = 0;
+    end
+    return SUBEFFECT_WATER_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

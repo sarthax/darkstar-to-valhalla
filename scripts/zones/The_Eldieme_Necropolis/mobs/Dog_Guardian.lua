@@ -14,7 +14,7 @@ require("scripts/globals/status");
 function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_IDLE_DESPAWN, 180);
     -- LSB immunities: DARK_SLEEP
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    -- Shared Nyzul/DadoughVanguar pool — no pool UPDATE.
 end;
 
 -----------------------------------

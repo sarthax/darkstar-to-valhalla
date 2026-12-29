@@ -1,11 +1,10 @@
 -----------------------------------
 -- Area: Grauberg [S]
 --   NM: Scitalis
--- Ported from LSB ee1f794 scripts/zones/Grauberg_[S]/mobs/Scitalis.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: wind additional effect (damage/2).
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
@@ -13,17 +12,31 @@ require("scripts/globals/status");
 
 function onMobInitialize(mob)
     mob:setMod(MOD_DOUBLE_ATTACK, 50);
-    -- LSB immunities: GRAVITY, SILENCE, SLOW, DARK_SLEEP, PETRIFY
-    -- No DSP IMMUNITY bit for: PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 147)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_WIND, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_WIND, 0);
+    dmg = adjustForTarget(target, dmg, ELE_WIND);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_WIND, dmg);
+    if (dmg < 0) then
+        dmg = 0;
+    end
+    return SUBEFFECT_WIND_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

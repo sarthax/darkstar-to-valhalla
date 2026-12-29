@@ -22,7 +22,7 @@ end;
 
 function onMobSpawn(mob)
     mob:setMod(MOD_STORETP, 125);
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
+    -- Shared pool — cmbDmgMult not updated pool-wide.
 end;
 
 -----------------------------------
