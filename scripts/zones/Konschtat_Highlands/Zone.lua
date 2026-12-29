@@ -131,33 +131,3 @@ function onEventFinish( player, csid, option)
         lightCutsceneFinish(player); -- Quest: I Can Hear A Rainbow
     end
 end;
-
------------------------------------
--- onGameHour
--- Haty (17220000): night + full moon + cooldown.
--- Bendigeit Vran (17220001): night + new moon + cooldown.
--- Groups use SPAWNTYPE_SCRIPTED so engine evening auto-spawn does not pop them.
------------------------------------
-
-function onGameHour(zone)
-    local hour = VanadielHour();
-    if (hour < 5 or hour >= 17) then
-        local timeNow = os.time();
-
-        local hatyId = 17220000; -- sql/mob_spawn_points.sql Haty
-        if (IsMoonFull() and GetMobAction(hatyId) == ACTION_NONE) then
-            local haty = GetMobByID(hatyId);
-            if (haty ~= nil and timeNow > haty:getLocalVar("cooldown")) then
-                SpawnMob(hatyId);
-            end
-        end
-
-        local vranId = 17220001; -- Bendigeit Vran
-        if (VanadielMoonPhase() <= 5 and GetMobAction(vranId) == ACTION_NONE) then
-            local vran = GetMobByID(vranId);
-            if (vran ~= nil and timeNow > vran:getLocalVar("cooldown")) then
-                SpawnMob(vranId);
-            end
-        end
-    end
-end;
