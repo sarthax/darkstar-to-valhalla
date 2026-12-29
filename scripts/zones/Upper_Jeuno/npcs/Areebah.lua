@@ -13,14 +13,14 @@ require("scripts/zones/Upper_Jeuno/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,AREEBAH_SHOP_DIALOG);
 
 stock = {0x027C,119,    --Chamomile
@@ -31,10 +31,14 @@ stock = {0x027C,119,    --Chamomile
     0x03BC,120,    --Lilac
     0x03BD,120,    --Amaryllis
     0x03BE,120,    --Marguerite
-    0x1199,520}    --Flower Seeds
- 
+    0x1199,520,
+     0x942,520,        -- LSB ee1f794
+     0xB90,630,        -- LSB ee1f794
+     0x22D5,690,        -- LSB ee1f794
+}    --Flower Seeds
+
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

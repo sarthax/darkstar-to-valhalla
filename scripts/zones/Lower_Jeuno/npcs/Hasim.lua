@@ -13,14 +13,14 @@ require("scripts/zones/Lower_Jeuno/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,HASIM_SHOP_DIALOG);
 
 stock = {0x1244,930,        -- Scroll of Baraera
@@ -50,10 +50,40 @@ stock = {0x1244,930,        -- Scroll of Baraera
      0x1258,780,        -- Scroll of Barparalyzra
      0x1259,2030,        -- Scroll of Barblindra
      0x125a,4608,        -- Scroll of Barsilencera
-     0x122d,32000}        -- Scroll of Protect III
- 
+     0x122d,32000,
+     0x1211,2330,        -- LSB ee1f794
+     0x1212,19200,        -- LSB ee1f794
+     0x1213,13300,        -- LSB ee1f794
+     0x1214,8586,        -- LSB ee1f794
+     0x1215,35000,        -- LSB ee1f794
+     0x1227,20000,        -- LSB ee1f794
+     0x1232,26244,        -- LSB ee1f794
+     0x125B,15120,        -- LSB ee1f794
+     0x125C,9600,        -- LSB ee1f794
+     0x127E,7074,        -- LSB ee1f794
+     0x127F,19200,        -- LSB ee1f794
+     0x1282,1760,        -- LSB ee1f794
+     0x1283,14080,        -- LSB ee1f794
+     0x1284,26244,        -- LSB ee1f794
+     0x12F1,130378,        -- LSB ee1f794
+     0x13DF,89804,        -- LSB ee1f794
+     0x13E0,99613,        -- LSB ee1f794
+     0x13E1,73740,        -- LSB ee1f794
+     0x13E2,85680,        -- LSB ee1f794
+     0x13E3,94461,        -- LSB ee1f794
+     0x13E4,77500,        -- LSB ee1f794
+     0x13E5,81900,        -- LSB ee1f794
+     0x13E6,89804,        -- LSB ee1f794
+     0x13E7,99613,        -- LSB ee1f794
+     0x13E8,73740,        -- LSB ee1f794
+     0x13E9,85680,        -- LSB ee1f794
+     0x13EA,94461,        -- LSB ee1f794
+     0x13EB,77500,        -- LSB ee1f794
+     0x13EC,81900,        -- LSB ee1f794
+}        -- Scroll of Protect III
+
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate
