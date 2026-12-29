@@ -222,8 +222,7 @@ local coordinates =
         {-31.868, 13.631, -17.028},
         {-26.393, 11.359, -141.096}
     },
-    -- Yughott relocate spots from LSB ee1f794 helm data.lua YUGHOTT_GROTTO points
-    [142] = -- Yughott Grotto Mining Point Locations
+    [142] = -- Yughott Grotto (LSB ee1f794 YUGHOTT_GROTTO points)
     {
         {-269.860, -0.810, -71.180},
         {-264.700, -0.510, -91.930},
