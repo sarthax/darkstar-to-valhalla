@@ -505,7 +505,6 @@ INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,923);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,924);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,402);
 INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,926);
-INSERT INTO `mob_skill_lists` VALUES ('GiantBird',125,403); -- stormwind: LSB giant_bird
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,662);
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,663);
 INSERT INTO `mob_skill_lists` VALUES ('Gigas',126,664);
@@ -749,8 +748,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Marid',180,1707);
 INSERT INTO `mob_skill_lists` VALUES ('MemoryReceptacle',181,542);
 INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1758);
 INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1771);
-INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1752); -- gusting_gouge: LSB merrow gusting_gouge_1765 commented; active DSP 1752
-INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1753); -- hysteric_barrage: LSB hysteric_barrage_1766 commented; active DSP 1753
+-- LSB merrow uses gusting_gouge/hysteric_barrage 1765/1766 (commented in mob_skills; not enabled — Lamia uses 1752/1753)
 -- INSERT INTO `mob_skill_lists` VALUES ('Merrow',182,1772);
 -- INSERT INTO `mob_skill_lists` VALUES ('Mimic',439,?);
 INSERT INTO `mob_skill_lists` VALUES ('Mimic',183,588);
@@ -1757,7 +1755,6 @@ INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1106);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1107);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1108);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,1109);
-INSERT INTO `mob_skill_lists` VALUES ('Goblin',373,592); -- bomb_toss_suicide: LSB goblin
 INSERT INTO `mob_skill_lists` VALUES ('Fly',374,660);
 INSERT INTO `mob_skill_lists` VALUES ('FlyDark',375,318);
 INSERT INTO `mob_skill_lists` VALUES ('FlyDark',375,659);
@@ -2210,7 +2207,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,982); -- Abyssal Drain
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,983); -- Abyssal strike
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,695); -- Blood Weapon
 INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,1002); -- Summonshadows
-INSERT INTO `mob_skill_lists` VALUES ('Zeid',480,986); -- vortex: LSB zeid vortex_1; DSP id 987 is shockwave — use active vortex 986
+-- LSB zeid uses shockwave 987 (commented in mob_skills / no script); do not use vortex 986 (Ealdnarche)
 -- INSERT INTO `mob_skill_lists` VALUES ('Ajido-Marujido',481,970); -- Why is Savage Blade here? .. Wrong ID
 -- INSERT INTO `mob_skill_lists` VALUES ('Ajido-Marujido',481,971); -- Why is Royal Bash here?   .. Wrong ID
 INSERT INTO `mob_skill_lists` VALUES ('Volker',482,973); -- Red Lotus Blade
