@@ -12,6 +12,7 @@ require("scripts/globals/status");
 
 function onEffectGain(target,effect)
     target:addMod(MOD_ACC,effect:getPower());
+    target:addMod(MOD_RACC,effect:getPower());
 end;
 
 -----------------------------------
@@ -23,7 +24,8 @@ function onEffectTick(target,effect)
     local boostACC_effect_size = effect:getPower();
     if (boostACC_effect_size > 0) then
         effect:setPower(boostACC_effect_size - 1)
-        target:delMod(MOD_ACC,1); 
+        target:delMod(MOD_ACC,1);
+        target:delMod(MOD_RACC,1);
     end
 end;
 
@@ -35,5 +37,6 @@ function onEffectLose(target,effect)
     local boostACC_effect_size = effect:getPower();
     if (boostACC_effect_size > 0) then
         target:delMod(MOD_ACC,effect:getPower());
+        target:delMod(MOD_RACC,effect:getPower());
     end
 end;
