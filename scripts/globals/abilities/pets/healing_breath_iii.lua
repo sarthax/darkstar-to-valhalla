@@ -31,11 +31,16 @@ function onUseAbility(pet, target, skill, action)
    local master = pet:getMaster()
    local deep = 0;
    if (pet:hasStatusEffect(EFFECT_MAGIC_ATK_BOOST) == true) then
-      deep = 50 + (master:getMerit(MERIT_DEEP_BREATHING)-1)*5;
+      if (master ~= nil) then
+         deep = 50 + (master:getMerit(MERIT_DEEP_BREATHING)-1)*5;
+      end
       pet:delStatusEffect(EFFECT_MAGIC_ATK_BOOST);
    end
 
-   local gear = master:getMod(MOD_WYVERN_BREATH); -- Master gear that enhances breath
+   local gear = 0;
+   if (master ~= nil) then
+      gear = master:getMod(MOD_WYVERN_BREATH); -- Master gear that enhances breath
+   end
 
    local tp = math.floor(pet:getTP()/200)/1.165; -- HP only increases for every 20% TP
    pet:setTP(0)

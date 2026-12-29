@@ -10,6 +10,9 @@ require("scripts/globals/automatonweaponskills")
 
 function onMobSkillCheck(target, automaton, skill)
     local master = automaton:getMaster()
+    if (master == nil) then
+        return -1
+    end
     return master:countEffect(EFFECT_THUNDER_MANEUVER)
 end
 

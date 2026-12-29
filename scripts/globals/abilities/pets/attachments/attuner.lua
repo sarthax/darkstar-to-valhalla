@@ -11,6 +11,9 @@ require("scripts/globals/status")
 function onEquip(pet)
     pet:addListener("ENGAGE", "AUTO_ATTUNER_ENGAGE", function(pet, target)
         local master = pet:getMaster()
+        if (master == nil) then
+            return
+        end
         if pet:getLocalVar("attuner") > 0 then
             pet:delMod(MOD_ATTP, 5) -- Ignore 5% def
             pet:delMod(MOD_RATTP, 5)
@@ -50,6 +53,9 @@ function onEquip(pet)
     pet:addListener("DISENGAGE", "AUTO_ATTUNER_DISENGAGE", function(pet)
         if pet:getLocalVar("attuner") > 0 then
             local master = pet:getMaster()
+            if (master == nil) then
+                return
+            end
             pet:delMod(MOD_ATTP, 5) -- Ignore 5% def
             pet:delMod(MOD_RATTP, 5)
             for maneuvers = master:countEffect(EFFECT_FIRE_MANEUVER), 1, -1  do
