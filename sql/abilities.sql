@@ -323,6 +323,13 @@ INSERT INTO `abilities` VALUES (362,'odyllic_subterfuge',22,96,4,3600,131,0,0,27
 -- INSERT INTO `abilities` VALUES (360,'Battuta',22,1,1,0,300,0,0,???,2000,0,6,20.0,0,1,300,0,0,'SOA');
 INSERT INTO `abilities` VALUES (363,'Ward',22,1,1,0,142,0,0,0,2000,0,6,20.0,0,1,300,0,0,NULL);
 INSERT INTO `abilities` VALUES (364,'Effusion',22,1,1,0,143,0,0,0,2000,0,6,20.0,0,1,300,0,0,NULL);
+INSERT INTO `abilities` VALUES (245,'presto',19,77,1,15,236,100,0,229,2000,0,6,20.0,0,1,80,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (246,'divine_waltz_ii',19,78,27,20,190,306,0,34,2000,0,14,10.0,1,1,80,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (247,'flourishes_iii',19,80,1,0,226,0,0,0,2000,0,6,20.0,0,0,0,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (248,'climactic_flourish',19,80,1,90,226,100,0,230,2000,0,6,20.0,0,1,80,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (295,'curing_waltz_v',19,87,27,16,189,306,0,35,2000,0,14,20.0,0,1,80,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (296,'feather_step',19,83,4,5,220,519,0,17,2000,0,6,3.0,0,1,0,0,0,'ABYSSEA');
+INSERT INTO `abilities` VALUES (297,'striking_flourish',19,89,1,30,226,100,0,243,2000,0,6,20.0,0,1,80,0,0,'ABYSSEA');
 INSERT INTO `abilities` VALUES (367,'vivacious_pulse',22,65,1,60,242,102,0,327,2000,0,6,0.0,0,0,0,0,0,'SOA');
 INSERT INTO `abilities` VALUES (369,'apogee',15,70,1,180,108,0,0,333,2000,0,6,20.0,0,1,0,0,0,NULL);
 INSERT INTO `abilities` VALUES (370,'entrust',21,75,1,600,93,100,0,332,2000,0,6,0.0,0,1,300,0,0,'SOA');

@@ -1,26 +1,38 @@
 -----------------------------------
 --
+-- EFFECT_BEWILDERED_DAZE_1..5
+-- Mirrors LandSandBoat bewildered_daze_1..5.lua:
+-- Lowers target critical hit evasion (-5/-7/-9/-11/-13),
+-- represented in DSP as +MOD_ENEMYCRITRATE.
 --
---
+-----------------------------------
+require("scripts/globals/status");
 -----------------------------------
 
------------------------------------
--- onEffectGain Action
------------------------------------
+local dazePower =
+{
+    [EFFECT_BEWILDERED_DAZE_1] = 5,
+    [EFFECT_BEWILDERED_DAZE_2] = 7,
+    [EFFECT_BEWILDERED_DAZE_3] = 9,
+    [EFFECT_BEWILDERED_DAZE_4] = 11,
+    [EFFECT_BEWILDERED_DAZE_5] = 13,
+};
 
-function onEffectGain(target,effect)
+local function getCritBonus(effect)
+    local bonus = dazePower[effect:getType()];
+    if (bonus ~= nil) then
+        return bonus;
+    end
+    return effect:getPower();
+end
+
+function onEffectGain(target, effect)
+    target:addMod(MOD_ENEMYCRITRATE, getCritBonus(effect));
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
-function onEffectTick(target,effect)
+function onEffectTick(target, effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
-function onEffectLose(target,effect)
+function onEffectLose(target, effect)
+    target:delMod(MOD_ENEMYCRITRATE, getCritBonus(effect));
 end;
