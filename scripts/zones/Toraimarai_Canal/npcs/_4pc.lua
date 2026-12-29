@@ -50,4 +50,11 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
+    -- Event 0x46 with arg4==2 means all hinge oils dead; advance Sixth Ministry
+    if (csid == 0x0046 and player:getCurrentMission(WINDURST) == THE_SIXTH_MINISTRY
+        and player:getVar("MissionStatus") == 1
+        and GetMobByID(17469666):isDead() and GetMobByID(17469667):isDead()
+        and GetMobByID(17469668):isDead() and GetMobByID(17469669):isDead()) then
+        player:setVar("MissionStatus", 2);
+    end
 end;

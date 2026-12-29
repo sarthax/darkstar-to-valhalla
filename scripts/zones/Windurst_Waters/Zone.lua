@@ -78,6 +78,7 @@ function onRegionEnter(player,region)
     {
         [1] = function (x)  -- Windurst Mission 1-3, final cutscene with Leepe-Hoppe
             -- If we're on Windurst Mission 1-3
+            -- Valhalla: CS 146 only at MissionStatus 2 (both offerings done)
             if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and player:getVar("MissionStatus") == 2) then
                 player:startEvent(0x0092);
             end

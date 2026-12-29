@@ -69,6 +69,7 @@ function onEventFinish(player,csid,option)
         player:setVar("laa_talk",1);
 
         if (player:hasKeyItem(DRINK_OFFERINGS) == false) then
+            -- Valhalla flow: both offerings → status 2 (Waters region CS / Leepe-Hoppe < 3)
             player:setVar("MissionStatus",2);
         end
     elseif (csid == 0x002e) then

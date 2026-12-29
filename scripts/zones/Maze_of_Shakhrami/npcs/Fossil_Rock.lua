@@ -34,6 +34,7 @@ function onTrigger(player,npc)
         if ((randfoss == 0) or (randfoss > 6)) then -- added a check to clear out old NPC IDs set on the Variable
             local rand = math.random(1,6);
             player:setVar("MissionStatus_randfoss",rand);
+            randfoss = rand; -- apply immediately (was stuck at 0 on first examine)
         end
 
         if ((X > 33.739 and X < 45.739) and (Z > 205 and Z < 217)) then -- 39.739 19.024 211.796

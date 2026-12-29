@@ -64,6 +64,7 @@ function onEventFinish(player,csid,option)
     if (csid == 0x0028) then
         finishMissionTimeline(player,1,csid,option);
     elseif (csid == 0x0083 and option == 1) then
+        -- Permit + MissionStatus only; _6r9 addMission(nation,13) when CurrentMission==255 @ status 1
         player:setVar("MissionStatus",1);
         if (player:hasKeyItem(ARCHDUCAL_AUDIENCE_PERMIT) == false) then
             player:addKeyItem(ARCHDUCAL_AUDIENCE_PERMIT);

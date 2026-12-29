@@ -7,10 +7,10 @@ package.loaded["scripts/zones/QuBia_Arena/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/zones/QuBia_Arena/TextIDs");
 
 -----------------------------------
-require("scripts/globals/keyitems");
 
 -- After registering the BCNM via bcnmRegister(bcnmid)
 function onBcnmRegister(player,instance)
@@ -49,7 +49,11 @@ function onEventFinish(player,csid,option)
 -- print("bc finish csid "..csid.." and option "..option);
 
     if (csid == 0x7d01) then
-        if (player:hasKeyItem(NEW_FEIYIN_SEAL)) then
+        -- Rank 5 mission id is 14 for all three nations (Final Seal / Darkness Rising / Ruins of Fei'Yin)
+        local nation = player:getNation();
+        if (player:hasKeyItem(NEW_FEIYIN_SEAL)
+            and player:getCurrentMission(nation) == 14
+            and player:getVar("MissionStatus") == 11) then
             player:addKeyItem(BURNT_SEAL);
             player:messageSpecial(KEYITEM_OBTAINED,BURNT_SEAL);
             player:setVar("MissionStatus",12);
