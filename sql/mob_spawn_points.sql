@@ -69986,6 +69986,3 @@ INSERT INTO `mob_spawn_points` VALUES (17018893,'Utukku','Utukku',2014,0.861,-7.
 INSERT INTO `mob_spawn_points` VALUES (17018894,'Imp','Imp',2008,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018895,'Air_Elemental','Air Elemental',2001,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018896,'Thunder_Elemental','Thunder Elemental',2013,0.861,-7.16,14.481,0);
-INSERT INTO `mob_spawn_points` VALUES (17010695,'Imp_Bandsman','Imp Bandsman',18687,-180.000,39.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010701,'Imp_Bandsman','Imp Bandsman',18687,20.000,-0.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010707,'Imp_Bandsman','Imp Bandsman',18687,220.000,-40.500,185.000,65);

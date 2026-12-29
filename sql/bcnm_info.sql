@@ -258,7 +258,7 @@ INSERT INTO `bcnm_info` VALUES (1024,35,'when_angels_fall','Shitstain',1,18,1800
 INSERT INTO `bcnm_info` VALUES (1056,36,'dawn','Shitstain',1,18,1800,85,6,0,5);
 INSERT INTO `bcnm_info` VALUES (1057,36,'apocalypse_nigh','Shitstain',1,18,1800,75,6,0,7);
 INSERT INTO `bcnm_info` VALUES (1088,57,'call_to_arms','Shitstain',1,18,1800,60,6,1088,15);
-INSERT INTO `bcnm_info` VALUES (1089,57,'compliments_to_the_chef','Shitstain',1,18,1800,75,6,0,15);
+INSERT INTO `bcnm_info` VALUES (1089,57,'compliments_to_the_chef','Shitstain',1,18,1800,75,6,1089,15);
 INSERT INTO `bcnm_info` VALUES (1090,57,'puppetmaster_blues','Shitstain',1,18,1800,75,6,0,7);
 INSERT INTO `bcnm_info` VALUES (1091,57,'breaking_the_bonds_of_fate','Shitstain',1,18,600,75,1,0,6);
 INSERT INTO `bcnm_info` VALUES (1092,57,'legacy_of_the_lost','Shitstain',1,18,1800,99,6,0,5);
