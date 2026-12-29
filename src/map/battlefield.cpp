@@ -476,6 +476,11 @@ bool CBattlefield::isReserved()
     return false;
 }
 
+void CBattlefield::removeAlly(CMobEntity* PAlly)
+{
+    m_AllyList.erase(std::remove(m_AllyList.begin(), m_AllyList.end(), PAlly), m_AllyList.end());
+}
+
 void CBattlefield::cleanup()
 {
     ShowDebug("bcnm cleanup id:%i inst:%i \n", this->getID(), this->getBattlefieldNumber());

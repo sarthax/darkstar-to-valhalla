@@ -55,6 +55,9 @@ function onMobRoam(mob)
     phaseThree(mob)
 end;
 
+function onMobDeath(mob, player, isKiller)
+end;
+
 function onMobFight(mob, target)
     phaseThree(mob)
 end;

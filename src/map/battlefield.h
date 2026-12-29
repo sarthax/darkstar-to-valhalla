@@ -151,6 +151,7 @@ public:
     void		lockBcnm();												// removes valid players if they arent inside the BCNM. Called when fighting.
     void		init();													// prepares new BCNM
     void 		beforeCleanup();										// called before players are removed
+    void		removeAlly(CMobEntity* PAlly);							// forget an ally the zone is about to delete
     void		cleanup();												// cleans up the existing active BCNM
     void        removePlayers();
     bool		isPlayersFighting();									// true if mob has aggression, used for locking the BCNM

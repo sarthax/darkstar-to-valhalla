@@ -55,6 +55,7 @@ public:
     void			InsertMOB(CBaseEntity* PMob);									// добавляем в зону mob
     void			InsertPET(CBaseEntity* PPet);									// добавляем в зону pet
     void			DeletePET(CBaseEntity* PPet);       	                        // derefs the pet's ID from this zone
+    void        ForgetAlly(CBaseEntity* PAlly);                 // drop players' references to a battlefield ally
 
     void			FindPartyForMob(CBaseEntity* PEntity);                          // ищем группу для монстра
     void			TransportDepart(uint16 boundary, uint16 zone);                  // транспотр отправляется, необходимо собрать пассажиров

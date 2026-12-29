@@ -22,6 +22,7 @@ This file is part of DarkStar-server source code.
 */
 
 #include "zone_entities.h"
+#include "battlefield.h"
 
 #include "../common/utils.h"
 #include "party.h"
@@ -123,7 +124,25 @@ void CZoneEntities::DeletePET(CBaseEntity* PPet)
 {
     if (PPet != nullptr)
     {
+        // Battlefield allies are mobs kept in the pet list: players must drop their pointer too.
+        if (PPet->objtype == TYPE_MOB)
+        {
+            ForgetAlly(PPet);
+        }
         m_petList.erase(PPet->targid);
+    }
+}
+
+void CZoneEntities::ForgetAlly(CBaseEntity* PAlly)
+{
+    for (EntityList_t::const_iterator it = m_charList.begin(); it != m_charList.end(); ++it)
+    {
+        CCharEntity* PChar = (CCharEntity*)it->second;
+
+        if (PChar->SpawnPETList.erase(PAlly->id) != 0)
+        {
+            PChar->pushPacket(new CEntityUpdatePacket(PAlly, ENTITY_DESPAWN, UPDATE_NONE));
+        }
     }
 }
 
@@ -1052,7 +1071,17 @@ void CZoneEntities::ZoneServer(time_point tick, bool check_regions)
                 CMobEntity* PCurrentMob = (CMobEntity*)PMobIt.second;
                 PCurrentMob->PEnmityContainer->Clear(PPet->id);
             }
-            if (PPet->getPetType() != PETTYPE_AUTOMATON || !PPet->PMaster)
+            if (pit->second->objtype == TYPE_MOB)
+            {
+                // A dead ally is deleted here, so the battlefield must not touch it again.
+                if (pit->second->PBCNM != nullptr)
+                {
+                    pit->second->PBCNM->removeAlly((CMobEntity*)pit->second);
+                }
+                ForgetAlly(pit->second);
+                delete pit->second;
+            }
+            else if (PPet->getPetType() != PETTYPE_AUTOMATON || !PPet->PMaster)
             {
                 delete pit->second;
             }
