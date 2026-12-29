@@ -61,6 +61,9 @@ end
 
 function onTrigger(player, subcommand, arg)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or (instance:getID() ~= 51 and instance:getID() ~= 52) then
         player:PrintToPlayer("[NYZULDEBUG] You are not inside a live Nyzul Isle Investigation instance.")
         return

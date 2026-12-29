@@ -156,6 +156,9 @@ function onTrigger(player, target)
         -- reported "no active assault" while the player was still very
         -- much inside a live, un-failed instance.
         local instance = player:getInstance()
+        if (instance == nil) then
+            return
+        end
 
         if not instance then
             player:PrintToPlayer("[WARP] You do not have an active assault to leave.")

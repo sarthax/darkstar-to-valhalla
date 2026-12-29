@@ -168,6 +168,9 @@ local function aiTick(mob)
         return
     end
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:completed() then
         return
     end
@@ -263,6 +266,9 @@ grazeTick = function(mob, vegId)
     end
 
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:completed() then
         releaseClaim(mob, vegId)
         st.grazingVegId = nil
@@ -349,6 +355,9 @@ function onMobDeath(mob, player, isKiller)
     runtime[mob:getID()] = nil
     if player then
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
         instance:setProgress(instance:getProgress() + 1)
     end
 end

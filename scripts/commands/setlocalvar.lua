@@ -37,6 +37,9 @@ function onTrigger(player, arg1, arg2, arg3, arg4)
             arg4 = tonumber(arg4)
             if player:getInstance() then
                 local instance = player:getInstance()
+                if (instance == nil) then
+                    return
+                end
                 targ = instance:getEntity(bit.band(arg4, 0xFFF), (entity_type == 'NPC' and TYPE_NPC or TYPE_MOB))
             elseif entity_type == 'NPC' then
                 targ = GetNPCByID(arg4)

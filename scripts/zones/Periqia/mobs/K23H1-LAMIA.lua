@@ -23,6 +23,9 @@ end;
 
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     local progress = math.random(1,4);
     instance:setProgress(instance:getProgress() + progress);
 end;
