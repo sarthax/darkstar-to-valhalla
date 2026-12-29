@@ -33,23 +33,6 @@ end;
 function onTrigger(player,npc)
 
     local inheritance = player:getQuestStatus(BASTOK, INHERITANCE);
-    if (inheritance == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(194);
-        else
-            local hide = 0;
-            if (player:hasItem(wsQuest.ITEM_SWORD_OF_TRIALS) or player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-                hide = 1;
-            end
-            player:startEvent(191, hide);
-        end
-        return;
-    elseif (inheritance == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_GSD, wsQuest.ITEM_SWORD_OF_TRIALS)) then
-        player:startEvent(190);
-        return;
-    end
-
     local bladeDarkness = player:getQuestStatus(BASTOK, BLADE_OF_DARKNESS);
 
     if (player:getMainLvl() >= ADVANCED_JOB_LEVEL and  bladeDarkness == QUEST_AVAILABLE) then
@@ -61,6 +44,19 @@ function onTrigger(player,npc)
     or ((player:getCurrentMission(BASTOK) == ON_MY_WAY) and (player:getVar("MissionStatus") == 3)))
         and (player:getVar("[B7-2]Werei") == 0) then
         player:startEvent(0x00b1);
+    elseif (inheritance == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(194);
+        else
+            local hide = 0;
+            if (player:hasItem(wsQuest.ITEM_SWORD_OF_TRIALS) or player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+                hide = 1;
+            end
+            player:startEvent(191, hide);
+        end
+    elseif (inheritance == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_GSD, wsQuest.ITEM_SWORD_OF_TRIALS, 250)) then
+        player:startEvent(190);
     else
         --DEFAULT
         player:startEvent(0x0034);

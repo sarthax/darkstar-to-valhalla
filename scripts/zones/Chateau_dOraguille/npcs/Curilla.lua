@@ -42,25 +42,6 @@ end;
 function onTrigger(player,npc)
 
     local oldWounds = player:getQuestStatus(SANDORIA, OLD_WOUNDS);
-    if (oldWounds == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(48);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(47);
-        else
-            local hasItem = 0;
-            if (player:hasItem(wsQuest.ITEM_SAPARA_OF_TRIALS)) then
-                hasItem = 1;
-            end
-            player:startEvent(46, hasItem);
-        end
-        return;
-    elseif (oldWounds == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_SWD, wsQuest.ITEM_SAPARA_OF_TRIALS)) then
-        player:startEvent(43);
-        return;
-    end
-
     local mLvL = player:getMainLvl();
     local mJob = player:getMainJob();
     local theGeneralSecret = player:getQuestStatus(SANDORIA,THE_GENERAL_S_SECRET);
@@ -96,6 +77,21 @@ function onTrigger(player,npc)
         player:startEvent(0x0072); -- Standard dialog after Enveloped in darkness
     elseif (peaceForTheSpirit == QUEST_COMPLETED) then
         player:startEvent(0x0034); -- Standard dialog after Peace of the spirit
+    elseif (oldWounds == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(48);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(47);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_SAPARA_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(46, hasItem);
+        end
+    elseif (oldWounds == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_SWD, wsQuest.ITEM_SAPARA_OF_TRIALS)) then
+        player:startEvent(43);
     else
         player:startEvent(0x0212); -- Standard dialog
     end

@@ -65,25 +65,6 @@ end;
 function onTrigger(player,npc)
 
     local blood = player:getQuestStatus(WINDURST, BLOOD_AND_GLORY);
-    if (blood == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(450);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(449);
-        else
-            local hasParam = 0;
-            if (player:hasItem(wsQuest.ITEM_POLE_OF_TRIALS)) then
-                hasParam = 2;
-            end
-            player:startEvent(446, 0, wsQuest.ITEM_POLE_OF_TRIALS, 0, 0, hasParam);
-        end
-        return;
-    elseif (blood == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_STF, wsQuest.ITEM_POLE_OF_TRIALS)) then
-        player:startEvent(445);
-        return;
-    end
-
     local foiledAgain = player:getQuestStatus(WINDURST,CURSES_FOILED_AGAIN_1);
     local CFA2 = player:getQuestStatus(WINDURST,CURSES_FOILED_AGAIN_2);
     local CFAtimer = player:getVar("CursesFoiledAgain");
@@ -145,6 +126,21 @@ function onTrigger(player,npc)
         player:startEvent(0x00B8);     -- New standard dialog after CFA2
     elseif (player:hasCompletedMission(WINDURST,THE_JESTER_WHO_D_BE_KING) and player:getVar("ShantottoCS") == 1) then
         player:startEvent(0x18f,0,0,282);
+    elseif (blood == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(450);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(449);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_POLE_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(446, 0, wsQuest.ITEM_POLE_OF_TRIALS, 0, 0, hasParam);
+        end
+    elseif (blood == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_STF, wsQuest.ITEM_POLE_OF_TRIALS, 230)) then
+        player:startEvent(445);
     else
         player:startEvent(0xa4);
     end

@@ -44,7 +44,18 @@ end;
 function onTrigger(player,npc)
 
     local walls = player:getQuestStatus(BASTOK, THE_WALLS_OF_YOUR_MIND);
-    if (walls == QUEST_ACCEPTED) then
+    local ghostsOfThePast = player:getQuestStatus(BASTOK,GHOSTS_OF_THE_PAST);
+    local theFirstMeeting = player:getQuestStatus(BASTOK,THE_FIRST_MEETING);
+    local mLvl = player:getMainLvl();
+    local mJob = player:getMainJob();
+
+    if (ghostsOfThePast == QUEST_AVAILABLE and mJob == 2 and mLvl >= 40) then
+        player:startEvent(0x00e7); -- Start Quest "Ghosts of the Past"
+    elseif (ghostsOfThePast == QUEST_COMPLETED and player:needToZone() == false and theFirstMeeting == QUEST_AVAILABLE and mJob == 2 and mLvl >= 50) then
+        player:startEvent(0x00e9); -- Start Quest "The First Meeting"
+    elseif (player:hasKeyItem(LETTER_FROM_DALZAKK) and player:hasKeyItem(SANDORIAN_MARTIAL_ARTS_SCROLL)) then
+        player:startEvent(0x00ea); -- Finish Quest "The First Meeting"
+    elseif (walls == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(290);
         else
@@ -54,24 +65,9 @@ function onTrigger(player,npc)
             end
             player:startEvent(287, hide);
         end
-        return;
     elseif (walls == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_H2H, wsQuest.ITEM_KNUCKLES_OF_TRIALS)) then
+        and wsQuest.canStart(player, SKILL_H2H, wsQuest.ITEM_KNUCKLES_OF_TRIALS, 250)) then
         player:startEvent(286);
-        return;
-    end
-
-    ghostsOfThePast = player:getQuestStatus(BASTOK,GHOSTS_OF_THE_PAST);
-    theFirstMeeting = player:getQuestStatus(BASTOK,THE_FIRST_MEETING);
-    mLvl = player:getMainLvl();
-    mJob = player:getMainJob();
-
-    if (ghostsOfThePast == QUEST_AVAILABLE and mJob == 2 and mLvl >= 40) then
-        player:startEvent(0x00e7); -- Start Quest "Ghosts of the Past"
-    elseif (ghostsOfThePast == QUEST_COMPLETED and player:needToZone() == false and theFirstMeeting == QUEST_AVAILABLE and mJob == 2 and mLvl >= 50) then
-        player:startEvent(0x00e9); -- Start Quest "The First Meeting"
-    elseif (player:hasKeyItem(LETTER_FROM_DALZAKK) and player:hasKeyItem(SANDORIAN_MARTIAL_ARTS_SCROLL)) then
-        player:startEvent(0x00ea); -- Finish Quest "The First Meeting"
     else
         player:startEvent(0x00e6); -- Standard Dialog
     end

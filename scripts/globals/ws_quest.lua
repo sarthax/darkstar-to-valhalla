@@ -100,16 +100,20 @@ end
 
 -- Reissue trial weapon or abandon quest from the "cont 1" event.
 -- abandonOption defaults to 2 (San d'Oria / Bastok / Jeuno); Windurst uses 3.
-function wsQuest.onContEvent(player, logId, questId, trialItemId, option, abandonOption)
+-- If reissueUnlessAbandon is true (Norg Potential Within / Bugi Soden), reissue
+-- whenever option ~= abandonOption and the player lacks the trial weapon.
+function wsQuest.onContEvent(player, logId, questId, trialItemId, option, abandonOption, reissueUnlessAbandon)
     if (abandonOption == nil) then
         abandonOption = 2;
     end
-    if (option == 1 and player:hasItem(trialItemId) == false) then
-        npcUtil.giveItem(player, trialItemId);
-    elseif (option == abandonOption) then
+    if (option == abandonOption) then
         player:delQuest(logId, questId);
         player:delKeyItem(WEAPON_TRAINING_GUIDE);
         player:delKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH);
+    elseif (player:hasItem(trialItemId) == false) then
+        if (reissueUnlessAbandon or option == 1) then
+            npcUtil.giveItem(player, trialItemId);
+        end
     end
 end
 

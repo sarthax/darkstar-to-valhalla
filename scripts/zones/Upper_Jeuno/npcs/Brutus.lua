@@ -33,25 +33,6 @@ end;
 function onTrigger(player,npc)
 
     local axeComp = player:getQuestStatus(JEUNO, AXE_THE_COMPETITION);
-    if (axeComp == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(17);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(16);
-        else
-            local hasItem = 0;
-            if (player:hasItem(wsQuest.ITEM_PICK_OF_TRIALS)) then
-                hasItem = 1;
-            end
-            player:startEvent(15, hasItem);
-        end
-        return;
-    elseif (axeComp == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_AXE, wsQuest.ITEM_PICK_OF_TRIALS)) then
-        player:startEvent(12);
-        return;
-    end
-
     local chocoboOnTheLoose = player:getQuestStatus(JEUNO,CHOCOBO_ON_THE_LOOSE);
     local chocoboOnTheLooseStatus = player:getVar("ChocoboOnTheLoose");
     local ChocobosWounds = player:getQuestStatus(JEUNO,CHOCOBO_S_WOUNDS);
@@ -127,6 +108,21 @@ function onTrigger(player,npc)
         player:startEvent(0x0097);
     elseif (player:getQuestStatus(JEUNO,PATH_OF_THE_BEASTMASTER) == QUEST_COMPLETED) then
         player:startEvent(0x0014);
+    elseif (axeComp == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(17);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(16);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_PICK_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(15, hasItem);
+        end
+    elseif (axeComp == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_AXE, wsQuest.ITEM_PICK_OF_TRIALS)) then
+        player:startEvent(12);
     else
         player:startEvent(0x0042, player:getMainLvl());
     end

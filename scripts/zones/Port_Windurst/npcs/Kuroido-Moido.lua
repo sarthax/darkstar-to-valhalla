@@ -44,40 +44,21 @@ end;
 
 function onTrigger(player,npc)
     local orastery = player:getQuestStatus(WINDURST, ORASTERY_WOES);
-    if (orastery == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(583);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(582);
-        else
-            local hasParam = 0;
-            if (player:hasItem(wsQuest.ITEM_CLUB_OF_TRIALS)) then
-                hasParam = 2;
-            end
-            player:startEvent(579, 0, wsQuest.ITEM_CLUB_OF_TRIALS, 0, 0, hasParam);
-        end
-        return;
-    elseif (orastery == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_CLB, wsQuest.ITEM_CLUB_OF_TRIALS)) then
-        player:startEvent(578);
-        return;
-    end
+    local MakingAmends = player:getQuestStatus(WINDURST,MAKING_AMENDS); --First quest in series
+    local MakingAmens = player:getQuestStatus(WINDURST,MAKING_AMENS); --Second quest in series
+    local WonderWands = player:getQuestStatus(WINDURST,WONDER_WANDS); --Third and final quest in series
+    local pfame = player:getFameLevel(WINDURST);
+    local needToZone = player:needToZone();
+    local BrokenWand = player:hasKeyItem(128);
 
-    MakingAmends = player:getQuestStatus(WINDURST,MAKING_AMENDS); --First quest in series
-    MakingAmens = player:getQuestStatus(WINDURST,MAKING_AMENS); --Second quest in series
-    WonderWands = player:getQuestStatus(WINDURST,WONDER_WANDS); --Third and final quest in series
-    pfame = player:getFameLevel(WINDURST);
-    needToZone = player:needToZone();    
-    BrokenWand = player:hasKeyItem(128);
-    
     if (MakingAmends == QUEST_ACCEPTED) then -- MAKING AMENDS: During Quest
-        player:startEvent(0x0114); 
-    elseif (MakingAmends == QUEST_COMPLETED and MakingAmens ~= QUEST_COMPLETED and WonderWands ~= QUEST_COMPLETED and needToZone) then -- MAKING AMENDS: After Quest  
-        player:startEvent(0x0117); 
-    elseif (MakingAmends == QUEST_COMPLETED and MakingAmens == QUEST_AVAILABLE) then 
+        player:startEvent(0x0114);
+    elseif (MakingAmends == QUEST_COMPLETED and MakingAmens ~= QUEST_COMPLETED and WonderWands ~= QUEST_COMPLETED and needToZone) then -- MAKING AMENDS: After Quest
+        player:startEvent(0x0117);
+    elseif (MakingAmends == QUEST_COMPLETED and MakingAmens == QUEST_AVAILABLE) then
         if (pfame >=4 and not needToZone) then
             player:startEvent(0x0118); -- Start Making Amens! if prerequisites are met
-        else 
+        else
             player:startEvent(0x0117); -- MAKING AMENDS: After Quest
         end
     elseif (MakingAmens == QUEST_ACCEPTED and not BrokenWand) then -- Reminder for Making Amens!
@@ -95,7 +76,7 @@ function onTrigger(player,npc)
     elseif (player:getCurrentMission(ASA) == THAT_WHICH_CURDLES_BLOOD) then
         local item = 0;
         local asaStatus = player:getVar("ASA_Status");
-                
+
         -- TODO: Other Enfeebling Kits
         if (asaStatus == 0) then
             item = 2779;
@@ -103,10 +84,25 @@ function onTrigger(player,npc)
             printf("Error: Unknown ASA Status Encountered <%u>", asaStatus);
         end
 
-        -- The Parameters are Item IDs for the Recipe        
-        player:startEvent(0x035a, item, 1134, 2778, 2778, 4099, 2778);        
+        -- The Parameters are Item IDs for the Recipe
+        player:startEvent(0x035a, item, 1134, 2778, 2778, 4099, 2778);
+    elseif (orastery == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(583);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(582);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_CLUB_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(579, 0, wsQuest.ITEM_CLUB_OF_TRIALS, 0, 0, hasParam);
+        end
+    elseif (orastery == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_CLB, wsQuest.ITEM_CLUB_OF_TRIALS, 230)) then
+        player:startEvent(578);
     else
-        rand = math.random(1,2);
+        local rand = math.random(1,2);
         if (rand == 1) then
             player:startEvent(0x00e1);   -- Standard Conversation
         else

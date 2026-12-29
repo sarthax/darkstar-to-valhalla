@@ -77,25 +77,6 @@ function onTrigger(player,npc)
     local souls = player:getQuestStatus(SANDORIA, SOULS_IN_SHADOW);
     npc:wait(-1);
 
-    if (souls == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(5);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(4);
-        else
-            local hasItem = 0;
-            if (player:hasItem(wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
-                hasItem = 1;
-            end
-            player:startEvent(3, hasItem);
-        end
-        return;
-    elseif (souls == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_SYH, wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
-        player:startEvent(0);
-        return;
-    end
-
     local troubleAtTheSluice = player:getQuestStatus(SANDORIA,TROUBLE_AT_THE_SLUICE);
     local TheHolyCrest = player:getVar("TheHolyCrest_Event");
     local tatsVar = player:getVar("troubleAtTheSluiceVar");
@@ -122,6 +103,21 @@ function onTrigger(player,npc)
     elseif (theRumor == QUEST_COMPLETED) then
         player:startEvent(0x000e); -- Standard dialog after "The Rumor"
         player:setVar("theHolyCrestCheck",0);
+    elseif (souls == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(5);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(4);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(3, hasItem);
+        end
+    elseif (souls == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_SYH, wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
+        player:startEvent(0);
     else
         player:startEvent(0x000a); -- Standard dialog
     end

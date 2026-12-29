@@ -55,26 +55,6 @@ end;
 function onTrigger(player,npc)
 
     local wsStatus = player:getQuestStatus(WINDURST, FROM_SAPLINGS_GROW);
-    if (wsStatus == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(666);
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(665);
-        else
-            local hasParam = 0;
-            if (player:hasItem(wsQuest.ITEM_BOW_OF_TRIALS)) then
-                hasParam = 2;
-            end
-            player:startEvent(662, 0, wsQuest.ITEM_BOW_OF_TRIALS, 0, 0, hasParam);
-        end
-        return;
-    elseif (wsStatus == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_ARC, wsQuest.ITEM_BOW_OF_TRIALS)) then
-        player:startEvent(661);
-        return;
-    end
-
-
     local TheFangedOne = player:getQuestStatus(WINDURST,THE_FANGED_ONE); -- RNG flag quest
 
     local SinHunting = player:getQuestStatus(WINDURST,SIN_HUNTING);-- RNG AF1
@@ -132,6 +112,21 @@ function onTrigger(player,npc)
     elseif (UnbridledPassionCS == 7) then
         player:startEvent(0x0222, 0, 14099); -- complete RNG AF3
 
+    elseif (wsStatus == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(666);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(665);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_BOW_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(662, 0, wsQuest.ITEM_BOW_OF_TRIALS, 0, 0, hasParam);
+        end
+    elseif (wsStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_ARC, wsQuest.ITEM_BOW_OF_TRIALS, 250)) then
+        player:startEvent(661);
     -- standard dialog
     else
         player:startEvent(0x0152);

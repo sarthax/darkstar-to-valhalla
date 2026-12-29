@@ -36,23 +36,6 @@ end;
 function onTrigger(player,npc)
 
     local weightStatus = player:getQuestStatus(BASTOK, THE_WEIGHT_OF_YOUR_LIMITS);
-    if (weightStatus == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(794);
-        else
-            local hide = 0;
-            if (player:hasItem(wsQuest.ITEM_AXE_OF_TRIALS) or player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-                hide = 1;
-            end
-            player:startEvent(791, hide);
-        end
-        return;
-    elseif (weightStatus == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_GAX, wsQuest.ITEM_AXE_OF_TRIALS)) then
-        player:startEvent(790);
-        return;
-    end
-
     local currentMission = player:getCurrentMission(BASTOK);
     local missionStatus = player:getVar("MissionStatus");
 
@@ -84,6 +67,19 @@ function onTrigger(player,npc)
         else
             player:startEvent(0x03BD);
         end
+    elseif (weightStatus == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(794);
+        else
+            local hide = 0;
+            if (player:hasItem(wsQuest.ITEM_AXE_OF_TRIALS) or player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+                hide = 1;
+            end
+            player:startEvent(791, hide);
+        end
+    elseif (weightStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_GAX, wsQuest.ITEM_AXE_OF_TRIALS)) then
+        player:startEvent(790);
     else
         player:startEvent(0x025c);
     end

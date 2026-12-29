@@ -46,27 +46,6 @@ end;
 function onTrigger(player,npc)
 
     local methodsStatus = player:getQuestStatus(SANDORIA, METHODS_CREATE_MADNESS);
-
-    -- Methods Create Madness (Impulse Drive) -- events from LSB ee1f794
-    if (methodsStatus == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(13); -- complete
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(12); -- cont 2
-        else
-            local hasSpear = 0;
-            if (player:hasItem(wsQuest.ITEM_SPEAR_OF_TRIALS)) then
-                hasSpear = 1;
-            end
-            player:startEvent(11, hasSpear); -- cont 1
-        end
-        return;
-    elseif (methodsStatus == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_POL, wsQuest.ITEM_SPEAR_OF_TRIALS)) then
-        player:startEvent(8); -- start
-        return;
-    end
-
     local LvL = player:getMainLvl();
     local ASquiresTest = player:getQuestStatus(SANDORIA, A_SQUIRE_S_TEST);
     local ASquiresTestII = player:getQuestStatus(SANDORIA,A_SQUIRE_S_TEST_II);
@@ -114,6 +93,22 @@ function onTrigger(player,npc)
         else
             player:startEvent(0x029d);
         end
+    elseif (methodsStatus == QUEST_ACCEPTED) then
+        -- Methods Create Madness (Impulse Drive) -- events from LSB ee1f794
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(13); -- complete
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(12); -- cont 2
+        else
+            local hasSpear = 0;
+            if (player:hasItem(wsQuest.ITEM_SPEAR_OF_TRIALS)) then
+                hasSpear = 1;
+            end
+            player:startEvent(11, hasSpear); -- cont 1
+        end
+    elseif (methodsStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_POL, wsQuest.ITEM_SPEAR_OF_TRIALS)) then
+        player:startEvent(8); -- start
     else
         player:startEvent(0x029b);
     end
