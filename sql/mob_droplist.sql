@@ -33094,6 +33094,116 @@ INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,4172,1000);
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,4174,1000);
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,16822,1000);
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,18587,240);
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 1 (starter_nations) LSB ee1f794
+-- ------------------------------------------------------------
+
+-- Orcish_Fighterchief (West_Ronfaure) dropId 4728 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/west_ronfaure/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4728,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4728,0,0,1000,1605,100);
+
+-- Brass_Quadav (North_Gustaberg) dropId 4729 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4729,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4729,0,0,1000,1605,100);
+
+-- Heliodor_Quadav (North_Gustaberg) dropId 4730 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4730,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4730,0,0,1000,1605,100);
+
+-- Lead_Quadav (North_Gustaberg) dropId 4731 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4731,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4731,0,0,1000,1605,100);
+
+-- Ornery_Sheep (North_Gustaberg) dropId 4732 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4732,0,0,1000,4372,150);
+INSERT INTO `mob_droplist` VALUES (4732,0,0,1000,505,100);
+INSERT INTO `mob_droplist` VALUES (4732,0,0,1000,1898,10);
+INSERT INTO `mob_droplist` VALUES (4732,0,0,1000,882,10);
+INSERT INTO `mob_droplist` VALUES (4732,2,0,1000,832,0);
+INSERT INTO `mob_droplist` VALUES (4732,4,0,1000,882,0);
+
+-- Rock_Lizard (North_Gustaberg) dropId 4733 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4733,0,0,1000,926,150);
+INSERT INTO `mob_droplist` VALUES (4733,2,0,1000,926,0);
+INSERT INTO `mob_droplist` VALUES (4733,4,0,1000,852,0);
+INSERT INTO `mob_droplist` VALUES (4733,4,0,1000,926,0);
+INSERT INTO `mob_droplist` VALUES (4733,4,0,1000,4362,0);
+
+-- Sand_Crab (North_Gustaberg) dropId 4734 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4734,0,0,1000,936,150);
+INSERT INTO `mob_droplist` VALUES (4734,0,0,1000,4400,10);
+INSERT INTO `mob_droplist` VALUES (4734,2,0,1000,936,0);
+INSERT INTO `mob_droplist` VALUES (4734,4,0,1000,4400,0);
+INSERT INTO `mob_droplist` VALUES (4734,4,0,1000,881,0);
+
+-- Sapphirine_Quadav (North_Gustaberg) dropId 4735 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4735,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4735,0,0,1000,1605,100);
+
+-- Stone_Crab (North_Gustaberg) dropId 4736 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4736,0,0,1000,936,150);
+INSERT INTO `mob_droplist` VALUES (4736,2,0,1000,936,0);
+INSERT INTO `mob_droplist` VALUES (4736,4,0,1000,4400,0);
+INSERT INTO `mob_droplist` VALUES (4736,4,0,1000,881,0);
+
+-- Stone_Eater (North_Gustaberg) dropId 4737 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4737,0,0,1000,768,150);
+INSERT INTO `mob_droplist` VALUES (4737,0,0,1000,640,100);
+INSERT INTO `mob_droplist` VALUES (4737,0,0,1000,642,50);
+INSERT INTO `mob_droplist` VALUES (4737,0,0,1000,736,10);
+INSERT INTO `mob_droplist` VALUES (4737,2,0,1000,17296,0);
+INSERT INTO `mob_droplist` VALUES (4737,4,0,1000,640,0);
+INSERT INTO `mob_droplist` VALUES (4737,4,0,1000,643,0);
+INSERT INTO `mob_droplist` VALUES (4737,4,0,1000,736,0);
+INSERT INTO `mob_droplist` VALUES (4737,4,0,1000,642,0);
+
+-- Vulture (North_Gustaberg) dropId 4738 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4738,0,0,1000,847,150);
+INSERT INTO `mob_droplist` VALUES (4738,0,0,1000,4570,100);
+INSERT INTO `mob_droplist` VALUES (4738,2,0,1000,847,0);
+INSERT INTO `mob_droplist` VALUES (4738,4,0,1000,847,0);
+INSERT INTO `mob_droplist` VALUES (4738,4,0,1000,4570,0);
+
+-- Walking_Sapling (North_Gustaberg) dropId 4739 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/north_gustaberg/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4739,0,0,1000,953,150);
+INSERT INTO `mob_droplist` VALUES (4739,0,0,1000,575,100);
+INSERT INTO `mob_droplist` VALUES (4739,0,0,1000,573,50);
+INSERT INTO `mob_droplist` VALUES (4739,2,0,1000,575,0);
+INSERT INTO `mob_droplist` VALUES (4739,4,0,1000,573,0);
+INSERT INTO `mob_droplist` VALUES (4739,4,0,1000,953,0);
+INSERT INTO `mob_droplist` VALUES (4739,4,0,1000,2235,0);
+
+-- Mugger_Crab (West_Sarutabaruta) dropId 4740 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/west_sarutabaruta/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4740,0,0,1000,936,150);
+INSERT INTO `mob_droplist` VALUES (4740,0,0,1000,4400,10);
+INSERT INTO `mob_droplist` VALUES (4740,2,0,1000,936,0);
+INSERT INTO `mob_droplist` VALUES (4740,4,0,1000,4400,0);
+INSERT INTO `mob_droplist` VALUES (4740,4,0,1000,881,0);
+
+-- Yagudo_Condottiere (West_Sarutabaruta) dropId 4741 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/west_sarutabaruta/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4741,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4741,0,0,1000,1605,100);
+
+-- Yagudo_Follower (West_Sarutabaruta) dropId 4742 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/west_sarutabaruta/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4742,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4742,0,0,1000,1605,100);
+
 INSERT INTO `mob_droplist` VALUES (2255,0,0,1000,658,50);
 INSERT INTO `mob_droplist` VALUES (2255,0,0,1000,4172,1000);
 INSERT INTO `mob_droplist` VALUES (2255,0,0,1000,4174,1000);
