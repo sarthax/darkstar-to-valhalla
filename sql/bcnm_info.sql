@@ -304,6 +304,16 @@ INSERT INTO `bcnm_info` VALUES (1307,37,'central_temenos_4th_floor_ii','Shitstai
 /*!40000 ALTER TABLE `bcnm_info` ENABLE KEYS */;
 UNLOCK TABLES;
 commit;
+
+-- WotG07 Purple, The New Black (BCNM 2721, zone 85). Placed after ENABLE KEYS/UNLOCK
+-- so merge with #148 (Batch 4 comment before ENABLE KEYS after 1307) stays clean.
+-- Source: LSB sql/bcnm_info.sql / docs/battlefield_ids.txt
+LOCK TABLES `bcnm_info` WRITE;
+/*!40000 ALTER TABLE `bcnm_info` DISABLE KEYS */;
+INSERT INTO `bcnm_info` VALUES (2721,85,'purple_the_new_black','Shitstain',1,18,1800,99,6,0,5);
+/*!40000 ALTER TABLE `bcnm_info` ENABLE KEYS */;
+UNLOCK TABLES;
+commit;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
