@@ -1660,6 +1660,10 @@ void CCharEntity::OnRangedAttack(CRangeState& state, action_t& action)
         StatusEffectContainer->DelStatusEffect(EFFECT_SANGE);
     }
 
+    // Remove Flashy Shot and Stealth Shot after ranged attack (per LSB)
+    StatusEffectContainer->DelStatusEffect(EFFECT_FLASHY_SHOT);
+    StatusEffectContainer->DelStatusEffect(EFFECT_STEALTH_SHOT);
+
     battleutils::RemoveAmmo(this, ammoConsumed);
     // only remove detectables
     StatusEffectContainer->DelStatusEffectsByFlag(EFFECTFLAG_DETECTABLE);

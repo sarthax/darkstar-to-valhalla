@@ -1546,6 +1546,13 @@ bool CBattleEntity::OnAttack(CAttackState& state, action_t& action)
                     actionTarget.param = -(actionTarget.param);
                     actionTarget.messageID = 373;
                 }
+
+                // Apply Feint (LSB battle_entity.cpp:3861)
+                if (CStatusEffect* PFeintEffect = StatusEffectContainer->GetStatusEffect(EFFECT_FEINT))
+                {
+                    PTarget->StatusEffectContainer->AddStatusEffect(new CStatusEffect(EFFECT_EVASION_DOWN, EFFECT_EVASION_DOWN, PFeintEffect->GetPower(), 3, 30));
+                    StatusEffectContainer->DelStatusEffect(EFFECT_FEINT);
+                }
             }
 
             if (PTarget->objtype == TYPE_PC)

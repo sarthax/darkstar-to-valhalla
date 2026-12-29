@@ -877,6 +877,8 @@ end;
 
     finaldmg = finaldmg * WEAPON_SKILL_POWER
     finaldmg = takeWeaponskillDamage(target, attacker, params, primary, finaldmg, SLOT_RANGED, tpHitsLanded, extraHitsLanded, shadowsAbsorbed, bonusTP, action, nil)
+    attacker:delStatusEffect(EFFECT_FLASHY_SHOT);
+    attacker:delStatusEffect(EFFECT_STEALTH_SHOT);
     return finaldmg, crit, tpHitsLanded, extraHitsLanded, shadowsAbsorbed;
 end;
 
