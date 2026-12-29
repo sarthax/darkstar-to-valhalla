@@ -20,6 +20,6 @@ function onMobWeaponSkill(target, mob, skill)
     skill:setMsg(MobStatusEffectMove(mob, target, EFFECT_SLEEP_I, 1, 0, duration));
     target:delStatusEffectSilent(EFFECT_DIA);
     target:delStatusEffectSilent(EFFECT_BIO);
-    target:addStatusEffect(EFFECT_BIO, bioPower, 3, duration);
+    target:addStatusEffect(EFFECT_BIO, bioPower, 3, duration, 0, 10); -- LSB Bio subPower 10
     return EFFECT_SLEEP_I;
 end;
