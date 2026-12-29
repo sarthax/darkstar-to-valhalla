@@ -14,7 +14,7 @@ function onMobSpawn(mob)
     mob:setRespawnTime(math.random(3600, 7200));
 end;
 
-function onMobWeaponSkill(mob, target, skill)
+function onMobWeaponSkill(target, mob, skill)
     if (skill:getID() == 269) then
         mob:resetEnmity(target);
     end
