@@ -25,10 +25,10 @@ function onMobWeaponSkill(target, mob, skill)
     local info = MobPhysicalMove(mob, target, skill, numhits, accmod, dmgmod, TP_NO_EFFECT);
     local dmg = MobFinalAdjustments(info.dmg, mob, skill, target, MOBSKILL_PHYSICAL, MOBPARAM_SLASH, MOBPARAM_WIPE_SHADOWS);
 
-    local duration = 30 + math.floor(skill:getTP() / 1000 * 60);
-    if (duration > 90) then
-        duration = 90;
-    end
+    -- LSB: 30 + 60*(TP-1000)/2000, clamp 30-90
+    local duration = 30 + 60 * (skill:getTP() - 1000) / 2000;
+    if (duration < 30) then duration = 30; end
+    if (duration > 90) then duration = 90; end
     MobPhysicalStatusEffectMove(mob, target, skill, EFFECT_PARALYSIS, 50, 0, duration);
 
     target:delHP(dmg);
