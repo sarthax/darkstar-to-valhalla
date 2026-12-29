@@ -20,6 +20,9 @@ local BASE_CARRION_MOBS = {
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     player:messageSpecial(ASSAULT_43_START, 43)
     player:messageSpecial(TIME_TO_COMPLETE, instance:getTimeLimit())

@@ -51,6 +51,9 @@ end
 -- there was never confirmed working).
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local prop = nil
 
     if mob:getID() == ID.mob[21].BRITTLE_ROCK1 then
@@ -86,6 +89,9 @@ end
 
 function onMobDespawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 1)
 end
 

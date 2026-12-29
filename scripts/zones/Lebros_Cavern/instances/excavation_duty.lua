@@ -9,6 +9,9 @@ local ID = Lebros
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(ASSAULT_21_START, 21)
     player:messageSpecial(TIME_TO_COMPLETE, instance:getTimeLimit())
 end
