@@ -26,12 +26,12 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
     params.crit100 = 0.0; params.crit200 = 0.0; params.crit300 = 0.0;
     params.canCrit = false;
     params.acc100 = 0.0; params.acc200= 0.0; params.acc300= 0.0;
-    params.atkmulti = 1.66;
+    -- Pre-Adoulin attack bonus +50% (LSB ee1f794)
+    params.atkmulti = 1.5;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
         params.ftp200 = 2.5; params.ftp300 = 4;
         params.str_wsc = 0.6; params.vit_wsc = 0.6;
-        params.atkmulti = 1.5;
     end
 
     local damage, criticalHit, tpHits, extraHits = doPhysicalWeaponskill(player, target, wsID, tp, primary, action, taChar, params);

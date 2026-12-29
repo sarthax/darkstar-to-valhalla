@@ -26,7 +26,8 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
     params.crit100 = 0.0; params.crit200 = 0.0; params.crit300 = 0.0;
     params.canCrit = false;
     params.acc100 = 0.0; params.acc200= 0.0; params.acc300= 0.0;
-    params.atkmulti = 1;
+    -- Pre-Adoulin attack bonus +50% (LSB ee1f794 / Studio Gobli)
+    params.atkmulti = 1.5;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
         params.ftp200 = 4.75; params.ftp300 = 8;
