@@ -78,7 +78,7 @@ Release candidate guide, operator recovery and the combined retail checklist: [R
 
 ## Release backlog
 
-- [x] Linux HMAC: portable SHA-256 path, byte-identical to CNG on 168 vectors (Linux compile itself unqualified)
+- [x] Linux HMAC: portable SHA-256 path, byte-identical to CNG on 168 vectors; Linux g++ probe qualified via `test_linux_hmac.py` (see LINUX-HMAC-PORTABILITY.md). Full map-server Linux link still HOLD.
 - [ ] Linux/CMake build qualification
 - [ ] Graceful (signal) server shutdown: not drivable headlessly here; abrupt-stop recovery qualified
 - [ ] Lost COMMIT acknowledgement
