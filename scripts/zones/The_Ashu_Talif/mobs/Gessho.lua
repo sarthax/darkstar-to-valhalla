@@ -23,6 +23,9 @@ end
 -----------------------------------
 
 function onMobSpawn(mob)
+    -- LSB: ALWAYS_AGGRO only for Ashu Talif Gessho (pool 1506 also used in Talacca Cove).
+    mob:setMobMod(MOBMOD_ALWAYS_AGGRO, 1);
+
     -- Gessho will engage by himself ~1min in if you stall too long.
     -- Give a little buffer for while the instance loads
     mob:timer(80000, function(mob)

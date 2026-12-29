@@ -300,3 +300,15 @@ INSERT INTO `mob_pool_mods` VALUES (2531,31,250,1);
 INSERT INTO `mob_pool_mods` VALUES (2531,51,4,1);
 INSERT INTO `mob_pool_mods` VALUES (4815,31,250,1);
 INSERT INTO `mob_pool_mods` VALUES (4815,51,4,1);
+
+-- feat/mob-spells-mods-2: LSB ee1f794 always_aggro / mp_base (name-matched MOBMOD ids)
+INSERT INTO `mob_pool_mods` VALUES (110,37,1,1);   -- Amnaf_blu ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (5310,37,1,1);  -- Amnaf_Psycheflayer ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (3332,37,1,1);  -- Razfahd ALWAYS_AGGRO
+-- Gessho pool 1506 shared with Talacca Cove (no ALWAYS_AGGRO there) — set in
+-- scripts/zones/The_Ashu_Talif/mobs/Gessho.lua onMobSpawn instead.
+INSERT INTO `mob_pool_mods` VALUES (1776,37,1,1);  -- Gowam ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (4468,37,1,1);  -- Yazquhl ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (127,37,1,1);   -- Ancient_Sorcerer ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (2175,37,1,1);  -- K23H1-LAMIA ALWAYS_AGGRO
+INSERT INTO `mob_pool_mods` VALUES (3684,3,30,1);  -- Snoll_Tzar MP_BASE 30
