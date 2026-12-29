@@ -5317,7 +5317,8 @@ inline int32 CLuaBaseEntity::canUseChocobo(lua_State *L)
     DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
     DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
 
-    if (m_PBaseEntity->animation == ANIMATION_CHOCOBO || !charutils::hasKeyItem((CCharEntity*)m_PBaseEntity, 138)) //keyitem CHOCOBO_LICENSE
+    // Valhalla/DSP CHOCOBO_LICENSE = 138 (scripts/globals/keyitems.lua). Not LSB 3072 (sarthax#83).
+    if (m_PBaseEntity->animation == ANIMATION_CHOCOBO || !charutils::hasKeyItem((CCharEntity*)m_PBaseEntity, KEYITEM_CHOCOBO_LICENSE))
     {
         lua_pushinteger(L, 445);
         return 1;

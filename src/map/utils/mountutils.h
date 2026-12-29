@@ -59,4 +59,13 @@ static_assert(sizeof(ChocoboCustomProperties) == sizeof(uint32), "ChocoboCustomP
 // StatusEffect subpower of EFFECT_MOUNTED marking a ride on the player's registered chocobo (LandSandBoat value).
 constexpr uint16 kPersonalChocoboFlag = 0x40;
 
+// Valhalla / DSP chocobo rental+mount gate. Sourced from scripts/globals/keyitems.lua
+// (CHOCOBO_LICENSE = 138) and the existing lua_baseentity.cpp mount-zone check.
+// LSB's "Chocobo Companion" key item 3072 must NOT be used here (sarthax#83).
+constexpr uint16 KEYITEM_CHOCOBO_LICENSE = 138;
+
+// Airship passes (same file). Confirmed equal to common LSB ids; listed for headless/GmGrant audits.
+constexpr uint16 KEYITEM_AIRSHIP_PASS            = 8;
+constexpr uint16 KEYITEM_AIRSHIP_PASS_FOR_KAZHAM = 9;
+
 #endif
