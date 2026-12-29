@@ -1,32 +1,23 @@
 -----------------------------------
 --
+-- EFFECT_CONFRONTATION
 --
---
 -----------------------------------
+require("scripts/globals/status");
 
------------------------------------
--- onEffectGain Action
------------------------------------
-
-function onEffectGain(target,effect)
-    if (target:getPet()) then
-        target:getPet():addStatusEffect(effect);
+function onEffectGain(target, effect)
+    local pet = target:getPet();
+    if (pet ~= nil) then
+        pet:addStatusEffect(EFFECT_CONFRONTATION, effect:getPower(), 0, effect:getDuration());
     end
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
-function onEffectTick(target,effect)
+function onEffectTick(target, effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
-function onEffectLose(target,effect)
-    if (target:getPet()) then
-        target:getPet():delStatusEffect(EFFECT_CONFRONTATION);
+function onEffectLose(target, effect)
+    local pet = target:getPet();
+    if (pet ~= nil) then
+        pet:delStatusEffect(EFFECT_CONFRONTATION);
     end
 end;
