@@ -29,3 +29,5 @@ UPDATE npc_list SET pos_x=12.875, pos_y=-10.000, pos_z=2.957, pos_rot=120, statu
 
 -- Event Moogle: renamed (script lookup is by name; plain 'Moogle' runs the Mog House script) and placed at the user's !logpos.
 UPDATE npc_list SET name='Sunbreeze_Moogle', polutils_name='Moogle', pos_x=-24.2861, pos_y=-2.2549, pos_z=-49.9921, status=0 WHERE npcid=17756356;
+-- The unseen "???" speaker (Ullegore's laugh before he appears); without it that line is never sent.
+UPDATE npc_list SET pos_x=8.272, pos_y=-10.000, pos_z=1.489, pos_rot=152, status=0 WHERE npcid=17756357;

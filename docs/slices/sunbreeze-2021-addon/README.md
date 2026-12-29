@@ -38,3 +38,10 @@ Backport of Topaz's emote hook (packet_system.cpp 0x05D -> luautils::OnPlayerEmo
 
 ## Rewards
 `SUNBREEZE2021.giveAgentSet(player, zoneId, textIds)` gives the Agent set (25606, 26974, 27111, 27296, 27467; valid in Valhalla's db) to players who reached sync tier 3 in Firesday (inferred "perfect"), skips pieces the player already holds (RaEx), requires free slots only for the missing ones, one set per run. Call it from the Moogle's onTrigger. Not wired: Trust Mumor II, 30 Goshikitenge / Cipher of Mumor's alter ego (ids unresolved), Moogle dialog text ids.
+
+## Three stage shows (2026-12-28)
+
+- Windurst Walls (239), Northern San d'Oria (231) and Bastok Markets (235) run the same show, hourly. The dialog is one text block: San d'Oria = Windurst id + 7441, Bastok = Windurst id - 1306; a stubbed run of all three sends identical text. TextIDs match the client, so ids are sent unshifted (the earlier `TEXT_OFFSET[239] = -2` was wrong).
+- Install: `sql/slices/sunbreeze-2021-addon/stage_show_npcs_<zone>.sql` (one per city, each with `_UNINSTALL`), set `SUNBREEZE_2021_ADDON = 1`, restart the map server.
+- Staging positions come from the 2021 captures. Emote/animation timing is shared from capture 479 (the other captures show the same cues on the same lines for most actors; not compared cue for cue).
+- Not captured: Bastok post-show vendor spots (show positions used) and Wahboud's Windurst vendor spot.

@@ -13,7 +13,7 @@ end;
 function onTrigger(player,npc)
     if (isSunbreeze2021AddonEnabled == nil and not pcall(require, "scripts/globals/events/sunbreeze_2021_addon")) then return; end
     if (not isSunbreeze2021AddonEnabled()) then return; end
-    local off = SUNBREEZE2021.TEXT_OFFSET[239];
+    local off = SUNBREEZE2021.TEXT_OFFSET[player:getZoneID()];
     for _, id in ipairs(INSTRUCTIONS) do
         player:showText(npc, id + off);
     end

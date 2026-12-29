@@ -12,11 +12,13 @@ function isSunbreeze2021AddonEnabled()
     return (SUNBREEZE_2021_ADDON ~= nil and SUNBREEZE_2021_ADDON ~= 0);
 end;
 
--- Per-zone offset from the CLIENT dialog id (dialog.yml of our client) to this server's TextIDs value.
--- Windurst Walls (239) = -2 is DERIVED from DSP data in other zones, NOT verified for this zone's 10000+ range:
--- confirm with the in-game test in README before enabling. Other zones intentionally absent until measured.
+-- All dialog ids in this file are Windurst Walls client ids. The three stage zones carry the same text block in the
+-- same order, so another zone is a constant shift (97 show/vendor/sync lines compared, 0 differences). The server
+-- sends client dialog ids unchanged (TextIDs match dialog.yml).
 SUNBREEZE2021.TEXT_OFFSET = {
-    [239] = -2,
+    [231] = 7441,  -- Northern San d'Oria
+    [235] = -1306, -- Bastok Markets
+    [239] = 0,     -- Windurst Walls
 };
 
 -- Show timeline, built from capture 479 (Windurst, Perfect run): {ms, speaker, CLIENT dialog id}.
@@ -103,22 +105,52 @@ end
 
 require("scripts/globals/events/sunbreeze_2021_curtain_call_anims");
 
--- Show-time home positions (match npc_list rows; capture 479 / 473 positions). {x, y, z, rot}
-SUNBREEZE2021.HOME = {
-    Mumor    = { 4.310, -9.670, 1.620, 247 },   Uka      = { 6.727, -9.090, 2.143, 119 },
-    Diva     = { 2.687, -9.490, 0.450, 239 },   Ullegore = { 9.026, -10.000, 2.759, 118 },
-    blank    = { 8.272, -10.000, 1.489, 152 },  Foudeel  = { 1.403, -9.370, 1.122, 248 },
-    Bashraf  = { 1.768, -9.540, 2.466, 248 },   Wahboud  = { 1.037, -9.210, -0.215, 248 },
-    Tango    = { 15.490, -10.020, 6.142, 120 }, Bongo    = { 16.062, -10.000, 5.050, 120 },
-    Fandango = { 12.875, -10.000, 2.957, 120 },
+-- Per-zone staging. home: show-time positions {x, y, z, rot}. runIn: Tango, Bongo and Fandango run in when Bongo cries
+-- "D-d-don't!" and run back before the fade. runOff: Foudeel, Bashraf and Wahboud leave at the end. vendor: where the
+-- sellers stand after the show. Sources: Windurst capture 477/479; Bastok and San d'Oria 2021 stage show captures.
+SUNBREEZE2021.STAGE = {
+    [239] = {
+        home = {
+            Mumor    = { 4.310, -9.670, 1.620, 247 },   Uka      = { 6.727, -9.090, 2.143, 119 },
+            Diva     = { 2.687, -9.490, 0.450, 239 },   Ullegore = { 9.026, -10.000, 2.759, 118 },
+            blank    = { 8.272, -10.000, 1.489, 152 },  ["???"]  = { 8.272, -10.000, 1.489, 152 },
+            Foudeel  = { 1.403, -9.370, 1.122, 248 },   Bashraf  = { 1.768, -9.540, 2.466, 248 },
+            Wahboud  = { 1.037, -9.210, -0.215, 248 },  Tango    = { 15.490, -10.020, 6.142, 120 },
+            Bongo    = { 16.062, -10.000, 5.050, 120 }, Fandango = { 12.875, -10.000, 2.957, 120 },
+        },
+        runIn = { Tango = { 7.8, -10.0, 4.1 }, Bongo = { 8.3, -10.0, 3.0 }, Fandango = { 9.0, -10.0, 1.9 } }, runInRot = 117,
+        runOff = { Foudeel = { -6.8, -7.8, 0.9 }, Bashraf = { -6.44, -8.65, 2.18 }, Wahboud = { -8.43, -7.92, -0.48 } }, runOffRot = 126,
+        -- Wahboud's vendor spot is not in the capture; he stands at his show position [U].
+        vendor = { Mumor = { 6.89, -9.91, 3.83, 61 }, Uka = { 4.31, -9.70, 3.59, 50 }, Wahboud = { 1.037, -9.21, -0.215, 248 } },
+    },
+    [231] = {
+        home = {
+            Mumor    = { -239.295, 8.0, 71.066, 0 },    Uka      = { -236.125, 8.0, 73.516, 95 },
+            Diva     = { -236.615, 8.0, 67.866, 200 },  Ullegore = { -237.205, 8.0, 74.586, 72 },
+            blank    = { -236.125, 8.0, 73.516, 95 },   ["???"]  = { -229.224, 8.0, 70.915, 130 },
+            Foudeel  = { -237.597, 8.0, 66.800, 200 },  Bashraf  = { -238.800, 8.0, 67.500, 200 },
+            Wahboud  = { -236.400, 8.0, 66.100, 200 },  Tango    = { -238.800, 8.0, 81.706, 72 },
+            Bongo    = { -237.597, 8.0, 81.976, 72 },   Fandango = { -236.400, 8.0, 78.356, 72 },
+        },
+        runIn = { Tango = { -238.8, 8.0, 73.706 }, Bongo = { -237.597, 8.0, 73.976 }, Fandango = { -236.4, 8.0, 74.356 } }, runInRot = 64,
+        runOff = { Foudeel = { -239.491, 8.0, 58.8 }, Bashraf = { -240.647, 8.0, 59.5 }, Wahboud = { -238.597, 8.0, 58.1 } }, runOffRot = 73,
+        vendor = { Mumor = { -238.851, 8.0, 73.078, 9 }, Uka = { -238.884, 8.0, 69.870, 251 }, Wahboud = { -236.4, 8.0, 66.1, 200 } },
+    },
+    [235] = {
+        home = {
+            Mumor    = { -253.730, -12.02, -69.430, 194 }, Uka      = { -253.610, -12.02, -66.960, 65 },
+            Diva     = { -253.020, -12.02, -71.300, 186 }, Ullegore = { -253.610, -12.02, -64.580, 65 },
+            blank    = { -252.530, -12.02, -65.650, 95 },  ["???"]  = { -245.629, -12.00, -68.251, 130 },
+            Foudeel  = { -254.002, -12.02, -72.366, 200 }, Bashraf  = { -255.205, -12.02, -71.666, 200 },
+            Wahboud  = { -252.805, -12.02, -73.066, 200 }, Tango    = { -255.205, -12.02, -57.460, 72 },
+            Bongo    = { -254.002, -12.02, -57.190, 72 },  Fandango = { -252.805, -12.02, -60.810, 72 },
+        },
+        runIn = { Tango = { -255.205, -12.02, -65.46 }, Bongo = { -254.002, -12.02, -65.19 }, Fandango = { -252.805, -12.02, -64.81 } }, runInRot = 64,
+        runOff = { Foudeel = { -255.896, -12.11, -80.366 }, Bashraf = { -257.052, -12.02, -79.666 }, Wahboud = { -255.002, -12.0, -81.066 } }, runOffRot = 73,
+        -- The Bastok captures end before (or never show) the vendor phase: show positions are used [U].
+        vendor = { Mumor = { -253.73, -12.02, -69.43, 194 }, Uka = { -253.61, -12.02, -66.96, 65 }, Wahboud = { -252.805, -12.02, -73.066, 200 } },
+    },
 };
--- Tango, Bongo and Fandango run in when Bongo cries "D-d-don't!" and run back out before the fade [C 479 0x00E, 16:40:08 / 16:40:49].
-SUNBREEZE2021.RUN_IN = { Tango = { 7.8, -10.0, 4.1 }, Bongo = { 8.3, -10.0, 3.0 }, Fandango = { 9.0, -10.0, 1.9 } };
--- Foudeel, Bashraf and Wahboud run west at the end [C 479 0x00E, 16:40:49-56].
-SUNBREEZE2021.RUN_OFF = { Foudeel = { -6.8, -7.8, 0.9 }, Bashraf = { -6.44, -8.65, 2.18 }, Wahboud = { -8.43, -7.92, -0.48 } };
--- After the curtain closes Mumor and Uka stand here selling fireworks [C 479 0x00E from 16:41:03]. Wahboud's spot is not
--- in the capture (his entity is a run-away at that point); he stands at his show position [U: "appear in the spot the show was at"].
-SUNBREEZE2021.VENDOR_SPOT = { Mumor = { 6.89, -9.91, 3.83, 61 }, Uka = { 4.31, -9.70, 3.59, 50 }, Wahboud = { 1.037, -9.21, -0.215, 248 } };
 -- Vendor chatter: client dialog 10108 (Mumor) / 10109 (Uka), repeated about every 20 s with emote 10 / 11 [C 479 16:41:16-16:42:42].
 SUNBREEZE2021.VENDOR_LINES = { Mumor = { 10108, 10, 0 }, Uka = { 10109, 11, 9000 } };
 -- Fireworks shop [C 479 0x03C 16:41:09]: price/item pairs in packet order (ids verified against item_basic).
@@ -135,10 +167,10 @@ local function runTo(npc, d, rot)
     npc:timer(3500, function(n) n:setPos(d[1], d[2], d[3], rot or n:getRotPos()); end);
 end
 
-function SUNBREEZE2021.placeCast(cast)
+function SUNBREEZE2021.placeCast(zoneId, cast)
     for name, id in pairs(cast) do
         local npc = GetNPCByID(id);
-        local h = SUNBREEZE2021.HOME[name];
+        local h = SUNBREEZE2021.STAGE[zoneId].home[name];
         if (npc ~= nil and h ~= nil) then stand(npc, h, true); end
     end
 end
@@ -149,7 +181,7 @@ function SUNBREEZE2021.startVendors(zoneId, cast)
     if (st == nil) then return; end
     st.vendorRun = (st.vendorRun or 0) + 1;
     local token = st.vendorRun;
-    for name, spot in pairs(SUNBREEZE2021.VENDOR_SPOT) do
+    for name, spot in pairs(SUNBREEZE2021.STAGE[zoneId].vendor) do
         local npc = cast[name] and GetNPCByID(cast[name]) or nil;
         if (npc ~= nil) then stand(npc, spot, true); end
     end
@@ -207,7 +239,7 @@ function SUNBREEZE2021.startShow(zoneId, cast, beats)
     st.showEnd = os.time() + (finaleMs + 16000) / 1000;
     local anchor = GetNPCByID(cast.Mumor);
     if (anchor == nil) then return; end
-    SUNBREEZE2021.placeCast(cast);
+    SUNBREEZE2021.placeCast(zoneId, cast);
     local function at(ms, fn)
         -- timers hang off the Mumor anchor NPC; closures capture only ids and the run token, never players
         anchor:timer(math.max(ms, 1), function(m)
@@ -246,25 +278,28 @@ function SUNBREEZE2021.startShow(zoneId, cast, beats)
         end
     end
     -- finale: the three henchmen run in at Bongo's "D-d-don't!", everyone runs/fades after "enjoy the festival!"
+    local stage = SUNBREEZE2021.STAGE[zoneId];
     local runIn = off[10092];
     if (runIn ~= nil) then
         at(runIn, function()
-            for name, d in pairs(SUNBREEZE2021.RUN_IN) do
+            for name, d in pairs(stage.runIn) do
                 local npc = npcOf(name);
-                if (npc ~= nil) then runTo(npc, d, 117); end
+                if (npc ~= nil) then runTo(npc, d, stage.runInRot); end
             end
         end);
     end
     at(finaleMs + 4000, function()
-        for name, h in pairs(SUNBREEZE2021.HOME) do
-            if (SUNBREEZE2021.RUN_IN[name] ~= nil) then
+        for name, h in pairs(stage.home) do
+            if (stage.runIn[name] ~= nil) then
                 local npc = npcOf(name);
                 if (npc ~= nil) then runTo(npc, h, h[4]); end
             end
         end
-        for name, d in pairs(SUNBREEZE2021.RUN_OFF) do
+        local unseen = npcOf("???");
+        if (unseen ~= nil) then unseen:setStatus(STATUS_DISAPPEAR); end
+        for name, d in pairs(stage.runOff) do
             local npc = npcOf(name);
-            if (npc ~= nil) then runTo(npc, d, 126); end
+            if (npc ~= nil) then runTo(npc, d, stage.runOffRot); end
         end
     end);
     at(finaleMs + 16000, function() SUNBREEZE2021.startVendors(zoneId, cast); end);
@@ -285,7 +320,14 @@ SUNBREEZE2021.SCHEDULE = {
     -- [zoneId] = { variant = "curtain_call", interval = 3600, cast = { Mumor = <npcid>, Uka = ..., Diva = ..., Ullegore = ..., Foudeel = ..., Bongo = ... } }
     [239] = { variant = "curtain_call", interval = 3600,
         cast = { Mumor = 17756358, Uka = 17756359, Diva = 17756360, Ullegore = 17756361, Foudeel = 17756363, Bongo = 17756367, Tango = 17756366, Fandango = 17756368,
-            Bashraf = 17756364, Wahboud = 17756365, blank = 17756362 } }, -- server npc_list ids (== capture 477 ids in this zone)
+            Bashraf = 17756364, Wahboud = 17756365, blank = 17756362, ["???"] = 17756357 } }, -- server npc_list ids (== capture 477 ids in this zone)
+    [231] = { variant = "curtain_call", interval = 3600,
+        cast = { Mumor = 17723755, Uka = 17723756, Diva = 17723757, Ullegore = 17723758, Foudeel = 17723760, Bongo = 17723764, Tango = 17723763,
+            Fandango = 17723765, Bashraf = 17723761, Wahboud = 17723762, blank = 17723759, ["???"] = 17723754 } },
+    -- Bastok: Mumor/Bashraf use rows 90/89 (the rows that carry their models; the client names them correctly).
+    [235] = { variant = "curtain_call", interval = 3600,
+        cast = { Mumor = 17740090, Uka = 17740079, Diva = 17740080, Ullegore = 17740081, Foudeel = 17740083, Bongo = 17740087, Tango = 17740086,
+            Fandango = 17740088, Bashraf = 17740089, Wahboud = 17740085, blank = 17740082, ["???"] = 17740077 } },
 };
 
 -- Call from each stage zone's Zone.lua onGameHour(zone). Starts that zone's show when the interval has elapsed
@@ -349,9 +391,8 @@ function SUNBREEZE2021.onEmote(player, emoteId)
     end
 end;
 
--- Mumor announces a dance (the call lines are the client dialog ids 10051-10054 per capture; the
--- text->dialog mapping is in the CSV) and opens the response window.
-SUNBREEZE2021.DANCE_CALL_TEXT = { [65] = 10053, [66] = 10054, [67] = 10051, [68] = 10052 };
+-- Mumor announces a dance (the call lines are client dialog ids 10042-10045) and opens the response window.
+SUNBREEZE2021.DANCE_CALL_TEXT = { [65] = 10044, [66] = 10045, [67] = 10042, [68] = 10043 };
 
 function SUNBREEZE2021.callDance(st, emoteId)
     st.danceCall, st.danceStart, st.danced = emoteId, nowMs(), {};
