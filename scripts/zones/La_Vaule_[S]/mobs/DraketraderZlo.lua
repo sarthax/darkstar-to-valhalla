@@ -22,7 +22,7 @@ end;
 -- onMobWeaponSkill
 -----------------------------------
 
-function onMobWeaponSkill(mob, target, skill)
+function onMobWeaponSkill(target, mob, skill)
     local skillId = skill:getID();
     local mobHPP = mob:getHPP();
     local reuse = mob:getLocalVar("reuseMobskill");
