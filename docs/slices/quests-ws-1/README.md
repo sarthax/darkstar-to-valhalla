@@ -26,6 +26,7 @@ Ports 10 missing weaponskill unlock quests from LandSandBoat `ee1f794` into DSP 
 - qm coords / names: `sql/npc_list.sql` (matched to LSB `!pos` headers)
 - KI ids: `scripts/globals/keyitems.lua` (`WEAPON_TRAINING_GUIDE`, `MAP_TO_THE_ANNALS_OF_TRUTH`, `ANNALS_OF_TRUTH`)
 - `NOTHING_OUT_OF_ORDINARY` for Den of Rancor / Bostaunieux: KEYITEM+9 relative layout matching sibling zones in this tree with the same ITEM/KI block
+- `SENSE_OMINOUS_PRESENCE` / `*_LEARNED` TextIDs: LSB `scripts/zones/<zone>/IDs.lua` @ ee1f794, adjusted by DSP/LSB delta of nearby shared TextIDs (see commit message / PR)
 
 ## SQL import
 
@@ -40,7 +41,7 @@ Sets non-zero spawn coords for Annals NMs that previously sat at (0,0,0), using 
 - Start each quest at skill 240+ with the matching weapon skill; confirm trial weapon + Weapon Training Guide.
 - Accrue 300 WS points on the trial weapon; trade back; receive Map to the Annals of Truth.
 - Pop and kill the Annals NM at the ???; receive Annals of Truth; turn in; learn the WS.
-- Confirm learned-WS chat text once TextIDs are filled (currently skipped — see TODOs).
+- Confirm learned-WS and ominous-presence chat text (TextIDs sourced from LSB IDs.lua with DSP delta).
 - Confirm only one trial quest can run at a time (Weapon Training Guide gate).
 - Mission / existing AF dialog on shared NPCs (Balasiel, Brutus, Iron Eater, Shantotto, etc.) still reachable.
 
@@ -48,4 +49,4 @@ Sets non-zero spawn coords for Annals NMs that previously sat at (0,0,0), using 
 
 - Shoot First, Ask Questions Later — Boyahda Tree `qm1` missing from `npc_list.sql` (cannot invent NPC id).
 - Cloak and Dagger / The Potential Within / Bugi Soden — deferred to a later outlands WS batch.
-- Learned-WS and `SENSE_OMINOUS_PRESENCE` TextIDs — not present in zone TextIDs; left as `TODO(ID needs Claude lookup)`.
+- Learned-WS / `SENSE_OMINOUS_PRESENCE` TextIDs — now sourced from LSB `ee1f794` zone `IDs.lua`, adjusted by the DSP↔LSB delta of nearby shared TextIDs (Boyahda `OMINOUS_PRESENCE=7390` validates the mid-zone −28 pattern).

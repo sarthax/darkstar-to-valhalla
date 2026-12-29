@@ -138,8 +138,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 581) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 583) then
-        -- TODO(ID needs Claude lookup): BLACK_HALO_LEARNED TextID
-        wsQuest.complete(player, WINDURST, ORASTERY_WOES, wsQuest.UNLOCK_BLACK_HALO, WINDURST, 20, nil);
+        wsQuest.complete(player, WINDURST, ORASTERY_WOES, wsQuest.UNLOCK_BLACK_HALO, WINDURST, 20, BLACK_HALO_LEARNED);
     elseif (csid == 0x0118) then
         player:addQuest(WINDURST,MAKING_AMENS);
     elseif (csid == 0x011c) then

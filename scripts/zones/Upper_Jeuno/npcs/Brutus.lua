@@ -161,7 +161,7 @@ function onEventFinish(player,csid,option)
         player:delKeyItem(ANNALS_OF_TRUTH);
         player:delKeyItem(WEAPON_TRAINING_GUIDE);
         player:addLearnedWeaponskill(wsQuest.UNLOCK_DECIMATION);
-        -- TODO(ID needs Claude lookup): DECIMATION_LEARNED TextID
+        player:messageSpecial(DECIMATION_LEARNED);
         player:addFame(SANDORIA, 7);
         player:addFame(BASTOK, 7);
         player:addFame(WINDURST, 7);

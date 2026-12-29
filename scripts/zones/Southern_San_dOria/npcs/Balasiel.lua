@@ -145,8 +145,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 9) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 13) then
-        -- TODO(ID needs Claude lookup): IMPULSE_DRIVE_LEARNED TextID (LSB Southern_San_dOria = 9361; DSP offset differs)
-        wsQuest.complete(player, SANDORIA, METHODS_CREATE_MADNESS, wsQuest.UNLOCK_IMPULSE_DRIVE, SANDORIA, 20, nil);
+        wsQuest.complete(player, SANDORIA, METHODS_CREATE_MADNESS, wsQuest.UNLOCK_IMPULSE_DRIVE, SANDORIA, 20, IMPULSE_DRIVE_LEARNED);
 
     elseif (csid == 0x0268) then
         if (option == 0) then

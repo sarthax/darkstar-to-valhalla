@@ -106,4 +106,4 @@ FERDOULEMIONT_SHOP_DIALOG = 7957; -- Hello!
 
 -- conquest Base
 CONQUEST_BASE = 7030; -- Tallying conquest results...
-
+IMPULSE_DRIVE_LEARNED = 9314; -- You have learned the weapon skill Impulse Drive! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

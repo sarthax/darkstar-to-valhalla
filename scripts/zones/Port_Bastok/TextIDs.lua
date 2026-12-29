@@ -70,3 +70,4 @@ DHENTEVRYUKOH_CLOSED_DIALOG = 8363; -- I'm trrrying to start a business selling 
 
 -- conquest Base
 CONQUEST_BASE = 6524; -- Tallying conquest results...
+ASURAN_FISTS_LEARNED = 8806; -- You have learned the weapon skill Asuran Fists! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

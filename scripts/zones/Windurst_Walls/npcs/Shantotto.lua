@@ -176,8 +176,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 448) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 450) then
-        -- TODO(ID needs Claude lookup): RETRIBUTION_LEARNED TextID
-        wsQuest.complete(player, WINDURST, BLOOD_AND_GLORY, wsQuest.UNLOCK_RETRIBUTION, WINDURST, 20, nil);
+        wsQuest.complete(player, WINDURST, BLOOD_AND_GLORY, wsQuest.UNLOCK_RETRIBUTION, WINDURST, 20, RETRIBUTION_LEARNED);
     elseif (csid == 0xad) then
         if (player:getFreeSlotsCount() == 0) then
             player:messageSpecial(ITEM_CANNOT_BE_OBTAINED,17081);

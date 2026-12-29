@@ -102,8 +102,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 289) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 290) then
-        -- TODO(ID needs Claude lookup): ASURAN_FISTS_LEARNED TextID
-        wsQuest.complete(player, BASTOK, THE_WALLS_OF_YOUR_MIND, wsQuest.UNLOCK_ASURAN_FISTS, BASTOK, 20, nil);
+        wsQuest.complete(player, BASTOK, THE_WALLS_OF_YOUR_MIND, wsQuest.UNLOCK_ASURAN_FISTS, BASTOK, 20, ASURAN_FISTS_LEARNED);
     elseif (csid == 0x00e7) then
         player:addQuest(BASTOK,GHOSTS_OF_THE_PAST);
     elseif (csid == 0x00e8) then

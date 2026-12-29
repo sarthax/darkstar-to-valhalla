@@ -126,8 +126,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 44) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 48) then
-        -- TODO(ID needs Claude lookup): SAVAGE_BLADE_LEARNED TextID
-        wsQuest.complete(player, SANDORIA, OLD_WOUNDS, wsQuest.UNLOCK_SAVAGE_BLADE, SANDORIA, 20, nil);
+        wsQuest.complete(player, SANDORIA, OLD_WOUNDS, wsQuest.UNLOCK_SAVAGE_BLADE, SANDORIA, 20, SAVAGE_BLADE_LEARNED);
     elseif (csid == 0x0037 and option == 1) then
         player:addQuest(SANDORIA,THE_GENERAL_S_SECRET)
         player:addKeyItem(CURILLAS_BOTTLE_EMPTY);

@@ -25,3 +25,4 @@ LANTERN_OFFSET = 7206; -- The grating will not budge.
 
 -- conquest Base
 CONQUEST_BASE = 7047; -- Tallying conquest results...
+SENSE_OMINOUS_PRESENCE = 7351; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

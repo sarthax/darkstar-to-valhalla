@@ -83,4 +83,5 @@ ITEM_DELIVERY_DIALOG = 10433; -- Need something sent to a friend's house? Sendin
 -- conquest Base
 CONQUEST_BASE = 6579; -- Tallying conquest results...
 
+GROUND_STRIKE_LEARNED = 11710; -- You have learned the weapon skill Ground Strike! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 15991; -- new survival guide registered (client DAT, verified)

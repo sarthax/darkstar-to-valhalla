@@ -23,7 +23,7 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    if (wsQuest.onAnnalsQm(player, 17461479) == false) then
+    if (wsQuest.onAnnalsQm(player, 17461479, SENSE_OMINOUS_PRESENCE) == false) then
         player:messageSpecial(NOTHING_OUT_OF_ORDINARY);
     end
 end;

@@ -16,4 +16,6 @@ CHUMIA_DIALOG = 7306; -- Welcome to Bostaunieux Oubliette...
 
 -- conquest Base
 CONQUEST_BASE = 0;
+SENSE_OMINOUS_PRESENCE = 7416; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
+SPIRAL_HELL_LEARNED = 7415; -- You have learned the weapon skill Spiral Hell! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 10622; -- new survival guide registered (client DAT, verified)

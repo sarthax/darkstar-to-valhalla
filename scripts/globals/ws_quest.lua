@@ -45,9 +45,14 @@ wsQuest.ITEM_GUN_OF_TRIALS      = 18146;
 wsQuest.WS_POINTS_REQUIRED = 300;
 
 -- True when player can start a trial-weapon WS quest for this skill/item.
-function wsQuest.canStart(player, skillId, trialItemId)
+-- minSkill defaults to 240 (most WS unlocks); Cloak and Dagger uses 230,
+-- The Potential Within / Bugi Soden use 250 (LSB ee1f794).
+function wsQuest.canStart(player, skillId, trialItemId, minSkill)
+    if (minSkill == nil) then
+        minSkill = 240;
+    end
     return player:canEquipItem(trialItemId, true)
-        and player:getSkillLevel(skillId) >= 240
+        and player:getSkillLevel(skillId) >= minSkill
         and player:hasKeyItem(WEAPON_TRAINING_GUIDE) == false;
 end
 
@@ -115,15 +120,13 @@ function wsQuest.onFinishedWeapon(player)
 end
 
 -- Final turn-in: learn WS and clear KIs.
--- learnedTextId may be nil when the zone TextID is not yet sourced in this tree.
+-- learnedTextId must be a sourced zone TextID (LSB IDs.lua adjusted to this tree).
 function wsQuest.complete(player, logId, questId, unlockId, fameArea, fameAmount, learnedTextId)
     player:delKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH);
     player:delKeyItem(ANNALS_OF_TRUTH);
     player:delKeyItem(WEAPON_TRAINING_GUIDE);
     player:addLearnedWeaponskill(unlockId);
-    if (learnedTextId ~= nil) then
-        player:messageSpecial(learnedTextId);
-    end
+    player:messageSpecial(learnedTextId);
     if (fameArea ~= nil and fameAmount ~= nil) then
         player:addFame(fameArea, fameAmount);
     end
@@ -132,7 +135,7 @@ end
 
 -- ??? pop / KI collection for the Annals NM.
 -- Returns true if an action was taken.
-function wsQuest.onAnnalsQm(player, mobId)
+function wsQuest.onAnnalsQm(player, mobId, senseTextId)
     if (player:getLocalVar("killed_wsnm") == 1) then
         player:setLocalVar("killed_wsnm", 0);
         npcUtil.giveKeyItem(player, ANNALS_OF_TRUTH);
@@ -140,7 +143,7 @@ function wsQuest.onAnnalsQm(player, mobId)
     elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)
         and player:hasKeyItem(ANNALS_OF_TRUTH) == false
         and GetMobAction(mobId) == 0) then
-        -- TODO(ID needs Claude lookup): SENSE_OMINOUS_PRESENCE TextID for this zone
+        player:messageSpecial(senseTextId);
         SpawnMob(mobId):updateClaim(player);
         return true;
     end

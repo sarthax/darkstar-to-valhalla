@@ -41,4 +41,5 @@ HATE_RESET = 7423; -- The built-up hate has been cleansed...!
 
 -- conquest Base
 CONQUEST_BASE = 7047; -- Tallying conquest results...
+SENSE_OMINOUS_PRESENCE = 7499; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 11583; -- new survival guide registered (client DAT, verified)

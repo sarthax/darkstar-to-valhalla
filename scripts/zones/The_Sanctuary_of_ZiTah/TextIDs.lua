@@ -30,4 +30,5 @@ CONQUEST_BASE = 7047; -- Tallying conquest results...
 -- chocobo digging
 DIG_THROW_AWAY = 7561; -- You dig up ?Possible Special Code: 01??Possible Special Code: 01??Possible Special Code: 01? ?Possible Special Code: 01??Possible Special Code: 05?$?BAD CHAR: 8280??BAD CHAR: 80??BAD CHAR: 80?, but your inventory is full.
 FIND_NOTHING = 7563; -- You dig and you dig, but find nothing.
+SENSE_OMINOUS_PRESENCE = 7841; -- You sense an ominous presence... -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 12252; -- new survival guide registered (client DAT, verified)

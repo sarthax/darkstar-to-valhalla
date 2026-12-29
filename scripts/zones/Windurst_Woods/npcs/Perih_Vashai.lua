@@ -163,8 +163,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 664) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 666) then
-        -- TODO(ID needs Claude lookup): learned-WS TextID
-        wsQuest.complete(player, WINDURST, FROM_SAPLINGS_GROW, wsQuest.UNLOCK_EMPYREAL_ARROW, WINDURST, 20, nil);
+        wsQuest.complete(player, WINDURST, FROM_SAPLINGS_GROW, wsQuest.UNLOCK_EMPYREAL_ARROW, WINDURST, 20, EMPYREAL_ARROW_LEARNED);
     elseif (csid == 0x015f) then
         player:addQuest(WINDURST,THE_FANGED_ONE);
         player:setVar("TheFangedOneCS", 1);

@@ -151,8 +151,7 @@ function onEventFinish(player,csid,option,npc)
     elseif (csid == 1) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 5) then
-        -- TODO(ID needs Claude lookup): SPIRAL_HELL_LEARNED TextID
-        wsQuest.complete(player, SANDORIA, SOULS_IN_SHADOW, wsQuest.UNLOCK_SPIRAL_HELL, SANDORIA, 20, nil);
+        wsQuest.complete(player, SANDORIA, SOULS_IN_SHADOW, wsQuest.UNLOCK_SPIRAL_HELL, SANDORIA, 20, SPIRAL_HELL_LEARNED);
     elseif (csid == 0x0006) then
         player:setVar("TheHolyCrest_Event",2);
     elseif (csid == 0x0011) then

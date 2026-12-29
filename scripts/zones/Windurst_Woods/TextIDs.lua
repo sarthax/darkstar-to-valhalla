@@ -80,3 +80,4 @@ PERIH_VASHAI_DIALOG = 8255; -- You can now become a ranger!
 
 -- conquest Base
 CONQUEST_BASE = 0;
+EMPYREAL_ARROW_LEARNED = 9723; -- You have learned the weapon skill Empyreal Arrow! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

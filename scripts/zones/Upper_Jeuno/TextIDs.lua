@@ -40,3 +40,4 @@ DEADLYMINNOW_SHOP_DIALOG = 6973; -- Welcome to Durable Shields.
 
 -- conquest Base
 CONQUEST_BASE = 0;
+DECIMATION_LEARNED = 8192; -- You have learned the weapon skill Decimation! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

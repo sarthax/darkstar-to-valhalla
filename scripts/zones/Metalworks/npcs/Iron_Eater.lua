@@ -113,8 +113,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 793) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 794) then
-        -- TODO(ID needs Claude lookup): STEEL_CYCLONE_LEARNED TextID
-        wsQuest.complete(player, BASTOK, THE_WEIGHT_OF_YOUR_LIMITS, wsQuest.UNLOCK_STEEL_CYCLONE, BASTOK, 20, nil);
+        wsQuest.complete(player, BASTOK, THE_WEIGHT_OF_YOUR_LIMITS, wsQuest.UNLOCK_STEEL_CYCLONE, BASTOK, 20, STEEL_CYCLONE_LEARNED);
     elseif (csid == 0x02cb and option == 0) then
         player:setVar("MissionStatus",1);
     elseif (csid == 0x030c) then

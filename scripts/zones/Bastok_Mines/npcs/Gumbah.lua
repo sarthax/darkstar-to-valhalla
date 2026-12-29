@@ -91,8 +91,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 193) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 194) then
-        -- TODO(ID needs Claude lookup): GROUND_STRIKE_LEARNED TextID
-        wsQuest.complete(player, BASTOK, INHERITANCE, wsQuest.UNLOCK_GROUND_STRIKE, BASTOK, 20, nil);
+        wsQuest.complete(player, BASTOK, INHERITANCE, wsQuest.UNLOCK_GROUND_STRIKE, BASTOK, 20, GROUND_STRIKE_LEARNED);
     elseif (csid == 0x0063) then
         player:addQuest(BASTOK, BLADE_OF_DARKNESS);
     elseif (csid == 0x0082) then
