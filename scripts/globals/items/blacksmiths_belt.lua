@@ -1,12 +1,15 @@
 -----------------------------------------
 -- ID: 15445
--- Item: Blacksmith's Belt
+-- Item: Blacksmith's belt
 -- Enchantment: Synthesis image support
 -- 2Min, All Races
 -----------------------------------------
 -- Enchantment: Synthesis image support
 -- Duration: 2Min
 -- Smithing Skill +3
+-----------------------------------------
+-- Review fix: keep existing 120s duration/power; drop only undefined MOD_SKILL_* handlers.
+-- Imagery effect scripts apply MOD_WOOD/MOD_SMITH/etc. from power.
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -29,20 +32,4 @@ end;
 
 function onItemUse(target)
     target:addStatusEffect(EFFECT_SMITHING_IMAGERY,3,0,120);
-end;
-
------------------------------------------
--- onEffectGain Action
------------------------------------------
-
-function onEffectGain(target,effect)
-    target:addMod(MOD_SKILL_SMT, 1);
-end;
-
------------------------------------------
--- onEffectLose Action
------------------------------------------
-
-function onEffectLose(target,effect)
-    target:delMod(MOD_SKILL_SMT, 1);
 end;
