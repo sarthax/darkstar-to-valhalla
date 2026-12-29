@@ -24,6 +24,9 @@ end
 
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end

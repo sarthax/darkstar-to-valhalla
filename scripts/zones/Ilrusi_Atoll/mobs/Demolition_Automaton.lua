@@ -60,6 +60,9 @@ local function pulseThreatHateLoop(mob)
         return
     end
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:completed() then
         return
     end
@@ -104,6 +107,9 @@ local function aiTick(mob)
     end
     mob:setLocalVar("lastAiTick", now)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance or instance:completed() then
         return
     end

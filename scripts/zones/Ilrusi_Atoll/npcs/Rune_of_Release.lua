@@ -42,6 +42,9 @@ end
 
 function onTrigger(player, npc)
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if (instance:completed()) then
         player:startEvent(100, 4)
@@ -55,6 +58,9 @@ end
 
 function onEventFinish(player, csid, option)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     local chars = instance:getChars()
     local id = instance:getID()
     local points = 0

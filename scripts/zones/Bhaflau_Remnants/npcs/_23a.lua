@@ -39,6 +39,9 @@ function onEventFinish(player, csid, option, door)
     if csid == 300 and option == 1 then
         doorUtil.openSimple(door)
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
         instance:setLocalVar("stageComplete", 1)
     end
 end

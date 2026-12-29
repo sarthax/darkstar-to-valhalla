@@ -28,6 +28,9 @@ end
 function onEventFinish(player, csid, option, door)
     if csid == 300 and option == 1 then
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
 
         doorUtil.openSimple(door)
         for _, id in ipairs({ Bhaflau.npcs.DOOR._239, Bhaflau.npcs.DOOR._23a }) do

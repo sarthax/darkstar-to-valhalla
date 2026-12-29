@@ -32,6 +32,9 @@ local PERCIPIENT_FISH = { 17002497, 17002498, 17002499, 17002500, 17002501, 1700
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     player:messageSpecial(ASSAULT_41_START, 41)
     player:messageSpecial(TIME_TO_COMPLETE, instance:getTimeLimit())

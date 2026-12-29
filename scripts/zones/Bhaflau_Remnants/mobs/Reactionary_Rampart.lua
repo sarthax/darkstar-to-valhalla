@@ -162,6 +162,9 @@ function onMobDeath(mob, player, isKiller)
     -- an instant position change fired in the same tick as startEvent(5) looks like a second,
     -- unrelated warp once the fade plays ~2.3s later.
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local dormantId = instance and findDormantId(mob:getID())
     local dormant = dormantId and instance:getEntity(bit.band(dormantId, 0xFFF), TYPE_NPC)
     if dormant then

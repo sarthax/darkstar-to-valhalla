@@ -25,7 +25,12 @@ end
 function onEventFinish(player, csid, option, npc)
     if csid == 300 and option == 1 then
         if doorUtil.onDoorOpen(npc) then
-            npc:getInstance():setLocalVar("stageComplete", 2)
+            do
+                local _inst = npc:getInstance()
+                if (_inst ~= nil) then
+                    _inst:setLocalVar("stageComplete", 2)
+                end
+            end
         else
             player:messageSpecial(Bhaflau.text.DOOR_IS_SEALED)
         end

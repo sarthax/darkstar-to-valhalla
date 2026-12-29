@@ -85,6 +85,9 @@ end;
 function onPath(npc)
 
     local instance = npc:getInstance();
+    if (instance == nil) then
+        return
+    end
     local progress = instance:getProgress();
     local chars = instance:getChars();
 
