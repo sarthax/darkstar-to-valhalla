@@ -39,19 +39,21 @@ local extracted =
         {0070, 737},  -- 0.70% Gold Ore
         {0071, 738}   -- 0.70% Platium Ore
     },
+    -- Newton drops from LSB ee1f794 helm data.lua NEWTON_MOVALPOLOS (weights /10000)
     [12] = -- Newton
     {
-        {2200, 640},  -- 22.00% Copper Ore
-        {1670, 641},  -- 16.70% Tin Ore
-        {1110, 642},  -- 11.10% Zinc Ore
-        {1670, 1654}, -- 16.70% Igneous Rock
-        {0560, 736},  -- 5.60% Silver Ore
---      {0000, 678},  -- 0.00% Aluminum Ore
-        {2220, 643},  -- 22.20% Iron Ore
-        {0080, 645},  -- 0.80% Darksteel Ore
-        {0080, 644},  -- 0.80% Mythril Ore
-        {0560, 737},  -- 5.60% Gold Ore
-        {0070, 738}   -- 0.70% Platium Ore
+        {1520, 640},  -- 15.20% Copper Ore
+        {1400, 1654}, -- 14.00% Igneous Rock
+        {1360, 643},  -- 13.60% Iron Ore
+        {1340, 736},  -- 13.40% Silver Ore
+        {1340, 642},  -- 13.40% Zinc Ore
+        {1330, 641},  -- 13.30% Tin Ore
+        {0770, 769},  -- 7.70% Red Rock
+        {0280, 678},  -- 2.80% Aluminum Ore
+        {0220, 738},  -- 2.20% Platinum Ore
+        {0180, 737},  -- 1.80% Gold Ore
+        {0130, 644},  -- 1.30% Mythril Ore
+        {0130, 645}   -- 1.30% Darksteel Ore
     },
     [61] = -- Mount Zhayolm
     {
