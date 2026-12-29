@@ -1,14 +1,16 @@
 -----------------------------------
 --
---     EFFECT_NONE
---     
+--    EFFECT_MAGIC_ACC_DOWN
+--
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_MACC, -effect:getPower());
 end;
 
 -----------------------------------
@@ -23,4 +25,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_MACC, -effect:getPower());
 end;

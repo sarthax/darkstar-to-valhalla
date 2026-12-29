@@ -1,14 +1,16 @@
 -----------------------------------
 --
---
+--    EFFECT_MAGIC_EVASION_DOWN
 --
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_MEVA, -effect:getPower());
 end;
 
 -----------------------------------
@@ -23,4 +25,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_MEVA, -effect:getPower());
 end;
