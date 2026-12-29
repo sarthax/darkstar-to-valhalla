@@ -7,8 +7,35 @@ package.loaded["scripts/zones/RoMaeve/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/settings");
+require("scripts/globals/npc_util");
 require("scripts/zones/RoMaeve/TextIDs");
 require("scripts/globals/zone");
+
+-- Bastok 7-1 Final Image qm2 roam positions (LSB RoMaeve IDs BASTOK_7_1_QM_POS)
+local BASTOK_7_1_QM = 17277207;
+local BASTOK_7_1_QM_POS =
+{
+    {  162.000, -8.000,   21.000 }, -- L-7
+    {  160.000, -6.000, -110.000 }, -- L-10
+    {  105.000, -4.000, -112.000 }, -- K-11
+    {  126.000, -3.000,  -75.000 }, -- K-10
+    {   60.000, -6.000,    2.000 }, -- I-8/J-8
+    {  -48.000, -4.000,  -32.000 }, -- G-9
+    { -109.000, -4.000, -114.000 }, -- E-11
+    { -137.000,  1.000,  -90.000 }, -- E-10
+    { -105.000, -3.000,  -36.000 }, -- E-9
+    { -160.000, -6.000, -107.000 }, -- D-10
+};
+
+local function moveBastok71QM(allowCurrent)
+    local qm = GetNPCByID(BASTOK_7_1_QM);
+    if (qm == nil) then
+        return;
+    end
+    local newPosition = npcUtil.pickNewPosition(BASTOK_7_1_QM, BASTOK_7_1_QM_POS, allowCurrent);
+    qm:hideNPC(1);
+    qm:setPos(newPosition.x, newPosition.y, newPosition.z);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -17,6 +44,8 @@ require("scripts/globals/zone");
 function onInitialize(zone)
     require("scripts/globals/mog_tablets");
     MOG_TABLET.onZoneInitialize(zone);
+    -- Place Bastok 7-1 ??? at a random valid spot (LSB handleBastokQM onInitialize)
+    moveBastok71QM(true);
 end;
 
 -----------------------------------
@@ -69,6 +98,18 @@ function onGameDay()
         GetNPCByID(Moongate_Offset):openDoor(432); -- 3 game hours worth of seconds
         GetNPCByID(Moongate_Offset+1):openDoor(432);
         GetNPCByID(Moongate_Offset+7):openDoor(432); -- visual part of Qu'Hau Spring
+    end
+end;
+
+-----------------------------------
+-- onGameHour
+-----------------------------------
+
+function onGameHour(zone)
+    local hour = VanadielHour();
+    -- LSB RoMaeve handleBastokQM: move qm2 at 0/6/12/18
+    if (hour == 0 or hour == 6 or hour == 12 or hour == 18) then
+        moveBastok71QM(false);
     end
 end;
 

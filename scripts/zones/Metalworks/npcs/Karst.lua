@@ -33,7 +33,12 @@ function onTrigger(player,npc)
     elseif (currentMission == ON_MY_WAY) and (player:getVar("MissionStatus") == 0) then
         player:startEvent(0x02fd);
     elseif (currentMission == ON_MY_WAY) and (player:getVar("MissionStatus") == 3) then
-        player:startEvent(0x02fe);
+        -- LSB 7_2_On_My_Way progressEvent(766, needsToDeliver) — letter still owed to Gumbah
+        local needsToDeliver = 0;
+        if (player:hasKeyItem(LETTER_FROM_WEREI) and player:getVar("[B7-2]Werei") == 0) then
+            needsToDeliver = 1;
+        end
+        player:startEvent(0x02fe, needsToDeliver);
     else
         player:startEvent(0x0259);
     end
