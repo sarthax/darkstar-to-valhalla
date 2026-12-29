@@ -11,6 +11,8 @@ require("scripts/globals/settings");
 require("scripts/globals/missions");
 require("scripts/globals/quests");
 require("scripts/globals/titles");
+require("scripts/globals/keyitems");
+require("scripts/globals/common");
 require("scripts/zones/Wajaom_Woodlands/TextIDs");
 require("scripts/globals/chocobo_digging");
 
@@ -74,8 +76,13 @@ end;
 function onZoneIn(player,prevZone)
     local cs = -1;
     -- LSB Unraveling Reason: CS 11 at status 1 (Pherimociel warps to real coords, not 0,0,0)
+    -- Keep upstream #223 handling; do not force setPos(-200,...) on 0,0,0 entry.
     if (player:getCurrentMission(TOAU) == UNRAVELING_REASON and player:getVar("AhtUrganStatus") == 1) then
         cs = 11;
+    -- Saga of the Skyserpent warp from Fari-Wari CS 953 (LSB ee1f794)
+    elseif (player:getQuestStatus(AHT_URHGAN, SAGA_OF_THE_SKYSERPENT) == QUEST_ACCEPTED
+        and player:getVar("SagaSkyserpent_Prog") == 1) then
+        cs = 12;
     elseif (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         player:setPos(610.542,-28.547,356.247,122);
     elseif (player:getVar("threemenandaclosetCS") == 2 and prevZone == 50) then
@@ -119,5 +126,13 @@ function onEventFinish(player,csid,option)
         player:setVar("TOAUM40_STARTDAY", 0);
         player:setVar("AhtUrganStatus", 0);
         player:addMission(TOAU,LIGHT_OF_JUDGMENT);
+    elseif (csid == 12) then
+        -- Saga of the Skyserpent: chain CS 13
+        player:startEvent(13);
+    elseif (csid == 13) then
+        player:setVar("SagaSkyserpent_Prog", 2);
+        player:setVar("SagaSkyserpent_Stage", vanaDay());
+        player:delKeyItem(LILAC_RIBBON);
+        player:setPos(80, -6, -123, 65, 50); -- Aht Urhgan Whitegate
     end
 end;
