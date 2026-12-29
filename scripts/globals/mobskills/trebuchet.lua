@@ -1,7 +1,8 @@
 ---------------------------------------------
---  Trebuchet  (Cottus, Voidwatch)
---  [C Raguza 2021.03.27] skill id 1636, anim 1132, msg 31 (actionview). [F] target-centred heavy ranged attack
---  that resets hate. Damage multiplier is [D].
+--  Trebuchet
+--
+--  Description: Ranged attack (target-centred AoE via SQL).
+--  Notes: Kickback — MobRangedMove, fixed dmgmod 3.0, 3 shadows, no enmity reset.
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
@@ -13,9 +14,8 @@ function onMobSkillCheck(target,mob,skill)
 end;
 
 function onMobWeaponSkill(target, mob, skill)
-    local info = MobPhysicalMove(mob, target, skill, 1, 1, 3.0, TP_DMG_VARIES, 1, 2, 3);
-    local dmg = MobFinalAdjustments(info.dmg, mob, skill, target, MOBSKILL_PHYSICAL, MOBPARAM_BLUNT, MOBPARAM_1_SHADOW);
+    local info = MobRangedMove(mob, target, skill, 1, 1, 3.0, TP_NO_EFFECT);
+    local dmg = MobFinalAdjustments(info.dmg, mob, skill, target, MOBSKILL_RANGED, MOBPARAM_BLUNT, MOBPARAM_3_SHADOW);
     target:delHP(dmg);
-    mob:resetEnmity(target);
     return dmg;
 end;
