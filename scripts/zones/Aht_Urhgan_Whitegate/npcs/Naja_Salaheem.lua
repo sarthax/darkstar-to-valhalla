@@ -66,7 +66,8 @@ function onTrigger(player, npc)
         player:startEvent(3072, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     elseif (player:getCurrentMission(TOAU) == THE_BLACK_COFFIN) then
         player:startEvent(3073, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    elseif (player:getCurrentMission(TOAU) == GHOSTS_OF_THE_PAST) then
+    elseif (player:getCurrentMission(TOAU) == GHOSTS_OF_THE_PAST_TOAU) then
+        -- GHOSTS_OF_THE_PAST is Bastok quest 51; ToAU mission id is GHOSTS_OF_THE_PAST_TOAU (15)
         if (doRoyalPalaceArmorCheck(player) == true) then
             player:startEvent(3074, 1, 0, 0, 0, 0, 0, 0, 1, 0)
         else
@@ -91,7 +92,10 @@ function onTrigger(player, npc)
     elseif (player:getCurrentMission(TOAU) == IN_THE_BLOOD) then
         player:startEvent(3113, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     elseif (player:getCurrentMission(TOAU) == SENTINELS_HONOR) then
-        if(player:getVar("TOAUM18_STARTDAY") ~= VanadielDayOfTheYear() and needToZone == false) then
+        -- Wait uses TOAUM33_STARTDAY set when accepting Sentinels Honor (not Passing Glory's TOAUM18)
+        if (player:getVar("TOAUM33_STARTDAY") ~= 0
+            and player:getVar("TOAUM33_STARTDAY") ~= VanadielDayOfTheYear()
+            and needToZone == false) then
             player:startEvent(3130, 0, 0, 0, 0, 0, 0, 0, 0, 0)
         else
             player:startEvent(3120, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -200,7 +204,7 @@ function onEventFinish(player, csid, option)
         player:completeMission(TOAU, THE_DOLPHIN_CREST)
         player:addMission(TOAU, THE_BLACK_COFFIN)
     elseif (csid == 3074) then
-        player:completeMission(TOAU, GHOSTS_OF_THE_PAST)
+        player:completeMission(TOAU, GHOSTS_OF_THE_PAST_TOAU)
         player:addMission(TOAU, GUESTS_OF_THE_EMPIRE)
 
         if(option == 2) then
@@ -214,8 +218,12 @@ function onEventFinish(player, csid, option)
         player:completeMission(TOAU, IN_THE_BLOOD)
         player:setVar("TOAUM33_STARTDAY", VanadielDayOfTheYear())
         player:needToZone(true)
-        player:addItem(2187)
-        player:messageSpecial(ITEM_OBTAINED, 2187)
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, 2187)
+        else
+            player:addItem(2187)
+            player:messageSpecial(ITEM_OBTAINED, 2187)
+        end
         player:addMission(TOAU, SENTINELS_HONOR)
     elseif (csid == 3130) then
         player:completeMission(TOAU, SENTINELS_HONOR)
@@ -232,8 +240,12 @@ function onEventFinish(player, csid, option)
         player:addMission(TOAU, IMPERIAL_CORONATION)
     elseif (csid == 3144) then
         player:completeMission(TOAU, THE_EMPRESS_CROWNED)
-        player:addItem(16070)
-        player:messageSpecial(ITEM_OBTAINED, 16070)
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, 16070)
+        else
+            player:addItem(16070)
+            player:messageSpecial(ITEM_OBTAINED, 16070)
+        end
         player:addMission(TOAU, ETERNAL_MERCENARY)
     elseif (csid == 3149) then
         player:messageSpecial(KEYITEM_OBTAINED, MYTHRIL_MIRROR)

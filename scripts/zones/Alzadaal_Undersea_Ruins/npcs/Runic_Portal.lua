@@ -27,7 +27,9 @@ function onTrigger(player,npc)
 
     local Z = player:getZPos();
 
-    if (Z > 27.5 and Z > 39.5) then
+    -- Portal positions from this file: north !pos ... 33.500, south !pos ... 6.500.
+    -- Previous "Z > 27.5 and Z > 39.5" was always false, so north never selected.
+    if (Z > 20) then
         -- Northern portal.
         if (player:getCurrentMission(TOAU) == IMMORTAL_SENTRIES and player:getVar("AhtUrganStatus") == 1) then
             player:startEvent(121);

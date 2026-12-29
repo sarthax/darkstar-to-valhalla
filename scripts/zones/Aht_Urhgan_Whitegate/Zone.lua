@@ -97,7 +97,8 @@ function onRegionEnter(player,region)
             if (player:getCurrentMission(TOAU)== LAND_OF_SACRED_SERPENTS) then
                 player:startEvent(3000,0,0,0,0,0,0,0,0,0);
             elseif (player:getCurrentMission(TOAU) == A_MERCENARY_LIFE and player:needToZone() == false) then
-                if (prevZone ~= 50) then
+                -- onRegionEnter has no prevZone arg; use getPreviousZone() (DSP binding)
+                if (player:getPreviousZone() ~= 50) then
                     player:startEvent(3050,3,3,3,3,3,3,3,3,0);
                 end
             elseif (player:getCurrentMission(TOAU) == FINDERS_KEEPERS) then
