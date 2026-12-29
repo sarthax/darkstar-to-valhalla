@@ -1,26 +1,19 @@
 -----------------------------------
 --
+--    EFFECT_RESTRAINT
 --
---
 -----------------------------------
-
------------------------------------
--- onEffectGain Action
------------------------------------
+require("scripts/globals/status");
 
 function onEffectGain(target,effect)
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
 function onEffectTick(target,effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
 function onEffectLose(target,effect)
+    local bonus = effect:getPower();
+    if (bonus > 0) then
+        target:delMod(MOD_ALL_WSDMG_FIRST_HIT, bonus);
+    end
 end;

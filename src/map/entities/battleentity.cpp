@@ -1589,6 +1589,19 @@ bool CBattleEntity::OnAttack(CAttackState& state, action_t& action)
 
             // Check & Handle Afflatus Misery Accuracy Bonus
             battleutils::HandleAfflatusMiseryAccuracyBonus(this);
+
+            // MNK Impetus: reset accumulated stacks on miss (LSB effects/impetus.lua)
+            if (StatusEffectContainer->HasStatusEffect(EFFECT_IMPETUS))
+            {
+                CStatusEffect* impetus = StatusEffectContainer->GetStatusEffect(EFFECT_IMPETUS);
+                if (impetus != nullptr && impetus->GetPower() > 0)
+                {
+                    uint16 stacks = impetus->GetPower();
+                    delModifier(Mod::ATT, stacks * 2);
+                    delModifier(Mod::CRITHITRATE, stacks);
+                    impetus->SetPower(0);
+                }
+            }
         }
 
         if (actionTarget.reaction != REACTION_HIT && actionTarget.reaction != REACTION_BLOCK && actionTarget.reaction != REACTION_GUARD)

@@ -105,6 +105,22 @@ bool CWeaponSkillState::Update(time_point tick)
         action_t action;
         m_PEntity->OnWeaponSkillFinished(*this, action);
         m_PEntity->loc.zone->PushPacket(m_PEntity, CHAR_INRANGE_SELF, new CActionPacket(action));
+
+        // Reset WAR Restraint WSD bonus on weaponskill use (LSB weaponskill_state.cpp:156)
+        if (m_PEntity->StatusEffectContainer->HasStatusEffect(EFFECT_RESTRAINT))
+        {
+            CStatusEffect* restraint = m_PEntity->StatusEffectContainer->GetStatusEffect(EFFECT_RESTRAINT);
+            if (restraint != nullptr)
+            {
+                uint16 wsBonus = restraint->GetPower();
+                if (wsBonus > 0)
+                {
+                    m_PEntity->delModifier(Mod::ALL_WSDMG_FIRST_HIT, wsBonus);
+                }
+                restraint->SetPower(0);
+                restraint->SetSubPower(0);
+            }
+        }
         auto PTarget {GetTarget()};
         m_PEntity->PAI->EventHandler.triggerListener("WEAPONSKILL_USE", m_PEntity, PTarget, m_PSkill->getID());
         PTarget->PAI->EventHandler.triggerListener("WEAPONSKILL_TAKE", PTarget, m_PEntity, m_PSkill->getID());
