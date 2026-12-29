@@ -1,26 +1,16 @@
 -----------------------------------
 --
+--    EFFECT_TRIPLE_SHOT
+--    Ranged multi-hit handled in src/map/entities/charentity.cpp (OnRangedAttack)
 --
---
 -----------------------------------
-
------------------------------------
--- onEffectGain Action
------------------------------------
+require("scripts/globals/status");
 
 function onEffectGain(target,effect)
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
 function onEffectTick(target,effect)
 end;
-
------------------------------------
--- onEffectLose Action
------------------------------------
 
 function onEffectLose(target,effect)
 end;

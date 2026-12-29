@@ -1495,6 +1495,14 @@ void CCharEntity::OnRangedAttack(CRangeState& state, action_t& action)
         isSange = true;
         hitCount += getMod(Mod::UTSUSEMI);
     }
+    else if (!ammoThrowing && !rangedThrowing && this->StatusEffectContainer->HasStatusEffect(EFFECT_TRIPLE_SHOT) && dsprand::GetRandomNumber(100) < 40)
+    {
+        hitCount = 3;
+        if (PAmmo != nullptr && PAmmo->getQuantity() < hitCount)
+        {
+            hitCount = PAmmo->getQuantity();
+        }
+    }
 
     // loop for barrage hits, if a miss occurs, the loop will end
     for (uint8 i = 1; i <= hitCount; ++i)
