@@ -1,17 +1,14 @@
 -----------------------------------
 --
---    EFFECT_BLOOD_RAGE
+--
 --
 -----------------------------------
-
-require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_CRITHITRATE,effect:getPower());
 end;
 
 -----------------------------------
@@ -26,5 +23,4 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_CRITHITRATE,effect:getPower());
 end;

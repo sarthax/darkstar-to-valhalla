@@ -1,17 +1,14 @@
 -----------------------------------
 --
---    EFFECT_GARUDAS_FAVOR
+--
 --
 -----------------------------------
-
-require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_EVA,effect:getPower());
 end;
 
 -----------------------------------
@@ -26,5 +23,4 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_EVA,effect:getPower());
 end;

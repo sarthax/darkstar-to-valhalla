@@ -1,17 +1,14 @@
 -----------------------------------
 --
---    EFFECT_MANA_WALL
+--
 --
 -----------------------------------
-
-require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_DMG,-5000);
 end;
 
 -----------------------------------
@@ -26,5 +23,4 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_DMG,-5000);
 end;

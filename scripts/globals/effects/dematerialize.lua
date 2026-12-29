@@ -1,6 +1,8 @@
 -----------------------------------
 --
 --    EFFECT_DEMATERIALIZE
+--    Full phys/magic/breath immunity.
+--    Valhalla UDMG* is percent (/100); LSB uses base 10000 (-10000).
 --
 -----------------------------------
 
@@ -11,9 +13,9 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_UDMGPHYS,-10000);
-    target:addMod(MOD_UDMGMAGIC,-10000);
-    target:addMod(MOD_UDMGBREATH,-10000);
+    target:addMod(MOD_UDMGPHYS,-100);
+    target:addMod(MOD_UDMGMAGIC,-100);
+    target:addMod(MOD_UDMGBREATH,-100);
 end;
 
 -----------------------------------
@@ -28,7 +30,7 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_UDMGPHYS,-10000);
-    target:delMod(MOD_UDMGMAGIC,-10000);
-    target:delMod(MOD_UDMGBREATH,-10000);
+    target:delMod(MOD_UDMGPHYS,-100);
+    target:delMod(MOD_UDMGMAGIC,-100);
+    target:delMod(MOD_UDMGBREATH,-100);
 end;

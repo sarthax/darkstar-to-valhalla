@@ -1,17 +1,14 @@
 -----------------------------------
 --
---    EFFECT_CARBUNCLES_FAVOR
+--
 --
 -----------------------------------
-
-require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_REGEN,effect:getPower());
 end;
 
 -----------------------------------
@@ -26,5 +23,4 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_REGEN,effect:getPower());
 end;
