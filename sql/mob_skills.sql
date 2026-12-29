@@ -3905,3 +3905,12 @@ INSERT INTO `mob_skills` VALUES (3867,3611,'questionmarks_needles',1,10.0,2000,1
 INSERT IGNORE INTO `mob_skills` VALUES (1736,1154,'axe_throw',0,15.0,2000,1500,4,0,0,0,0,0,0);
 INSERT IGNORE INTO `mob_skills` VALUES (2361,1269,'stave_toss',0,15.0,2000,1500,4,0,0,0,0,0,0);
 INSERT IGNORE INTO `mob_skills` VALUES (1920,1264,'rushing_drub',0,7.0,2000,1500,4,0,0,0,0,0,0);
+
+-- SMN Lv76-90 Blood Pact mob_skills (lunar_bay already present at mob_skill_id=3337)
+INSERT INTO `mob_skills` VALUES (4081,612,'holy_mist',0,10.0,503,3000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4082,153,'night_terror',0,10.0,649,3000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4083,548,'earthen_armor',1,10.0,553,3000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4084,561,'tidal_roar',1,10.0,569,3000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4085,574,'fleet_wind',1,10.0,585,3000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4086,535,'inferno_howl',1,10.0,537,3000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (4087,587,'diamond_storm',1,10.0,601,3000,4,0,0,0,0,0,0);
