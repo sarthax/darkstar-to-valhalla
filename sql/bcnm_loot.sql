@@ -1735,7 +1735,6 @@ INSERT INTO `bcnm_loot` VALUES ('180','15302','128','2');
 INSERT INTO `bcnm_loot` VALUES ('180','17277','163','2');
 INSERT INTO `bcnm_loot` VALUES ('180','17707','167','2');
 INSERT INTO `bcnm_loot` VALUES ('180','18098','153','2');
-INSERT INTO `bcnm_loot` VALUES ('180','4748','271','2');
 
 -- Batch 3 (Patch 32): Missing retail BCNM/ENM/KSNM loot tables (exact weights from LSB ee1f794)
 -- #1 Horlais_Peak: tails_of_woe (lootDropId 1)
@@ -4076,3 +4075,4 @@ INSERT INTO `bcnm_loot` VALUES ('833', '1804', '100', '3'); -- VALIANT_VISION
 INSERT INTO `bcnm_loot` VALUES ('833', '1806', '100', '3'); -- PRETENTIOUS_VISION
 INSERT INTO `bcnm_loot` VALUES ('833', '1809', '100', '3'); -- MALICIOUS_VISION
 INSERT INTO `bcnm_loot` VALUES ('833', '1812', '100', '3'); -- PRISTINE_VISION
+INSERT INTO `bcnm_loot` VALUES ('180','4748','271','2');
