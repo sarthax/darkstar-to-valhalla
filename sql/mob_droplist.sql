@@ -33089,6 +33089,150 @@ INSERT INTO `mob_droplist` VALUES (2054,0,0,1000,17296,100);
 INSERT INTO `mob_droplist` VALUES (2058,0,0,1000,1196,0);
 INSERT INTO `mob_droplist` VALUES (2058,0,0,1000,2153,100);
 INSERT INTO `mob_droplist` VALUES (2058,0,0,1000,2503,370);
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 5 (roz_expansions) LSB ee1f794
+-- ------------------------------------------------------------
+
+-- Goblin_Boss (Cape_Teriggan) dropId 4698 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/cape_teriggan/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4698,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4698,0,0,1000,1605,100);
+
+-- Goblin_Doctor (Cape_Teriggan) dropId 4699 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/cape_teriggan/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4699,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4699,0,0,1000,1605,100);
+
+-- Goblin_Duelist (Cape_Teriggan) dropId 4700 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/cape_teriggan/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4700,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4700,0,0,1000,1605,100);
+
+-- Goblin_Pirate (Cape_Teriggan) dropId 4701 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/cape_teriggan/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4701,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4701,0,0,1000,1605,100);
+
+-- Goblin_Professor (Cape_Teriggan) dropId 4702 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/cape_teriggan/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4702,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4702,0,0,1000,1605,100);
+
+-- Centurio_XIII-V (Eastern_Altepa_Desert) dropId 4703 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4703,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4703,0,0,1000,1605,100);
+
+-- Decurio_XIII-LV (Eastern_Altepa_Desert) dropId 4704 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4704,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4704,0,0,1000,1605,100);
+
+-- Hastatus_XIII-CXXVIII (Eastern_Altepa_Desert) dropId 4705 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4705,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4705,0,0,1000,1605,100);
+
+-- Hastatus_XIII-LXXV (Eastern_Altepa_Desert) dropId 4706 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4706,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4706,0,0,1000,1605,100);
+
+-- Hastatus_XIII-XCVI (Eastern_Altepa_Desert) dropId 4707 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4707,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4707,0,0,1000,1605,100);
+
+-- Princeps_XIII-LXXXIX (Eastern_Altepa_Desert) dropId 4708 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4708,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4708,0,0,1000,1605,100);
+
+-- Sagittarius_XIII-XXVI (Eastern_Altepa_Desert) dropId 4709 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4709,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4709,0,0,1000,1605,100);
+
+-- Triarius_XIII-LIX (Eastern_Altepa_Desert) dropId 4710 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/eastern_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4710,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4710,0,0,1000,1605,100);
+
+-- Goblin_Bouncer (The_Sanctuary_of_ZiTah) dropId 4711 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/the_sanctuary_of_zitah/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4711,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4711,0,0,1000,1605,100);
+
+-- Goblin_Doyen (The_Sanctuary_of_ZiTah) dropId 4712 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/the_sanctuary_of_zitah/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4712,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4712,0,0,1000,1605,100);
+
+-- Goblin_Enchanter (The_Sanctuary_of_ZiTah) dropId 4713 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/the_sanctuary_of_zitah/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4713,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4713,0,0,1000,1605,100);
+
+-- Brook_Sahagin (Yuhtunga_Jungle) dropId 4714 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/yuhtunga_jungle/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4714,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4714,0,0,1000,1605,100);
+
+-- Lake_Sahagin (Yuhtunga_Jungle) dropId 4715 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/yuhtunga_jungle/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4715,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4715,0,0,1000,1605,100);
+
+-- Rivulet_Sahagin (Yuhtunga_Jungle) dropId 4716 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/yuhtunga_jungle/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4716,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4716,0,0,1000,1605,100);
+
+-- Sahagin_Patriarch (Yuhtunga_Jungle) dropId 4717 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/yuhtunga_jungle/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4717,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4717,0,0,1000,1605,100);
+
+-- Tonberry_Decimator (Yhoator_Jungle) dropId 4718 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/yhoator_jungle/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4718,0,0,1000,1604,100);
+INSERT INTO `mob_droplist` VALUES (4718,0,0,1000,1605,100);
+
+-- Goblin_Bouncer (Western_Altepa_Desert) dropId 4719 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/western_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4719,0,0,1000,508,50);
+INSERT INTO `mob_droplist` VALUES (4719,0,0,1000,507,10);
+INSERT INTO `mob_droplist` VALUES (4719,0,0,1000,748,10);
+INSERT INTO `mob_droplist` VALUES (4719,2,0,1000,749,0);
+INSERT INTO `mob_droplist` VALUES (4719,4,0,1000,4458,0);
+INSERT INTO `mob_droplist` VALUES (4719,4,0,1000,4495,0);
+INSERT INTO `mob_droplist` VALUES (4719,4,0,1000,4465,0);
+INSERT INTO `mob_droplist` VALUES (4719,4,0,1000,4543,0);
+
+-- Goblin_Hunter (Western_Altepa_Desert) dropId 4720 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/western_altepa_desert/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4720,0,0,1000,511,50);
+INSERT INTO `mob_droplist` VALUES (4720,0,0,1000,510,10);
+INSERT INTO `mob_droplist` VALUES (4720,0,0,1000,748,10);
+INSERT INTO `mob_droplist` VALUES (4720,2,0,1000,17336,0);
+INSERT INTO `mob_droplist` VALUES (4720,4,0,1000,4458,0);
+INSERT INTO `mob_droplist` VALUES (4720,4,0,1000,4495,0);
+INSERT INTO `mob_droplist` VALUES (4720,4,0,1000,4465,0);
+INSERT INTO `mob_droplist` VALUES (4720,4,0,1000,4543,0);
+
+-- Air_Elemental (Valley_of_Sorrows) dropId 4721 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/valley_of_sorrows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4721,0,0,1000,4106,1000);
+INSERT INTO `mob_droplist` VALUES (4721,0,0,1000,4106,150);
+INSERT INTO `mob_droplist` VALUES (4721,0,0,1000,4106,150);
+
+-- Fire_Elemental (Valley_of_Sorrows) dropId 4722 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/valley_of_sorrows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4722,0,0,1000,4104,1000);
+INSERT INTO `mob_droplist` VALUES (4722,0,0,1000,4104,150);
+INSERT INTO `mob_droplist` VALUES (4722,0,0,1000,4104,150);
+
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,658,50);
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,4172,1000);
 INSERT INTO `mob_droplist` VALUES (2112,0,0,1000,4174,1000);
