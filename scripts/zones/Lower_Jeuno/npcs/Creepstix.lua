@@ -34,8 +34,7 @@ stock = {0x139f,8160,    -- Scroll of Goblin Gavotte
      0x13eb,77500,    -- Scroll of Boost-MND
      0x13e9,85680,    -- Scroll of Boost-AGI
      0x13ec,81900,    -- Scroll of Boost-CHR
-     0x12f1,130378,
-     0x13F2,73500,        -- LSB ee1f794
+     0x12f1,130378
 }    -- Scroll of Addle
 
 showShop(player, STATIC, stock);

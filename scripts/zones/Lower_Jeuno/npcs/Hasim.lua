@@ -80,7 +80,6 @@ stock = {0x1244,930,        -- Scroll of Baraera
      0x13EA,94461,        -- LSB ee1f794
      0x13EB,77500,        -- LSB ee1f794
      0x13EC,81900,        -- LSB ee1f794
-     0x13F2,73500,        -- LSB ee1f794
 }        -- Scroll of Protect III
 
 showShop(player, STATIC, stock);
