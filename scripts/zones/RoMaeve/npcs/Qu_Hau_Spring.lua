@@ -8,6 +8,7 @@ package.loaded["scripts/zones/RoMaeve/TextIDs"] = nil;
 require("scripts/zones/RoMaeve/TextIDs");
 require("scripts/globals/quests");
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action
@@ -37,7 +38,8 @@ function onTrigger(player,npc)
     local CurrentMission = player:getCurrentMission(WINDURST);
     local MissionStatus = player:getVar("MissionStatus");
 
-    if (CurrentMission == VAIN and MissionStatus >= 1) then
+    -- LSB 8_1_Vain: spring CS only at status == 1 (replaying rewound later progress)
+    if (CurrentMission == VAIN and MissionStatus == 1) then
         player:startEvent(2);
     else
         player:messageSpecial(NOTHING_OUT_OF_ORDINARY);

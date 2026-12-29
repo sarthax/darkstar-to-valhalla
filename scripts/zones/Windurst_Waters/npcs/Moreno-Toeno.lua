@@ -34,7 +34,8 @@ function onTrigger(player,npc)
     teacherstatus = player:getQuestStatus(WINDURST,TEACHER_S_PET);
 
     if (player:getCurrentMission(WINDURST) == VAIN and player:getVar("MissionStatus") == 0) then
-        player:startEvent(0x02F0,0,STAR_SEEKER);
+        -- LSB CS 752 param is Aurastery Ring (Star Seeker is still granted on finish)
+        player:startEvent(0x02F0,0,AURASTERY_RING);
     elseif (player:getCurrentMission(WINDURST) == VAIN and player:getVar("MissionStatus") >= 1) then
         if (player:getVar("MissionStatus") < 4) then
             player:startEvent(0x02F1);

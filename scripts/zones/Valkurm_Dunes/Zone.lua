@@ -121,12 +121,14 @@ function onEventUpdate( player, csid, option)
     if (csid == 0x0003) then
         lightCutsceneUpdate(player); -- Quest: I Can Hear A Rainbow
     elseif (csid == 0x0005) then
-        if (player:getZPos() > 45) then
-            if (player:getZPos() > -301) then
+        -- Always updateEvent so Selbina (z~-151) / Konschtat entries do not hang (LSB z>45 alone misses those)
+        local z = player:getZPos();
+        if (z > 45) then
             player:updateEvent(0,0,0,0,0,1);
-            else
+        elseif (z < -300) then
             player:updateEvent(0,0,0,0,0,3);
-            end
+        else
+            player:updateEvent(0,0,0,0,0,1);
         end
     end
 end;

@@ -43,7 +43,9 @@ function onTrigger(player,npc)
 
     local Fame = player:getFameLevel(WINDURST);
 
-    if (player:getCurrentMission(WINDURST) == THE_JESTER_WHO_D_BE_KING and player:getVar("MissionStatus") == 1) then
+    if (player:getCurrentMission(WINDURST) == THE_JESTER_WHO_D_BE_KING and player:getVar("MissionStatus") == 1
+        and player:hasKeyItem(OPTISTERY_RING) == false) then
+        -- Skip re-grant CS when Optistery Ring already held (LSB reminder 802 needs Claude DAT)
         player:startEvent(0x0321);
 
     elseif (player:getCurrentMission(COP) == THE_ROAD_FORKS and player:getVar("MEMORIES_OF_A_MAIDEN_Status")==10) then
