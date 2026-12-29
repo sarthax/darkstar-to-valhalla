@@ -1,19 +1,25 @@
 -----------------------------------
 -- Area: Ghelsba Outpost
---  MOB: Strongarm Zodvad
--- Involved in Mission: Save the Children
+--   NM: Strongarm Zodvad
+-- Ported from LSB ee1f794 scripts/zones/Ghelsba_Outpost/mobs/Strongarm_Zodvad.lua
+-- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
+--   and only when the pool is not shared by differently-named mobs in other zones.
+-- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
--- onMobSpawn Action
+-- onMobInitialize
 -----------------------------------
 
-function onMobSpawn(mob)
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ALWAYS_AGGRO, 1);
 end;
 
 -----------------------------------
--- onMobDeath Action
+-- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
+    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
