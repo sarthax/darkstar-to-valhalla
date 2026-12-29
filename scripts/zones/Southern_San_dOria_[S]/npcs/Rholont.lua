@@ -8,6 +8,9 @@ package.loaded["scripts/zones/Southern_San_dOria_[S]/TextIDs"] = nil;
 require("scripts/zones/Southern_San_dOria_[S]/TextIDs");
 require("scripts/globals/quests");
 
+require("scripts/globals/missions");
+
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -45,6 +48,22 @@ function onTrigger(player,npc)
             player:startEvent(0x003C);
         end
     else
+        -- WotG mission 26
+        if (player:getCurrentMission(WOTG) == FATE_IN_HAZE and player:getCampaignAllegiance() == 1 and
+        (player:getQuestStatus(CRYSTAL_WAR, WHAT_PRICE_LOYALTY) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, BLOOD_OF_HEROES) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, HOWL_FROM_THE_HEAVENS) == QUEST_COMPLETED)) then
+            player:startEvent(656);
+            return;
+        end
+        -- WotG mission 38
+        if (player:getCurrentMission(WOTG) == ADIEU__LILISETTE and player:getCampaignAllegiance() == 1 and
+        (player:getQuestStatus(CRYSTAL_WAR, BONDS_OF_MYTHRIL) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, FACE_OF_THE_FUTURE) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, AT_JOURNEYS_END) == QUEST_COMPLETED)) then
+            player:startEvent(674, 80, 23);
+            return;
+        end
         player:startEvent(0x0020); -- Default Dialogue
     end
 end;
