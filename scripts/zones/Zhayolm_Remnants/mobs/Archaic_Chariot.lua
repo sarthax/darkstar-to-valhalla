@@ -2,6 +2,9 @@
 -- Area: Zhayolm Remnants
 --  Mob: Archaic Chariot
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/chariot") }
+
 -- 2026-09-04: real trash mob (name confirmed exact-match against Topaz's own sql/mob_spawn_points.sql).
 -- Calls the real temp-chest drop mechanic (scripts/globals/salvage.lua's spawnTempChest), same
 -- pattern as Bhaflau/Silver Sea Remnants' own trash mobs.
