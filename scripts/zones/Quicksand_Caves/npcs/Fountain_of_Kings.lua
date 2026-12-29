@@ -10,8 +10,9 @@ require("scripts/zones/Quicksand_Caves/TextIDs");
 require("scripts/globals/missions");
 require("scripts/globals/keyitems");
 
-local HONOR = 17629185;
-local VALOR = 17629186;
+-- mob_spawn_points: 17629185 = Valor, 17629186 = Honor
+local VALOR = 17629185;
+local HONOR = 17629186;
 
 -----------------------------------
 -- onTrade Action

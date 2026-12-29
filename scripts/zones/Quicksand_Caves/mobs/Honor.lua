@@ -6,8 +6,9 @@
 
 require("scripts/globals/missions");
 
-local HONOR = 17629185;
-local VALOR = 17629186;
+-- mob_spawn_points: 17629185 = Valor, 17629186 = Honor
+local HONOR = 17629186;
+local VALOR = 17629185;
 
 -----------------------------------
 -- onMobSpawn Action
