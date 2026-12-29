@@ -15,7 +15,7 @@ function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_IDLE_DESPAWN, 180);
     -- LSB immunities: LIGHT_SLEEP, PETRIFY, PLAGUE
     -- No DSP IMMUNITY bit for: PETRIFY, PLAGUE
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    -- Shared Nyzul/other pool — no (or sleep-only) pool UPDATE.
 end;
 
 -----------------------------------

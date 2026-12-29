@@ -1,28 +1,34 @@
 -----------------------------------
 -- Area: Pashhow Marshlands [S]
 --   NM: Sugaar
--- Ported from LSB ee1f794 scripts/zones/Pashhow_Marshlands_[S]/mobs/Sugaar.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: silence additional effect.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- LSB immunities: BIND, BLIND, PETRIFY, GRAVITY, SILENCE, LIGHT_SLEEP, DARK_SLEEP
-    -- No DSP IMMUNITY bit for: PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 87)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    if ((math.random(1, 100) > 15) or (target:hasStatusEffect(EFFECT_SILENCE) == true)) then
+        return 0, 0, 0;
+    end
+    target:addStatusEffect(EFFECT_SILENCE, 1, 0, 30);
+    return SUBEFFECT_SILENCE, msgBasic.ADD_EFFECT_STATUS, EFFECT_SILENCE;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

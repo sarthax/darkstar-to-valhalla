@@ -17,7 +17,7 @@ function onMobInitialize(mob)
     mob:setMod(MOD_TRIPLE_ATTACK, 20);
     -- LSB immunities: BIND, BLIND, DARK_SLEEP, LIGHT_SLEEP, GRAVITY, TERROR, PLAGUE, PARALYZE, SILENCE
     -- No DSP IMMUNITY bit for: TERROR, PLAGUE
-    -- SQL immunity fill only if pool currently 0 (desired mask 119)
+    -- Shared Nyzul/other pool — no (or sleep-only) pool UPDATE.
 end;
 
 -----------------------------------
@@ -26,7 +26,7 @@ end;
 
 function onMobSpawn(mob)
     mob:setMod(MOD_ATT, 425);
-    -- LSB BASE_DAMAGE_MULTIPLIER 450 -> cmbDmgMult SQL if default 100
+    -- Shared pool — cmbDmgMult not updated pool-wide.
 end;
 
 -----------------------------------

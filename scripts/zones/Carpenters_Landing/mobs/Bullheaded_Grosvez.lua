@@ -1,12 +1,13 @@
 -----------------------------------
 -- Area: Carpenters Landing
 --   NM: Bullheaded Grosvez
--- Ported from LSB ee1f794 scripts/zones/Carpenters_Landing/mobs/Bullheaded_Grosvez.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: second Hundred Fists; Slam Dunk / Shoulder Attack repeats.
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
+
+local SLAM_DUNK = 607;
+local SHOULDER_ATTACK = 606;
 
 -----------------------------------
 -- onMobInitialize
@@ -14,8 +15,6 @@ require("scripts/mixins/job_special");
 
 function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_IDLE_DESPAWN, 180);
-    -- LSB immunities: DARK_SLEEP, LIGHT_SLEEP
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
 end;
 
 -----------------------------------
@@ -24,8 +23,12 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
-    -- LSB forces Hundred Fists as the special
-    JobSpecialMix.config(mob, { specials = { { id = 690 } } }); -- hundred_fists
+    JobSpecialMix.config(mob, {
+        specials = {
+            { id = 690 }, -- Hundred Fists (default hpp/cooldown)
+            { id = 690, cooldown = 390, hpp = math.random(75, 85) }, -- second HF
+        },
+    });
 end;
 
 -----------------------------------
@@ -42,14 +45,43 @@ end;
 
 function onMobFight(mob, target)
     JobSpecialMix.onFight(mob, target);
+    if (mob:getLocalVar("takeABreather") > 0 and mob:getLocalVar("takeABreather") < os.time()) then
+        mob:setLocalVar("takeABreather", 0);
+        -- resume after breather (auto-attacks were paused via timer path)
+    end
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onMobWeaponSkill
+-----------------------------------
+
+function onMobWeaponSkill(target, mob, skill)
+    local skillId = skill:getID();
+
+    if (skillId == SLAM_DUNK) then
+        local repeats = mob:getLocalVar("slamDunkRepeats");
+        if (repeats < 2) then
+            mob:useMobAbility(SLAM_DUNK);
+            mob:setLocalVar("slamDunkRepeats", repeats + 1);
+        else
+            mob:setLocalVar("slamDunkRepeats", 0);
+            mob:setLocalVar("takeABreather", os.time() + 15);
+        end
+    elseif (skillId == SHOULDER_ATTACK) then
+        local repeats = mob:getLocalVar("shoulderRepeats");
+        if (repeats < 2) then
+            mob:useMobAbility(SHOULDER_ATTACK);
+            mob:setLocalVar("shoulderRepeats", repeats + 1);
+        else
+            mob:setLocalVar("shoulderRepeats", 0);
+            mob:setLocalVar("takeABreather", os.time() + 15);
+        end
+    end
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

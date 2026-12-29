@@ -1,21 +1,10 @@
 -----------------------------------
 -- Area: Rolanberry Fields [S]
 --   NM: Lamina
--- Ported from LSB ee1f794 scripts/zones/Rolanberry_Fields_[S]/mobs/Lamina.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: ADD_EFFECT on spawn; slow additional effect.
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- LSB immunities: BIND, GRAVITY, LIGHT_SLEEP, DARK_SLEEP, PETRIFY
-    -- No DSP IMMUNITY bit for: PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 7)
-end;
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobSpawn
@@ -23,16 +12,26 @@ end;
 
 function onMobSpawn(mob)
     mob:setMod(MOD_STORETP, 115);
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    if ((math.random(1, 100) > 5) or (target:hasStatusEffect(EFFECT_SLOW) == true)) then
+        return 0, 0, 0;
+    end
+    target:addStatusEffect(EFFECT_SLOW, 10, 0, 30);
+    return SUBEFFECT_SLOW, msgBasic.ADD_EFFECT_STATUS, EFFECT_SLOW;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------

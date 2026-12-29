@@ -14,7 +14,7 @@ require("scripts/globals/status");
 function onMobInitialize(mob)
     -- LSB immunities: DARK_SLEEP, LIGHT_SLEEP, TERROR
     -- No DSP IMMUNITY bit for: TERROR
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    -- Shared Nyzul/other pool — no (or sleep-only) pool UPDATE.
 end;
 
 -----------------------------------

@@ -14,7 +14,7 @@ require("scripts/globals/status");
 function onMobInitialize(mob)
     -- LSB immunities: DARK_SLEEP, LIGHT_SLEEP, TERROR, PLAGUE
     -- No DSP IMMUNITY bit for: TERROR, PLAGUE
-    -- SQL immunity fill only if pool currently 0 (desired mask 1)
+    -- Shared Nyzul/other pool — no (or sleep-only) pool UPDATE.
 end;
 
 -----------------------------------
@@ -22,7 +22,7 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 200 -> cmbDmgMult SQL if default 100
+    -- Shared pool — cmbDmgMult not updated pool-wide.
     mob:setMod(MOD_REGAIN, 300);
 
 end;
