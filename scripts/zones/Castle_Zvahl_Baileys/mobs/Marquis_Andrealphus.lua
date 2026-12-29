@@ -6,7 +6,7 @@
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
 
-local SUBSTITUTE = 307; -- sql/mob_skills.sql (commented insert; ID from LSB)
+local SUBSTITUTE = 307; -- sql/mob_skills.sql skill 307 (enabled; LSB ee1f794)
 
 -----------------------------------
 -- onMobInitialize

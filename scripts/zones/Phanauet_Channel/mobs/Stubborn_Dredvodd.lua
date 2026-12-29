@@ -22,14 +22,17 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- Emerge onto the barge: invisible briefly, then targetable
+    -- Emerge onto the barge: invisible/untargetable + stunned 3s, then targetable
     mob:hideName(true);
+    mob:untargetable(true);
     mob:AnimationSub(0);
+    mob:stun(3000);
     mob:timer(1000, function(mobArg)
         mobArg:AnimationSub(1);
     end);
     mob:timer(3000, function(mobArg)
         mobArg:hideName(false);
+        mobArg:untargetable(false);
     end);
 end;
 
@@ -39,9 +42,6 @@ end;
 
 function onMobEngaged(mob, target)
     mob:setLocalVar("wyvernRecall", os.time() + 15);
-    if (mob:getPet() == nil) then
-        -- ensure pet row can attach
-    end
 end;
 
 -----------------------------------
@@ -63,4 +63,13 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
+end;
+
+-----------------------------------
+-- onMobDespawn
+-----------------------------------
+
+function onMobDespawn(mob)
+    -- 21–24 hour cooldown (LSB ee1f794)
+    mob:setRespawnTime(math.random(75600, 86400));
 end;
