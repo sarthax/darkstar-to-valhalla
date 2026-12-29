@@ -1,22 +1,22 @@
 # Slice: missions-cop-3
 
-CoP chapters 2–8 finishability pack vs LSB `ee1f794`, additive on `main` @ `03aa232`.
-Uses inventory from CoP remaining-gaps audit. Overlaps with open `feat/missions-cop-2` (#83 / upstream #222)
-on Sealions OTB / Darkness Named / AlTaieu — Claude should merge carefully.
+CoP chapters 2–8 finishability pack vs LSB `ee1f794`, additive on `feat/missions-cop-2` (#222).
+Fill gaps only — Valhalla status ladders and KI grants stay; LSB steps added where missing.
+Saved characters on old statuses remain playable via dual checks.
 
-## Status ladders ported
+## Status ladders
 
 | Mission | Change |
 |---------|--------|
-| 3-5 Darkness Named | Single `PromathiaStatus` 0→5 (Monberaux/Ghebi/Maw/BCNM 704) |
-| 3-1 Call of the Wyrmking | Gustaberg@0→1, Bastok@1→2, Cid@2; drop `VowsDone` gate |
-| 2-5 Ancient Vows | Win → Wyrmking + status 0 (no `VowsDone`) |
-| 5-1 Enduring Tumult | `_i99` warp-only; Vahzl CS 50 completes; Beaucedine prevZone; Cid 863 |
+| 3-5 Darkness Named | Valhalla GetGems / Status 1→2→3 kept; LSB Status 2/3/4/5 also accepted (Monberaux del KI **579**) |
+| 3-1 Call of the Wyrmking | Keep `VowsDone` + CS 906 completes `A_TRANSIENT_DREAM` → Wyrmking; Port Bastok/Cid accept Valhalla Status 0→1 and LSB 1→2 |
+| 2-5 Ancient Vows | Win → Wyrmking + `VowsDone=1` (Valhalla) |
+| 5-1 Enduring Tumult | Valhalla `_i99` still completes + LIGHT_OF_VAHZL; LSB Status 4 warps only (Vahzl CS 50 completes) |
 | 4-1 Sheltering Doubt | `_0p0` CS 7 at status >= 2 |
-| 3-3 Road Forks | Cid → TENDING only; Cradle CS 2 |
-| 6-4 One to be Feared | CS 15→2, Iron Gate 31→3, BCNM→4, CS 33 complete |
-| 7-5 Warrior's Path | Iron Gate 32→1, BCNM→2, CS 34→3, AlTaieu CS 1 race-light + Garden |
-| 8-1 Garden | First AlTaieu CS does not grant LIGHT_OF_ALTAIEU |
+| 3-3 Road Forks | Cradle CS 2; Cid keeps Valhalla side-mission auto-completes |
+| 6-4 One to be Feared | CS 15→2, Iron Gate 31→3, BCNM→4, CS 33 complete (from cop-2) |
+| 7-5 Warrior's Path | Valhalla still completes in BCNM → Al'Taieu; additive LSB CS 32/34 + AlTaieu CS 1 race-light |
+| 8-1 Garden | Valhalla still grants LIGHT_OF_ALTAIEU on first Al'Taieu CS |
 
 ## Deferred
 
