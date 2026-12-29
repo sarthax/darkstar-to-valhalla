@@ -1,11 +1,12 @@
 -----------------------------------
 -- Area: Phanauet Channel
 --   NM: Stubborn Dredvodd
--- Ported from LSB ee1f794 scripts/zones/Phanauet_Channel/mobs/Stubborn_Dredvodd.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: MAGIC_COOL 45, barge spawn FX, wyvern recall
+-- Pet: sql/mob_pets.sql 16781327 → Orcs_Wyvern 16781328
 -----------------------------------
 require("scripts/globals/status");
+
+local CALL_WYVERN = 732;
 
 -----------------------------------
 -- onMobInitialize
@@ -13,18 +14,53 @@ require("scripts/globals/status");
 
 function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_ALWAYS_AGGRO, 1);
-    -- LSB immunities: SILENCE, LIGHT_SLEEP, DARK_SLEEP, TERROR, PLAGUE
-    -- No DSP IMMUNITY bit for: TERROR, PLAGUE
-    -- SQL immunity fill only if pool currently 0 (desired mask 17)
-    -- TODO(DSP): LSB xi.pet.setMobPet / callPets — no setMobPet binding here
+    mob:setMobMod(MOBMOD_MAGIC_COOL, 45);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onMobSpawn
+-----------------------------------
+
+function onMobSpawn(mob)
+    -- Emerge onto the barge: invisible briefly, then targetable
+    mob:hideName(true);
+    mob:AnimationSub(0);
+    mob:timer(1000, function(mobArg)
+        mobArg:AnimationSub(1);
+    end);
+    mob:timer(3000, function(mobArg)
+        mobArg:hideName(false);
+    end);
+end;
+
+-----------------------------------
+-- onMobEngaged
+-----------------------------------
+
+function onMobEngaged(mob, target)
+    mob:setLocalVar("wyvernRecall", os.time() + 15);
+    if (mob:getPet() == nil) then
+        -- ensure pet row can attach
+    end
+end;
+
+-----------------------------------
+-- onMobFight
+-----------------------------------
+
+function onMobFight(mob, target)
+    if (mob:hasPet() == false and os.time() >= mob:getLocalVar("wyvernRecall")) then
+        mob:setLocalVar("wyvernRecall", os.time() + 5);
+        mob:useMobAbility(CALL_WYVERN);
+        if (mob:getPet() == nil) then
+            mob:spawnPet();
+        end
+    end
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

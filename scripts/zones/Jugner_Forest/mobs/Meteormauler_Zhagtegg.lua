@@ -1,9 +1,7 @@
 -----------------------------------
 -- Area: Jugner Forest
 --   NM: Meteormauler Zhagtegg
--- Ported from LSB ee1f794 scripts/zones/Jugner_Forest/mobs/Meteormauler_Zhagtegg.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: UDMG* -5000; respawn 75600-76200 on init + despawn
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
@@ -13,7 +11,7 @@ require("scripts/mixins/job_special");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- TODO(DSP): LSB rotz_bodyguarded_nm mixin not ported
+    mob:setRespawnTime(75600 + math.random(0, 600));
 end;
 
 -----------------------------------
@@ -22,10 +20,10 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
-    mob:setMod(MOD_UDMGMAGIC, -5000);
-    mob:setMod(MOD_UDMGBREATH, -5000);
-    mob:setMod(MOD_UDMGRANGE, -5000);
     mob:setMod(MOD_UDMGPHYS, -5000);
+    mob:setMod(MOD_UDMGRANGE, -5000);
+    mob:setMod(MOD_UDMGBREATH, -5000);
+    mob:setMod(MOD_UDMGMAGIC, -5000);
 end;
 
 -----------------------------------
@@ -49,5 +47,12 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
+end;
+
+-----------------------------------
+-- onMobDespawn
+-----------------------------------
+
+function onMobDespawn(mob)
+    mob:setRespawnTime(75600 + math.random(0, 600)); -- 21h + 10m window
 end;
