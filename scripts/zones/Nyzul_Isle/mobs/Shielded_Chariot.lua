@@ -2,6 +2,9 @@
 -- Area: Nyzul Isle
 --  Mob: Shielded Chariot
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/chariot") }
+
 -- 2026-09-04: real Enemy Leader (ELIMINATE_ENEMY_LEADER objective), Chariot family. Real,
 -- pre-existing mob_spawn_points row (17092965, mob_groups groupid 150/poolid 3595, zone 77, level
 -- 76-77) -- just never wired to anything until now.
