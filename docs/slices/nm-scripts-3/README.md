@@ -30,11 +30,10 @@
 - `Aydeewa_Subterrane/Crystal_Eater`
 
 ## SQL rule
-`sql/slices/nm-scripts-3/01_mob_pools_nm_scripts_3.sql` only SETs:
-- `immunity` when currently **0**
-- `cmbDmgMult` when currently **100** (default)
-
-Non-default Valhalla values are left untouched (noted as KEEP comments).
+Pool fills live in `sql/mob_pools.sql` (no slice SQL). Shared Nyzul / SooLumatheAs pools
+(267, 585, 845, 3226, 3680, 4378, 4066, 4258, 1425, 1746) are **not** updated.
+Keepable fills only when still default: Chandelier 692, Flauros 1362, Dosetsu 1093,
+Lindwurm 2420, Ogama 2948, Sluagh 5323, Crystal_Eater 858.
 
 ## DSP form
 JobSpecialMix 2-hours, GIL/aggro/idle-despawn mobmods, TOTD despawn where LSB has it.

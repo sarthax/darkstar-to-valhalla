@@ -16,7 +16,7 @@ function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_GIL_MAX, 9000);
     -- LSB immunities: SILENCE, LIGHT_SLEEP, DARK_SLEEP, STUN, TERROR, PETRIFY
     -- No DSP IMMUNITY bit for: TERROR, PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 25)
+    -- Pool shared with Nyzul Isle — no pool UPDATE.
 end;
 
 -----------------------------------
@@ -24,7 +24,7 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
+    -- Pool shared with Nyzul Isle — no cmbDmgMult UPDATE.
 end;
 
 -- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).

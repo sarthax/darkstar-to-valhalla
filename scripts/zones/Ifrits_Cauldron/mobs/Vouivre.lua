@@ -17,7 +17,7 @@ function onMobInitialize(mob)
     mob:setMod(MOD_DOUBLE_ATTACK, 50);
     -- LSB immunities: SILENCE, LIGHT_SLEEP, DARK_SLEEP, TERROR, PETRIFY
     -- No DSP IMMUNITY bit for: TERROR, PETRIFY
-    -- SQL immunity fill only if pool currently 0 (desired mask 17)
+    -- Pool shared with Nyzul Isle — no pool UPDATE.
 end;
 
 -----------------------------------
@@ -26,7 +26,7 @@ end;
 
 function onMobSpawn(mob)
     mob:setMod(MOD_REGEN, 50);
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
+    -- Pool shared with Nyzul Isle — no cmbDmgMult UPDATE.
     mob:setMod(MOD_TRIPLE_ATTACK, 30);
 
 end;

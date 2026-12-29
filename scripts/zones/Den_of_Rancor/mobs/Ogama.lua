@@ -1,9 +1,8 @@
 -----------------------------------
 -- Area: Den of Rancor
 --   NM: Ogama
--- Ported from LSB ee1f794 scripts/zones/Den_of_Rancor/mobs/Ogama.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: MAIN_DMG_RATING of level+2 at or below 50% HP.
+-- Immunities: DB-only (pool 2948).
 -----------------------------------
 require("scripts/globals/status");
 
@@ -14,9 +13,23 @@ require("scripts/globals/status");
 function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_GIL_MIN, 12000);
     mob:setMobMod(MOBMOD_GIL_MAX, 12000);
-    -- LSB immunities: DARK_SLEEP, LIGHT_SLEEP, PETRIFY, SILENCE, TERROR
-    -- No DSP IMMUNITY bit for: PETRIFY, TERROR
-    -- SQL immunity fill only if pool currently 0 (desired mask 17)
+end;
+
+-----------------------------------
+-- onMobFight
+-----------------------------------
+
+function onMobFight(mob, target)
+    local mobHPP = mob:getHPP();
+    local applied = mob:getLocalVar("appliedDmgBoost");
+
+    if (mobHPP <= 50 and applied == 0) then
+        mob:addMod(MOD_MAIN_DMG_RATING, mob:getMainLvl() + 2);
+        mob:setLocalVar("appliedDmgBoost", 1);
+    elseif (mobHPP > 50 and applied == 1) then
+        mob:delMod(MOD_MAIN_DMG_RATING, mob:getMainLvl() + 2);
+        mob:setLocalVar("appliedDmgBoost", 0);
+    end
 end;
 
 -----------------------------------
@@ -24,5 +37,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

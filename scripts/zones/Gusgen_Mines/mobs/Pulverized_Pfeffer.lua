@@ -15,7 +15,7 @@ require("scripts/globals/weather");
 function onMobInitialize(mob)
     mob:setMod(MOD_DOUBLE_ATTACK, 15);
     -- LSB immunities: PARALYZE
-    -- SQL immunity fill only if pool currently 0 (desired mask 32)
+    -- Pool shared with Nyzul Isle — no pool UPDATE.
 end;
 
 -----------------------------------

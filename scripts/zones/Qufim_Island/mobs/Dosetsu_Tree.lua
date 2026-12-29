@@ -1,20 +1,39 @@
 -----------------------------------
 -- Area: Qufim Island
 --   NM: Dosetsu Tree
--- Ported from LSB ee1f794 scripts/zones/Qufim_Island/mobs/Dosetsu_Tree.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: NO_MOVE rooted at spawn; releases on engage.
+-- Immunities: DB-only (pool 1093).
 -----------------------------------
 require("scripts/globals/status");
 
 -----------------------------------
--- onMobInitialize
+-- onMobSpawn
 -----------------------------------
 
-function onMobInitialize(mob)
-    -- LSB immunities: SILENCE, PARALYZE, LIGHT_SLEEP, DARK_SLEEP, BIND, BLIND, GRAVITY, TERROR, PLAGUE, SLOW
-    -- No DSP IMMUNITY bit for: TERROR, PLAGUE
-    -- SQL immunity fill only if pool currently 0 (desired mask 247)
+function onMobSpawn(mob)
+    mob:setMobMod(MOBMOD_NO_MOVE, 1);
+end;
+
+-----------------------------------
+-- onMobEngaged
+-----------------------------------
+
+function onMobEngaged(mob, target)
+    mob:setMobMod(MOBMOD_NO_MOVE, 0);
+end;
+
+-----------------------------------
+-- onMobRoam
+-----------------------------------
+
+function onMobRoam(mob)
+    -- Re-root once back within 2 yalms of spawn
+    local spawn = mob:getSpawnPos();
+    local dx = mob:getXPos() - spawn.x;
+    local dz = mob:getZPos() - spawn.z;
+    if ((dx * dx + dz * dz) <= 4) then
+        mob:setMobMod(MOBMOD_NO_MOVE, 1);
+    end
 end;
 
 -----------------------------------
@@ -22,5 +41,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

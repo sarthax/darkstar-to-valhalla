@@ -1,21 +1,20 @@
 -----------------------------------
 -- Area: Ifrits Cauldron
 --   NM: Tyrannic Tunnok
--- Ported from LSB ee1f794 scripts/zones/Ifrits_Cauldron/mobs/Tyrannic_Tunnok.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: poison additional effect.
+-- Pool 4066 shared with Nyzul Isle — no pool UPDATE.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
     mob:setMobMod(MOBMOD_GIL_MIN, 6000);
     mob:setMobMod(MOBMOD_GIL_MAX, 6000);
-    -- LSB immunities: LIGHT_SLEEP, DARK_SLEEP, POISON
-    -- SQL immunity fill only if pool currently 0 (desired mask 257)
 end;
 
 -----------------------------------
@@ -23,17 +22,29 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
     mob:setMod(MOD_STORETP, 90);
-
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local chance = 40;
+    local resist = applyResistanceAddEffect(mob, target, ELE_WATER, EFFECT_POISON);
+    if (math.random(0, 99) >= chance or resist <= 0.5) then
+        return 0, 0, 0;
+    end
+    local duration = 15;
+    if (target:hasStatusEffect(EFFECT_POISON) == false) then
+        target:addStatusEffect(EFFECT_POISON, 50, 3, duration);
+    end
+    return SUBEFFECT_POISON, msgBasic.ADD_EFFECT_STATUS, EFFECT_POISON;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

@@ -1,11 +1,11 @@
 -----------------------------------
 -- Area: Temple of Uggalepih
 --   NM: Flauros
--- Ported from LSB ee1f794 scripts/zones/Temple_of_Uggalepih/mobs/Flauros.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: thunder additional effect (damage/2).
+-- cmbDmgMult 150 in sql/mob_pools.sql (pool 1362).
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 require("scripts/mixins/job_special");
 
 -----------------------------------
@@ -13,7 +13,7 @@ require("scripts/mixins/job_special");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
 -----------------------------------
@@ -22,7 +22,6 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
 end;
 
 -----------------------------------
@@ -41,12 +40,28 @@ function onMobFight(mob, target)
     JobSpecialMix.onFight(mob, target);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_THUNDER, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_THUNDER, 0);
+    dmg = adjustForTarget(target, dmg, ELE_THUNDER);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_THUNDER, dmg);
+    if (dmg < 0) then
+        dmg = 0;
+    end
+    return SUBEFFECT_LIGHTNING_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

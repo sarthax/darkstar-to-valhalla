@@ -1,9 +1,8 @@
 -----------------------------------
 -- Area: Garlaige Citadel
 --   NM: Chandelier
--- Ported from LSB ee1f794 scripts/zones/Garlaige_Citadel/mobs/Chandelier.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: no-drops self-destruct when engaged with no enmity.
+-- cmbDmgMult 400 in sql/mob_pools.sql (pool 692).
 -----------------------------------
 require("scripts/globals/status");
 
@@ -16,19 +15,21 @@ function onMobInitialize(mob)
 end;
 
 -----------------------------------
--- onMobSpawn
+-- onMobEngaged
 -----------------------------------
 
-function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 400 -> cmbDmgMult SQL if default 100
+function onMobEngaged(mob, target)
+    local ce = mob:getCE(target);
+    local ve = mob:getVE(target);
+    if (ce == 0 and ve == 0) then
+        mob:setMobMod(MOBMOD_NO_DROPS, 1);
+        mob:useMobAbility(511); -- self-destruct
+    end
 end;
-
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
