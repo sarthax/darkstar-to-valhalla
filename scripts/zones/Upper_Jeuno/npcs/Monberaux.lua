@@ -113,6 +113,11 @@ function onEventFinish(player,csid,option)
         player:addMission(COP,BELOW_THE_ARKS); -- start the mission 1-2
         player:startEvent(0x00cf);  --207
     elseif (csid == 0x0052) then
+        -- LSB 3_5_Darkness_Named CS 82: lend Prishe the Mysterious Amulet
+        -- TODO(ID needs Claude lookup): LEND_PRISHE_AMULET TextID for messageSpecial
+        if (player:hasKeyItem(MYSTERIOUS_AMULET)) then
+            player:delKeyItem(MYSTERIOUS_AMULET);
+        end
         player:setVar("PromathiaStatus",1);
     elseif (csid == 0x004B) then
         player:setVar("PromathiaStatus",0);

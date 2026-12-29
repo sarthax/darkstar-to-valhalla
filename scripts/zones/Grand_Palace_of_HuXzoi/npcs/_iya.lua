@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Grand_Palace_of_HuXzoi/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Grand_Palace_of_HuXzoi/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

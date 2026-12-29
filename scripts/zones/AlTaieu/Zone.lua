@@ -43,6 +43,9 @@ function onZoneIn(player,prevZone)
     end    
     if (player:getCurrentMission(COP) == GARDEN_OF_ANTIQUITY and player:getVar("PromathiaStatus")==0) then
        cs=0x0001;
+    elseif (player:getCurrentMission(COP) == WHEN_ANGELS_FALL and player:getVar("PromathiaStatus")==6) then
+       -- LSB 8_3_When_Angels_Fall: Al'Taieu CS 165 completes mission
+       cs=0x00A5;
     elseif (player:getCurrentMission(COP) == DAWN and player:getVar("PromathiaStatus")==0) then  
       cs=0x00A7;
     end
@@ -77,6 +80,14 @@ function onEventFinish(player,csid,option)
         player:addKeyItem(LIGHT_OF_ALTAIEU);
         player:messageSpecial(KEYITEM_OBTAINED,LIGHT_OF_ALTAIEU);
         player:addTitle(SEEKER_OF_THE_LIGHT);    
+    elseif (csid == 0x00A5) then
+        -- LSB CS 165: return Prishe's amulet (708); TextID RETURN_AMULET_TO_PRISHE needs Claude if distinct
+        if (player:hasKeyItem(MYSTERIOUS_AMULET_PRISHE)) then
+            player:delKeyItem(MYSTERIOUS_AMULET_PRISHE);
+        end
+        player:setVar("PromathiaStatus",0);
+        player:completeMission(COP,WHEN_ANGELS_FALL);
+        player:addMission(COP,DAWN);
     elseif (csid == 0x00A7) then        
         player:setVar("PromathiaStatus",1);
     end

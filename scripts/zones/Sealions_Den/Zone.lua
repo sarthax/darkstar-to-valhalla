@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Sealions_Den/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/settings");
+require("scripts/globals/missions");
 require("scripts/zones/Sealions_Den/TextIDs");
 
 -----------------------------------
@@ -40,6 +41,9 @@ function onZoneIn(player,prevZone)
     end    
     if (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus")==1) then
       cs=0x000F;
+    elseif (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus")==4) then
+      -- LSB CS 33: epilogue after BCNM win
+      cs=0x0021;
     elseif (player:getCurrentMission(COP) == CHAINS_AND_BONDS and player:getVar("PromathiaStatus")==2) then
       cs=0x000E;
     end
@@ -71,6 +75,11 @@ function onEventFinish(player,csid,option)
     --printf("RESULT: %u",option);
     if (csid == 0x000F) then
        player:setVar("PromathiaStatus",2);
+    elseif (csid == 0x0021) then
+       player:setVar("PromathiaStatus",0);
+       player:completeMission(COP,ONE_TO_BE_FEARED);
+       player:addMission(COP,CHAINS_AND_BONDS);
+       player:setPos(407.389, -0.262, -72.964, 96, 24); -- Lufaise Meadows (LSB)
     elseif (csid == 0x000E) then  
        player:setVar("PromathiaStatus",3);
     end

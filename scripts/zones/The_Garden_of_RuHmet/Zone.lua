@@ -254,6 +254,9 @@ function onEventFinish(player,csid,option)
     elseif ((csid > 0x0095 and csid < 0x00B8) or csid == 0x0066 or csid == 0x0067 or csid == 0x0065) then
         player:setVar("Ru-Hmet-TP",0);
     elseif (csid == 0x00C9) then
+        -- LSB 8_3_When_Angels_Fall CS 201: grant Prishe's Mysterious Amulet (708)
+        player:addKeyItem(MYSTERIOUS_AMULET_PRISHE);
+        player:messageSpecial(KEYITEM_OBTAINED,MYSTERIOUS_AMULET_PRISHE);
         player:setVar("PromathiaStatus",1);    
     elseif (csid == 0x7d00 and option==1) then
         player:setPos(420,0,398,68);

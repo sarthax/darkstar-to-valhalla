@@ -15,6 +15,7 @@ require("scripts/globals/shop");
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/missions");
 require("scripts/zones/Lower_Jeuno/TextIDs");
 
 -----------------------------------
@@ -24,11 +25,13 @@ require("scripts/zones/Lower_Jeuno/TextIDs");
 function onTrade(player,npc,trade)
     if (player:getQuestStatus(JEUNO,TENSHODO_MEMBERSHIP)~= QUEST_COMPLETED and trade:hasItemQty(548,1) == true and trade:getItemCount() == 1) then
         player:startEvent(0x006c); -- Finish Quest (don't need fame or starting quest)
-    elseif (player:hasKeyItem(PSOXJA_PASS)==false and (trade:hasItemQty(1692,1) or trade:hasItemQty(1694,1) or trade:hasItemQty(1693,1)) and trade:getItemCount() == 1) then
-        --Carmine Chip (Ex) - Snow Lizard or Frost Lizard
-            --Gray Chip (Ex) - Diremite Stalker (at Tower near Ranguemont), Diremite Assaulter, Diremite
-            --Cyan Chip (Ex) - Treasure Chest Mimics
-            player:startEvent(0x0034);
+    elseif (player:getCurrentMission(COP) == DARKNESS_NAMED
+        and player:getVar("PXPassGetGems") == 1
+        and player:hasKeyItem(PSOXJA_PASS)==false
+        and (trade:hasItemQty(1692,1) or trade:hasItemQty(1694,1) or trade:hasItemQty(1693,1))
+        and trade:getItemCount() == 1) then
+        -- Darkness Named chip trade (LSB CS 52 @ status 2); Carmine/Gray/Cyan chips
+        player:startEvent(0x0034);
     end
     -- cs 51 for "Wrong Gem" on Pso'Xja pass.  Not sure which gems should trigger this.
 end;

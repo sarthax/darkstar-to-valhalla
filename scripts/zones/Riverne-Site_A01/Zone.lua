@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Riverne-Site_A01/TextIDs"] = nil;
 require("scripts/zones/Riverne-Site_A01/TextIDs");
 require("scripts/globals/status");
 require("scripts/globals/settings");
+require("scripts/globals/missions");
 
 -----------------------------------
 --  onInitialize
@@ -39,6 +40,10 @@ function onZoneIn(player,prevZone)
     
     if ((player:getXPos() == 0) and (player:getYPos() == 0) and (player:getZPos() == 0)) then
         player:setPos(732.55,-32.5,-506.544,90); -- {R}
+    end
+    -- LSB 2_5_Ancient_Vows: CS 100 at status 1
+    if (player:getCurrentMission(COP) == ANCIENT_VOWS and player:getVar("PromathiaStatus") == 1) then
+        cs = 0x0064;
     end
     -- ZONE LEVEL RESTRICTION
     if (ENABLE_COP_ZONE_CAP == 1) then    
@@ -71,5 +76,8 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
+    if (csid == 0x0064) then
+        player:setVar("PromathiaStatus",2);
+    end
 end;
 
