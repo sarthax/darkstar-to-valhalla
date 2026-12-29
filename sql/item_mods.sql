@@ -48018,3 +48018,7 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2015-08-01 18:47:07
+
+-- Missing Lv75-90 verified job/WS item_mods (sourced from LSB ee1f794)
+INSERT INTO `item_mods` VALUES (11116,522,10); -- LSB ee1f794 NIN_NUKE_BONUS
+INSERT INTO `item_mods` VALUES (11216,522,5); -- LSB ee1f794 NIN_NUKE_BONUS
