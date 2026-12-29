@@ -60,19 +60,19 @@ function onTrigger(player,npc)
     local ratRaceProg = player:getVar("ratraceCS");
     local cookStatus = player:getQuestStatus(AHT_URHGAN, COOK_A_ROON);
 
-    -- Existing Rat Race dialogs win first
+    -- Active Rat Race steps first; Cook-a-roon above completed Rat Race default
     if (ratRaceProg == 3) then
        player:startEvent(0x0135);
     elseif (ratRaceProg == 4) then
        player:startEvent(0x00f2);
-    elseif (ratRaceProg >= 5) then
-       player:startEvent(0x013b);
     elseif (cookStatus == QUEST_AVAILABLE) then
         player:startEvent(241);
     elseif (cookStatus == QUEST_ACCEPTED) then
         player:startEvent(242);
     elseif (cookStatus == QUEST_COMPLETED) then
         player:startEvent(244);
+    elseif (ratRaceProg >= 5) then
+       player:startEvent(0x013b);
     else
        player:startEvent(0x00f1);
     end
