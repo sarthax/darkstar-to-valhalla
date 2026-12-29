@@ -18,6 +18,9 @@ end;
 
 function onUseAbility(player,target,ability)
     local pet = player:getPet();
+    if (pet == nil) then
+        return 0;
+    end
     local petSystem = pet:getSystem();
     local power = 10;
     local duration = 180 + (player:getMerit(MERIT_KILLER_INSTINCT) - 10);
