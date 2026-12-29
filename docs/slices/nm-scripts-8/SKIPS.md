@@ -15,3 +15,8 @@ File `Galarhigg.lua` matches upstream #113 stub so merge-tree add/add is clean.
 After #113 merges, restore LSB Vulture absorb/follow-up from the enhanced script
 (saved in agent history / prior commits `onMobWeaponSkill` for skills 624–627).
 Skill list **9008** and `vulture_1..4` scripts remain enabled on this branch.
+
+## Galarhigg.lua
+Owned by upstream #113 (WotG07 stub). This branch only enables skill list **9008**,
+`vulture_1..4` scripts, and pool 1449 skillListId. Follow-up after #113: port
+onMobWeaponSkill Vulture absorbs/follow-ups onto that script.
