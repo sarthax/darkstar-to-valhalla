@@ -578,4 +578,3 @@ INSERT INTO `item_mods_pet` VALUES (15593,161,-600,2); -- LSB ee1f794 DMGPHYS
 INSERT INTO `item_mods_pet` VALUES (15593,164,-600,2); -- LSB ee1f794 DMGRANGE
 INSERT INTO `item_mods_pet` VALUES (28495,384,30,0); -- Pet: Haste+3%
 INSERT INTO `item_mods_pet` VALUES (28495,27,5,0); -- Pet: Enmity+5
-INSERT INTO `item_mods_pet` VALUES (28495,160,1,0); -- Pet: Damage taken -1%
