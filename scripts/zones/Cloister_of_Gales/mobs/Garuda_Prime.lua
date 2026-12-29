@@ -51,6 +51,18 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
+    local bf = mob:getBattlefield();
+    if (bf ~= nil and bf:getBcnmID() == 419) then
+        if (isKiller) then
+            for i = 1, 4 do
+                local ele = GetMobByID(mob:getID() + i);
+                if (ele ~= nil and ele:isAlive()) then
+                    ele:setHP(0);
+                end
+            end
+        end
+        return;
+    end
     if (mob:getBattlefield():getBcnmID() ~= 420) then
         player:setVar("BCNM_Killed",1);
         record = 300;
