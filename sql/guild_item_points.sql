@@ -1153,6 +1153,20 @@ INSERT INTO `guild_item_points` VALUES ('7', '17609', '6', '6960', '6960', '7');
 INSERT INTO `guild_item_points` VALUES ('7', '17639', '7', '7440', '7440', '4');
 INSERT INTO `guild_item_points` VALUES ('7', '17642', '6', '7360', '7360', '3');
 INSERT INTO `guild_item_points` VALUES ('7', '17768', '5', '1350', '4960', '0');
+
+-- Missing guild_item_points guild 7 from LSB ee1f794 (#218)
+INSERT INTO `guild_item_points` VALUES ('7', '1164', '0', '10', '3360', '3');
+INSERT INTO `guild_item_points` VALUES ('7', '2109', '1', '100', '5760', '5');
+INSERT INTO `guild_item_points` VALUES ('7', '4165', '2', '300', '8640', '3');
+INSERT INTO `guild_item_points` VALUES ('7', '16503', '7', '8450', '21600', '6');
+INSERT INTO `guild_item_points` VALUES ('7', '16743', '2', '457', '8800', '5');
+INSERT INTO `guild_item_points` VALUES ('7', '16761', '8', '6195', '20880', '0');
+INSERT INTO `guild_item_points` VALUES ('7', '16925', '2', '902', '12960', '4');
+INSERT INTO `guild_item_points` VALUES ('7', '17484', '8', '7537', '21360', '6');
+INSERT INTO `guild_item_points` VALUES ('7', '17600', '7', '8612', '21600', '6');
+INSERT INTO `guild_item_points` VALUES ('7', '17614', '8', '9762', '22080', '3');
+INSERT INTO `guild_item_points` VALUES ('7', '17646', '8', '13062', '22320', '1');
+
 INSERT INTO `guild_item_points` VALUES ('8', '4266', '0', '432', '2960', '5');
 INSERT INTO `guild_item_points` VALUES ('8', '4266', '0', '432', '2960', '6');
 INSERT INTO `guild_item_points` VALUES ('8', '4267', '3', '675', '3440', '4');
@@ -1301,21 +1315,7 @@ INSERT INTO `guild_item_points` VALUES ('8', '5600', '6', '900', '4640', '7');
 INSERT INTO `guild_item_points` VALUES ('8', '5601', '6', '950', '4640', '7');
 INSERT INTO `guild_item_points` VALUES ('8', '17016', '0', '4', '1120', '0');
 
--- ------------------------------------------------------------
--- Missing guild_item_points from LSB ee1f794 (additive, fishing-free)
--- ------------------------------------------------------------
-
-INSERT INTO `guild_item_points` VALUES ('7', '1164', '0', '10', '3360', '3');
-INSERT INTO `guild_item_points` VALUES ('7', '2109', '1', '100', '5760', '5');
-INSERT INTO `guild_item_points` VALUES ('7', '4165', '2', '300', '8640', '3');
-INSERT INTO `guild_item_points` VALUES ('7', '16503', '7', '8450', '21600', '6');
-INSERT INTO `guild_item_points` VALUES ('7', '16743', '2', '457', '8800', '5');
-INSERT INTO `guild_item_points` VALUES ('7', '16761', '8', '6195', '20880', '0');
-INSERT INTO `guild_item_points` VALUES ('7', '16925', '2', '902', '12960', '4');
-INSERT INTO `guild_item_points` VALUES ('7', '17484', '8', '7537', '21360', '6');
-INSERT INTO `guild_item_points` VALUES ('7', '17600', '7', '8612', '21600', '6');
-INSERT INTO `guild_item_points` VALUES ('7', '17614', '8', '9762', '22080', '3');
-INSERT INTO `guild_item_points` VALUES ('7', '17646', '8', '13062', '22320', '1');
+-- Missing guild_item_points guild 8 from LSB ee1f794 (#218)
 INSERT INTO `guild_item_points` VALUES ('8', '4283', '7', '1495', '11760', '4');
 INSERT INTO `guild_item_points` VALUES ('8', '4422', '0', '75', '4560', '2');
 INSERT INTO `guild_item_points` VALUES ('8', '4422', '0', '75', '4560', '4');
@@ -1332,3 +1332,4 @@ INSERT INTO `guild_item_points` VALUES ('8', '5589', '8', '750', '13440', '0');
 INSERT INTO `guild_item_points` VALUES ('8', '5660', '8', '228', '10560', '2');
 INSERT INTO `guild_item_points` VALUES ('8', '5750', '4', '558', '11520', '7');
 INSERT INTO `guild_item_points` VALUES ('8', '5751', '4', '613', '11520', '7');
+
