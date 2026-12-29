@@ -38,8 +38,8 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    printf("CSID: %u",csid);
-    printf("RESULT: %u",option);
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -47,17 +47,23 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    printf("CSID: %u",csid);
-    printf("RESULT: %u",option);
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 
-    if (csid == 3137) then
+    -- LSB Light of Judgment: complete only on option 0
+    if (csid == 3137 and option == 0) then
         player:completeMission(TOAU,LIGHT_OF_JUDGMENT);
         player:addMission(TOAU,PATH_OF_DARKNESS);
-    end
-
-    if (csid == 3137 or csid == 3141) then
-        player:addKeyItem(NYZUL_ISLE_ROUTE);
-        player:messageSpecial(KEYITEM_OBTAINED,NYZUL_ISLE_ROUTE);
+        if (player:hasKeyItem(NYZUL_ISLE_ROUTE) == false) then
+            player:addKeyItem(NYZUL_ISLE_ROUTE);
+            player:messageSpecial(KEYITEM_OBTAINED,NYZUL_ISLE_ROUTE);
+        end
+    elseif (csid == 3141) then
+        -- Path of Darkness without route: grant KI (LSB uses 3142 for grant / 3141 reminder — TODO DAT)
+        if (player:hasKeyItem(NYZUL_ISLE_ROUTE) == false) then
+            player:addKeyItem(NYZUL_ISLE_ROUTE);
+            player:messageSpecial(KEYITEM_OBTAINED,NYZUL_ISLE_ROUTE);
+        end
     end
 
 end;

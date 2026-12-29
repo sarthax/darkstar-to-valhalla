@@ -26,15 +26,16 @@ end;
 function onZoneIn(player,prevZone)
     local cs = -1;
 
-    if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
+    -- Prevalence CS 13 must not sit inside the (0,0,0) gate — Caedarva zonelines use real coords
+    if (prevZone == 79 and player:getCurrentMission(TOAU) == PREVALENCE_OF_PIRATES and player:getVar("AhtUrganStatus") == 0) then
+        cs = 13;
+    elseif (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         if (prevZone == 60) then
             if (player:getCurrentMission(TOAU) == THE_BLACK_COFFIN and player:getVar("AhtUrganStatus") == 2) then
                 cs = 9;
             else
                 player:setPos(-456, -3, -405, 64);
             end
-    elseif (prevZone == 79 and player:getCurrentMission(TOAU) == PREVALENCE_OF_PIRATES and player:getVar("AhtUrganStatus") == 0) then
-        cs = 13;
         else
             player:setPos(-180.028,-10.335,-559.987,182);
         end
@@ -99,8 +100,13 @@ function onEventFinish(player,csid,option)
         player:messageSpecial(KEYITEM_OBTAINED,PERIQIA_ASSAULT_AREA_ENTRY_PERMIT);
         player:addMission(TOAU,SHADES_OF_VENGEANCE);
     elseif (csid == 15) then
-        player:setVar("AhtUrganStatus",1);
-        player:setPos(0,0,0,0,57);
+        -- LSB 34_Testing_the_Waters: only correct answer advances
+        if (option == 1) then
+            player:setVar("AhtUrganStatus",1);
+            player:setPos(-88.879, -7.318, -109.233, 173, 57);
+        else
+            player:needToZone(true);
+        end
     elseif (csid == 34 and player:getVar("AhtUrganStatus") == 1) then
         player:startEvent(35);
     elseif (csid == 237) then

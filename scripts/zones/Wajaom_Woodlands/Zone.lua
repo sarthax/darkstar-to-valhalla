@@ -73,13 +73,11 @@ end;
 
 function onZoneIn(player,prevZone)
     local cs = -1;
-    if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
-        if (player:getCurrentMission(TOAU) == UNRAVELING_REASON) then
-            player:setPos(-200.036,-10,79.948,254);
-            cs = 11;
-        else
-            player:setPos(610.542,-28.547,356.247,122);
-        end
+    -- LSB Unraveling Reason: CS 11 at status 1 (Pherimociel warps to real coords, not 0,0,0)
+    if (player:getCurrentMission(TOAU) == UNRAVELING_REASON and player:getVar("AhtUrganStatus") == 1) then
+        cs = 11;
+    elseif (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
+        player:setPos(610.542,-28.547,356.247,122);
     elseif (player:getVar("threemenandaclosetCS") == 2 and prevZone == 50) then
         cs = 0x01fe;
     end
@@ -119,6 +117,7 @@ function onEventFinish(player,csid,option)
         player:completeMission(TOAU,UNRAVELING_REASON);
         player:setTitle(ENDYMION_PARATROOPER);
         player:setVar("TOAUM40_STARTDAY", 0);
+        player:setVar("AhtUrganStatus", 0);
         player:addMission(TOAU,LIGHT_OF_JUDGMENT);
     end
 end;
