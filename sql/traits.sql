@@ -39,32 +39,34 @@ INSERT INTO `traits` VALUES ('1','accuracy bonus','11','86','5','25','60','ABYSS
 INSERT INTO `traits` VALUES ('1','accuracy bonus','11','86','5','26','60','ABYSSEA');
 INSERT INTO `traits` VALUES ('1','accuracy bonus','14','30','1','25','10',null); -- ROTZ
 INSERT INTO `traits` VALUES ('1','accuracy bonus','14','30','1','26','10',null); -- ROTZ
-INSERT INTO `traits` VALUES ('1','accuracy bonus','14','50','2','25','22','TOAU');
-INSERT INTO `traits` VALUES ('1','accuracy bonus','14','50','2','26','22','TOAU');
-INSERT INTO `traits` VALUES ('1','accuracy bonus','14','78','3','25','35','ABYSSEA');
-INSERT INTO `traits` VALUES ('1','accuracy bonus','14','78','3','26','35','ABYSSEA');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','14','60','2','25','22','TOAU');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','14','60','2','26','22','TOAU');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','14','76','3','25','35','ABYSSEA');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','14','76','3','26','35','ABYSSEA');
 INSERT INTO `traits` VALUES ('1','accuracy bonus','19','30','1','25','10','WOTG');
 INSERT INTO `traits` VALUES ('1','accuracy bonus','19','30','1','26','10','WOTG');
 INSERT INTO `traits` VALUES ('1','accuracy bonus','19','60','2','25','22','WOTG');
 INSERT INTO `traits` VALUES ('1','accuracy bonus','19','60','2','26','22','WOTG');
-INSERT INTO `traits` VALUES ('1','accuracy bonus','19','80','3','25','35','ABYSSEA');
-INSERT INTO `traits` VALUES ('1','accuracy bonus','19','80','3','26','35','ABYSSEA');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','19','76','3','25','35','ABYSSEA');
+INSERT INTO `traits` VALUES ('1','accuracy bonus','19','76','3','26','35','ABYSSEA');
 INSERT INTO `traits` VALUES ('2','evasion bonus','6','10','1','68','10',null);
 INSERT INTO `traits` VALUES ('2','evasion bonus','6','30','2','68','22',null);
 INSERT INTO `traits` VALUES ('2','evasion bonus','6','50','3','68','35',null);
 INSERT INTO `traits` VALUES ('2','evasion bonus','6','70','4','68','48',null);
 INSERT INTO `traits` VALUES ('2','evasion bonus','6','76','5','68','60','ABYSSEA');
+INSERT INTO `traits` VALUES ('2','evasion bonus','6','88','6','68','72','ABYSSEA');
 INSERT INTO `traits` VALUES ('2','evasion bonus','18','20','1','68','10','TOAU');
 INSERT INTO `traits` VALUES ('2','evasion bonus','18','40','2','68','22','TOAU');
 INSERT INTO `traits` VALUES ('2','evasion bonus','18','60','3','68','35','TOAU');
-INSERT INTO `traits` VALUES ('2','evasion bonus','18','80','4','68','48','TOAU');
+INSERT INTO `traits` VALUES ('2','evasion bonus','18','76','4','68','48','TOAU');
 INSERT INTO `traits` VALUES ('2','evasion bonus','19','15','1','68','10','WOTG');
 INSERT INTO `traits` VALUES ('2','evasion bonus','19','45','2','68','22','WOTG');
 INSERT INTO `traits` VALUES ('2','evasion bonus','19','75','3','68','35','WOTG');
+INSERT INTO `traits` VALUES ('2','evasion bonus','19','86','4','68','48','ABYSSEA');
 INSERT INTO `traits` VALUES ('3','attack bonus','1','30','1','23','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','1','30','1','24','10',null);
-INSERT INTO `traits` VALUES ('3','attack bonus','1','91','2','23','22','ABYSSEA');
-INSERT INTO `traits` VALUES ('3','attack bonus','1','91','2','24','22','ABYSSEA');
+INSERT INTO `traits` VALUES ('3','attack bonus','1','90','2','23','22','ABYSSEA');
+INSERT INTO `traits` VALUES ('3','attack bonus','1','90','2','24','22','ABYSSEA');
 INSERT INTO `traits` VALUES ('3','attack bonus','8','10','1','23','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','8','10','1','24','10',null);
 INSERT INTO `traits` VALUES ('3','attack bonus','8','30','2','23','22',null);
@@ -162,7 +164,7 @@ INSERT INTO `traits` VALUES ('16','triple attack','6','96','2','302','6','ABYSSE
 INSERT INTO `traits` VALUES ('17','counter','2','10','1','291','10',null);
 INSERT INTO `traits` VALUES ('17','counter','2','81','2','291','13','ABYSSEA');
 INSERT INTO `traits` VALUES ('18','dual wield','6','83','1','259','10','ABYSSEA');
-INSERT INTO `traits` VALUES ('18','dual wield','6','87','2','259','15','ABYSSEA');
+INSERT INTO `traits` VALUES ('18','dual wield','6','90','2','259','15','ABYSSEA');
 INSERT INTO `traits` VALUES ('18','dual wield','6','98','3','259','25','ABYSSEA');
 INSERT INTO `traits` VALUES ('18','dual wield','13','10','1','259','10',null); -- ROTZ
 INSERT INTO `traits` VALUES ('18','dual wield','13','25','2','259','15',null); -- ROTZ
@@ -188,7 +190,7 @@ INSERT INTO `traits` VALUES ('23','martial arts','2','82','7','173','200','ABYSS
 INSERT INTO `traits` VALUES ('23','martial arts','18','25','1','173','80','TOAU');
 INSERT INTO `traits` VALUES ('23','martial arts','18','50','2','173','100','TOAU');
 INSERT INTO `traits` VALUES ('23','martial arts','18','75','3','173','120','TOAU');
-INSERT INTO `traits` VALUES ('23','martial arts','18','86','4','173','140','ABYSSEA');
+INSERT INTO `traits` VALUES ('23','martial arts','18','87','4','173','140','ABYSSEA');
 INSERT INTO `traits` VALUES ('23','martial arts','18','97','5','173','160','ABYSSEA');
 INSERT INTO `traits` VALUES ('24','clear mind','3','20','1','71','3',null);
 INSERT INTO `traits` VALUES ('24','clear mind','3','35','2','71','6',null);
@@ -232,6 +234,8 @@ INSERT INTO `traits` VALUES ('24','clear mind','20','76','5','71','15','ABYSSEA'
 INSERT INTO `traits` VALUES ('24','clear mind','20','76','5','295','2','ABYSSEA');
 INSERT INTO `traits` VALUES ('24','clear mind','20','96','6','71','18','ABYSSEA');
 INSERT INTO `traits` VALUES ('24','clear mind','20','96','6','295','3','ABYSSEA');
+INSERT INTO `traits` VALUES ('25','shield mastery','1','80','1','485','10','ABYSSEA');
+INSERT INTO `traits` VALUES ('25','shield mastery','1','87','2','485','20','ABYSSEA');
 INSERT INTO `traits` VALUES ('25','shield mastery','5','87','10','485','10',null);
 INSERT INTO `traits` VALUES ('25','shield mastery','5','97','20','485','20',null);
 INSERT INTO `traits` VALUES ('25','shield mastery','7','25','10','485','10',null);
@@ -280,10 +284,11 @@ INSERT INTO `traits` VALUES ('53','resist petrify','5','10','1','246','2',null);
 INSERT INTO `traits` VALUES ('53','resist petrify','5','30','2','246','3',null);
 INSERT INTO `traits` VALUES ('53','resist petrify','5','50','3','246','5',null);
 INSERT INTO `traits` VALUES ('53','resist petrify','5','70','4','246','6',null);
-INSERT INTO `traits` VALUES ('54','resist virus','1','15','1','245','2',null);
+INSERT INTO `traits` VALUES ('54','resist virus','1','5','1','245','2',null);
 INSERT INTO `traits` VALUES ('54','resist virus','1','35','2','245','3',null);
 INSERT INTO `traits` VALUES ('54','resist virus','1','55','3','245','5',null);
 INSERT INTO `traits` VALUES ('54','resist virus','1','70','4','245','6',null);
+INSERT INTO `traits` VALUES ('54','resist virus','1','81','5','245','7','ABYSSEA');
 INSERT INTO `traits` VALUES ('55','resist curse','0','0','1','248','2',null);
 INSERT INTO `traits` VALUES ('56','resist stun','0','0','1','251','2',null);
 INSERT INTO `traits` VALUES ('57','resist bind','13','10','1','247','2',null); -- ROTZ
@@ -292,7 +297,7 @@ INSERT INTO `traits` VALUES ('57','resist bind','13','50','3','247','5',null); -
 INSERT INTO `traits` VALUES ('57','resist bind','13','70','4','247','6',null); -- ROTZ
 INSERT INTO `traits` VALUES ('58','resist gravity','6','20','1','249','2',null);
 INSERT INTO `traits` VALUES ('58','resist gravity','6','40','2','249','3',null);
-INSERT INTO `traits` VALUES ('58','resist gravity','6','60','3','249','5',null);
+INSERT INTO `traits` VALUES ('58','resist gravity','6','66','3','249','5',null);
 INSERT INTO `traits` VALUES ('58','resist gravity','6','75','4','249','6',null);
 INSERT INTO `traits` VALUES ('58','resist gravity','6','81','5','249','7','ABYSSEA');
 INSERT INTO `traits` VALUES ('59','resist slow','9','15','1','250','2',null);
@@ -303,11 +308,11 @@ INSERT INTO `traits` VALUES ('59','resist slow','9','81','5','250','7','ABYSSEA'
 INSERT INTO `traits` VALUES ('59','resist slow','15','20','1','250','2',null);
 INSERT INTO `traits` VALUES ('59','resist slow','15','40','2','250','3',null);
 INSERT INTO `traits` VALUES ('59','resist slow','15','60','3','250','5',null);
-INSERT INTO `traits` VALUES ('59','resist slow','15','75','4','250','6',null);
+INSERT INTO `traits` VALUES ('59','resist slow','15','81','4','250','6','ABYSSEA');
 INSERT INTO `traits` VALUES ('59','resist slow','18','10','1','250','2','TOAU');
 INSERT INTO `traits` VALUES ('59','resist slow','18','50','2','250','3','TOAU');
 INSERT INTO `traits` VALUES ('59','resist slow','18','70','3','250','5','TOAU');
-INSERT INTO `traits` VALUES ('59','resist slow','18','75','4','250','6','TOAU');
+INSERT INTO `traits` VALUES ('59','resist slow','18','81','4','250','6','ABYSSEA');
 INSERT INTO `traits` VALUES ('59','resist slow','19','20','1','250','2','WOTG');
 INSERT INTO `traits` VALUES ('59','resist slow','19','55','2','250','3','WOTG');
 INSERT INTO `traits` VALUES ('59','resist slow','19','81','3','250','5','ABYSSEA');
@@ -327,7 +332,7 @@ INSERT INTO `traits` VALUES ('64','treasure hunter ii','6','45','2','303','1',nu
 INSERT INTO `traits` VALUES ('65','treasure hunter iii','6','90','3','303','1','ABYSSEA');
 INSERT INTO `traits` VALUES ('66','kick attacks','2','51','1','292','10',null);
 INSERT INTO `traits` VALUES ('66','kick attacks','2','71','2','292','13',null);
-INSERT INTO `traits` VALUES ('66','kick attacks','2','96','3','292','15','ABYSSEA');
+INSERT INTO `traits` VALUES ('66','kick attacks','2','76','3','292','15','ABYSSEA');
 INSERT INTO `traits` VALUES ('67','subtle blow','2','5','1','289','5',null); -- ROTZ
 INSERT INTO `traits` VALUES ('67','subtle blow','2','25','2','289','10',null); -- ROTZ
 INSERT INTO `traits` VALUES ('67','subtle blow','2','45','3','289','15',null); -- ROTZ

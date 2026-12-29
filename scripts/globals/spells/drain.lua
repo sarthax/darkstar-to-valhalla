@@ -48,6 +48,8 @@ function onSpellCast(caster,target,spell)
         dmg = target:getHP();
     end
     
+    dmg = applyNetherVoid(caster, dmg);
+
     if (target:isUndead()) then
         spell:setMsg(75); -- No effect
         return dmg;

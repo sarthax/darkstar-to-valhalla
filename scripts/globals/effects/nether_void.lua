@@ -1,8 +1,12 @@
 -----------------------------------
 --
---
+-- EFFECT_NETHER_VOID
+-- Power is % bonus to dark absorb/drain potency. Consumed by drain/aspir/
+-- absorb scripts after a successful cast.
 --
 -----------------------------------
+
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action

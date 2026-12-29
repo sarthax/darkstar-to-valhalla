@@ -23,6 +23,14 @@ end;
 
 function onUseAbility(player,target,ability)
     vwOnAbility(player, target, ability);
+
+    -- Penance (MERIT_PENANCE value 20/40/60/80/100): Inhibit TP for that many seconds.
+    local penance = player:getMerit(MERIT_PENANCE);
+    if (penance > 0) then
+        target:delStatusEffectSilent(EFFECT_INHIBIT_TP);
+        target:addStatusEffect(EFFECT_INHIBIT_TP, 25, 0, penance);
+    end
+
     local boost = player:getStatusEffect(EFFECT_BOOST);
     local multiplier = 1.0;
     if (boost ~= nil) then

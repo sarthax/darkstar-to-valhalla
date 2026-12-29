@@ -22,6 +22,11 @@ function onEffectGain(target,effect)
         target:addMod(MOD_DARK_ABSORB, 100);
     elseif (effect:getPower() < 2) then
         target:addMod(MOD_UDMGMAGIC, -101);
+        -- Rampart Iron Will: subPower carries MERIT_IRON_WILL SPELLINTERRUPT %.
+        local ironWill = effect:getSubPower();
+        if (ironWill > 0) then
+            target:addMod(MOD_SPELLINTERRUPT, ironWill);
+        end
     else
         target:addMod(MOD_MAGIC_ABSORB, 100);
     end;
@@ -50,6 +55,10 @@ function onEffectLose(target,effect)
         target:delMod(MOD_DARK_ABSORB, 100);
     elseif (effect:getPower() < 2) then
         target:delMod(MOD_UDMGMAGIC, -101);
+        local ironWill = effect:getSubPower();
+        if (ironWill > 0) then
+            target:delMod(MOD_SPELLINTERRUPT, ironWill);
+        end
     else
         target:delMod(MOD_MAGIC_ABSORB, 100);
     end;

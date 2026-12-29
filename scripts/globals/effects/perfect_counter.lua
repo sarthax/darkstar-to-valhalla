@@ -1,14 +1,17 @@
 -----------------------------------
 --
---
+-- EFFECT_PERFECT_COUNTER
 --
 -----------------------------------
+
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_PERFECT_COUNTER_ATT, 100);
 end;
 
 -----------------------------------
@@ -23,4 +26,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_PERFECT_COUNTER_ATT, 100);
 end;

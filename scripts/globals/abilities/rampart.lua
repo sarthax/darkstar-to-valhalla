@@ -23,5 +23,10 @@ end;
 
 function onUseAbility(player,target,ability)
     local duration = 30 + player:getMod(MOD_RAMPART_DURATION);
-    target:addStatusEffect(EFFECT_MAGIC_SHIELD, 1, 0, duration);
+    -- Iron Will (TRAIT_IRON_WILL = 77): SPELLINTERRUPT = merit value while Rampart is up.
+    local ironWill = 0;
+    if (target:isPC() and target:hasTrait(77)) then
+        ironWill = target:getMerit(MERIT_IRON_WILL);
+    end
+    target:addStatusEffect(EFFECT_MAGIC_SHIELD, 1, 0, duration, 0, ironWill);
 end;
