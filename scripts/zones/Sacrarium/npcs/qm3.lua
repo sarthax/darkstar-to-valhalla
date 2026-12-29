@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Sacrarium/TextIDs"] = nil;
 
 require("scripts/zones/Sacrarium/TextIDs");
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrigger Action

@@ -461,7 +461,8 @@ function checkNonTradeBCNM(player, npc, mode)
                     [673] = function() return (player:hasKeyItem(MIASMA_FILTER)==true)  end,
                 },
         [10] =  {
-                    [704] = function() return (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 2)  end,-- DARKNESS_NAMED
+                    -- Valhalla Status 2; LSB Status 4 after Shrouded Maw CS
+                    [704] = function() return (player:getCurrentMission(COP) == DARKNESS_NAMED  and  (player:getVar("PromathiaStatus") == 2 or player:getVar("PromathiaStatus") == 4))  end,-- DARKNESS_NAMED
                     [706] = function() return (player:hasKeyItem(VIAL_OF_DREAM_INCENSE)==true)  end, -- waking_dreams (diabolos avatar quest)
                 },
         [13] =  {
@@ -493,6 +494,7 @@ function checkNonTradeBCNM(player, npc, mode)
                },
         [32] = {
                     [992] = function() return (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus")==3)  end, -- one_to_be_feared (LSB: after Iron Gate CS 31)
+                    -- Valhalla: any Warrior's Path status; LSB CS 32 sets Status 1 before entry
                     [993] = function() return (player:getCurrentMission(COP) == THE_WARRIOR_S_PATH)  end, -- warriors_path
                },
         [35] = {

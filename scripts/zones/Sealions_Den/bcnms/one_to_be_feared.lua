@@ -2,6 +2,7 @@
 -- Area: Sealion's Den
 -- Name: one_to_be_feared
 -- bcnmID : 992
+-- CoP 6-4 (LSB 6_4_One_to_be_Feared): win sets Status 4; CS 33 completes
 -----------------------------------
 package.loaded["scripts/zones/Sealions_Den/TextIDs"] = nil;
 -----------------------------------
