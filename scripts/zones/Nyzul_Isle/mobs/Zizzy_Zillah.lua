@@ -10,8 +10,13 @@
 -- this NM's own real canonical drop from its native zone (see nyzul.lua's unchartedNMDrops table)
 -- -- while leaving Investigation's own floorNMKill/vigilWeaponDrop output completely unchanged.
 -----------------------------------
+mixins = { require("scripts/mixins/families/cockatrice_ziz") }
 require("scripts/globals/nyzul")
 -----------------------------------
+function onMobSpawn(mob)
+    mob:AnimationSub(1)
+end
+
 function onMobDeath(mob, player, isKiller)
     Nyzul.floorNMKillShared(mob, player)
 end
