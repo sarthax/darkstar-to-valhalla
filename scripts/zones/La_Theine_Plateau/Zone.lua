@@ -129,9 +129,10 @@ function onInitialize(zone)
     require("scripts/globals/mog_tablets");
     MOG_TABLET.onZoneInitialize(zone);
     local fallenEgg = GetNPCByID(17195583);
-    local newPosition = npcUtil.pickNewPosition(fallenEgg:getID(), fallenEggPositions);
-
-    fallenEgg:setPos(newPosition.x, newPosition.y, newPosition.z);
+    if (fallenEgg ~= nil) then
+        local newPosition = npcUtil.pickNewPosition(fallenEgg:getID(), fallenEggPositions);
+        fallenEgg:setPos(newPosition.x, newPosition.y, newPosition.z);
+    end
 end;
 
 
@@ -216,6 +217,9 @@ end;
 
 function onZoneWeatherChange(weather)
     local _2u0 = GetNPCByID(17195607);
+    if (_2u0 == nil) then
+        return;
+    end
     local VanadielTOTD = VanadielTOTD();
     local I_Can_Hear_a_Rainbow = GetServerVariable("I_Can_Hear_a_Rainbow");
 
@@ -233,6 +237,9 @@ end;
 
 function onTOTDChange(TOTD)
     local _2u0 = GetNPCByID(17195607);
+    if (_2u0 == nil) then
+        return;
+    end
     local I_Can_Hear_a_Rainbow = GetServerVariable("I_Can_Hear_a_Rainbow");
 
     if (I_Can_Hear_a_Rainbow == 1 and TOTD >= TIME_DAWN and TOTD <= TIME_EVENING and _2u0:getAnimation() == 9) then

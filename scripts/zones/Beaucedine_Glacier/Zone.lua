@@ -105,6 +105,9 @@ end;
 
 function onZoneWeatherChange(weather)
     local mirrorPond = GetNPCByID(17232198); -- Quest: Love And Ice
+    if (mirrorPond == nil) then
+        return;
+    end
 
     if (weather == WEATHER_GLOOM or weather == WEATHER_DARKNESS) then
         mirrorPond:setStatus(STATUS_NORMAL);

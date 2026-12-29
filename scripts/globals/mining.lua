@@ -462,6 +462,9 @@ function moveMiningPoint(player, npc, zone)
         for i, p in ipairs(points) do -- loop through all mining points
             for c, v in ipairs(positions) do -- find index of this specific point
                 local currentnpc = GetNPCByID(p)
+                if (currentnpc == nil) then
+                    return;
+                end
                 if (math.floor(v[1]) == math.floor(currentnpc:getXPos()) and
                     math.floor(v[2]) == math.floor(currentnpc:getYPos()) and
                     math.floor(v[3]) == math.floor(currentnpc:getZPos())) then

@@ -60,19 +60,25 @@ function onInitialize(zone)
     -- Give the Fortitude ??? a random spawn
     local qm1 = GetNPCByID(Jailer_of_Fortitude_QM);
     local qm1position = math.random(1,5);
-    qm1:setPos(Jailer_of_Fortitude_QM_POS[qm1position][1], Jailer_of_Fortitude_QM_POS[qm1position][2], Jailer_of_Fortitude_QM_POS[qm1position][3]);
+    if (qm1 ~= nil) then
+        qm1:setPos(Jailer_of_Fortitude_QM_POS[qm1position][1], Jailer_of_Fortitude_QM_POS[qm1position][2], Jailer_of_Fortitude_QM_POS[qm1position][3]);
+    end
     
     -- Give the Ix'Aern DRK ??? a random spawn 
     local qm2 = GetNPCByID(Ix_Aern_DRK_QM);
     local qm2position = math.random(1,4);
-    qm2:setLocalVar("position",qm2position);
-    qm2:setPos(Ix_Aern_DRK_QM_POS[qm2position][1], Ix_Aern_DRK_QM_POS[qm2position][2], Ix_Aern_DRK_QM_POS[qm2position][3]);
-    qm2:setLocalVar("hatedPlayer",0);
+    if (qm2 ~= nil) then
+        qm2:setLocalVar("position",qm2position);
+        qm2:setPos(Ix_Aern_DRK_QM_POS[qm2position][1], Ix_Aern_DRK_QM_POS[qm2position][2], Ix_Aern_DRK_QM_POS[qm2position][3]);
+        qm2:setLocalVar("hatedPlayer",0);
+    end
     
     -- Give the Faith ??? a random spawn 
     local qm3 = GetNPCByID(Jailer_of_Faith_QM);
     local qm3position = math.random(1,5);
-    qm3:setPos(Jailer_of_Faith_QM_POS[qm3position][1], Jailer_of_Faith_QM_POS[qm3position][2], Jailer_of_Faith_QM_POS[qm3position][3]);
+    if (qm3 ~= nil) then
+        qm3:setPos(Jailer_of_Faith_QM_POS[qm3position][1], Jailer_of_Faith_QM_POS[qm3position][2], Jailer_of_Faith_QM_POS[qm3position][3]);
+    end
 
     -- Give Ix'DRG a random placeholder by picking one of the four groups at random, then adding a random number of 0-2 for the specific mob.
     SetServerVariable("[SEA]IxAernDRG_PH", AwAernDRGGroups[math.random(1, #AwAernDRGGroups)] + math.random(0, 2));

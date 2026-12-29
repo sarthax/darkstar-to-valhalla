@@ -9,13 +9,19 @@ require("scripts/zones/Arrapago_Remnants/IDs")
 function onTrade(player, npc, trade)
     local instance = npc:getInstance()
     local mob = GetMobByID(Arrapago.mobs[2][3].wahzil, instance)
+    if (mob == nil) then
+        return
+    end
     local COUNT = trade:getItemCount()
     local INCUS_CELL = 5365
     local SPISSATUS_CELL = 5384
 
     for i = INCUS_CELL, SPISSATUS_CELL do
         if COUNT <= 5 and trade:hasItemQty(i, COUNT) then
-            SpawnMob(Arrapago.mobs[2][3].wahzil, instance):updateClaim(player)
+            local spawned = SpawnMob(Arrapago.mobs[2][3].wahzil, instance)
+            if (spawned ~= nil) then
+                spawned:updateClaim(player)
+            end
             player:tradeComplete()
             mob:setLocalVar("Cell", i)
             mob:setLocalVar("Qnt", COUNT)

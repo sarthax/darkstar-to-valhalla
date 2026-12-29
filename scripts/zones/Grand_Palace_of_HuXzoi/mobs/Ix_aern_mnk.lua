@@ -83,5 +83,8 @@ function onMobDespawn(mob)
     DespawnMob(mob:getID()+1);
     DespawnMob(mob:getID()+2);
     local QuestionMark = GetNPCByID(16916819); -- The ??? that spawned this mob.
+    if (QuestionMark == nil) then
+        return;
+    end
     QuestionMark:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
 end;

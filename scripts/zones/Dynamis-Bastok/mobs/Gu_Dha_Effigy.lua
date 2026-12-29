@@ -35,6 +35,9 @@ function onMobDeath(mob, player, isKiller)
         player:addTitle(DYNAMISBASTOK_INTERLOPER); -- Add title
 
         local npc = GetNPCByID(17539323); -- Spawn ???
+        if (npc == nil) then
+            return;
+        end
         npc:setPos(mob:getXPos(),mob:getYPos(),mob:getZPos());
         npc:setStatus(0);
 
