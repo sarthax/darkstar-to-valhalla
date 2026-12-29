@@ -82,24 +82,27 @@ function onPath(npc)
 
     if (npc:atPoint(pathfind.get(path, 23))) then
         local arp = GetNPCByID(17719409);
-
-        npc:lookAt(arp:getPos());
+        if (arp ~= nil) then
+            npc:lookAt(arp:getPos());
+        end
         npc:wait();
     elseif (npc:atPoint(pathfind.get(path, -1))) then
         local lus = GetNPCByID(17719350);
-
-        -- give package to Lusiane
-        lus:showText(npc, RAMINEL_DELIVERY);
-        npc:showText(lus, LUSIANE_THANK);
+        if (lus ~= nil) then
+            -- give package to Lusiane
+            lus:showText(npc, RAMINEL_DELIVERY);
+            npc:showText(lus, LUSIANE_THANK);
+        end
 
         -- wait default duration 4 seconds
         -- then continue path
         npc:wait();
     elseif (npc:atPoint(pathfind.last(path))) then
         local lus = GetNPCByID(17719350);
-
-        -- when I walk away stop looking at me
-        lus:clearTargID();
+        if (lus ~= nil) then
+            -- when I walk away stop looking at me
+            lus:clearTargID();
+        end
     end
 
     -- go back and forth the set path

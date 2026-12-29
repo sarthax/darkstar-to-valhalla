@@ -68,6 +68,9 @@ function onGameDay()
                          --[[K-8]]{299.717,0.001,-160.910},  --[[K-9]]{274.849,4.162,-213.599},--[[K-9]]{250.809,4.000,-240.509},--[[J-8]]{219.474,3.750,-128.170}, --[[I-9]]{86.749,-5.166,-166.414}};
     
     local storageHole = GetNPCByID(17388025);
+    if (storageHole == nil) then
+        return;
+    end
     local randPos = 0;
     
     while(randPos == 0 or storHolePos[randPos][1] == storageHole:getXPos()) do

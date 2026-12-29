@@ -42,6 +42,9 @@ function onMobEngaged(mob, target)
         local POS = mob:getPos()
         local pet = GetMobByID(mob:getID() + 1, instance)
 
+        if (pet == nil) then
+            return;
+        end
         pet:setSpawn(POS.x, POS.y, POS.z, POS.rot)
         SpawnMob(mob:getID() + 1, instance)
         pet:updateEnmity(target)
@@ -56,6 +59,9 @@ function onMobFight(mob, target)
     local instance = mob:getInstance()
     local pet = GetMobByID(mob:getID() + 1, instance)
 
+    if (pet == nil) then
+        return;
+    end
     if pet:isSpawned() then
         -- keep the wyvern on the same target and near its master (no real C++ PMaster/PPet link
         -- to do this automatically for an instanced mob, so it's refreshed every fight tick)

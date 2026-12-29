@@ -18,7 +18,7 @@ end;
 
 function onMobSpawn(mob)
     local dynaLord = GetMobByID(17330177);
-    if (dynaLord:getLocalVar("magImmune") < 2) then -- both dragons have not been killed initially
+    if (dynaLord ~= nil and dynaLord:getLocalVar("magImmune") < 2) then -- both dragons have not been killed initially
         dynaLord:addMod(MOD_UDMGMAGIC, 100);
         dynaLord:addMod(MOD_UDMGBREATH, 100);
         dynaLord:setLocalVar("magImmune", 0);
@@ -37,8 +37,14 @@ function onMobFight(mob,target)
     local YangToD = mob:getLocalVar("YangToD");
     -- Repop Yang every 30 seconds if Ying is up and Yang is not.
     if (GetMobAction(YangID) == ACTION_NONE and os.time() > YangToD+30) then
-        GetMobByID(YangID):setSpawn(mob:getXPos(), mob:getYPos(), mob:getZPos());
-        SpawnMob(YangID):updateEnmity(target);
+        local yang = GetMobByID(YangID);
+        if (yang ~= nil) then
+            yang:setSpawn(mob:getXPos(), mob:getYPos(), mob:getZPos());
+        end
+        local spawned = SpawnMob(YangID);
+        if (spawned ~= nil) then
+            spawned:updateEnmity(target);
+        end
     end
 end;
 
@@ -57,8 +63,10 @@ function onMobDespawn(mob)
     local Yang = GetMobByID(17330184);
     local dynaLord = GetMobByID(17330177);
     -- localVars clear on death, so setting it on its partner
-    Yang:setLocalVar("YingToD", os.time());
-    if (dynaLord:getLocalVar("magImmune") == 0) then
+    if (Yang ~= nil) then
+        Yang:setLocalVar("YingToD", os.time());
+    end
+    if (dynaLord ~= nil and dynaLord:getLocalVar("magImmune") == 0) then
         dynaLord:delMod(MOD_UDMGMAGIC, 100);
         dynaLord:delMod(MOD_UDMGBREATH, 100);
         if (dynaLord:getLocalVar("physImmune") == 1) then -- other dragon is also dead

@@ -15,6 +15,9 @@ function onMobFight(mob, target)
     local POS = mob:getPos()
     local PET1 = GetMobByID((mob:getID() +1), instance)
     local PET2 = GetMobByID((mob:getID() +2), instance)
+    if (PET1 == nil or PET2 == nil) then
+        return
+    end
 
     if os.time() - popTime > 15 then
         if not PET1:isSpawned() then
@@ -36,8 +39,8 @@ function onMobFight(mob, target)
     if PET1:isSpawned() then
         PET1:updateEnmity(target)
     end
-    if PET2: isSpawned() then
-        PET1:updateEnmity(target)
+    if PET2:isSpawned() then
+        PET2:updateEnmity(target)
     end
 end
 

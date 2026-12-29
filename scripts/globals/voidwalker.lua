@@ -309,6 +309,9 @@ function voidwalker.onHealing(player)
         player:messageSpecial(text.NO_MOB, abyssites[1]);
     elseif (near.distance <= 4) then
         local mob = GetMobByID(near.mobId);
+        if (mob == nil) then
+            return;
+        end
         mob:setLocalVar(POPPED_BY, player:getID());
         mob:setLocalVar(POPPED_WITH, near.keyItem);
         mob:setLocalVar(POPPED_AT, os.time());

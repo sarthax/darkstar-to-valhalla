@@ -92,7 +92,9 @@ function onGameHour(zone)
     if (VanadielHour == 7) then
         for i=0,11 do
             local lamp = GetNPCByID(lampIdOffset + i);
-            lamp:setAnimation(ANIMATION_CLOSE_DOOR);
+            if (lamp ~= nil) then
+                lamp:setAnimation(ANIMATION_CLOSE_DOOR);
+            end
         end
 
     -- 8PM: make quest available
@@ -119,6 +121,9 @@ function onGameHour(zone)
     elseif (VanadielHour == 1) then
         if (playerOnQuestId == 0) then
             local npc = GetNPCByID(vhana);
+            if (npc == nil) then
+                return;
+            end
             npc:clearPath();
             npc:setStatus(0);
             npc:initNpcAi();

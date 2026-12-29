@@ -65,6 +65,9 @@ function onInstanceCreated(instance)
     forceAggro(SpawnMob(17002520, instance))
 
     local lamia = GetMobByID(17002517, instance)
+    if (lamia == nil) then
+        return
+    end
     local siteIndex = math.random(#LAMIA_SPAWNS)
     local site = LAMIA_SPAWNS[siteIndex]
     -- 2026-09-01, user-requested: which of the 4 real spawn sites got picked wasn't observable
@@ -80,23 +83,25 @@ function onInstanceCreated(instance)
 
     for fallenId, offset in pairs(FALLEN_OFFSETS) do
         local fallen = GetMobByID(fallenId, instance)
-        local fx, fy, fz = site[1] + offset[1], site[2] + offset[2], site[3] + offset[3]
-        fallen:setSpawn(fx, fy, fz)
-        fallen:setPos(fx, fy, fz)
+        if (fallen ~= nil) then
+            local fx, fy, fz = site[1] + offset[1], site[2] + offset[2], site[3] + offset[3]
+            fallen:setSpawn(fx, fy, fz)
+            fallen:setPos(fx, fy, fz)
 
-        -- 2026-08-25: real mechanic -- the Fallen start already charmed by Lamia, for the entire
-        -- length of the mission (30 min = 1800s) so they never lose charm on their own -- only a
-        -- real Dispel should be able to free them. Guaranteed (bypasses the normal resist roll,
-        -- unlike a live Belly Dance cast) since this is a scripted starting state, not a combat
-        -- action. Subsequent recharges from a live Belly Dance cast use the normal roll/duration
-        -- (see mobskills/belly_dance.lua).
-        -- 2026-08-25 fix: `charm()`'s duration MUST be passed explicitly -- it previously wasn't
-        -- exposed to Lua at all, silently defaulting to 0s. Harmless for a charmed player, but
-        -- fatal for a charmed mob: CPetController::Tick() despawns any charmed pet once
-        -- `tick > charmTime`, so the Fallen were being auto-despawned within a tick or two of
-        -- spawning -- this is what looked like "Lamia's Fallen keep disappearing."
-        fallen:addStatusEffect(EFFECT_CHARM_I, 0, 3, 1800)
-        lamia:charm(fallen, 1800)
+            -- 2026-08-25: real mechanic -- the Fallen start already charmed by Lamia, for the entire
+            -- length of the mission (30 min = 1800s) so they never lose charm on their own -- only a
+            -- real Dispel should be able to free them. Guaranteed (bypasses the normal resist roll,
+            -- unlike a live Belly Dance cast) since this is a scripted starting state, not a combat
+            -- action. Subsequent recharges from a live Belly Dance cast use the normal roll/duration
+            -- (see mobskills/belly_dance.lua).
+            -- 2026-08-25 fix: `charm()`'s duration MUST be passed explicitly -- it previously wasn't
+            -- exposed to Lua at all, silently defaulting to 0s. Harmless for a charmed player, but
+            -- fatal for a charmed mob: CPetController::Tick() despawns any charmed pet once
+            -- `tick > charmTime`, so the Fallen were being auto-despawned within a tick or two of
+            -- spawning -- this is what looked like "Lamia's Fallen keep disappearing."
+            fallen:addStatusEffect(EFFECT_CHARM_I, 0, 3, 1800)
+            lamia:charm(fallen, 1800)
+        end
     end
 
     -- 2026-08-19, user-reported: Rune of Release/Ancient Lockbox message fired on completion but

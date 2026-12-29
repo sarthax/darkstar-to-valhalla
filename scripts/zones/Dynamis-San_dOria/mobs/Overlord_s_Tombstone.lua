@@ -36,6 +36,9 @@ function onMobDeath(mob, player, isKiller)
         addDynamisList(player,128);
         player:addTitle(DYNAMISSAN_DORIA_INTERLOPER); -- Add title
         local npc = GetNPCByID(17535224); -- Spawn ???
+        if (npc == nil) then
+            return;
+        end
         npc:setPos(mob:getXPos(),mob:getYPos(),mob:getZPos());
         npc:setStatus(0);
         player:launchDynamisSecondPart(); -- Spawn dynamis second part

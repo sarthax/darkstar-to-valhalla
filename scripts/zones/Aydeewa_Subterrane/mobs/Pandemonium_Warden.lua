@@ -265,9 +265,14 @@ function onMobFight(mob,target)
         for i=17056178, 17056186 do
             local rannum = math.random(0,7);
             local avatar = GetMobByID(i);
-            avatar:changeSkin(23 + rannum); -- Random avatar skin
-            SpawnMob(i):updateEnmity(target);
-            avatar:useMobAbility(912);
+            if (avatar ~= nil) then
+                avatar:changeSkin(23 + rannum); -- Random avatar skin
+                local spawned = SpawnMob(i);
+                if (spawned ~= nil) then
+                    spawned:updateEnmity(target);
+                end
+                avatar:useMobAbility(912);
+            end
             DespawnMob(i);
         end
         PWardenAstralFlows = PWardenAstralFlows + 4;
@@ -286,9 +291,14 @@ function onMobFight(mob,target)
         for i=17056178, 17056186 do
             local rannum = math.random(0,7);
             local avatar = GetMobByID(i);
-            avatar:changeSkin(23 + rannum); -- Random avatar skin
-            SpawnMob(i):updateEnmity(target);
-            avatar:useMobAbility(912);
+            if (avatar ~= nil) then
+                avatar:changeSkin(23 + rannum); -- Random avatar skin
+                local spawned = SpawnMob(i);
+                if (spawned ~= nil) then
+                    spawned:updateEnmity(target);
+                end
+                avatar:useMobAbility(912);
+            end
             DespawnMob(i);
         end
         PWardenAstralFlows = PWardenAstralFlows + 2;
@@ -296,9 +306,14 @@ function onMobFight(mob,target)
         for i=17056178, 17056186 do
             local rannum = math.random(0,7);
             local avatar = GetMobByID(i);
-            avatar:changeSkin(23 + rannum); -- Random avatar skin
-            SpawnMob(i):updateEnmity(target);
-            avatar:useMobAbility(912);
+            if (avatar ~= nil) then
+                avatar:changeSkin(23 + rannum); -- Random avatar skin
+                local spawned = SpawnMob(i);
+                if (spawned ~= nil) then
+                    spawned:updateEnmity(target);
+                end
+                avatar:useMobAbility(912);
+            end
             DespawnMob(i);
         end
         PWardenAstralFlows = PWardenAstralFlows + 1;

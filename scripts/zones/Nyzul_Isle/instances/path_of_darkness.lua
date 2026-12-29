@@ -56,6 +56,9 @@ function onInstanceProgressUpdate(instance, progress)
         DespawnMob(NyzulIsle.mobs[58].AMNAF_BLU, instance);
     elseif(progress == 24) then
         local v = GetMobByID(NyzulIsle.mobs[58].NAJA, instance);
+        if (v == nil) then
+            return;
+        end
         v:setLocalVar("ready",0);
         v:setLocalVar("Stage",2);
 
@@ -66,6 +69,9 @@ function onInstanceProgressUpdate(instance, progress)
         SpawnMob(NyzulIsle.mobs[58].AMNAF_PSYCHEFLAYER, instance);
 
         local v = GetMobByID(NyzulIsle.mobs[58].NAJA, instance);
+        if (v == nil) then
+            return;
+        end
         v:setLocalVar("ready",0);
         v:setLocalVar("Stage",3);
 
