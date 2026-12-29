@@ -85,6 +85,9 @@ function onTrigger(player, npc)
 
     local npcID = npc:getID()
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
     local figureheadChest = instance:getProgress()
 
     if npcID == figureheadChest then

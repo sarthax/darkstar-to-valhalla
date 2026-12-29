@@ -36,7 +36,7 @@ end;
 -----------------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_SKILL_CLT, 1);
+    target:addMod(MOD_CLOTH, 1);
 end;
 
 -----------------------------------------
@@ -44,5 +44,5 @@ end;
 -----------------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_SKILL_CLT, 1);
+    target:delMod(MOD_CLOTH, 1);
 end;

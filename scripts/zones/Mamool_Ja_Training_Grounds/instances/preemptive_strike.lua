@@ -14,6 +14,9 @@ require("scripts/globals/status")
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(ASSAULT_12_START, 12)
     player:messageSpecial(TIME_TO_COMPLETE, instance:getTimeLimit())
 end

@@ -18,7 +18,11 @@ local BST_PETS = {
 local function getPet(mob)
     local petId = BST_PETS[mob:getID()]
     if petId then
-        return mob:getInstance():getEntity(bit.band(petId, 0xFFF), TYPE_MOB)
+        local instance = mob:getInstance()
+        if (instance == nil) then
+            return nil
+        end
+        return instance:getEntity(bit.band(petId, 0xFFF), TYPE_MOB)
     end
 end
 

@@ -1166,7 +1166,7 @@ function shadowAbsorb(target)
         target:setMod(shadowType, targShadows - 1)
         if targShadows - 1 == 0 then
             target:delStatusEffect(EFFECT_COPY_IMAGE)
-            target:delStatusEffect(EFFECT_COPY_BLINK)
+            target:delStatusEffect(EFFECT_BLINK)
         end
         return true
     end

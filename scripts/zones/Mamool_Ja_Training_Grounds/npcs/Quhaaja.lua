@@ -45,6 +45,9 @@ function onTrigger(player, npc)
     end
 
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end
@@ -71,6 +74,9 @@ function onEventFinish(player, csid, option)
     end
 
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end
