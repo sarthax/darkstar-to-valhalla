@@ -69,6 +69,9 @@ function onEventFinish(player,csid,option)
      if (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus") == 4) then
          -- Return to Sealion's Den for epilogue CS 33 (LSB coords)
          player:setPos(612.057, 132.664, 776.920, 188, 32);
+     else
+         -- Prior DSP behavior for repeats / other winners
+         player:setPos(438, 0, -18, 11, 24); -- Lufaise Meadows
      end
     end
 end;

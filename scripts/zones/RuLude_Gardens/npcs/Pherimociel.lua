@@ -71,8 +71,10 @@ function onEventFinish(player,csid,option)
     -- printf("Finish CSID: %u",csid);
     -- printf("Finish RESULT: %u",option);
 
-    if (csid == 10098) then
-        player:setPos(0,0,0,0,51);
+    if (csid == 10098 and option == 1) then
+        -- ToAU Unraveling Reason (owned here so #84 does not also edit this file)
+        player:setVar("AhtUrganStatus",1);
+        player:setPos(-200.036, -10, 79.948, 254, 51);
     elseif (csid == 0x0018) then
         player:setVar("PromathiaStatus",1); -- first cs mission 1.2 has been seen YOU CAN NOW ENTER TO PROMYVION
         player:setVar("FirstPromyvionHolla",1);
