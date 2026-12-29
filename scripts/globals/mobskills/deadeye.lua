@@ -30,7 +30,7 @@ function onMobWeaponSkill(target, mob, skill)
     -- display defense down first, else magic defense down
     if (defDown == msgBasic.ENFEEB_IS) then
         typeEffect = EFFECT_DEFENSE_DOWN;
-    elseif (mDefDown == msgBasic.ENFEEB_IS) then
+    elseif (mDefDown == msgBasic.NFEEB_IS) then
         typeEffect = EFFECT_MAGIC_DEF_DOWN;
     else
         skill:setMsg(msgBasic.MISS);
