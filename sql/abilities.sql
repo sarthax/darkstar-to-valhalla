@@ -529,4 +529,4 @@ INSERT INTO `abilities` VALUES (762,'spider_web',9,25,257,255,102,0,0,0,2000,0,6
 -- INSERT INTO `abilities` VALUES (765,'gloom_spray',9,25,257,rec,102,0,0,0,2000,0,6,18.0,0,2,60,0,0,NULL); -- ROTZ
 
 -- Dump completed on 2017-01-31 10:57:44
-INSERT INTO `abilities` VALUES (260,'conspirator',6,87,1,300,40,0,0,237,2000,0,6,14.0,1,1,80,0,1,'ABYSSEA');
+INSERT INTO `abilities` VALUES (260,'conspirator',6,87,1,300,40,0,0,237,2000,0,6,14.0,1,1,80,0,0,'ABYSSEA');
