@@ -39,8 +39,9 @@ UPDATE `mob_pools` SET immunity = 17 WHERE `poolid` = 1248;
 -- Hippolytos poolid 1961 (skipped LSB imm: TERROR)
 UPDATE `mob_pools` SET immunity = 17 WHERE `poolid` = 1961;
 
--- Eurytos poolid 1262 (skipped LSB imm: TERROR)
-UPDATE `mob_pools` SET immunity = 17 WHERE `poolid` = 1262;
+-- Eurytos poolid 1262: SKIP — shared with Jugner Forest [S] (and many other
+-- zone groups). Immunity applied only in Middle_Delkfutts_Tower/mobs/Eurytos.lua
+-- via SLEEPRES/SILENCERES stand-in mods (no Lua addImmunity).
 
 -- Ogygos poolid 2956 (skipped LSB imm: TERROR)
 UPDATE `mob_pools` SET immunity = 17 WHERE `poolid` = 2956;
@@ -81,3 +82,7 @@ UPDATE `mob_pools` SET immunity = 17 WHERE `poolid` = 123;
 -- Haty (17220000): coords from sql/mob_spawn_points.sql — required for UpdateNMSpawnPoint
 DELETE FROM `nm_spawn_points` WHERE `mobid` = 17220000;
 INSERT INTO `nm_spawn_points` VALUES (17220000,0,-204.271,8.118,36.959);
+
+-- Haty group 5981 (zone 108): was SPAWNTYPE_ATEVENING (2). Make SCRIPTED (128)
+-- so engine evening auto-spawn stops; Zone.lua onGameHour pops it (night+full moon).
+UPDATE `mob_groups` SET spawntype = 128 WHERE `groupid` = 5981 AND `zoneid` = 108 AND `poolid` = 1899;

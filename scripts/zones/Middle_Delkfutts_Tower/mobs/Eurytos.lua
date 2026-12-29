@@ -2,8 +2,9 @@
 -- Area: Middle Delkfutt's Tower
 --   NM: Eurytos
 -- Ported from LSB ee1f794 scripts/zones/Middle_Delkfutts_Tower/mobs/Eurytos.lua
--- Immunities: DB-only in DSP (mob_pools.immunity); see sql/slices/nm-scripts-1/
--- Skipped: xi.hunts, addImmunity Lua, unsupported RES_RANK / SONG_SPELLCASTING_TIME mods
+-- Pool 1262 is shared (incl. Jugner Forest [S] Eurytos) — do NOT SET mob_pools.immunity.
+-- Script-side resist stand-in for LSB SILENCE / LIGHT_SLEEP / DARK_SLEEP (no Lua addImmunity).
+-- Skipped: xi.hunts, TERROR immunity bit, JobSpecialMix (EES not in mixin)
 -----------------------------------
 require("scripts/globals/status");
 
@@ -12,9 +13,9 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- LSB immunities: SILENCE, DARK_SLEEP, LIGHT_SLEEP, TERROR
-    -- No DSP IMMUNITY bit for: TERROR (SQL mask cannot encode these)
-    -- Applied via mob_pools.immunity = 17 (SLEEP=1 SILENCE=16 STUN=8 etc.)
+    -- Soft stand-in for shared-pool immunities (true IMMUNITY bits are DB-only)
+    mob:addMod(MOD_SILENCERES, 100);
+    mob:addMod(MOD_SLEEPRES, 100);
 end;
 
 -----------------------------------

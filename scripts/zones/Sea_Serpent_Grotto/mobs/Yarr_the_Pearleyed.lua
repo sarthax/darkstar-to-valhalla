@@ -27,6 +27,12 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    -- LSB: Benediction at around 50% or as low as 1%
+    JobSpecialMix.config(mob, {
+        specials = {
+            { id = 689, hpp = math.random(1, 50) } -- benediction
+        }
+    });
 end;
 
 -----------------------------------

@@ -4,7 +4,7 @@
 -- Ported from LSB ee1f794 scripts/zones/Sea_Serpent_Grotto/mobs/Zuug_the_Shoreleaper.lua
 -- Immunities: DB-only in DSP (mob_pools.immunity); see sql/slices/nm-scripts-1/
 -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult in slice SQL (no Lua MOBMOD)
--- Skipped: xi.hunts, addImmunity Lua, unsupported RES_RANK / SONG_SPELLCASTING_TIME mods
+-- Skipped: xi.hunts, addImmunity Lua, setMobPet, unsupported RES_RANK mods
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
@@ -19,6 +19,7 @@ function onMobInitialize(mob)
     -- LSB immunities: SILENCE, LIGHT_SLEEP, DARK_SLEEP, TERROR, PETRIFY
     -- No DSP IMMUNITY bit for: TERROR, PETRIFY (SQL mask cannot encode these)
     -- Applied via mob_pools.immunity = 17 (SLEEP=1 SILENCE=16 STUN=8 etc.)
+    -- TODO(DSP): LSB xi.pet.setMobPet Sahagins_Wyvern — no setMobPet binding here
 end;
 
 -----------------------------------
@@ -27,6 +28,7 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    mob:setMod(MOD_STORETP, 100);
 end;
 
 -----------------------------------

@@ -28,6 +28,8 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    -- LSB: captures show a large VIT boost
+    mob:setMod(MOD_VIT, 50);
 end;
 
 -----------------------------------

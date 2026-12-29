@@ -29,6 +29,7 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    mob:addMod(MOD_SPELLINTERRUPT, 25);
 end;
 
 -----------------------------------

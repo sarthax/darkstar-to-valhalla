@@ -131,3 +131,23 @@ function onEventFinish( player, csid, option)
         lightCutsceneFinish(player); -- Quest: I Can Hear A Rainbow
     end
 end;
+
+-----------------------------------
+-- onGameHour
+-- Haty (17220000): night + full moon + cooldown. Group is SPAWNTYPE_SCRIPTED
+-- (sql/slices/nm-scripts-1) so engine evening auto-spawn does not pop it.
+-- Do not change other evening-spawn mobs in this zone.
+-----------------------------------
+
+function onGameHour(zone)
+    local hour = VanadielHour();
+    if (hour < 5 or hour >= 17) then
+        local hatyId = 17220000; -- sql/mob_spawn_points.sql Haty
+        if (IsMoonFull() and GetMobAction(hatyId) == ACTION_NONE) then
+            local haty = GetMobByID(hatyId);
+            if (haty ~= nil and os.time() > haty:getLocalVar("cooldown")) then
+                SpawnMob(hatyId);
+            end
+        end
+    end
+end;

@@ -3,10 +3,10 @@
 --   NM: Ancient Goobbue
 -- Ported from LSB ee1f794 scripts/zones/The_Boyahda_Tree/mobs/Ancient_Goobbue.lua
 -- Immunities: DB-only in DSP (mob_pools.immunity); see sql/slices/nm-scripts-1/
--- Skipped: xi.hunts, addImmunity Lua, unsupported RES_RANK / SONG_SPELLCASTING_TIME mods
+-- Hundred Fists: custom loop (starts 98-99% HP, repeats every 65s) — not JobSpecialMix
+-- Skipped: xi.hunts, addImmunity Lua, unsupported RES_RANK mods
 -----------------------------------
 require("scripts/globals/status");
-require("scripts/mixins/job_special");
 
 -----------------------------------
 -- onMobInitialize
@@ -27,16 +27,9 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
-    JobSpecialMix.onSpawn(mob);
     mob:setMod(MOD_CRITHITRATE, 25);
-end;
-
------------------------------------
--- onMobEngaged
------------------------------------
-
-function onMobEngaged(mob, target)
-    JobSpecialMix.onEngage(mob);
+    mob:setLocalVar("[2hour]HPP", math.random(98, 99));
+    mob:setLocalVar("[2hour]Time", 0);
 end;
 
 -----------------------------------
@@ -44,7 +37,24 @@ end;
 -----------------------------------
 
 function onMobFight(mob, target)
-    JobSpecialMix.onFight(mob, target);
+    -- LSB: Hundred Fists once below [2hour]HPP, then every 65s
+    if (mob:getHPP() >= mob:getLocalVar("[2hour]HPP")) then
+        return;
+    end
+
+    local currentTime = os.time();
+    local twoHourTime = mob:getLocalVar("[2hour]Time");
+    if (twoHourTime == 0) then
+        mob:setLocalVar("[2hour]Time", currentTime);
+        return;
+    end
+
+    if (currentTime < twoHourTime) then
+        return;
+    end
+
+    mob:useMobAbility(690); -- hundred_fists
+    mob:setLocalVar("[2hour]Time", currentTime + 65);
 end;
 
 -----------------------------------
