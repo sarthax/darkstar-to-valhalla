@@ -1170,6 +1170,10 @@ INSERT INTO `mob_pools` VALUES (1109,'Draklix_Scalecrust','Draklix_Scalecrust',3
 INSERT INTO `mob_pools` VALUES (1110,'Draugar','Draugar',89,0x0000E60600000000000000000000000000000000,4,4,12,240,100,0,1,0,0,16,0,0,1,131,0,0,2,1,0,89);
 INSERT INTO `mob_pools` VALUES (1111,'Draugar_Servant','Draugar_Servant',89,0x0000D60600000000000000000000000000000000,8,8,8,240,100,0,1,0,0,0,0,0,143,131,0,0,5,1,0,89);
 INSERT INTO `mob_pools` VALUES (1112,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,0,0,1,131,0,0,0,1,0,714);
+-- Periqia Assault (Requiem): dedicated copy of pool 1112 with IMMUNITY_SLEEP (0x01).
+-- Placed next to 1112 (not EOF) so merges with upstream #149/#235 keep their 6695/6996 appends.
+-- Poolid 7060: free vs main dump, all sql/slices (7058=Voidwrought), and open fork/upstream PRs.
+INSERT INTO `mob_pools` VALUES (7060,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,1,0,1,131,0,0,0,1,0,714);
 INSERT INTO `mob_pools` VALUES (1113,'Dreadbug','Dreadbug',79,0x00008C0100000000000000000000000000000000,1,1,11,240,100,0,1,0,0,2,0,0,7,131,0,0,0,1,0,79);
 INSERT INTO `mob_pools` VALUES (1114,'Dread_Dealing_Dredodak','Dread_Dealing_Dredodak',184,0x0000CF0200000000000000000000000000000000,8,8,2,240,100,0,1,0,1,0,0,0,0,0,0,0,5,1,0,184);
 INSERT INTO `mob_pools` VALUES (1115,'Dread_Demon','Dread_Demon',169,0x0000E70200000000000000000000000000000000,4,1,3,240,100,0,1,0,1,0,0,0,80,131,0,0,2,1,0,169);
@@ -5899,8 +5903,3 @@ INSERT INTO `mob_pools` VALUES (6713,'Qiqirn_Mine_AUR','Qiqirn_Mine',236,0x0000F
 INSERT INTO `mob_pools` VALUES (6757,'Vidmapire','Vidmapire',284,0x0000350700000000000000000000000000000000,4,4,7,220,100,0,1,1,0,2,7,0,0,133,0,0,2,0,0,284);
 INSERT INTO `mob_pools` VALUES (5872,'Qiqirn_Mine','Qiqirn_Mine',236,0x0000FE0600000000000000000000000000000000,1,1,7,240,100,0,1,1,0,0,0,0,0,665,8,0,0,2,0,0);
 INSERT INTO `mob_pools` VALUES (6996,'Mamool_Ja_Trainer','Mamool_Ja_Trainer',176,0x06005E0600000000000000000000000000000000,4,4,5,280,100,0,1,1,1,0,0,0,0,0,0,0,0,1,0,176);
--- Periqia Assault (Requiem): dedicated copy of pool 1112 with IMMUNITY_SLEEP (0x01).
--- Pool 1112 is shared across 5 other zones; sleep immunity must not leak there.
--- Poolid 7058: free vs main+slices and open fork/upstream PRs (avoid 6695/6996-6998/7028/7029).
--- Merge note: upstream #149/#235 append 6695 after 6996 — keep both 6695 and this 7058 row.
-INSERT INTO `mob_pools` VALUES (7058,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,1,0,1,131,0,0,0,1,0,714);
