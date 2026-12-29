@@ -32,11 +32,11 @@ end;
 function onTrigger(player,npc)
     local currentMission = player:getCurrentMission(SANDORIA);
     local MissionStatus = player:getVar("MissionStatus");
-    local BatHuntCompleted = player:hasCompletedMission(SANDORIA,BAT_HUNT); -- quest repeatable and clicking tombstone should not produce cutscene on repeat
     local X = npc:getXPos();
     local Z = npc:getZPos();
 
     if (X >= -1 and X <= 1 and Z >= -106 and Z <= -102) then
+        -- First and repeat Bat Hunt: status 0/1 still needs CS 4 → status 2 before Fang/scales trade.
         if (currentMission == BAT_HUNT and MissionStatus <= 1) then
             player:startEvent(0x0004);
         else

@@ -45,7 +45,8 @@ end;
 
 function onTrigger(player,npc)
 
-    if (player:getCurrentMission(SANDORIA) == INFILTRATE_DAVOI and player:getVar("MissionStatus") == 3) then
+    if (player:getCurrentMission(SANDORIA) == INFILTRATE_DAVOI and player:getVar("MissionStatus") == 3
+        and player:hasKeyItem(ROYAL_KNIGHTS_DAVOI_REPORT) == false) then
         player:startEvent(0x0075);
         npc:wait(-1);
     else
@@ -74,8 +75,10 @@ function onEventFinish(player,csid,option,npc)
 
     if (csid == 0x0075) then
         player:setVar("MissionStatus",4);
-        player:addKeyItem(ROYAL_KNIGHTS_DAVOI_REPORT);
-        player:messageSpecial(KEYITEM_OBTAINED,ROYAL_KNIGHTS_DAVOI_REPORT);
+        if (player:hasKeyItem(ROYAL_KNIGHTS_DAVOI_REPORT) == false) then
+            player:addKeyItem(ROYAL_KNIGHTS_DAVOI_REPORT);
+            player:messageSpecial(KEYITEM_OBTAINED,ROYAL_KNIGHTS_DAVOI_REPORT);
+        end
     end
 
     npc:wait(0);

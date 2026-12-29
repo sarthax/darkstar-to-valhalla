@@ -79,6 +79,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 0x00cf) then
         player:addMission(SANDORIA,JOURNEY_ABROAD);
         player:delKeyItem(KINDRED_CREST);
+        player:setVar("MissionStatus",11); -- match Mourices Windurst2 report hand-in
         player:addKeyItem(KINDRED_REPORT);
         player:messageSpecial(KEYITEM_OBTAINED,KINDRED_REPORT);
     end

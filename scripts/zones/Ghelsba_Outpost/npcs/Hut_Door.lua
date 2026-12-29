@@ -78,7 +78,10 @@ function onEventFinish(player,csid,option)
 
    if (csid == 0x0003 or csid == 0x0037) then
       player:delKeyItem(ORCISH_HUT_KEY);
-      player:setVar("MissionStatus",4);
+      -- Only advance Save the Children; leftover KI must not rewrite other missions' MissionStatus.
+      if (player:getCurrentMission(SANDORIA) == SAVE_THE_CHILDREN and player:getVar("MissionStatus") == 3) then
+          player:setVar("MissionStatus",4);
+      end
    else
         if (EventFinishBCNM(player,csid,option)) then
             return;

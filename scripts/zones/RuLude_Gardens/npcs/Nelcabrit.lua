@@ -38,9 +38,9 @@ function onTrigger(player,npc)
         player:startEvent(0x0027);
     elseif (player:getRank() == 4 and player:getCurrentMission(SANDORIA) == 255 and getMissionRankPoints(player,13) == 1) then
         player:startEvent(0x0082); -- Start Mission 4-1 Magicite
-    elseif (currentMission == MAGICITE_BASTOK and missionStatus == 1) then
+    elseif (currentMission == MAGICITE_SAN_D_ORIA and missionStatus == 1) then
         player:startEvent(0x0085);
-    elseif (currentMission == MAGICITE_BASTOK and missionStatus <= 5) then
+    elseif (currentMission == MAGICITE_SAN_D_ORIA and missionStatus <= 5) then
         player:startEvent(0x0088);
     elseif (currentMission == MAGICITE_SAN_D_ORIA and missionStatus == 6) then
         player:startEvent(0x0024);
