@@ -33,6 +33,9 @@ end;
 
 function onMobDeath(mob, player, isKiller)
     local pet = GetMobByID(Zoraal_Ja_s_Pkuucha);
+    if (pet == nil) then
+        return;
+    end
 
     pet:setUnkillable(false);
     if (pet:getHPP() <= 1) then

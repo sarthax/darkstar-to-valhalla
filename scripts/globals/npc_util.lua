@@ -225,6 +225,9 @@ end
 
 function npcUtil.UpdateNPCSpawnPoint(id, minTime, maxTime, posTable, serverVar)
     local npc = GetNPCByID(id);
+    if (npc == nil) then
+        return;
+    end
     local respawnTime = math.random(minTime, maxTime);
     local newPosition = npcUtil.pickNewPosition(npc:getID(), posTable, true);
     serverVar = serverVar or nil; -- serverVar is optional

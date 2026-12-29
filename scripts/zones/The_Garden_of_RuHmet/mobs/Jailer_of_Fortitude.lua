@@ -80,9 +80,11 @@ end;
 function onMobDespawn(mob)
     -- Set 15 mins respawn
     local qm1 = GetNPCByID(Jailer_of_Fortitude_QM);
-    qm1:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
+    if (qm1 ~= nil) then
+        qm1:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
 
-    -- Move it to a random location
-    local qm1position = math.random(1,5);
-    qm1:setPos(Jailer_of_Fortitude_QM_POS[qm1position][1], Jailer_of_Fortitude_QM_POS[qm1position][2], Jailer_of_Fortitude_QM_POS[qm1position][3]);
+        -- Move it to a random location
+        local qm1position = math.random(1,5);
+        qm1:setPos(Jailer_of_Fortitude_QM_POS[qm1position][1], Jailer_of_Fortitude_QM_POS[qm1position][2], Jailer_of_Fortitude_QM_POS[qm1position][3]);
+    end
 end;

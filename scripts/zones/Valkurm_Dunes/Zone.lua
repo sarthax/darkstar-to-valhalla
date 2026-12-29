@@ -149,6 +149,9 @@ end;
 
 function onZoneWeatherChange(weather)
     local qm1 = GetNPCByID(17199699); -- Quest: An Empty Vessel
+    if (qm1 == nil) then
+        return;
+    end
     if (weather == WEATHER_DUST_STORM) then
         qm1:setStatus(STATUS_NORMAL);
     else

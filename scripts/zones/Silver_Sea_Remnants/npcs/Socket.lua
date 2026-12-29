@@ -12,7 +12,13 @@ require("scripts/zones/Silver_Sea_Remnants/IDs")
 -----------------------------------
 function onTrade(player, npc, trade)
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
     local mob = GetMobByID(SilverSea.mobs.GAKKE, instance)
+    if (mob == nil) then
+        return
+    end
     local COUNT = trade:getItemCount()
     local INCUS_CELL = 5365
     local SPISSATUS_CELL = 5384
