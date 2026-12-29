@@ -1,27 +1,25 @@
 -----------------------------------
 -- Area: North Gustaberg [S]
 --   NM: Gloomanita
--- Ported from LSB ee1f794 scripts/zones/North_Gustaberg_[S]/mobs/Gloomanita.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Poison power 5
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
+require("scripts/globals/magic");
+require("scripts/globals/msg");
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
-
------------------------------------
--- onMobDeath
------------------------------------
+function onAdditionalEffect(mob, target, damage)
+    local chance = 25;
+    local resist = applyResistanceAddEffect(mob, target, ELE_WATER, EFFECT_POISON);
+    if (math.random(0, 99) >= chance or resist <= 0.5 or target:hasStatusEffect(EFFECT_POISON)) then
+        return 0, 0, 0;
+    end
+    target:addStatusEffect(EFFECT_POISON, 5, 3, 30);
+    return SUBEFFECT_POISON, msgBasic.ADD_EFFECT_STATUS, EFFECT_POISON;
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

@@ -1,27 +1,27 @@
 -----------------------------------
 -- Area: Misareaux Coast
 --   NM: Ziphius
--- Ported from LSB ee1f794 scripts/zones/Misareaux_Coast/mobs/Ziphius.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Water
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
+require("scripts/globals/magic");
+require("scripts/globals/msg");
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
-
------------------------------------
--- onMobDeath
------------------------------------
+function onAdditionalEffect(mob, target, damage)
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_WATER, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_WATER, 0);
+    dmg = adjustForTarget(target, dmg, ELE_WATER);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_WATER, dmg);
+    return SUBEFFECT_WATER_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

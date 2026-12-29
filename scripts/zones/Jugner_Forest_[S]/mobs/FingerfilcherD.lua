@@ -1,11 +1,19 @@
 -----------------------------------
 -- Area: Jugner Forest [S]
---  NM:  Fingerfilcher Dradzad
+--  NM:  Fingerfilcher Dradzad (spawn name FingerfilcherD)
+-- Quest: Claws of the Griffon + LSB IDLE_DESPAWN 300
 -----------------------------------
-
 require("scripts/globals/titles");
 require("scripts/globals/status");
+require("scripts/globals/quests");
 
+-----------------------------------
+-- onMobInitialize
+-----------------------------------
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_IDLE_DESPAWN, 300);
+end;
 
 -----------------------------------
 -- onMobEngaged Action
@@ -19,7 +27,6 @@ end;
 -----------------------------------
 
 function onMobFight(mob,target)
-
 end;
 
 -----------------------------------

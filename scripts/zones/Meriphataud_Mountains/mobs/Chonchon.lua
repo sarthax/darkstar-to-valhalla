@@ -1,35 +1,32 @@
 -----------------------------------
 -- Area: Meriphataud Mountains
 --   NM: Chonchon
--- Ported from LSB ee1f794 scripts/zones/Meriphataud_Mountains/mobs/Chonchon.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Earth, DOUBLE_ATTACK 20
 -----------------------------------
 require("scripts/globals/status");
-
------------------------------------
--- onMobInitialize
------------------------------------
+require("scripts/globals/magic");
+require("scripts/globals/msg");
 
 function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
     mob:setMod(MOD_DOUBLE_ATTACK, 20);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
-
------------------------------------
--- onMobDeath
------------------------------------
-
-function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
+function onAdditionalEffect(mob, target, damage)
+    local dmg = math.floor(damage / 2);
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    dmg = addBonusesAbility(mob, ELE_EARTH, target, dmg, params);
+    dmg = dmg * applyResistanceAddEffect(mob, target, ELE_EARTH, 0);
+    dmg = adjustForTarget(target, dmg, ELE_EARTH);
+    dmg = finalMagicNonSpellAdjustments(mob, target, ELE_EARTH, dmg);
+    return SUBEFFECT_EARTH_DAMAGE, msgBasic.ADD_EFFECT_DMG, dmg;
 end;
 
------------------------------------
--- onMobDespawn
------------------------------------
+function onMobDeath(mob, player, isKiller)
+end;
 
 function onMobDespawn(mob)
-    mob:setRespawnTime(math.random(3600, 5400)); -- LSB 3600-5400s
+    mob:setRespawnTime(math.random(3600, 5400));
 end;

@@ -1,38 +1,10 @@
-# nm-scripts-8 — missing pre-Adoulin NM mob scripts (batch 8)
+# nm-scripts-8 — kickback fixes
 
-25 missing/stub NM scripts from LSB `ee1f794`.
-
-## NMs
-- `Den_of_Rancor/Mokumokuren`
-- `Fort_Karugo-Narugo_[S]/Kirtimukha`
-- `Ghelsba_Outpost/Fodderchief_Vokdek`
-- `Ghelsba_Outpost/Strongarm_Zodvad`
-- `Ghelsba_Outpost/Sureshot_Snatgat`
-- `Gusgen_Mines/Juggler_Hecatomb`
-- `Gusgen_Mines/Pudding`
-- `Halvung/Achamoth`
-- `Halvung/Dextrose`
-- `Halvung/Dorgerwor_the_Astute`
-- `Halvung/Reacton`
-- `Inner_Horutoto_Ruins/Slendlix_Spindlethumb`
-- `Jugner_Forest_[S]/Fingerfilcher_Dradzad`
-- `Korroloka_Tunnel/Jammer_Leech`
-- `La_Vaule_[S]/Ashmaker_Gotblut`
-- `La_Vaule_[S]/Galarhigg`
-- `La_Vaule_[S]/Hawkeyed_Dnatbat`
-- `Lufaise_Meadows/Flockbock`
-- `Lufaise_Meadows/Megalobugard`
-- `Mamook/Dragonscaled_Bugaal_Ja`
-- `Meriphataud_Mountains/Chonchon`
-- `Misareaux_Coast/Ziphius`
-- `Mount_Zhayolm/Chary_Apkallu`
-- `Newton_Movalpolos/Swashstox_Beadblinker`
-- `North_Gustaberg_[S]/Gloomanita`
-
-## Rules (from nm-scripts-1 kickback)
-- Port every LSB `onMobSpawn` `setMod`/`addMod` and `jobSpecial.config` that DSP supports
-- Never UPDATE a `mob_pools` row shared by differently-named mobs in other zones
-- Only fill `immunity` when currently 0; `cmbDmgMult` when currently 100
-
-## SQL
-`sql/slices/nm-scripts-8/01_mob_pools_nm_scripts_8.sql`
+- Renames: FingerfilcherD (kept quest logic), AshmakerGotblu, HawkeyedDnatba, CharyApkallu
+- EXP_BONUS -100: Mokumokuren, Pudding, Ghelsba trio; Vokdek GIL_MAX -1 + SUPERLINK 17350662
+- ADD_EFFECT: Juggler Water, Pudding Slow, Chonchon Earth, Ziphius/CharyApkallu Water, Gloomanita Poison
+- JobSpecialMix: Dorgerwor, HawkeyedDnatba (+ AshmakerGotblu)
+- Flockbock reset enmity on skill 269; Swashstox guard spawn/assist/despawn
+- Kirtimukha Death Jacket via mob_pets 17170499
+- Galarhigg: WotG BCNM death + LSB elemental absorbs
+- SQL: slice removed; pools 3218/3824 in sql/mob_pools.sql; mob_pets Kirtimukha

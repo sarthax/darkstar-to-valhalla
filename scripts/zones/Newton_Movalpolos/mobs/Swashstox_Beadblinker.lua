@@ -1,33 +1,43 @@
 -----------------------------------
 -- Area: Newton Movalpolos
 --   NM: Swashstox Beadblinker
--- Ported from LSB ee1f794 scripts/zones/Newton_Movalpolos/mobs/Swashstox_Beadblinker.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: spawn/assist/despawn two Moblin guards (+1,+2)
 -----------------------------------
 require("scripts/globals/status");
 
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
-end;
-
------------------------------------
--- onMobSpawn
------------------------------------
-
 function onMobSpawn(mob)
-    -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100 and pool safe
+    local mobId = mob:getID();
+    for i = 1, 2 do
+        local guardID = mobId + i;
+        local pos = mob:getPos();
+        SpawnMob(guardID);
+        local guard = GetMobByID(guardID);
+        if (guard ~= nil) then
+            guard:setSpawn(pos.x + i, pos.y - 0.5, pos.z - i, pos.rot);
+        end
+    end
 end;
 
------------------------------------
--- onMobDeath
------------------------------------
+function onMobFight(mob, target)
+    local mobId = mob:getID();
+    for i = 1, 2 do
+        local guard = GetMobByID(mobId + i);
+        if (guard ~= nil and guard:isAlive()) then
+            guard:updateEnmity(target);
+        end
+    end
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
+    local mobId = mob:getID();
+    for i = 1, 2 do
+        DespawnMob(mobId + i);
+    end
+end;
+
+function onMobDespawn(mob)
+    local mobId = mob:getID();
+    for i = 1, 2 do
+        DespawnMob(mobId + i);
+    end
 end;

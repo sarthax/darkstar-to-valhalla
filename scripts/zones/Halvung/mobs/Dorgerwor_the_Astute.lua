@@ -1,25 +1,22 @@
 -----------------------------------
 -- Area: Halvung
 --   NM: Dorgerwor the Astute
--- Ported from LSB ee1f794 scripts/zones/Halvung/mobs/Dorgerwor_the_Astute.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794 (job_special mixin → JobSpecialMix)
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/mixins/job_special");
 
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+function onMobSpawn(mob)
+    JobSpecialMix.onSpawn(mob);
 end;
 
------------------------------------
--- onMobDeath
------------------------------------
+function onMobEngaged(mob, target)
+    JobSpecialMix.onEngage(mob);
+end;
+
+function onMobFight(mob, target)
+    JobSpecialMix.onFight(mob, target);
+end;
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
