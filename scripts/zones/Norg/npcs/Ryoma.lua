@@ -3,7 +3,9 @@
 -- NPC:  Ryoma
 -- Start and Finish Quest: 20 in Pirate Years, I'll Take the Big Box, True Will
 -- Involved in Quest: Ayame and Kaede
+-- Starts and Finishes: Bugi Soden (Blade: Ku)
 -- !pos -23 0 -9 252
+-- WS events 184-189 from LSB ee1f794 Bugi_Soden.lua
 -----------------------------------
 package.loaded["scripts/zones/Norg/TextIDs"] = nil;
 -----------------------------------
@@ -11,6 +13,8 @@ require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/globals/shop");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/zones/Norg/TextIDs");
 
 -----------------------------------
@@ -18,6 +22,10 @@ require("scripts/zones/Norg/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(OUTLANDS,BUGI_SODEN) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_KODACHI_OF_TRIALS, 186, 187);
+    end
 end;
 
 -----------------------------------
@@ -26,12 +34,13 @@ end;
 
 function onTrigger(player,npc)
 
-    twentyInPirateYears = player:getQuestStatus(OUTLANDS,TWENTY_IN_PIRATE_YEARS);
-    illTakeTheBigBox = player:getQuestStatus(OUTLANDS,I_LL_TAKE_THE_BIG_BOX);
-    trueWill = player:getQuestStatus(OUTLANDS,TRUE_WILL);
+    local bugiStatus = player:getQuestStatus(OUTLANDS, BUGI_SODEN);
+    local twentyInPirateYears = player:getQuestStatus(OUTLANDS,TWENTY_IN_PIRATE_YEARS);
+    local illTakeTheBigBox = player:getQuestStatus(OUTLANDS,I_LL_TAKE_THE_BIG_BOX);
+    local trueWill = player:getQuestStatus(OUTLANDS,TRUE_WILL);
 
-    mLvl = player:getMainLvl();
-    mJob = player:getMainJob();
+    local mLvl = player:getMainLvl();
+    local mJob = player:getMainJob();
 
     if (player:getQuestStatus(BASTOK,AYAME_AND_KAEDE) == QUEST_ACCEPTED) then
         if (player:getVar("AyameAndKaede_Event") == 3) then
@@ -51,6 +60,18 @@ function onTrigger(player,npc)
         player:startEvent(0x0089);
     elseif (player:getVar("trueWillCS") == 1) then
         player:startEvent(0x008a);
+    elseif (bugiStatus == QUEST_ACCEPTED) then
+        -- Bugi Soden (Blade: Ku) -- events from LSB ee1f794
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(189); -- complete
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(188); -- cont 2
+        else
+            player:startEvent(185); -- cont 1
+        end
+    elseif (bugiStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_KAT, wsQuest.ITEM_KODACHI_OF_TRIALS, 250)) then
+        player:startEvent(184); -- start
     else
         player:startEvent(0x005e);
     end
@@ -76,7 +97,15 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x005f) then
+    if (csid == 184) then
+        wsQuest.begin(player, OUTLANDS, BUGI_SODEN, wsQuest.ITEM_KODACHI_OF_TRIALS, option, true);
+    elseif (csid == 185) then
+        wsQuest.onContEvent(player, OUTLANDS, BUGI_SODEN, wsQuest.ITEM_KODACHI_OF_TRIALS, option, 2, true);
+    elseif (csid == 187) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 189) then
+        wsQuest.complete(player, OUTLANDS, BUGI_SODEN, wsQuest.UNLOCK_BLADE_KU, NORG, 20, BLADE_KU_LEARNED);
+    elseif (csid == 0x005f) then
         player:addKeyItem(SEALED_DAGGER);
         player:messageSpecial(KEYITEM_OBTAINED, SEALED_DAGGER);
         player:delKeyItem(STRANGELY_SHAPED_CORAL);
