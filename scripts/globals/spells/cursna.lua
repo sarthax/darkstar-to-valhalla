@@ -30,34 +30,62 @@ function onSpellCast(caster,target,spell)
         final = EFFECT_DOOM;
         target:delStatusEffect(EFFECT_DOOM);
         spell:setMsg(359);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (curse ~= nil and curse2 ~= nil and bane ~= nil) then
         target:delStatusEffect(EFFECT_CURSE_I);
         target:delStatusEffect(EFFECT_CURSE_II);
         target:delStatusEffect(EFFECT_BANE);
         final = EFFECT_CURSE_II;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (curse ~= nil and bane ~= nil) then
         target:delStatusEffect(EFFECT_CURSE_I);
         target:delStatusEffect(EFFECT_BANE);
         final = EFFECT_CURSE_I;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (curse2 ~= nil and bane ~= nil) then
         target:delStatusEffect(EFFECT_CURSE_II);
         target:delStatusEffect(EFFECT_BANE);
         final = EFFECT_CURSE_II;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (curse ~= nil) then
         target:delStatusEffect(EFFECT_CURSE_I);
         final = EFFECT_CURSE_I;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (curse2 ~= nil) then
         target:delStatusEffect(EFFECT_CURSE_II);
         final = EFFECT_CURSE_II;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     elseif (bane ~= nil) then
         target:delStatusEffect(EFFECT_BANE);
         final = EFFECT_BANE;
         spell:setMsg(83);
+        if (caster:hasStatusEffect(EFFECT_DIVINE_CARESS_I)) then
+            target:addStatusEffect(EFFECT_DIVINE_CARESS_II, 3, 0, 60);
+            caster:delStatusEffect(EFFECT_DIVINE_CARESS_I);
+        end
     end
 
     return final;
