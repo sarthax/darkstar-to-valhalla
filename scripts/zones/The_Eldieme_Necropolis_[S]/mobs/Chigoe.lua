@@ -3,9 +3,6 @@
 --  MOB: Chigoe
 -----------------------------------
 
-mixins = { require("scripts/mixins/families/chigoe") }
-
-
 -- require("scripts/zones/The_Eldieme_Necropolis_[S]/MobIDs");
 
 -----------------------------------
