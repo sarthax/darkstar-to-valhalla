@@ -735,9 +735,9 @@ function calculateMagicBurst(caster, spell, target)
         end
     end
 
-    -- Add in Magic Burst Bonus Modifier
+    -- Apply Magic Burst Bonus multiplicatively with the base MB multiplier
     if (burst > 1) then
-        burst = burst + (caster:getMod(MOD_MAG_BURST_BONUS) / 100);
+        burst = burst * (1 + (caster:getMod(MOD_MAG_BURST_BONUS) / 100));
     end
 
     return burst;
