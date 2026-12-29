@@ -15,7 +15,7 @@ require("scripts/zones/Bastok_Markets/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -35,8 +35,12 @@ function onTrigger(player,npc)
         0x3280, 21859,3,     --Plate Leggins
         0x3318, 16891,3,     --Gorget
         0x3388,   382,3,     --Leather Belt
-        0x338C, 10166,3      --Silver Belt
-    }
+        0x338C, 10166,3, --Silver Belt
+
+     0x3201,63238,1,        -- LSB ee1f794
+     0x3281,39550,1,        -- LSB ee1f794
+     0x338E,21573,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
 end;

@@ -14,7 +14,7 @@ require("scripts/zones/Bastok_Mines/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -35,8 +35,10 @@ function onTrigger(player,npc)
         0x1036,  2387,3,     --Eye Drops
         0x1034,   290,3,     --Antidote
         0x43A8,     7,3,     --Iron Arrow
-        0x43B8,     5,3      --Crossbow Bolt
-    }
+        0x43B8,     5,3, --Crossbow Bolt
+
+     0xB2F,10000,3,        -- LSB ee1f794
+}
 
     rank = getNationRank(NATION_BASTOK);
     if (rank ~= 1) then

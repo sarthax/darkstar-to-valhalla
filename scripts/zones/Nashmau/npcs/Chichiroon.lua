@@ -14,14 +14,14 @@ require("scripts/globals/shop");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,CHICHIROON_SHOP_DIALOG);
 
 stock = {0x1579,99224,    --Bolter's Die
@@ -29,10 +29,14 @@ stock = {0x1579,99224,    --Bolter's Die
      0x157b,97350,    --Courser's Die
      0x157c,100650,    --Blitzer's Die
      0x157d,109440,    --Tactician's Die
-     0x157e,116568}    --Allies' Die
- 
+     0x157e,116568,
+     0x157F,96250,        -- LSB ee1f794
+     0x1580,95800,        -- LSB ee1f794
+     0x1581,123744,        -- LSB ee1f794
+}    --Allies' Die
+
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

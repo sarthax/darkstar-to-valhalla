@@ -38,8 +38,10 @@ if (cop >= 40) then
                 stock = {0x05f3,290,  --Apple Mint
                                  0x142c,1945, --Ground Wasabi
                                  0x426d,99,   --Lufaise Fly
-                                 0x144b,233}  --Misareaux Parsley
-                                 
+                                 0x144b,233,
+     0x69F,1050,        -- LSB ee1f794
+}  --Misareaux Parsley
+
                 showShop(player,BASTOK,stock);
         end
 else

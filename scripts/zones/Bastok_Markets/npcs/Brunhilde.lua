@@ -15,7 +15,7 @@ require("scripts/zones/Bastok_Markets/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -34,11 +34,15 @@ function onTrigger(player,npc)
         0x3111, 17539,3,     --Brass Scale Mail
         0x31A0,   126,3,     --Bronze Mittens
         0x3190,  1071,3,     --Scale Finger Gauntlets
-        0x3191,  9273,3      --Brass Finger Gauntlets
-    }
+        0x3191,  9273,3, --Brass Finger Gauntlets
+
+     0x3081,56295,1,        -- LSB ee1f794
+     0x3100,48672,1,        -- LSB ee1f794
+     0x3180,25673,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

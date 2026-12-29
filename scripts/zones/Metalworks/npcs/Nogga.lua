@@ -14,23 +14,25 @@ require("scripts/zones/Metalworks/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,NOGGA_SHOP_DIALOG);
 
 stock = {0x43A4,675,2,        -- Bomb Arm
 
      0x43A1,1083,3,        -- Grenade
-     0x0ae8,92,3}        -- Catalytic Oil
- 
+     0x0ae8,92,3,
+     0x22D6,630,1,        -- LSB ee1f794
+}        -- Catalytic Oil
+
 showNationShop(player, NATION_BASTOK, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

@@ -14,17 +14,17 @@ require("scripts/globals/shop");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,MAMAROON_SHOP_DIALOG);
 
-stock = 
+stock =
 {
     0x12FC,27000,  -- Scroll of Stun
     0x1264,5160,   -- Scroll of Enfire
@@ -36,11 +36,12 @@ stock =
     0x1262,100800, -- Scroll of Enlight
     0x12FB,9000,   -- Scroll of Shock Spikes
     0x09C5,29950,  -- Black Puppet Turban
-    0x09C6,29950   -- White Puppet Turban
+    0x09C6,29950, -- White Puppet Turban
+     0x1263,100800,        -- LSB ee1f794
 }
- 
+
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate
