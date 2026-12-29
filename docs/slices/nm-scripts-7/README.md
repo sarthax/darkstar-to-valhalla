@@ -18,3 +18,6 @@
 ## SQL
 - `sql/mob_pools.sql` (Ixtab/Enkelados/Steam_Cleaner/Graoully)
 - `sql/mob_pets.sql` (Pallas 17117250)
+
+## Kickback (pool collision)
+- Mischievous Micholas YJ: pool **7201** (was 7050; 7050 is Auspicious_Tiger_HH in heroines-holdfast). Group 6687 retargeted.
