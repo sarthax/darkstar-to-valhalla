@@ -606,8 +606,8 @@ INDOMITABLE_SPIRIT              = 201; -- ± --
 --  Aht Urhgan - 6
 -----------------------------------
 
-KEEPING_NOTES                   = 0;
-ARTS_AND_CRAFTS                 = 1;
+KEEPING_NOTES                   = 0; -- + --
+ARTS_AND_CRAFTS                 = 1; -- + --
 OLDUUM                            = 2; -- + --
 GOT_IT_ALL                        = 3; -- + --
 GET_THE_PICTURE                    = 4;
@@ -621,12 +621,12 @@ na                                = 11;
 A_TASTE_OF_HONEY                = 12;
 SUCH_SWEET_SORROW                = 13;
 FEAR_OF_THE_DARK_II                = 14; -- + --
-COOK_A_ROON                        = 15;
+COOK_A_ROON                        = 15; -- + --
 THE_DIE_IS_CAST                    = 16;
 TWO_HORN_THE_SAVAGE                = 17;
 TOTOROONS_TREASURE_HUNT         = 18;
 WHAT_FRIENDS_ARE_FOR            = 19;
-ROCK_BOTTOM                     = 20;
+ROCK_BOTTOM                     = 20; -- + --
 BEGINNINGS                      = 21;
 OMENS                           = 22;
 TRANSFORMATIONS                 = 23;
@@ -663,9 +663,9 @@ A_STYGIAN_PACT                  = 78;
 --  Crystal War - 7
 -----------------------------------
 
-LOST_IN_TRANSLOCATION            = 0;
-MESSAGE_ON_THE_WINDS             = 1;
-THE_WEEKLY_ADVENTURER            = 2;
+LOST_IN_TRANSLOCATION            = 0; -- + --
+MESSAGE_ON_THE_WINDS             = 1; -- + --
+THE_WEEKLY_ADVENTURER            = 2; -- + --
 HEALING_HERBS                    = 3;
 REDEEMING_ROCKS                  = 4;
 THE_DAWN_OF_DELECTABILITY        = 5;
@@ -674,10 +674,10 @@ THE_FIGHTING_FOURTH              = 7;
 SNAKE_ON_THE_PLAINS              = 8; -- + --
 STEAMED_RAMS                     = 9; -- + --
 SEEING_SPOTS                     = 10; -- + --
-THE_FLIPSIDE_OF_THINGS           = 11;
+THE_FLIPSIDE_OF_THINGS           = 11; -- + --
 BETTER_PART_OF_VALOR             = 12;
 FIRES_OF_DISCONTENT              = 13;
-HAMMERING_HEARTS                 = 14;
+HAMMERING_HEARTS                 = 14; -- + --
 GIFTS_OF_THE_GRIFFON             = 15;
 CLAWS_OF_THE_GRIFFON             = 16;
 THE_TIGRESS_STIRS                = 17; -- + --

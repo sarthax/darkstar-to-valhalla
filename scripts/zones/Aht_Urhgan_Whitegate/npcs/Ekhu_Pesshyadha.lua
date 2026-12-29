@@ -35,6 +35,8 @@ function onTrigger(player,npc)
        player:startEvent(0x020c);
     elseif (player:getQuestStatus(AHT_URHGAN,GOT_IT_ALL) == QUEST_COMPLETED) then
        player:startEvent(0x0213);
+    elseif (player:getQuestStatus(AHT_URHGAN, ARTS_AND_CRAFTS) == QUEST_ACCEPTED and bit.band(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 3)) == 0) then
+       player:startEvent(513);
     else
        player:startEvent(0x0214);
     end
@@ -62,6 +64,8 @@ function onEventFinish(player,csid,option)
        player:addKeyItem(VIAL_OF_LUMINOUS_WATER);
        player:messageSpecial(KEYITEM_OBTAINED,VIAL_OF_LUMINOUS_WATER);
        player:setVar("gotitallCS",4);
+    elseif (csid == 513) then
+       player:setVar("ArtsAndCrafts_Prog", bit.bor(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 3)));
     end
 end;
 

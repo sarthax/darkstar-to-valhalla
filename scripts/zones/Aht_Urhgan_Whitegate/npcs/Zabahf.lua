@@ -36,6 +36,8 @@ function onTrigger(player,npc)
        player:startEvent(0x0217);
     elseif (player:getQuestStatus(AHT_URHGAN,GOT_IT_ALL) == QUEST_COMPLETED) then
        player:startEvent(0x0212);
+    elseif (player:getQuestStatus(AHT_URHGAN, ARTS_AND_CRAFTS) == QUEST_ACCEPTED and bit.band(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 2)) == 0) then
+       player:startEvent(512);
     end
 end;
 
@@ -57,6 +59,8 @@ function onEventFinish(player,csid,option)
     -- printf("RESULT: %u",option);
     if (csid == 0x020b) then
        player:setVar("gotitallCS",3);
+    elseif (csid == 512) then
+       player:setVar("ArtsAndCrafts_Prog", bit.bor(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 2)));
     end
 end;
 
