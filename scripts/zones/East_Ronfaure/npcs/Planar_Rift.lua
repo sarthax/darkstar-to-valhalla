@@ -73,9 +73,6 @@ function onEventFinish(player,csid,option,npc)
     end
     local mob = GetMobByID(MOB_FIRST + idx);
     local rift = GetNPCByID(RIFT_FIRST + idx);
-    if (rift == nil) then
-        return;
-    end
     if (mob == nil or mob:isSpawned() or rift:getStatus() ~= STATUS_NORMAL) then return; end   -- already up / rift fading
     -- [D] voidstone is one KI per stock count: drop the highest-numbered one held (retail stock semantics unverified)
     player:delKeyItem(VOIDSTONES[voidstoneCount(player)]);
