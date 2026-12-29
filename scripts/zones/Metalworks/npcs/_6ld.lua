@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Metalworks/TextIDs"] = nil;
 
 require("scripts/globals/missions");
 require("scripts/zones/Metalworks/TextIDs");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action
