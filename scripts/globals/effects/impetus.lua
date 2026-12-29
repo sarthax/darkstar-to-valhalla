@@ -1,26 +1,21 @@
 -----------------------------------
 --
+--    EFFECT_IMPETUS
+--    Stacks tracked in src/map/attack.cpp & battleentity.cpp
 --
---
 -----------------------------------
-
------------------------------------
--- onEffectGain Action
------------------------------------
+require("scripts/globals/status");
 
 function onEffectGain(target,effect)
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
 function onEffectTick(target,effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
 function onEffectLose(target,effect)
+    local stacks = effect:getPower();
+    if (stacks > 0) then
+        target:delMod(MOD_ATT, stacks * 2);
+        target:delMod(MOD_CRITHITRATE, stacks);
+    end
 end;

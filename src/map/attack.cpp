@@ -477,4 +477,43 @@ void CAttack::ProcessDamage()
         }
     }
     m_isBlocked = attackutils::IsBlocked(m_attacker, m_victim);
+
+    // WAR Restraint: accumulate up to +30% first-hit WSD per attack round (LSB attack.cpp:781)
+    if (m_isFirstSwing && m_attacker->StatusEffectContainer->HasStatusEffect(EFFECT_RESTRAINT))
+    {
+        CStatusEffect* effect = m_attacker->StatusEffectContainer->GetStatusEffect(EFFECT_RESTRAINT);
+        if (effect != nullptr && effect->GetPower() < 30)
+        {
+            float boostPerRound = ((m_attacker->GetWeaponDelay(false) / 1000.0f) * 60.0f) / 385.0f;
+            float remainder     = effect->GetSubPower() / 100.0f;
+            boostPerRound      += remainder;
+
+            remainder     = (1.0f - (std::ceil(boostPerRound) - boostPerRound)) * 100.0f;
+            boostPerRound = std::floor(boostPerRound);
+
+            if (effect->GetPower() + boostPerRound > 30)
+            {
+                boostPerRound = 30.0f - effect->GetPower();
+            }
+
+            if (boostPerRound > 0)
+            {
+                effect->SetPower(effect->GetPower() + static_cast<uint16>(boostPerRound));
+                m_attacker->addModifier(Mod::ALL_WSDMG_FIRST_HIT, static_cast<int16>(boostPerRound));
+            }
+            effect->SetSubPower(static_cast<uint16>(remainder));
+        }
+    }
+
+    // MNK Impetus: +2 ATT and +1 CRITHITRATE per consecutive melee hit, up to 50 stacks (LSB effects/impetus.lua)
+    if (m_attacker->StatusEffectContainer->HasStatusEffect(EFFECT_IMPETUS))
+    {
+        CStatusEffect* impetus = m_attacker->StatusEffectContainer->GetStatusEffect(EFFECT_IMPETUS);
+        if (impetus != nullptr && impetus->GetPower() < 50)
+        {
+            impetus->SetPower(impetus->GetPower() + 1);
+            m_attacker->addModifier(Mod::ATT, 2);
+            m_attacker->addModifier(Mod::CRITHITRATE, 1);
+        }
+    }
 }
