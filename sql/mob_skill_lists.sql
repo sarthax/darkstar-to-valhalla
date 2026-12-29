@@ -720,9 +720,12 @@ INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1734);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1735); -- javelin_throw LSB ee1f794
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1736);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737); -- vorpal_blade: LSB mamool_ja (align with upstream lists-2)
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1738);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839); -- rushing_slash: LSB mamool_ja (align with upstream lists-2)
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840); -- rushing_stab: LSB mamool_ja (align with upstream lists-2)
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJaKnight',433,?);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,300);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,301);
@@ -1227,7 +1230,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,788);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,920);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,921);
 -- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1724);
-INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723); -- ill_wind
+-- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1722);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1721);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1720);
@@ -1259,9 +1262,9 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,479);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,484);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
-INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156); -- marrow_drain
+-- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
-INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle
+-- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle: not in LSB lil_apkallu
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1713);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1714);
