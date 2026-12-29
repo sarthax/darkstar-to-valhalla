@@ -6,9 +6,9 @@
 -- objective, see IDs.lua's mob[51].ENEMY_LAYOUTS. Real, pre-existing mob_spawn_points/mob_groups
 -- rows (zone 77) -- just never wired to anything before.
 -----------------------------------
--- 2026-09-14: `mixins = {...}` (Topaz's auto-apply table) is dead code in old-dsp-reference --
--- confirmed nothing in this codebase's C++ reads it. Wired to ZizMix via the real
--- onMobSpawn/onMobEngaged callbacks instead -- see scripts/mixins/families/ziz.lua's own header.
+-- Night sleep: ZizMix via onMobSpawn/onMobEngaged (see families/ziz.lua).
+-- Neck-sack / silence damage: cockatrice_ziz via mixins auto-apply (luautils applyMixins).
+mixins = { require("scripts/mixins/families/cockatrice_ziz") }
 require("scripts/mixins/families/ziz")
 require("scripts/globals/nyzul")
 -----------------------------------
