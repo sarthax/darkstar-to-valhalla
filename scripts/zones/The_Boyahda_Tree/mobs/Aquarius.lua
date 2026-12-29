@@ -5,6 +5,7 @@
 -- Pool 206 shared with Nyzul Isle — no pool UPDATE.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 
 -----------------------------------

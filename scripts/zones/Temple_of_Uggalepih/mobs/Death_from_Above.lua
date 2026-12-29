@@ -4,6 +4,7 @@
 -- Ported from LSB ee1f794: poison additional effect.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 
 -----------------------------------
