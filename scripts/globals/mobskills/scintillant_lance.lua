@@ -16,7 +16,7 @@ end;
 function onMobWeaponSkill(target, mob, skill)
     local dmgmod = 1;
     local info = MobMagicalMove(mob,target,skill,(mob:getMainLvl()+2)*3.75,ELE_LIGHT,dmgmod,TP_NO_EFFECT);
-    local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_MAGICAL,MOBPARAM_LIGHT,MOBPARAM_IGNORE_SHADOWS);
+    local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_MAGICAL,MOBPARAM_LIGHT,MOBPARAM_WIPE_SHADOWS);
     target:delHP(dmg);
     return dmg;
 end;

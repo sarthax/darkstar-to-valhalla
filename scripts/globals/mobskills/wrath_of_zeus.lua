@@ -17,7 +17,11 @@ function onMobWeaponSkill(target, mob, skill)
     local info = MobMagicalMove(mob,target,skill,(mob:getMainLvl()+2)*4.5,ELE_THUNDER,dmgmod,TP_NO_EFFECT);
     local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_MAGICAL,MOBPARAM_THUNDER,MOBPARAM_IGNORE_SHADOWS);
     target:delHP(dmg);
-    -- LSB TP-scales silence 30-90s; midpoint 60
-    MobStatusEffectMove(mob, target, EFFECT_SILENCE, 1, 0, 60);
+    -- LSB calculateDuration(TP, 30, 90): 30s at 1000 TP → 90s at 3000 TP
+    local tp = skill:getTP();
+    local duration = 30 + 30 * (tp - 1000) / 1000;
+    if (duration < 30) then duration = 30; end
+    if (duration > 90) then duration = 90; end
+    MobStatusEffectMove(mob, target, EFFECT_SILENCE, 1, 0, duration);
     return dmg;
 end;
