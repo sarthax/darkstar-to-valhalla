@@ -23,6 +23,9 @@ function onMobSpawn(mob)
 
     mob:addListener("DEATH", "RAUBAHN_DEATH", function(mob)
         local instance = mob:getInstance();
+        if (instance == nil) then
+            return
+        end
         instance:setProgress(instance:getProgress() + 1);
 
         local reraises = mob:getLocalVar("RERAISES");
@@ -55,7 +58,11 @@ function onMobSpawn(mob)
                 local magic = 0;
                 local phys = 0;
 
-                local chars = mob:getInstance():getChars();
+                local _inst = mob:getInstance()
+                if (_inst == nil) then
+                    return
+                end
+                local chars = _inst:getChars();
 
                 for i,v in pairs(chars) do
                     local job = v:getMainJob();

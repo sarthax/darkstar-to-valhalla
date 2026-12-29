@@ -6,6 +6,9 @@ local ID = Periqia
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(ID.text.ASSAULT_31_START, 31)
     player:messageSpecial(ID.text.TIME_TO_COMPLETE, instance:getTimeLimit())
 end

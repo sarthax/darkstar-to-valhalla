@@ -44,6 +44,9 @@ function onMobSpawn(mob)
 
     mob:timer(12000, function(m)
         local inst = m:getInstance()
+        if (inst == nil) then
+            return
+        end
         if not inst then
             return
         end

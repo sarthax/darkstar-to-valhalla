@@ -29,7 +29,11 @@ end;
 -----------------------------------
 
 function onMobEngaged(mob,target)
-    local allies = mob:getInstance():getAllies();
+    local _inst = mob:getInstance()
+    if (_inst == nil) then
+        return
+    end
+    local allies = _inst:getAllies();
     for i,v in pairs(allies) do
         v:setLocalVar("ready",1);
     end
@@ -90,5 +94,8 @@ end;
 
 function onMobDespawn(mob)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 2);
 end;

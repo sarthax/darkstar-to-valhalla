@@ -135,6 +135,9 @@ end
 function onMobDeath(mob, player, isKiller)
     if player then
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
         -- 2026-08-29: no longer touches instance:setProgress() directly -- the real mechanic
         -- (see npcs/Switch.lua) needs 3 SIMULTANEOUSLY active switches, checked by real-time
         -- expiry, not a flat monotonic counter. A Dahak kill is still user-confirmed

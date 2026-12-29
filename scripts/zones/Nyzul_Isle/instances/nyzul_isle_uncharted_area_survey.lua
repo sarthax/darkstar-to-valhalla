@@ -724,7 +724,12 @@ function finishPickSetPoint(instance)
             local rune = instance:getEntity(bit.band(NyzulIsle.npcs.RUNE_OF_TRANSFER_ENTRANCE, 0xFFF), TYPE_NPC)
             if rune then
                 rune:timer(9000, function(m)
-                    m:getInstance():setProgress(15)
+                    do
+                        local _inst = m:getInstance()
+                        if (_inst ~= nil) then
+                            _inst:setProgress(15)
+                        end
+                    end
                 end)
             end
             spawnFreeFloorCrates(instance)
@@ -860,6 +865,9 @@ end
 
 function onEventFinish(player, csid, option)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if csid == 1 then
         player:setPos(0, 0, 0, 0, 72)

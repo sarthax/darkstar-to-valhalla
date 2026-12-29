@@ -28,6 +28,9 @@ end
 
 function onMobFight(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local main, split, prefix = ids(mob)
     if not instance or mob:getID() ~= main or instance:getLocalVar(prefix .. "Split") == 1 then
         return
@@ -44,6 +47,9 @@ end
 
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end

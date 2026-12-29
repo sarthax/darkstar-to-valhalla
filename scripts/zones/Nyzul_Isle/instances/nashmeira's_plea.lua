@@ -14,6 +14,9 @@ require("scripts/zones/Nyzul_Isle/IDs");
 
 function afterInstanceRegister(player)
     local instance = player:getInstance();
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(NyzulIsle.text.TIME_TO_COMPLETE, instance:getTimeLimit());
 end;
 

@@ -17,6 +17,9 @@ require("scripts/zones/Periqia/IDs");
 
 function afterInstanceRegister(player)
     local instance = player:getInstance();
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(Periqia.text.TIME_TO_COMPLETE, instance:getTimeLimit());
 end;
 

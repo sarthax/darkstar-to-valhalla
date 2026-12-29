@@ -12,6 +12,9 @@ require("scripts/zones/Nyzul_Isle/IDs");
 
 function onMobSpawn(mob)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     local progress = instance:getProgress();
 
     if (progress >= 24) then
@@ -40,7 +43,11 @@ end;
 -----------------------------------
 
 function onMobEngaged(mob,target)
-    local naja = mob:getInstance():getEntity(bit.band(NyzulIsle.mobs[58].NAJA, 0xFFF))
+    local _inst = mob:getInstance()
+    if (_inst == nil) then
+        return
+    end
+    local naja = _inst:getEntity(bit.band(NyzulIsle.mobs[58].NAJA, 0xFFF))
     naja:setLocalVar("ready",1)
 end;
 
@@ -50,6 +57,9 @@ end;
 
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 1);
 end;
 
