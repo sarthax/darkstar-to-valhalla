@@ -6,6 +6,7 @@
 
 require("scripts/globals/instance")
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/zones/Nyzul_Isle/IDs");
 
 -----------------------------------

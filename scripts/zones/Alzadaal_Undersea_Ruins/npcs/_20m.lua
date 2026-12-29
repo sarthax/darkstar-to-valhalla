@@ -186,7 +186,6 @@ function onEventUpdate(player,csid,option,target)
             for i,v in ipairs(party) do
                 if (v:getID() ~= player:getID()) then
                     if (not (v:hasKeyItem(NYZUL_ISLE_ASSAULT_ORDERS) and v:getCurrentAssault() == assaultid)) then
-                        print("NO REQS");
                         player:messageText(target,MEMBER_NO_REQS, false);
                         player:instanceEntry(target,1);
                         return;

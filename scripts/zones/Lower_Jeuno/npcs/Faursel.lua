@@ -7,6 +7,7 @@
 -----------------------------------
 package.loaded["scripts/zones/Lower_Jeuno/TextIDs"] = nil;
 -----------------------------------
+require("scripts/globals/settings");
 require("scripts/globals/teleports");
 require("scripts/globals/quests");
 require("scripts/globals/keyitems");
