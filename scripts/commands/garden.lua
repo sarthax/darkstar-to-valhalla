@@ -3,6 +3,7 @@
 -- desc: Debug/test Mog House flowerpots (Mog Safe / Safe 2).
 --
 -- Selection:
+--   omitted filters use exact -1 only (nil args become -1). Other negatives are rejected.
 --   no slot/container  -> every flowerpot in both Safes
 --   slot only          -> pots in that slot; mutating actions FAIL CLOSED if both Safes match
 --   container only     -> every pot in that Safe (1 = Mog Safe, 9 = Mog Safe 2)

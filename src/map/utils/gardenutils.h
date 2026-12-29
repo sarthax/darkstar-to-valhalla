@@ -25,6 +25,7 @@
 #define _GARDENUTILS_H
 
 #include "../../common/cbasetypes.h"
+#include "garden_debug_select.h"
 #include <string>
 #include <tuple>
 #include <utility>
@@ -55,17 +56,12 @@ namespace gardenutils
     uint8                     GetStageDuration(CItemFlowerpot* PItem, bool growFromFeed = false);
 
     // GM debug helper behind the !garden command; returns text lines.
-    // slotFilter < 0  => all slots; containerFilter < 0 => both Mog Safe containers.
-    // Mutating actions with a legacy slot-only filter fail closed when that slot
-    // matches pots in more than one Safe (see sarthax#60 / GARD-09).
-    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter, int32 containerFilter = -1);
-
-    // Pure selection policy for offline tests (no CharEntity / DB).
-    // candidates are already known flowerpot (container,slot) locations.
-    // On success, outSelected receives the pots that may be mutated / listed.
-    // Returns empty string on success, or a stable error message on refusal.
-    std::string SelectDebugTargets(const std::vector<std::pair<uint8, uint8>>& candidates, const std::string& action, int32 slotFilter,
-                                   int32 containerFilter, std::vector<std::pair<uint8, uint8>>& outSelected);
+    // slotFilter / containerFilter: GARDEN_FILTER_OMITTED (-1) means no filter.
+    // Any other negative is rejected. Mutating slot-only selection fails closed
+    // when that slot matches pots in more than one Safe (sarthax#60 / GARD-09).
+    // Selection policy lives in garden_debug_select.h (shared with offline C++ tests).
+    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter,
+                             int32 containerFilter = GARDEN_FILTER_OMITTED);
 } // namespace gardenutils
 
 #endif // _GARDENUTILS_H

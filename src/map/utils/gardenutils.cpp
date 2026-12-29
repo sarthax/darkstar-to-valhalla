@@ -22,6 +22,7 @@
 */
 
 #include "gardenutils.h"
+#include "garden_debug_select.h"
 
 #include <array>
 #include <cmath>
@@ -613,62 +614,6 @@ namespace gardenutils
     static bool IsFlowerpotItem(CItem* PItem)
     {
         return PItem != nullptr && PItem->isType(ITEM_FURNISHING) && PItem->getID() >= 216 && PItem->getID() <= 221;
-    }
-
-    static bool IsReadOnlyGardenAction(const std::string& action)
-    {
-        return action == "info" || action == "results";
-    }
-
-    std::string SelectDebugTargets(const std::vector<std::pair<uint8, uint8>>& candidates, const std::string& action, int32 slotFilter,
-                                   int32 containerFilter, std::vector<std::pair<uint8, uint8>>& outSelected)
-    {
-        outSelected.clear();
-
-        if (containerFilter >= 0 && containerFilter != (int32)LOC_MOGSAFE && containerFilter != (int32)LOC_MOGSAFE2)
-        {
-            return "invalid container: use 1 (Mog Safe) or 9 (Mog Safe 2)";
-        }
-        if (slotFilter >= 0 && (slotFilter > (int32)MAX_CONTAINER_SIZE))
-        {
-            return "invalid slot: out of bounds";
-        }
-
-        for (const auto& key : candidates)
-        {
-            uint8 containerID = key.first;
-            uint8 slotID      = key.second;
-            if (containerID != LOC_MOGSAFE && containerID != LOC_MOGSAFE2)
-            {
-                continue;
-            }
-            if (containerFilter >= 0 && containerFilter != (int32)containerID)
-            {
-                continue;
-            }
-            if (slotFilter >= 0 && slotFilter != (int32)slotID)
-            {
-                continue;
-            }
-            outSelected.push_back(key);
-        }
-
-        // Mutating actions with a legacy numeric-slot-only filter must resolve to
-        // exactly one (container,slot). Never mutate both Safes silently.
-        if (!IsReadOnlyGardenAction(action) && slotFilter >= 0 && containerFilter < 0)
-        {
-            if (outSelected.size() > 1)
-            {
-                outSelected.clear();
-                return "ambiguous slot: pots exist in more than one Safe; pass container (1 or 9) with the slot";
-            }
-        }
-
-        if (outSelected.empty())
-        {
-            return "no flowerpot found in Mog Safe / Safe 2 (or slot/container filter matched nothing)";
-        }
-        return "";
     }
 
     std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter, int32 containerFilter)

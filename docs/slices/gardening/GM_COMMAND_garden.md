@@ -4,9 +4,11 @@ Permission 1. Usage: `!garden <action> {value} {slot} {container}`.
 
 ## Selection (sarthax#60 / GARD-09)
 
+Omitted slot/container filters use the exact marker **`-1`** (Lua `nil` / missing args become `-1`). Any other negative value is rejected and changes nothing — `!garden clean 0 -2` must not wipe every pot.
+
 | Args | Behaviour |
 |---|---|
-| (none) | Every flowerpot in Mog Safe **and** Safe 2 |
+| (none) / `-1` | Every flowerpot in Mog Safe **and** Safe 2 |
 | `{slot}` only | Pots in that slot across both Safes. **Mutating** actions fail closed if more than one Safe matches; pass `{container}` to disambiguate. Read-only `info` / `results` may still list both. |
 | `{container}` only | Every pot in that Safe (`1` = Mog Safe, `9` = Mog Safe 2) |
 | `{slot} {container}` | Exact `(container,slot)` identity |
@@ -55,8 +57,10 @@ Ambiguity check (two pots in the same slot, one per Safe):
 
 ## Offline tests
 ```
-py -3 tools/tests/garden-debug-guard/test_selection.py
+bash tools/tests/garden-debug-guard/run_cpp_tests.sh
+# or: py -3 tools/tests/garden-debug-guard/test_selection.py   # builds/runs the same C++ harness
 ```
+These compile `garden_debug_select.h` (the real selection guard), including negative-filter rejection, ambiguous refusal with pots unchanged, and failed precondition.
 
 ## Caveats
 - `grow` goes through the same code a crystal feed uses, so growing past a crystal stage skips the feed.
