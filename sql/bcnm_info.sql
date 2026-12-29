@@ -132,7 +132,7 @@ INSERT INTO `bcnm_info` VALUES (195,168,'shattering_stars','Shitstain',1,18,600,
 INSERT INTO `bcnm_info` VALUES (196,168,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (197,168,'cactuar_suave','Shitstain',1,18,1800,0,6,197,15);
 INSERT INTO `bcnm_info` VALUES (198,168,'eye_of_the_storm','Shitstain',1,18,1800,0,6,198,15);
-INSERT INTO `bcnm_info` VALUES (199,168,'scarlet_king','Shitstain',1,18,1800,0,6,199,15);
+INSERT INTO `bcnm_info` VALUES (199,168,'scarlet_king','Shitstain',1,18,1800,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (200,168,'cat_burglar_bares_fangs','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (201,168,'dragon_scales','Shitstain',1,18,600,99,1,0,6);
 INSERT INTO `bcnm_info` VALUES (224,170,'moonlit_path','Shitstain',1,18,1800,80,6,0,5);
