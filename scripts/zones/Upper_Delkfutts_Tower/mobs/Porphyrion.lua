@@ -1,10 +1,8 @@
 -----------------------------------
--- Area: Upper Delkfutts Tower
+-- Area: Upper Delkfutt's Tower
 --   NM: Porphyrion
--- Ported from LSB ee1f794 scripts/zones/Upper_Delkfutts_Tower/mobs/Porphyrion.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: SPECIAL_SKILL catapult (658), standback mods;
+-- EES Gigas (739) once below random 30-50% HP.
 -----------------------------------
 require("scripts/globals/status");
 
@@ -13,7 +11,34 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_SPECIAL_SKILL, 658); -- catapult
+    mob:setMobMod(MOBMOD_SPECIAL_COOL, 14);
+    mob:setMobMod(MOBMOD_STANDBACK_COOL, 6);
+    mob:setMobMod(MOBMOD_HP_STANDBACK, 66);
+end;
+
+-----------------------------------
+-- onMobSpawn
+-----------------------------------
+
+function onMobSpawn(mob)
+    mob:setLocalVar("[2hour]HPP", math.random(30, 50));
+    mob:setLocalVar("[2hour]Used", 0);
+end;
+
+-----------------------------------
+-- onMobFight
+-----------------------------------
+
+function onMobFight(mob, target)
+    if (mob:getLocalVar("[2hour]Used") ~= 0) then
+        return;
+    end
+    if (mob:getHPP() >= mob:getLocalVar("[2hour]HPP")) then
+        return;
+    end
+    mob:setLocalVar("[2hour]Used", 1);
+    mob:useMobAbility(739); -- eagle_eye_shot (giga)
 end;
 
 -----------------------------------
@@ -21,5 +46,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

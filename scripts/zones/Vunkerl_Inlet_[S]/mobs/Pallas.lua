@@ -1,20 +1,20 @@
 -----------------------------------
 -- Area: Vunkerl Inlet [S]
 --   NM: Pallas
--- Ported from LSB ee1f794 scripts/zones/Vunkerl_Inlet_[S]/mobs/Pallas.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: SPECIAL_SKILL 0; tiger pet via sql/mob_pets.sql
+--   row (17117250, offset 1). Pet IDs: 17117251-17117253 (Pallas_s_Tiger).
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
+
+local PALLAS_ID = 17117250;
+local PET_IDS = { 17117251, 17117252, 17117253 };
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- TODO(DSP): LSB xi.pet.setMobPet / callPets — no setMobPet binding here
 end;
 
 -----------------------------------
@@ -22,6 +22,7 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
+    mob:setMobMod(MOBMOD_SPECIAL_SKILL, 0); -- do not use call_beast
     JobSpecialMix.onSpawn(mob);
 end;
 
@@ -31,6 +32,10 @@ end;
 
 function onMobEngaged(mob, target)
     JobSpecialMix.onEngage(mob);
+    -- Attach first tiger via mob_pets / spawnPet when available
+    if (mob:getPet() == nil) then
+        mob:spawnPet();
+    end
 end;
 
 -----------------------------------
@@ -39,6 +44,23 @@ end;
 
 function onMobFight(mob, target)
     JobSpecialMix.onFight(mob, target);
+
+    if (os.time() < mob:getLocalVar("petTimer")) then
+        return;
+    end
+
+    -- Resummon a dead tiger every 60s (LSB callPets maxSpawns=1 cadence)
+    for _, petId in ipairs(PET_IDS) do
+        local pet = GetMobByID(petId);
+        if (pet ~= nil and pet:isDead()) then
+            local spawned = SpawnMob(petId);
+            if (spawned ~= nil) then
+                spawned:updateEnmity(target);
+            end
+            mob:setLocalVar("petTimer", os.time() + 60);
+            break;
+        end
+    end
 end;
 
 -----------------------------------
@@ -46,5 +68,7 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
+    for _, petId in ipairs(PET_IDS) do
+        DespawnMob(petId);
+    end
 end;

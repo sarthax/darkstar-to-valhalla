@@ -1,19 +1,32 @@
 -----------------------------------
--- Area: Upper Delkfutts Tower
+-- Area: Upper Delkfutt's Tower
 --   NM: Mimas
--- Ported from LSB ee1f794 scripts/zones/Upper_Delkfutts_Tower/mobs/Mimas.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: Hundred Fists (690) once below random 30-60% HP.
 -----------------------------------
 require("scripts/globals/status");
 
 -----------------------------------
--- onMobInitialize
+-- onMobSpawn
 -----------------------------------
 
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+function onMobSpawn(mob)
+    mob:setLocalVar("[2hour]HPP", math.random(30, 60));
+    mob:setLocalVar("[2hour]Used", 0);
+end;
+
+-----------------------------------
+-- onMobFight
+-----------------------------------
+
+function onMobFight(mob, target)
+    if (mob:getLocalVar("[2hour]Used") ~= 0) then
+        return;
+    end
+    if (mob:getHPP() >= mob:getLocalVar("[2hour]HPP")) then
+        return;
+    end
+    mob:setLocalVar("[2hour]Used", 1);
+    mob:useMobAbility(690); -- hundred_fists
 end;
 
 -----------------------------------
@@ -21,5 +34,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

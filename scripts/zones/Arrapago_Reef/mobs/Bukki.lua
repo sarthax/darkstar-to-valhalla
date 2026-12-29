@@ -1,10 +1,8 @@
 -----------------------------------
 -- Area: Arrapago Reef
 --   NM: Bukki
--- Ported from LSB ee1f794 scripts/zones/Arrapago_Reef/mobs/Bukki.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: Manafont hpp 10-50, TP 3000 at start, GIL_MAX -1,
+-- low-HP switches to skill spam (BAKKA_LOW_HP approximated by disabling magic).
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
@@ -15,6 +13,7 @@ require("scripts/mixins/job_special");
 
 function onMobInitialize(mob)
     mob:setMobMod(MOBMOD_IDLE_DESPAWN, 300);
+    mob:setMobMod(MOBMOD_GIL_MAX, -1);
 end;
 
 -----------------------------------
@@ -25,9 +24,12 @@ function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
     JobSpecialMix.config(mob, {
         specials = {
-            { id = 691 }, -- MANAFONT
+            { id = 691, hpp = math.random(10, 50) }, -- MANAFONT
         }
     });
+    mob:setTP(3000);
+    mob:SetMagicCastingEnabled(true);
+    mob:setLocalVar("tp_spam", math.random(5, 15));
 end;
 
 -----------------------------------
@@ -44,6 +46,13 @@ end;
 
 function onMobFight(mob, target)
     JobSpecialMix.onFight(mob, target);
+    local threshold = mob:getLocalVar("tp_spam");
+    if (threshold > 0 and mob:getHPP() <= threshold) then
+        mob:setLocalVar("tp_spam", 0);
+        mob:SetMagicCastingEnabled(false);
+        -- LSB: setMobSkillAttack(BAKKA_LOW_HP) — no DSP skill-list swap binding; keep melee TP spam
+        mob:setMod(MOD_REGAIN, 500);
+    end
 end;
 
 -----------------------------------
@@ -51,5 +60,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

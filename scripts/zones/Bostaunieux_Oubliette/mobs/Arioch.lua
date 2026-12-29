@@ -1,27 +1,46 @@
 -----------------------------------
 -- Area: Bostaunieux Oubliette
 --   NM: Arioch
--- Ported from LSB ee1f794 scripts/zones/Bostaunieux_Oubliette/mobs/Arioch.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794 (ADD_EFFECT HP Drain)
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local chance = 15;
+    if (math.random(0, 99) >= chance) then
+        return 0, 0, 0;
+    end
+    local power = math.max(1, math.floor(damage / 2));
+    local params = {};
+    params.bonusmab = 0;
+    params.includemab = false;
+    power = addBonusesAbility(mob, ELE_DARK, target, power, params);
+    power = power * applyResistanceAddEffect(mob, target, ELE_DARK, 0);
+    power = adjustForTarget(target, power, ELE_DARK);
+    power = finalMagicNonSpellAdjustments(mob, target, ELE_DARK, power);
+    if (power < 0) then
+        power = 0;
+    end
+    return SUBEFFECT_HP_DRAIN, msgBasic.ADD_EFFECT_HP_DRAIN, mob:addHP(power);
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
