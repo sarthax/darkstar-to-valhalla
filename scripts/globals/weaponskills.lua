@@ -593,7 +593,7 @@ end;
 
 function cRangedRatio(attacker, defender, params, ignoredDef)
 
-    local cratio = attacker:getRATT() / (defender:getStat(MOD_DEF) - ignoredDef);
+    local cratio = attacker:getRATT() / math.max(defender:getStat(MOD_DEF) - ignoredDef, 1);
 
     local levelcor = 0;
     if (attacker:getMainLvl() < defender:getMainLvl()) then
@@ -638,8 +638,9 @@ function cRangedRatio(attacker, defender, params, ignoredDef)
     -- printf("ratio: %f min: %f max %f\n", cratio, pdifmin, pdifmax);
     pdifcrit = {};
 
-    pdifmin = pdifmin * 1.25;
-    pdifmax = pdifmax * 1.25;
+    local critbonus = utils.clamp(attacker:getMod(MOD_CRIT_DMG_INCREASE), 0, 100);
+    pdifmin = pdifmin * 1.25 * ((100 + critbonus) / 100);
+    pdifmax = pdifmax * 1.25 * ((100 + critbonus) / 100);
 
     pdifcrit[1] = pdifmin;
     pdifcrit[2] = pdifmax;
