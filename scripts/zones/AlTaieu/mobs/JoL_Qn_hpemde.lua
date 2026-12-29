@@ -48,6 +48,9 @@ end;
 
 function onMobDespawn(mob)
     local JoL = GetMobByID(16912848);
+    if (JoL == nil) then
+        return;
+    end
     local HPEMDES = JoL:getLocalVar("JoL_Qn_hpemde_Killed");
     JoL:setLocalVar("JoL_Qn_hpemde_Killed", HPEMDES+1);
 end;

@@ -936,8 +936,9 @@ function dynamis.spawnMob(mobId, superLinkId, x, y, z)
             mob:spawnPet(petId);
 
             local pet = mob:getPet();
-
-            pet:setMobMod(MOBMOD_SUPERLINK, superLinkId);
+            if (pet ~= nil) then
+                pet:setMobMod(MOBMOD_SUPERLINK, superLinkId);
+            end
         end
     end
 end;

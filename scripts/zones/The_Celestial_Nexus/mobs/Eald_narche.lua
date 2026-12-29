@@ -67,6 +67,9 @@ function onMobDeath(mob, player, isKiller)
     DespawnMob(mob:getID()+3);
     DespawnMob(mob:getID()+4);
     local battlefield = player:getBattlefield();
+    if (battlefield == nil) then
+        return;
+    end
     player:startEvent(0x7d04, battlefield:getBattlefieldNumber());
 end;
 

@@ -25,6 +25,9 @@ end;
 
 function onMobDespawn(mob)
     local JoL = GetMobByID(16912848);
+    if (JoL == nil) then
+        return;
+    end
     local XZOMITS = JoL:getLocalVar("JoL_Qn_xzomit_Killed");
     JoL:setLocalVar("JoL_Qn_xzomit_Killed", XZOMITS+1);
 end;

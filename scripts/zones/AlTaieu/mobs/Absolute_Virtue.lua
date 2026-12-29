@@ -17,11 +17,13 @@ function onMobSpawn(mob)
 
     local JoL = GetMobByID(16912848);
     -- Special check for regen modification by JoL pets killed
-    if (JoL:getLocalVar("JoL_Qn_xzomit_Killed") == 9) then
-        mob:addMod(MOD_REGEN, -130)
-    end
-    if (JoL:getLocalVar("JoL_Qn_hpemde_Killed") == 9) then
-        mob:addMod(MOD_REGEN, -130)
+    if (JoL ~= nil) then
+        if (JoL:getLocalVar("JoL_Qn_xzomit_Killed") == 9) then
+            mob:addMod(MOD_REGEN, -130)
+        end
+        if (JoL:getLocalVar("JoL_Qn_hpemde_Killed") == 9) then
+            mob:addMod(MOD_REGEN, -130)
+        end
     end
 end;
 

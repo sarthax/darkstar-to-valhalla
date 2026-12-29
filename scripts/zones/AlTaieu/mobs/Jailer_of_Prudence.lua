@@ -86,14 +86,18 @@ function onMobDespawn(mob)
     local firstPrudence     = GetMobByID(PrudenceOne);
     local secondPrudence    = GetMobByID(PrudenceTwo);
     if (mob:getID() == PrudenceOne) then
-        secondPrudence:setMobMod(MOBMOD_NO_DROPS, 0);
-        secondPrudence:AnimationSub(3); -- Mouth Open
-        secondPrudence:addMod(MOD_ATTP, 100);
-        secondPrudence:delMod(MOD_DEFP, -50);
+        if (secondPrudence ~= nil) then
+            secondPrudence:setMobMod(MOBMOD_NO_DROPS, 0);
+            secondPrudence:AnimationSub(3); -- Mouth Open
+            secondPrudence:addMod(MOD_ATTP, 100);
+            secondPrudence:delMod(MOD_DEFP, -50);
+        end
     else
-        firstPrudence:setMobMod(MOBMOD_NO_DROPS, 0);
-        firstPrudence:AnimationSub(3); -- Mouth Open
-        firstPrudence:addMod(MOD_ATTP, 100);
-        firstPrudence:delMod(MOD_DEFP, -50);
+        if (firstPrudence ~= nil) then
+            firstPrudence:setMobMod(MOBMOD_NO_DROPS, 0);
+            firstPrudence:AnimationSub(3); -- Mouth Open
+            firstPrudence:addMod(MOD_ATTP, 100);
+            firstPrudence:delMod(MOD_DEFP, -50);
+        end
     end;
 end;

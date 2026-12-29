@@ -15,6 +15,10 @@ end;
 
 function onMobWeaponSkill(target, mob, skill)
     local battletarget = mob:getTarget();
+    if (battletarget == nil) then
+        skill:setMsg(0);
+        return 0;
+    end
     local t = battletarget:getPos();
     t.rot = battletarget:getRotPos();
     local angle = math.random() * math.pi

@@ -27,6 +27,9 @@ end;
 
 function onUseAbility(player,target,ability)
     local pet = player:getPet()
+    if (pet == nil) then
+        return;
+    end
 
     if (pet:hasStatusEffect(EFFECT_HEALING)) then
         pet:delStatusEffect(EFFECT_HEALING)

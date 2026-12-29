@@ -28,6 +28,9 @@ end;
 function onItemUse(target)
     local percent = math.random(20, 35) * ITEM_POWER;
     local pet = target:getPet();
+    if (pet == nil) then
+        return;
+    end
 
     local totalHP = (pet:getMaxHP()/100)*percent;
 

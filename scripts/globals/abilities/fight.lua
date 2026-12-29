@@ -31,6 +31,9 @@ end;
 
 function onUseAbility(player,target,ability)
     local pet = player:getPet();
+    if (pet == nil) then
+        return;
+    end
 
     if (player:checkDistance(pet) <= 25) then
         if (pet:hasStatusEffect(EFFECT_HEALING)) then

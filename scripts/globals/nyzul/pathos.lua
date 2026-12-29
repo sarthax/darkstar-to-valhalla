@@ -159,8 +159,10 @@ local function addGearPenalty(mob)
 
                 if player:hasPet() then
                     local pet = player:getPet()
-                    pet:addStatusEffect(effect, power, 0, PATHOS_DURATION)
-                    handlePathosEffectFlags(pet, effect)
+                    if pet then
+                        pet:addStatusEffect(effect, power, 0, PATHOS_DURATION)
+                        handlePathosEffectFlags(pet, effect)
+                    end
                 end
             end
         end
@@ -183,7 +185,10 @@ Nyzul.removePathos = function(instance)
                     end
 
                     if players:hasPet() then
-                        players:getPet():delStatusEffectSilent(Nyzul.pathos[i].effect)
+                        local pet = players:getPet()
+                        if pet then
+                            pet:delStatusEffectSilent(Nyzul.pathos[i].effect)
+                        end
                     end
                 end
 
@@ -261,8 +266,10 @@ Nyzul.addFloorPathos = function(instance)
 
                 if player:hasPet() then
                     local pet = player:getPet()
-                    pet:addStatusEffect(entry.effect, entry.power, 0, PATHOS_DURATION)
-                    handlePathosEffectFlags(pet, entry.effect)
+                    if pet then
+                        pet:addStatusEffect(entry.effect, entry.power, 0, PATHOS_DURATION)
+                        handlePathosEffectFlags(pet, entry.effect)
+                    end
                 end
             end
         end
@@ -275,7 +282,14 @@ end
 -- was already applied to the rest of the party).
 Nyzul.addPetSpawnPathos = function(player)
     local pet = player:getPet()
-    local floorPathos = player:getInstance():getLocalVar("floorPathos")
+    if (pet == nil) then
+        return
+    end
+    local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
+    local floorPathos = instance:getLocalVar("floorPathos")
 
     for i = 1, #Nyzul.pathos do
         if utils.mask.getBit(floorPathos, i) then

@@ -47,6 +47,9 @@ function onUseAbility(player,target,ability,action)
     local regenTime = 180; -- 3 minutes
 
     local pet = player:getPet();
+    if (pet == nil) then
+        return;
+    end
     local petCurrentHP = pet:getHP();
     local petMaxHP = pet:getMaxHP();
 

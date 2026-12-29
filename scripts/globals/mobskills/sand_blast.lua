@@ -22,8 +22,13 @@ function onMobWeaponSkill(target, mob, skill)
         if (GetMobAction(mob:getID()+6) == 0) then -- Alastor Antlion
             mob:setLocalVar("SAND_BLAST",0); -- Don't spawn more NMs
             local alastorAntlion = GetMobByID(mob:getID() + 6);
-            alastorAntlion:setSpawn(mob:getXPos() + 1, mob:getYPos() + 1, mob:getZPos() + 1); -- Set its spawn location.
-            SpawnMob((mob:getID() + 6), 120):updateClaim(target);
+            if (alastorAntlion ~= nil) then
+                alastorAntlion:setSpawn(mob:getXPos() + 1, mob:getYPos() + 1, mob:getZPos() + 1); -- Set its spawn location.
+                local spawned = SpawnMob((mob:getID() + 6), 120);
+                if (spawned ~= nil) then
+                    spawned:updateClaim(target);
+                end
+            end
         end
     end
 

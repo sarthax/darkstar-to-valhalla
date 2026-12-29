@@ -15,6 +15,9 @@ function onMobSkillCheck(target,mob,skill)
     end
 
     local pet = mob:getPet();
+    if (pet == nil) then
+        return 1;
+    end
 
     if(pet:getSystem() ~= 5) then
         -- pet is not an avatar
@@ -46,6 +49,9 @@ function onMobWeaponSkill(target, mob, skill)
 
     -- Find proper pet skill
     local pet = mob:getPet();
+    if (pet == nil) then
+        return typeEffect;
+    end
     local petFamily = pet:getFamily();
     local skillId = 0;
 
