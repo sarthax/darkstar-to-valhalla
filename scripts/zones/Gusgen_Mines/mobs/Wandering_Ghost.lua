@@ -1,15 +1,25 @@
 -----------------------------------
 -- Area: Gusgen Mines
--- NPC:  Wandering Ghost
--- Involved In Quest: Ghosts of the Past
--- !pos -174 0.1 369 196
+--   NM: Wandering Ghost
+-- Ported from LSB ee1f794: DARK_RES_RANK 10, ICE_RES_RANK 10 on spawn.
 -----------------------------------
+require("scripts/globals/status");
+
+-----------------------------------
+-- onMobInitialize
+-----------------------------------
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_IDLE_DESPAWN, 300);
+end;
 
 -----------------------------------
 -- onMobSpawn
 -----------------------------------
 
 function onMobSpawn(mob)
+    mob:setMod(MOD_DARK_RES_RANK, 10);
+    mob:setMod(MOD_ICE_RES_RANK, 10);
 end;
 
 -----------------------------------

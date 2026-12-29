@@ -80,7 +80,8 @@ function onZoneIn( player, prevZone)
 
     if (prevZone == 147 and player:getCurrentMission(BASTOK) == THE_FOUR_MUSKETEERS) then
         missionStatus = player:getVar("MissionStatus");
-        if (missionStatus < 22) then
+        -- LSB 3_1_The_Four_Musketeers: bounce CS only while status > 1 and < 22
+        if (missionStatus > 1 and missionStatus < 22) then
             cs = 0x000a;
         elseif (missionStatus == 22) then
             cs = 0x000b;

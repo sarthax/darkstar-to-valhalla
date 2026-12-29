@@ -54,6 +54,8 @@ end;
 -----------------------------------
 
 function onRegionEnter(player,region)
+    -- Geyser CS only here. Bastok 1-2 BLUE→RED conversion is on event finish
+    -- (LSB 1_2_A_Geological_Survey geyser CS 10/11/12), not on bare region enter.
     switch (region:GetRegionID()): caseof
     {
     [1] = function (x)
@@ -69,10 +71,6 @@ function onRegionEnter(player,region)
     SendEntityVisualPacket(17559899, "kkj3");
     end,
     }
-    if (player:hasKeyItem(BLUE_ACIDITY_TESTER)) then
-        player:delKeyItem(BLUE_ACIDITY_TESTER);
-        player:addKeyItem(RED_ACIDITY_TESTER);
-    end
 end;
 
 -----------------------------------
@@ -98,6 +96,12 @@ end;
 function onEventFinish(player,csid,option)
     --printf("CSID: %u",csid);
     --printf("RESULT: %u",option);
+    -- Bastok 1-2 Geological Survey: convert Blue→Red Acidity Tester after geyser CS
+    if ((csid == 0x000A or csid == 0x000B or csid == 0x000C) and player:hasKeyItem(BLUE_ACIDITY_TESTER)) then
+        player:delKeyItem(BLUE_ACIDITY_TESTER);
+        player:addKeyItem(RED_ACIDITY_TESTER);
+        player:messageSpecial(KEYITEM_OBTAINED, RED_ACIDITY_TESTER);
+    end
 end;
 
 function onZoneWeatherChange(weather)

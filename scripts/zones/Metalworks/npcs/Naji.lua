@@ -116,7 +116,8 @@ function onEventFinish(player,csid,option)
         player:addKeyItem(LETTER_TO_THE_CONSULS_BASTOK);
         player:messageSpecial(KEYITEM_OBTAINED,LETTER_TO_THE_CONSULS_BASTOK);
         player:setVar("MissionStatus",1);
-    elseif (csid == 0x02d0 and option == 0 or csid == 0x02d1) then
+    elseif ((csid == 0x02d0 and option == 0) or csid == 0x02d1) then
+        -- Darkness Rising: accept Fei'Yin path (LSB 5_1_Darkness_Rising)
         player:delKeyItem(MESSAGE_TO_JEUNO_BASTOK);
         player:addKeyItem(NEW_FEIYIN_SEAL);
         player:messageSpecial(KEYITEM_OBTAINED,NEW_FEIYIN_SEAL);
