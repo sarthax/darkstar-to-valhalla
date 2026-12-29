@@ -28,9 +28,13 @@ end;
 -----------------------------------
 
 function onUseAbility(player,target,ability)
+    local pet = target:getPet();
+    if (pet == nil) then
+        return 0;
+    end
 
     local burden = 15;
-    if (target:getStat(MOD_MND) < target:getPet():getStat(MOD_MND)) then
+    if (target:getStat(MOD_MND) < pet:getStat(MOD_MND)) then
         burden = 20;
     end
 
