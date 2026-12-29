@@ -20363,6 +20363,51 @@ INSERT INTO `item_mods` VALUES (16980,23,7);
 INSERT INTO `item_mods` VALUES (16980,288,1);
 INSERT INTO `item_mods` VALUES (16986,431,1);
 INSERT INTO `item_mods` VALUES (16990,8,3);
+INSERT INTO `item_mods` VALUES (10658,360,6); -- mst._helm_+2: CHARM_TIME
+INSERT INTO `item_mods` VALUES (10666,542,33); -- comm._tricorne_+2: JOB_BONUS_CHANCE
+INSERT INTO `item_mods` VALUES (10678,360,8); -- mst._jackcoat_+2: CHARM_TIME
+INSERT INTO `item_mods` VALUES (10698,360,5); -- mst._gloves_+2: CHARM_TIME
+INSERT INTO `item_mods` VALUES (10715,866,1); -- asn._culottes_+2: GILFINDER
+INSERT INTO `item_mods` VALUES (10718,360,3); -- mst._trousers_+2: CHARM_TIME
+INSERT INTO `item_mods` VALUES (10738,360,4); -- mst._gaiters_+2: CHARM_TIME
+INSERT INTO `item_mods` VALUES (11130,502,1); -- creed_cuisses_+2: ENMITY_LOSS_REDUCTION
+INSERT INTO `item_mods` VALUES (11156,486,15); -- iga_kyahan_+2: TACTICAL_PARRY
+INSERT INTO `item_mods` VALUES (11211,83,3); -- bale_gauntlets_+1: GSWORD
+INSERT INTO `item_mods` VALUES (11230,502,1); -- creed_cuisses_+1: ENMITY_LOSS_REDUCTION
+INSERT INTO `item_mods` VALUES (11256,486,10); -- iga_kyahan_+1: TACTICAL_PARRY
+INSERT INTO `item_mods` VALUES (11553,421,3); -- cavaros_mantle: CRIT_DMG_INCREASE
+INSERT INTO `item_mods` VALUES (11595,502,1); -- creed_collar: ENMITY_LOSS_REDUCTION
+INSERT INTO `item_mods` VALUES (11677,64,1); -- prouesse_ring: COMBAT_SKILLUP_RATE
+INSERT INTO `item_mods` VALUES (11714,306,2); -- unkai_mimikazari: ZANSHIN
+INSERT INTO `item_mods` VALUES (15585,866,1); -- asn._culottes_+1: GILFINDER
+INSERT INTO `item_mods` VALUES (16427,9,3); -- lunaris_claws: DEX
+INSERT INTO `item_mods` VALUES (27597,1,12); -- emico_mantle: DEF
+INSERT INTO `item_mods` VALUES (27597,2,20); -- emico_mantle: HP
+INSERT INTO `item_mods` VALUES (27597,10,3); -- emico_mantle: VIT
+INSERT INTO `item_mods` VALUES (27597,27,4); -- emico_mantle: ENMITY
+INSERT INTO `item_mods` VALUES (27598,1,7); -- dew_silk_cape: DEF
+INSERT INTO `item_mods` VALUES (27598,13,5); -- dew_silk_cape: MND
+INSERT INTO `item_mods` VALUES (27598,27,-2); -- dew_silk_cape: ENMITY
+INSERT INTO `item_mods` VALUES (27598,374,2); -- dew_silk_cape: CURE_POTENCY
+INSERT INTO `item_mods` VALUES (27599,1,8); -- dew_silk_cape_+1: DEF
+INSERT INTO `item_mods` VALUES (27599,13,6); -- dew_silk_cape_+1: MND
+INSERT INTO `item_mods` VALUES (27599,27,-3); -- dew_silk_cape_+1: ENMITY
+INSERT INTO `item_mods` VALUES (27599,374,3); -- dew_silk_cape_+1: CURE_POTENCY
+INSERT INTO `item_mods` VALUES (28138,1,55); -- perle_brayettes_+1: DEF
+INSERT INTO `item_mods` VALUES (28138,9,7); -- perle_brayettes_+1: DEX
+INSERT INTO `item_mods` VALUES (28138,10,7); -- perle_brayettes_+1: VIT
+INSERT INTO `item_mods` VALUES (28138,25,15); -- perle_brayettes_+1: ACC
+INSERT INTO `item_mods` VALUES (28138,27,4); -- perle_brayettes_+1: ENMITY
+INSERT INTO `item_mods` VALUES (28139,1,48); -- aurore_brais_+1: DEF
+INSERT INTO `item_mods` VALUES (28139,25,15); -- aurore_brais_+1: ACC
+INSERT INTO `item_mods` VALUES (28139,26,15); -- aurore_brais_+1: RACC
+INSERT INTO `item_mods` VALUES (28139,289,7); -- aurore_brais_+1: SUBTLE_BLOW
+INSERT INTO `item_mods` VALUES (28140,1,43); -- teal_slops_+1: DEF
+INSERT INTO `item_mods` VALUES (28140,2,30); -- teal_slops_+1: HP
+INSERT INTO `item_mods` VALUES (28140,12,12); -- teal_slops_+1: INT
+INSERT INTO `item_mods` VALUES (28140,14,12); -- teal_slops_+1: CHR
+INSERT INTO `item_mods` VALUES (28140,28,5); -- teal_slops_+1: MATT
+INSERT INTO `item_mods` VALUES (28140,30,5); -- teal_slops_+1: MACC
 INSERT INTO `item_mods` VALUES (17038,5,10);
 INSERT INTO `item_mods` VALUES (17038,9,2);
 INSERT INTO `item_mods` VALUES (17038,10,2);
