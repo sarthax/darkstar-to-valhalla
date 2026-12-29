@@ -328,6 +328,11 @@ INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,421,39,58);
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,422,59,255);
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,462,33,255);
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,463,16,255);
+-- LSB ee1f794 beastmen_brd etudes (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,425,32,255); -- dextrous_etude
+INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,427,28,255); -- quick_etude
+INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,432,72,255); -- uncanny_etude
+INSERT INTO `mob_spell_lists` VALUES ('Beastmen_BRD',6,434,68,255); -- swift_etude
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_NIN',7,320,15,39);
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_NIN',7,321,40,72);
 INSERT INTO `mob_spell_lists` VALUES ('Beastmen_NIN',7,322,73,255);
@@ -487,6 +492,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Air',12,185,48,66);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Air',12,186,67,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Air',12,216,21,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Air',12,237,20,50);
+-- LSB ee1f794 elemental_air (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Air',12,208,52,255); -- tornado
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,54,28,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,56,13,74);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,79,75,255);
@@ -500,6 +507,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,189,15,39);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,190,40,62);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,191,63,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,238,18,50);
+-- LSB ee1f794 elemental_earth (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Earth',13,210,54,255); -- quake
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,58,4,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,101,22,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,149,17,41);
@@ -513,6 +522,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,181,71,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,236,22,50);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,250,20,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,258,7,255);
+-- LSB ee1f794 elemental_ice (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Ice',14,206,50,255); -- freeze
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,55,10,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,105,27,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,169,5,29);
@@ -527,6 +538,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,220,3,42);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,221,43,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,225,24,59);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,240,27,50);
+-- LSB ee1f794 elemental_water (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Water',15,214,58,255); -- flood
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,104,16,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,164,21,45);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,165,46,65);
@@ -539,6 +552,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,196,73,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,239,16,50);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,251,30,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,252,37,255);
+-- LSB ee1f794 elemental_thunder (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Thunder',16,212,56,255); -- burst
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,100,24,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,144,13,37);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,145,38,61);
@@ -550,6 +565,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,175,53,68);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,176,69,255);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,235,24,50);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,249,10,255);
+-- LSB ee1f794 elemental_fire (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Elemental_Fire',17,204,60,255); -- flare
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Dark',18,230,10,35);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Dark',18,231,36,59);
 INSERT INTO `mob_spell_lists` VALUES ('Elemental_Dark',18,232,60,255);
@@ -643,6 +660,9 @@ INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,157,1,255);
 INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,186,1,255);
 INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,208,1,255);
 INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,237,1,255);
+-- LSB ee1f794 seiryu (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,53,0,255); -- blink
+INSERT INTO `mob_spell_lists` VALUES ('Seiryu',25,216,0,255); -- gravity
 INSERT INTO `mob_spell_lists` VALUES ('Byakko',26,21,1,255);
 INSERT INTO `mob_spell_lists` VALUES ('Byakko',26,25,1,255);
 INSERT INTO `mob_spell_lists` VALUES ('Byakko',26,31,1,255);
@@ -720,6 +740,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Undead',28,258,7,255);
 INSERT INTO `mob_spell_lists` VALUES ('Undead',28,259,41,255);
 INSERT INTO `mob_spell_lists` VALUES ('Undead',28,273,31,55);
 INSERT INTO `mob_spell_lists` VALUES ('Undead',28,274,56,255);
+-- LSB ee1f794 undead (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Undead',28,216,21,255); -- gravity
 INSERT INTO `mob_spell_lists` VALUES ('Mammet-19',29,174,40,40);
 INSERT INTO `mob_spell_lists` VALUES ('Mammet-19',29,179,40,40);
 INSERT INTO `mob_spell_lists` VALUES ('Mammet-19',29,184,40,40);
@@ -1493,6 +1515,8 @@ INSERT INTO `mob_spell_lists` VALUES ('Wake_Warder_Wanda', 151, 240, 1, 255);  -
 INSERT INTO `mob_spell_lists` VALUES ('Lord_of_Onzozo',152,201,1,255); -- Waterga III
 INSERT INTO `mob_spell_lists` VALUES ('Lord_of_Onzozo',152,362,1,255); -- Bindaga
 INSERT INTO `mob_spell_lists` VALUES ('Lord_of_Onzozo',152,214,1,255); -- Flood
+-- LSB ee1f794 lord_of_onzozo (additive)
+INSERT INTO `mob_spell_lists` VALUES ('Lord_of_Onzozo',152,361,0,255); -- Blindga
 
 INSERT INTO `mob_spell_lists` VALUES ('Iratham_HP_50to100', 153, 176, 1, 255); -- Firaga 3 (Only used when over 50% HP)
 INSERT INTO `mob_spell_lists` VALUES ('Iratham_HP_50to100', 153, 177, 1, 255); -- Firaga 4 (Only used when over 50% HP)
