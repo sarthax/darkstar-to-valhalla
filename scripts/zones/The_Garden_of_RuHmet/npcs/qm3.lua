@@ -27,9 +27,10 @@ function onTrade(player,npc,trade)
         -- Change MobSpawn to ???'s pos.
         do
             local faith = GetMobByID(Jailer_of_Faith);
-            if (faith ~= nil) then
-                faith:setSpawn(qm3:getXPos(),qm3:getYPos(),qm3:getZPos());
+            if (faith == nil) then
+                return
             end
+            faith:setSpawn(qm3:getXPos(),qm3:getYPos(),qm3:getZPos());
         end
         -- Spawn Jailer of Faith
         SpawnMob(Jailer_of_Faith):updateClaim(player);

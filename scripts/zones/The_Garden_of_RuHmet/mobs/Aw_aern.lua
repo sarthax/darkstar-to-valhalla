@@ -73,7 +73,10 @@ function onMobDespawn(mob)
     if (IxAernDRG_PH == currentMobID) then
         -- Select spawn location based on ID
         local ix = GetMobByID(IxAernDRG);
-        if (ix ~= nil) then
+        if (ix == nil) then
+            return
+        end
+        do
             if (currentMobID >= 16920777 and currentMobID < 16920781) then
                 ix:setSpawn(-520, 5, -520, 225); -- Bottom Left
             elseif (currentMobID >= 16920781 and currentMobID < 16920785) then

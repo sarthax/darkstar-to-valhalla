@@ -52,9 +52,10 @@ function onMobDespawn(mob)
                     DisallowRespawn(PH, false)
                     do
                         local phMob = GetMobByID(PH)
-                        if (phMob ~= nil) then
-                            phMob:setRespawnTime(GetMobRespawnTime(PH))
+                        if (phMob == nil) then
+                            return
                         end
+                        phMob:setRespawnTime(GetMobRespawnTime(PH))
                     end
                     mob:removeListener("LL_PH")
                 end)

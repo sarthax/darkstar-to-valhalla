@@ -4,7 +4,10 @@ require("scripts/globals/status")
 -----------------------------------
 function onTrigger(entity, npc)
     local instance = npc:getInstance()
-    if (instance ~= nil and instance:getStage() == 2) then
+    if (instance == nil) then
+        return
+    end
+    if (instance:getStage() == 2) then
         entity:startEvent(300)
     else
         entity:messageSpecial(Arrapago.text.DOOR_IS_SEALED)

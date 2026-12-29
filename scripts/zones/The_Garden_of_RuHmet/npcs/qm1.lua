@@ -33,17 +33,20 @@ function onTrade(player,npc,trade)
         -- Change MobSpawn to ???'s pos.
         do
             local fort = GetMobByID(Jailer_of_Fortitude);
-            if (fort ~= nil) then
-                fort:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
+            if (fort == nil) then
+                return
             end
+            fort:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
             local whm = GetMobByID(Kf_Ghrah_WHM);
-            if (whm ~= nil) then
-                whm:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
+            if (whm == nil) then
+                return
             end
+            whm:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
             local blm = GetMobByID(Kf_Ghrah_BLM);
-            if (blm ~= nil) then
-                blm:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
+            if (blm == nil) then
+                return
             end
+            blm:setSpawn(qm1:getXPos(),qm1:getYPos(),qm1:getZPos());
         end
         -- Spawn Jailer of Fortitude
         SpawnMob(Jailer_of_Fortitude):updateClaim(player);

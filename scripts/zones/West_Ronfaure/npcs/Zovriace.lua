@@ -1025,9 +1025,10 @@ function onPath(npc)
 
     if (npc:atPoint(pathfind.get(path, 288))) then
         local Colmaie = GetNPCByID(npc:getID() + 4);
-        if (Colmaie ~= nil) then
-            Colmaie:showText(npc, ZOVRIACE_REPORT);
+        if (Colmaie == nil) then
+            return
         end
+        Colmaie:showText(npc, ZOVRIACE_REPORT);
         -- small delay after path finish
         npc:wait(8000);
     end
