@@ -3,9 +3,6 @@
 --  MOB: Keremet
 -----------------------------------
 
-require("scripts/globals/keyitems");
-require("scripts/globals/missions");
-
 -----------------------------------
 -- onMobSpawn
 -----------------------------------
@@ -36,7 +33,5 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    if (player:getCurrentMission(COP) == THE_SECRETS_OF_WORSHIP and player:getVar("PromathiaStatus") == 3 and  player:hasKeyItem(RELIQUIARIUM_KEY)==false) then
-        player:setVar("PromathiaStatus",4);
-    end
+    -- Keremet is not part of Secrets of Worship (LSB: Mariselle only).
 end;

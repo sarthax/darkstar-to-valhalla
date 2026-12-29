@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Sacrarium/TextIDs"] = nil;
 
 require("scripts/zones/Sacrarium/TextIDs");
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrigger Action
@@ -23,6 +24,10 @@ function onTrigger(player,npc)
             player:messageSpecial(EVIL_PRESENCE);
             SpawnMob(OldProfessor):updateClaim(player);
             GetMobByID(OldProfessor):setPos(npc:getXPos()+1, npc:getYPos(), npc:getZPos()+1); -- Set Prof. spawn x and z pos. +1 from NPC
+        elseif (player:getCurrentMission(COP) == THE_SECRETS_OF_WORSHIP and player:getVar("PromathiaStatus") == 4 and player:hasKeyItem(RELIQUIARIUM_KEY)==false) then
+            -- LSB: KI after Mariselle kill (same drawer that spawned him)
+            player:addKeyItem(RELIQUIARIUM_KEY);
+            player:messageSpecial(KEYITEM_OBTAINED,RELIQUIARIUM_KEY);
         else
             player:messageSpecial(DRAWER_SHUT);
         end

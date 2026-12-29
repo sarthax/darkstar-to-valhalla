@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Bearclaw_Pinnacle/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 require("scripts/zones/Bearclaw_Pinnacle/TextIDs");
 
 -----------------------------------

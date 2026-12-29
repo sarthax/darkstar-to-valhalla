@@ -31,8 +31,7 @@ function onBcnmLeave(player,instance,leavecode)
     
     if (leavecode == 2) then -- play end CS. Need time and battle id for record keeping + storage
         if (player:getCurrentMission(COP) == THREE_PATHS and player:getVar("COP_Louverance_s_Path") == 5) then
-            player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,0);    
-            player:setVar("COP_Louverance_s_Path",6);
+            player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,0);
         else
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,1);            
         end
@@ -50,5 +49,8 @@ function onEventFinish(player,csid,option)
 -- print("bc finish csid "..csid.." and option "..option);    
     if (csid == 0x7d01) then
         player:addExp(1000);
+        if (player:getCurrentMission(COP) == THREE_PATHS and player:getVar("COP_Louverance_s_Path") == 5) then
+            player:setVar("COP_Louverance_s_Path",6);
+        end
     end
 end;

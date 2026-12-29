@@ -31,7 +31,6 @@ end;
 
 -- Physically entering the BCNM via bcnmEnter(bcnmid)
 function onBcnmEnter(player,instance)
-    print("instance code ");
 end;
 
 -- Leaving the BCNM by every mean possible, given by the LeaveCode
@@ -51,6 +50,9 @@ function onBcnmLeave(player,instance,leavecode)
                 player:startEvent(0x7d01,0,0,0,instance:getTimeInside(),0,0,0,3);
             elseif (player:hasKeyItem(LIGHT_OF_HOLLA) or player:hasKeyItem(LIGHT_OF_DEM)) then 
                 player:startEvent(0x7d01,0,0,0,instance:getTimeInside(),0,0,0,2); 
+            else
+                -- First Mothercrystals light at this spire (no other lights yet)
+                player:startEvent(0x7d01,0,0,0,instance:getTimeInside(),0,0,0,1);
             end
         elseif (player:getCurrentMission(COP) == BELOW_THE_ARKS) then
             player:startEvent(0x7d01,0,0,0,instance:getTimeInside(),0,0,0,1); 
