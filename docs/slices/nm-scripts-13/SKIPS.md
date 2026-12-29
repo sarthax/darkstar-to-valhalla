@@ -7,5 +7,5 @@
 - Promyvion Thinker/Seether/Weeper/Wanderer/Craver/Gorger/Stray (need emptyOnMobSpawn)
 - Field NMs without DSP spawn rows
 - Roc cmbDmgMult (pool 3376 shared with nyzul-investigation slice)
-- injectActionPacket 2hr anim on Dalham
+- Dalham enrichment (merge conflict with open #161 CoP missions)
 - xi.hunts

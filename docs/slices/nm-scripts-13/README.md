@@ -7,10 +7,12 @@ LSB `ee1f794` ports. Exact spawn names. IDs grepped across `sql/` + `sql/slices/
 - Sacrificial Amphibian Assault: Rauu, Hyohh
 - Promyvion NMs: Satiator, Cerebrator, Coveter (REGAIN + respawn; empty mixin skipped)
 
-## Stub enrichments (11)
-Climbpix Highrise, Namtar, Peallaidh, Dalham, Tros, Bune, Onryo, Doman, Roc, Meww the Turtlerider, Jaded Jody
+## Stub enrichments (10)
+Climbpix Highrise, Namtar, Peallaidh, Tros, Bune, Onryo, Doman, Roc, Meww the Turtlerider, Jaded Jody
 
-Quest/regime/title death hooks preserved (CoP Dalham, Yomi Okuri, Painful Memory, Roc title, regimes).
+Quest/regime/title death hooks preserved (Yomi Okuri, Painful Memory, Roc title, regimes).
+
+**Deferred:** Dalham — open upstream #161 (`cursor/missions-cop-5-b181`) owns that path.
 
 ## SQL (`sql/mob_pools.sql` cmbDmgMult fills — exclusive pools only)
 | poolid | name | cmbDmgMult |
