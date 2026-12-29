@@ -14,7 +14,7 @@ function onMobInitialize(mob)
     mob:setMod(MOD_HPP, -10)
     mob:setMod(MOD_ATTP, 15)
     mob:setMod(MOD_DMGBREATH, -5000)
-    mob:addMod(MOD_SLEEPRES, 100)
+    -- Sleep immunity comes from dedicated pool 6998 (IMMUNITY_SLEEP), not MOD_SLEEPRES.
 end
 
 function onMobDeath(mob, player, isKiller)

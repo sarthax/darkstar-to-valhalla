@@ -5899,3 +5899,6 @@ INSERT INTO `mob_pools` VALUES (6713,'Qiqirn_Mine_AUR','Qiqirn_Mine',236,0x0000F
 INSERT INTO `mob_pools` VALUES (6757,'Vidmapire','Vidmapire',284,0x0000350700000000000000000000000000000000,4,4,7,220,100,0,1,1,0,2,7,0,0,133,0,0,2,0,0,284);
 INSERT INTO `mob_pools` VALUES (5872,'Qiqirn_Mine','Qiqirn_Mine',236,0x0000FE0600000000000000000000000000000000,1,1,7,240,100,0,1,1,0,0,0,0,0,665,8,0,0,2,0,0);
 INSERT INTO `mob_pools` VALUES (6996,'Mamool_Ja_Trainer','Mamool_Ja_Trainer',176,0x06005E0600000000000000000000000000000000,4,4,5,280,100,0,1,1,1,0,0,0,0,0,0,0,0,1,0,176);
+-- Periqia Assault (Requiem): dedicated copy of pool 1112 with IMMUNITY_SLEEP (0x01).
+-- Pool 1112 is shared across 5 other zones; sleep immunity must not leak there.
+INSERT INTO `mob_pools` VALUES (6998,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,1,0,1,131,0,0,0,1,0,714);
