@@ -137,8 +137,7 @@ function onTrigger(player,npc)
         elseif (aThiefinNorgCS == 9) then
             player:startEvent(0x00a4); -- Finish Quest "A Thief in Norg!?"
         end
-    elseif (aThiefinNorg == QUEST_COMPLETED) then
-        player:startEvent(0x00a5); -- New Standard dialog
+    -- The Potential Within (WS) above completed-quest defaults
     elseif (potentialStatus == QUEST_ACCEPTED) then
         -- The Potential Within (Tachi: Kasha) -- events from LSB ee1f794
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
@@ -155,6 +154,8 @@ function onTrigger(player,npc)
     elseif (potentialStatus == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_GKT, wsQuest.ITEM_TACHI_OF_TRIALS, 250)) then
         player:startEvent(178); -- start
+    elseif (aThiefinNorg == QUEST_COMPLETED) then
+        player:startEvent(0x00a5); -- New Standard dialog
     else
         player:startEvent(0x0047); -- Standard dialog
     end
