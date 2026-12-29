@@ -42,6 +42,9 @@ function onEventFinish(player, csid, option)
         player:messageSpecial(VISCOUS_LIQUID_COSTUME)
     else
         local instance = player:getInstance()
+        if (instance == nil) then
+            return
+        end
         local npc = instance and instance:getEntity(bit.band(17047812, 0xFFF), TYPE_NPC)
         if npc then
             player:messageText(npc, VISCOUS_LIQUID_DECLINED)

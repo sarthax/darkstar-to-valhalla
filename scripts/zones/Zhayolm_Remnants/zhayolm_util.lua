@@ -9,12 +9,14 @@
 -- shared scripts/globals/salvage.lua.
 -----------------------------------
 require("scripts/globals/status")
-require("scripts/globals/world")
 require("scripts/globals/salvage")
 require("scripts/zones/Zhayolm_Remnants/IDs")
 -----------------------------------
 function onDoorOpen(npc, stage, progress)
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if npc:getAnimation() == ANIMATION_CLOSE_DOOR and npc:getLocalVar('unSealed') == 1 then
         npc:setLocalVar('unSealed', 0)
@@ -116,6 +118,9 @@ end
 -- Followers play the baked transport event (csid 3) and are moved to the triggering player.
 function teleportGroup(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     local pos = player:getPos()
 
     for _, v in pairs(instance:getChars()) do
@@ -140,6 +145,9 @@ end
 function openBossDoor(npc)
     if npc:getAnimation() == ANIMATION_CLOSE_DOOR then
         local instance = npc:getInstance()
+        if (instance == nil) then
+            return
+        end
         npc:setAnimation(ANIMATION_OPEN_DOOR)
         local other = GetNPCByID(npc:getID() - 1, instance)
         if other then
@@ -260,6 +268,9 @@ local trio1 =
 
 function onMobDeath(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return false
     end
@@ -343,3 +354,16 @@ function onMobDeath(mob)
     return false
 end
 
+return {
+    onDoorOpen = onDoorOpen,
+    sealDoors = sealDoors,
+    unsealDoors = unsealDoors,
+    spawnGroup = spawnGroup,
+    groupKilled = groupKilled,
+    slice = slice,
+    deSpawnStage = deSpawnStage,
+    onTransportUpdate = onTransportUpdate,
+    teleportGroup = teleportGroup,
+    openBossDoor = openBossDoor,
+    onMobDeath = onMobDeath,
+}

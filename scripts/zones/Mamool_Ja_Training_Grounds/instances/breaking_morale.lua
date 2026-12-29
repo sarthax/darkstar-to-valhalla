@@ -66,6 +66,9 @@ local MOB_GROUP_14 = {
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(ASSAULT_14_START, 14)
     player:messageSpecial(TIME_TO_COMPLETE, instance:getTimeLimit())
 end

@@ -62,6 +62,9 @@ end
 
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if mob:getID() == 17047567 then
         openGateDoor(17047898, instance)
     elseif mob:getID() == 17047568 then
@@ -73,6 +76,9 @@ end
 
 function onMobDespawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 1)
 end
 

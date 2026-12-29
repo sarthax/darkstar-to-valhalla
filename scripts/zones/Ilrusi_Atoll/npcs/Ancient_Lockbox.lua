@@ -91,7 +91,11 @@ function onTrade(player, npc, trade)
 end
 
 function onTrigger(player, npc)
-    local instanceID = npc:getInstance():getID()
+    local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
+    local instanceID = instance:getID()
     AssaultLockbox.chestTrigger(player, npc, Q_ITEMS[instanceID], REG_ITEMS[instanceID], XP_REWARD, GIL_REWARD)
 end
 

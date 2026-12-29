@@ -73,6 +73,9 @@ function onMobDeath(mob, player, isKiller)
     -- print(string.format("[DEMOLITION DEBUG] Wreckage %u destroyed (isKiller=%s)", mob:getID(), tostring(isKiller)))
 
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         -- print("[DEMOLITION DEBUG] Wreckage onMobDeath: no instance found, bailing")
         return
