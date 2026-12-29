@@ -1,19 +1,30 @@
 -----------------------------------
--- Area: Beaucedine Glacier [S]
---   NM: Amphiptere
--- Ported from LSB ee1f794 scripts/zones/Beaucedine_Glacier_[S]/mobs/Amphiptere.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Area: 
+--  MOB: Amphiptere
 -----------------------------------
+
 require("scripts/globals/status");
+mixins = { require("scripts/mixins/families/amphiptere") }
 
 -----------------------------------
--- onMobInitialize
+-- onMobSpawn Action
 -----------------------------------
 
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+function onMobSpawn(mob)
+end;
+
+-----------------------------------
+-- onMobEngaged
+-----------------------------------
+
+function onMobEngaged(mob, target)
+end;
+
+-----------------------------------
+-- onMobDisengage
+-----------------------------------
+
+function onMobDisengage(mob)
 end;
 
 -----------------------------------
@@ -21,5 +32,4 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;

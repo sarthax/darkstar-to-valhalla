@@ -1,10 +1,7 @@
 -----------------------------------
 -- Area: Bostaunieux Oubliette
 --   NM: Manes
--- Ported from LSB ee1f794 scripts/zones/Bostaunieux_Oubliette/mobs/Manes.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default
---   and only when the pool is not shared by differently-named mobs in other zones.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose, unsupported RES_RANK
+-- Ported from LSB ee1f794: ADD_EFFECT Terror
 -----------------------------------
 require("scripts/globals/status");
 
@@ -13,15 +10,26 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported.
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    -- Biast-style Terror additional effect
+    if ((math.random(1, 15) ~= 5) or (target:hasStatusEffect(EFFECT_TERROR) == true)) then
+        return 0, 0, 0;
+    end
+    target:addStatusEffect(EFFECT_TERROR, 1, 0, 5);
+    mob:resetEnmity(target);
+    return SUBEFFECT_NONE, 0, EFFECT_TERROR;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
