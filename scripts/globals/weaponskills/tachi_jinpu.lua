@@ -10,6 +10,8 @@
 -- Modifiers: STR:30%
 -- 100%TP    200%TP    300%TP
 -- .5         .75      1.00
+-- Sources: LSB ee1f794 scripts/actions/weaponskills/tachi_jinpu.lua (pre-Adoulin fTP/WSC)
+-- Note: DSP lacks hybridWS; keep magic path used by this tree for elemental damage.
 -----------------------------------
 require("scripts/globals/magic");
 require("scripts/globals/status");
@@ -20,14 +22,14 @@ require("scripts/globals/weaponskills");
 function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
-    params.ftp100 = 1; params.ftp200 = 1; params.ftp300 = 1;
+    params.ftp100 = 0.5; params.ftp200 = 0.75; params.ftp300 = 1.0;
     params.str_wsc = 0.4; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.0; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
     params.ele = ELE_WIND;
     params.skill = SKILL_GKT;
     params.includemab = true;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
-        params.ftp100 = 0.5; params.ftp200 = 0.75; params.ftp300 = 1;
+        params.ftp100 = 0.5; params.ftp200 = 1.5; params.ftp300 = 2.5;
         params.str_wsc = 0.3;
     end
 
