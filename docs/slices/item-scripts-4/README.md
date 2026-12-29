@@ -3,18 +3,18 @@
 25 item scripts: food effect alignment to LSB `ee1f794` + remaining simple missing ports.
 Base: `03aa232`.
 
-## Food effect fixes (13)
+## Food effect fixes
 
-| ID | Item | LSB delta vs prior DSP |
-|----|------|------------------------|
+| ID | Item | Change |
+|----|------|--------|
 | 4353 | sea_bass_croute | add MND +5 |
 | 4438 | dhalmel_steak | `ATTP` → `FOOD_ATTP` |
-| 4486 | dragon_heart | `DRAGON_KILLER` → `DEMON_KILLER` (LSB) |
+| 4486 | dragon_heart | `DEMON_KILLER`; duration **300** (LSB 5×60); keep Galka + `MOD_EAT_RAW_MEAT` check |
 | 4538 | roast_pipira | MND −3 → −1 |
 | 5144 | serving_of_crimson_jelly | MPHEAL 1 → 2 |
 | 5747 | jar_of_marinara_sauce | add HPHEAL +1 |
 | 5585 | plate_of_ic_pilav_+1 | caps/stats to LSB |
-| 6339–6344 | rolanberry/bean/grape daifuku (+1) | ACC caps, VIT, DEX/STR/ATTP per LSB |
+| 6339–6344 | daifuku ×6 | **restored to prior DSP** (pet mods + player stats); no clear single-value bug without dropping pet effects |
 
 ## Missing adds (12)
 
