@@ -1,7 +1,7 @@
 -----------------------------------------
 -- Nightmare (Diabolos)
--- AoE Sleep (DoT does not break this sleep the way normal sleep does on retail;
--- DSP approximates with Sleep I).
+-- AoE Sleep + Bio. Removes existing Dia/Bio before applying Bio
+-- (LSB ee1f794 pet nightmare). Sleep I approximates avatar Nightmare sleep.
 -----------------------------------------
 
 require("scripts/globals/monstertpmoves");
@@ -29,11 +29,16 @@ function onPetAbility(target, pet, skill)
         return EFFECT_SLEEP_I;
     end
     duration = duration * resm;
+
     if (target:hasImmunity(1) or hasSleepEffects(target)) then
         skill:setMsg(msgBasic.NO_EFFECT);
     else
         skill:setMsg(msgBasic.ENFEEB);
         target:addStatusEffect(EFFECT_SLEEP_I,1,0,duration);
+        -- LSB: strip Dia/Bio then apply Bio alongside Sleep
+        target:delStatusEffectSilent(EFFECT_DIA);
+        target:delStatusEffectSilent(EFFECT_BIO);
+        target:addStatusEffect(EFFECT_BIO,2,3,duration,FLAG_ERASABLE,10);
     end
 
     return EFFECT_SLEEP_I;
