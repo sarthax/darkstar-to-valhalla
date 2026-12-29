@@ -17,7 +17,7 @@ function onMobFight(mob, target)
     local mobId = mob:getID();
 
     -- ASA-4: Astral Flow Behavior - Guaranteed to Use At Least 5 times before killable, at specified intervals.
-    if (mob:getBattlefield():getBcnmID() == 484 and GetMobAction(mobId) == ACTION_ATTACK) then
+    if ((mob:getBattlefield() ~= nil and mob:getBattlefield():getBcnmID() == 484) and GetMobAction(mobId) == ACTION_ATTACK) then
         local astralFlows = mob:getLocalVar("astralflows");
         if ((astralFlows == 0 and mob:getHPP() <= 80)
         or (astralFlows == 1 and mob:getHPP() <= 60)
@@ -40,7 +40,7 @@ end;
 
 function onMobSpawn(mob)
     -- ASA-4: Avatar is Unkillable Until Its Used Astral Flow At Least 5 times At Specified Intervals
-    if (mob:getBattlefield():getBcnmID() == 484) then
+    if ((mob:getBattlefield() ~= nil and mob:getBattlefield():getBcnmID() == 484)) then
         mob:setLocalVar("astralflows",0);
         mob:setUnkillable(true);
     end
@@ -51,4 +51,16 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
+    local bf = mob:getBattlefield();
+    if (bf ~= nil and bf:getBcnmID() == 483) then
+        if (isKiller) then
+            for i = 1, 4 do
+                local ele = GetMobByID(mob:getID() + i);
+                if (ele ~= nil and ele:isAlive()) then
+                    ele:setHP(0);
+                end
+            end
+        end
+        return;
+    end
 end;
