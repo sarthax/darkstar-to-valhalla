@@ -147,6 +147,7 @@ INSERT INTO `bcnm_info` VALUES (260,179,'heroines_combat','Shitstain',1,18,900,6
 INSERT INTO `bcnm_info` VALUES (261,179,'mercenary_camp','Shitstain',1,18,900,60,6,0,4);
 INSERT INTO `bcnm_info` VALUES (262,179,'ode_of_life_bestowing','Shitstain',1,18,1800,75,6,0,5);
 INSERT INTO `bcnm_info` VALUES (288,180,'ark_angels_1','Shitstain',1,18,1800,99,6,0,5);
+-- Batch 5 (Patch 39): Link lootDropIds
 INSERT INTO `bcnm_info` VALUES (289,180,'ark_angels_2','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (290,180,'ark_angels_3','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (291,180,'ark_angels_4','Shitstain',1,18,1800,99,6,0,5);
@@ -218,7 +219,7 @@ INSERT INTO `bcnm_info` VALUES (674,8,'sheep_in_antlions_clothing','Shitstain',1
 INSERT INTO `bcnm_info` VALUES (675,8,'shell_we_dance','Shitstain',1,18,1800,75,18,0,15);
 INSERT INTO `bcnm_info` VALUES (676,8,'totentanz','Shitstain',1,18,1800,75,18,0,15);
 INSERT INTO `bcnm_info` VALUES (677,8,'tango_with_a_tracker','Shitstain',1,18,1800,0,6,0,7);
-INSERT INTO `bcnm_info` VALUES (678,8,'requiem_of_a_sin','Shitstain',1,18,1800,0,6,0,7);
+INSERT INTO `bcnm_info` VALUES (678,8,'requiem_of_a_sin','Shitstain',1,18,1800,0,6,678,7);
 INSERT INTO `bcnm_info` VALUES (679,8,'antagonistic_ambuscade','Shitstain',1,18,900,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (704,10,'darkness_named','Shitstain',1,18,1800,40,6,0,5);
 INSERT INTO `bcnm_info` VALUES (705,10,'test_your_mite','Shitstain',1,18,1800,40,18,0,15);
