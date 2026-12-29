@@ -663,8 +663,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2028);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2027);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2022);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2023);
--- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2024);
-INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2024); -- tourbillion: LSB khimaira
+-- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2024); -- tourbillion: unfair until wing mechanic (animationsub==0)
 -- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2698,?);
 INSERT INTO `mob_skill_lists` VALUES ('Kindred',169,559);
 INSERT INTO `mob_skill_lists` VALUES ('Kindred',169,560);
@@ -1268,8 +1267,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
--- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
-INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle: LSB apkallu; NM list was missing it
+-- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle: not in LSB lil_apkallu
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1713);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1714);
