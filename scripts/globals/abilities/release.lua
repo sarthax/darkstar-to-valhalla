@@ -22,4 +22,5 @@ end;
 
 function onUseAbility(player,target,ability)
     target:despawnPet();
+    target:delStatusEffect(EFFECT_AVATAR);
 end;
