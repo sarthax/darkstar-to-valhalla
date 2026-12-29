@@ -21,10 +21,13 @@ end;
 function onBcnmEnter(player,instance)
     player:delKeyItem(AFTER_PARTY_PASS) -- client: "Lost key item: After-party pass" on entry
     local bf = player:getBattlefield()
-    local mumor = bf:insertAlly(MUMOR_ENCORE_GROUP)
-    if (mumor ~= nil) then
-        mumor:setSpawn(MUMOR_SPAWN[1], MUMOR_SPAWN[2], MUMOR_SPAWN[3], MUMOR_SPAWN[4])
-        mumor:spawn()
+    -- called once per entrant: only the first one brings Mumor in
+    if (#bf:getAllies() == 0) then
+        local mumor = bf:insertAlly(MUMOR_ENCORE_GROUP)
+        if (mumor ~= nil) then
+            mumor:setSpawn(MUMOR_SPAWN[1], MUMOR_SPAWN[2], MUMOR_SPAWN[3], MUMOR_SPAWN[4])
+            mumor:spawn()
+        end
     end
 end;
 

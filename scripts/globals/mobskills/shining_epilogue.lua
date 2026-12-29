@@ -19,5 +19,6 @@ function onMobWeaponSkill(target, mob, skill)
     target:addStatusEffect(EFFECT_PROTECT, 175, 0, 1800)
     target:addStatusEffect(EFFECT_SHELL, 24, 0, 1800)
     skill:setMsg(msgBasic.USES)
+    mob:setLocalVar("epilogueDone", os.time())
     return 0
 end;

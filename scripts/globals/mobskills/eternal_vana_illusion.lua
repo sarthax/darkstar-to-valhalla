@@ -10,6 +10,8 @@ require("scripts/globals/heroines_holdfast")
 require("scripts/globals/settings")
 require("scripts/globals/status")
 -----------------------------------
+local QUBIA_ARENA = 206 -- Mumor's Encore: scripted, and it fails
+
 function onMobSkillCheck(target, mob, skill)
     if mob:getLocalVar("HH_Phase") < 1 then
         return 1
@@ -18,6 +20,10 @@ function onMobSkillCheck(target, mob, skill)
 end
 
 function onMobWeaponSkill(target, mob, skill)
+    if mob:getZoneID() == QUBIA_ARENA then
+        skill:setMsg(msgBasic.USES)
+        return 0
+    end
     -- 2026-09-27: wired the "...Illusion!" callout, see tpz.heroines.MUMOR_LINES (globals/heroines_holdfast.lua)
     tpz.heroines.mumorSay(mob, "eternal_vana_illusion")
     local dmg = tpz.heroines.flatDamage(mob, target, skill, 636, 1659, MOBSKILL_PHYSICAL, MOBPARAM_BLUNT)

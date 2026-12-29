@@ -1,11 +1,12 @@
 -- Sunbreeze: Mumor's Encore (Qu'Bia Arena BCNM) -- SCAFFOLDING. Branch feature/sunbreeze-mumors-encore.
 -- PLACEHOLDERS (flagged, not retail-verified):
 --   bcnmId 534            : server-side choice, free in zone 206 (retail id is not client-visible)
---   Corse-form model      : uses Elvaan model 2203 (0x089B) until the Corse model id is found in the client DAT
+--   models                : from capture 473 (Corse 0x0554, Elvaan 0x0DFA, Mumor 0x0C20)
 --   mob positions         : arena area 1 of bcnm 512; run !checknav before trusting
 --   family 74 (Ullegore)  : taken from Topaz, not DSP-verified
 --   item 3728 flags       : Rare/Ex (49152); capture 473: 1 player obtained, other 5 statues 'do not meet the requirements...lost'
---   mob_skills 3868-3874  : NEW ids; client animation ids come from capture 473 actionview
+--   mob_skills            : retail ids (307, 4108-4114; the client names a move by its id); animation ids from
+--                           capture 473. Ids above 4095 need the map server built with this branch.
 -- Run: py -3 tools/check_sql_id_collisions.py --file <this file> --db   (from the dsp-branches tree)
 
 -- battlefield ---------------------------------------------------------------
@@ -36,27 +37,29 @@ REPLACE INTO `mob_groups` VALUES (18814,7203,206,0,128,0,90000,0,99,99,1);
 REPLACE INTO `mob_spawn_points` VALUES (17621560,'Ullegore_Corse','Ullegore',18812,-400.0,-202.125,394.5,192);
 REPLACE INTO `mob_spawn_points` VALUES (17621561,'Ullegore_Elvaan','Ullegore',18813,-399.989,-202.125,397.197,192);
 
--- mob skills: anim ids from capture 473, row ids new --------------------------
-REPLACE INTO `mob_skills` VALUES (3868,250,'ullegores_dullness',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3869,253,'ullegores_smash',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3870,190,'hand_of_ullegore',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3871,149,'eternal_vana_dullness',1,25.0,2000,1500,1,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3872,2592,'shining_epilogue',1,30.0,2000,1500,1,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3873,2542,'firesday_night_fever',1,15.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (3874,439,'substitute',0,7.0,2000,1500,1,0,0,0,0,0,0);
--- skill lists: Corse = Memento Mori 530, Silence Seal 531, Dullness; Elvaan adds Smash/Hand/Substitute (Vana Dullness + Shining Epilogue are script-forced); Mumor reuses HH dances 2900-2902
+-- mob skills: retail ids, anim ids from capture 473 --------------------------
+-- valid_targets 4 = aimed at the players; a self-targeted AoE from a mob only reaches other mobs
+REPLACE INTO `mob_skills` VALUES (4108,2042,'eternal_vana_illusion',0,7.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4113,250,'ullegores_dullness',0,7.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4112,253,'ullegores_smash',0,7.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4111,190,'hand_of_ullegore',0,7.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4114,149,'eternal_vana_dullness',1,25.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4110,2592,'shining_epilogue',1,30.0,2000,1500,1,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4109,2542,'firesday_night_fever',1,15.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (307,439,'substitute',0,7.0,2000,1500,1,0,0,0,0,0,0);
+-- skill lists: Corse = Memento Mori 530, Silence Seal 531, Dullness; Elvaan adds Smash/Hand/Substitute (Vana Illusion, Vana Dullness + Shining Epilogue are script-forced); Mumor reuses HH dances 2900-2902
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,530);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,531);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,3868);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,4113);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,531);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,3868);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,3869);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,3870);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,3874);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4113);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4112);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4111);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,307);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2900);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2901);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2902);
-REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,3873);
+REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,4109);
 -- spell lists (name,id,spell,min,max); spell ids verified in spell_list
 REPLACE INTO `mob_spell_lists` VALUES ('Ullegore_Corse',459,146,1,255);
 REPLACE INTO `mob_spell_lists` VALUES ('Ullegore_Corse',459,151,1,255);

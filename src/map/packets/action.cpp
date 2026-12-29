@@ -109,8 +109,8 @@ CActionPacket::CActionPacket(action_t& action)
     {
         uint16 id = action.actionid;
 
-        //higher number of bits than anything else that we know of. CAP OF 4095 (2300ish is abyssea tp moves)!
-        packBitsBE(data, id, 86, 12);
+        // 16 bits: retail mob skill ids go past 4095 (e.g. 4108-4114, Mumor's Encore)
+        packBitsBE(data, id, 86, 16);
     }
     break;
     case ACTION_ITEM_START:

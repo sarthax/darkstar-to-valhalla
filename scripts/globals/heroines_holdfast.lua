@@ -526,7 +526,8 @@ tpz.heroines.MUMOR_LINES = {
 
 tpz.heroines.mumorSay = function(mob, skillname)
     local lines = tpz.heroines.MUMOR_LINES[skillname]
-    if not lines or not tpz.heroines.skillLatch(mob) then
+    -- the chant text ids are Nyzul Isle's: stay quiet in Qu'Bia Arena (206, Mumor's Encore)
+    if not lines or mob:getZoneID() == 206 or not tpz.heroines.skillLatch(mob) then
         return
     end
     -- a cheerleader-called move already sent its chant when it started (tickMumorCalls)
