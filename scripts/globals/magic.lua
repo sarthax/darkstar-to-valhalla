@@ -1184,6 +1184,7 @@ function doNuke(caster, target, spell, params)
         dmg = math.floor(dmg * (1 + caster:getSkillLevel(DIVINE_MAGIC_SKILL) / 100));
         caster:delStatusEffectSilent(EFFECT_DIVINE_EMBLEM);
     end
+    local skill = params.skillType or spell:getSkillType();
     if (skill == NINJUTSU_SKILL) then
         if (caster:getMainJob() == JOBS.NIN) then -- NIN main gets a bonus to their ninjutsu nukes
             local ninSkillBonus = 100;
