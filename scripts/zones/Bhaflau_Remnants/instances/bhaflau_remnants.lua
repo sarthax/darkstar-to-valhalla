@@ -21,6 +21,9 @@ local doorUtil = require("scripts/zones/Bhaflau_Remnants/door_util")
 -- already-fixed rather than reintroducing the same bug fresh.
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(Bhaflau.text.TIME_TO_COMPLETE, instance:getTimeLimit())
     player:addStatusEffectEx(EFFECT_ENCUMBRANCE_I, EFFECT_ENCUMBRANCE_I, 0xFFFF, 0, 6000)
     player:addStatusEffectEx(EFFECT_OBLIVISCENCE, EFFECT_OBLIVISCENCE, 0, 0, 6000)
@@ -89,6 +92,9 @@ end
 -- this file already does.
 function onRegionEnter(player, region)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     local areaID = region:GetRegionID()
 
     if areaID <= 8 then
@@ -172,6 +178,9 @@ end
 -- left to a Zone.lua fallback that would never actually run.
 function onEventFinish(player, csid, option)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if csid == Bhaflau.text.MISSION_FAILED_CSID then
         local chars = instance:getChars()

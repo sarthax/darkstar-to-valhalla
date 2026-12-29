@@ -14,7 +14,11 @@ require("scripts/zones/Arrapago_Remnants/IDs")
 -- protects against the door wrongly reporting sealed if something else ever advances the
 -- instance's stage past 7 before this specific door gets used.
 function onTrigger(entity, npc)
-    if (npc:getInstance():getStage() >= 7) then
+    local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
+    if (instance:getStage() >= 7) then
         entity:startEvent(300)
     else
         entity:messageSpecial(Arrapago.text.DOOR_IS_SEALED)
@@ -27,6 +31,9 @@ end
 function onEventFinish(entity, eventid, result, door)
     if (eventid == 300 and result == 1) then
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
         instance:setStage(8)
         instance:setProgress(0)
         door:setAnimation(8)

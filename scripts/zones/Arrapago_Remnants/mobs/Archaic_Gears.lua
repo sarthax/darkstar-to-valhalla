@@ -15,6 +15,9 @@ mixins = {require("scripts/mixins/families/gears")}
 -----------------------------------
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if (instance:getStage() == 6 and instance:getProgress() >= 1) then
         if (isKiller) then
             instance:setProgress(instance:getProgress() + 1)

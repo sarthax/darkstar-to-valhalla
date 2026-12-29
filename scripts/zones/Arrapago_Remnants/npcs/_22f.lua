@@ -3,7 +3,11 @@ require("scripts/zones/Arrapago_Remnants/IDs")
 require("scripts/globals/status")
 -----------------------------------
 function onTrigger(entity, npc)
-    if (npc:getInstance():getStage() == 6) and (npc:getInstance():getProgress() >= 11) then
+    local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
+    if (instance:getStage() == 6 and instance:getProgress() >= 11) then
         entity:startEvent(300)
     else
         entity:messageSpecial(Arrapago.text.DOOR_IS_SEALED)
@@ -16,6 +20,9 @@ end
 function onEventFinish(entity, eventid, result, door)
     if (eventid == 300 and result == 1) then
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
         instance:setStage(7)
         instance:setProgress(0)
         -- 2026-09-05: real fix -- rampart3 (west room) and rampart4 (east room) no longer spawn

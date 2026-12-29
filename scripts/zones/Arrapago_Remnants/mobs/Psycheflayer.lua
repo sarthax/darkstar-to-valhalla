@@ -25,6 +25,9 @@ local MACHAS_CROWN = 16103
 
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local count = instance:getLocalVar("psycheflayerSpawnCount") + 1
     instance:setLocalVar("psycheflayerSpawnCount", count)
     if math.random(count) == 1 then
@@ -38,6 +41,9 @@ end
 -- plus this file's own pre-existing Macha's Crown NM-drop check.
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getLocalVar("psycheflayerNM") == mob:getID() and math.random(100) <= 5 then
         player:addTreasure(MACHAS_CROWN, mob)
     end

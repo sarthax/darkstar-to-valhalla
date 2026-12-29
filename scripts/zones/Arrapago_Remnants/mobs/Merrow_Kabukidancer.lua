@@ -11,6 +11,9 @@
 -- Hunter and duplicate the native C++ drop-table system (see chat).
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getStage() == 1 and isKiller then
         instance:setProgress(instance:getProgress() + 1)
     end

@@ -11,6 +11,9 @@ end
 
 function onMobFight(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local popTime = mob:getLocalVar("lastPetPop")
     local POS = mob:getPos()
     local PET1 = GetMobByID((mob:getID() +1), instance)
@@ -38,6 +41,9 @@ function onMobDeath(mob, player, isKiller)
     -- Archaic_Rampart_2.lua. Confirmed cause of door _22f (floor 6, requires progress >= 11)
     -- feeling permanently sealed -- rampart1's kill was never being credited.
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if Arrapago.mobs[6].rampart1 == mob:getID() then
         if instance:getStage() == 6 and instance:getProgress() >= 1 then
             if isKiller then
