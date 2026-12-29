@@ -6,6 +6,10 @@
 
 require("scripts/globals/missions");
 
+-- mob_spawn_points: 17629185 = Valor, 17629186 = Honor
+local HONOR = 17629186;
+local VALOR = 17629185;
+
 -----------------------------------
 -- onMobSpawn Action
 -----------------------------------
@@ -27,7 +31,11 @@ end;
 function onMobDeath(mob, player, isKiller)
 
     if (player:getCurrentMission(SANDORIA) == COMING_OF_AGE and player:getVar("MissionStatus") == 2) then
-        player:setVar("MissionStatus",3);
+        local action = GetMobAction(VALOR);
+        -- Advance only when Valor is also down (LSB 8_1_Coming_of_Age)
+        if (action == 0 or (action >= 21 and action <= 23)) then
+            player:setVar("MissionStatus",3);
+        end
     end
 
 end;

@@ -63,7 +63,12 @@ function onZoneIn(player,prevZone)
         cs = 0x0001;
     elseif (currentMission == THE_HEIR_TO_THE_LIGHT and MissionStatus == 4) then
         cs = 0x0000;
-    elseif (player:hasCompletedMission(SANDORIA,COMING_OF_AGE) and tonumber(os.date("%j")) == player:getVar("Wait1DayM8-1_date")) then
+    -- Coming of Age epilogue: fire after a Vana'diel day wait (Wait1DayM8-1_date != 0 and day rolled).
+    -- Previous "==" same-day check soft-locked Lightbringer if the player missed that calendar day.
+    elseif (player:hasCompletedMission(SANDORIA,COMING_OF_AGE)
+        and player:getVar("Wait1DayM8-1_date") ~= 0
+        and player:getVar("Mission8-1Completed") == 0
+        and VanadielDayOfTheYear() ~= player:getVar("Wait1DayM8-1_date")) then
         cs = 0x0010;
     end
     return cs;

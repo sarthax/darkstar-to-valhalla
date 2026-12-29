@@ -50,7 +50,7 @@ function onTrigger(player,npc)
         player:startEvent(0x0223);
     elseif (currentMission == RANPERRE_S_FINAL_REST and MissionStatus == 0) then
         player:startEvent(0x0051);
-    elseif (CurrentMission == RANPERRE_S_FINAL_REST and MissionStatus == 4 and Wait1DayRanperre ~= osdate) then -- Ready now.
+    elseif (currentMission == RANPERRE_S_FINAL_REST and MissionStatus == 4 and Wait1DayRanperre ~= 0 and Wait1DayRanperre ~= osdate) then -- Ready now.
         player:startEvent(0x0015);
     elseif (currentMission == RANPERRE_S_FINAL_REST and MissionStatus == 7) then
         player:startEvent(0x0015);

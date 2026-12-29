@@ -25,7 +25,8 @@ end;
 
 function onTrigger(player,npc)
 
-    if (player:getCurrentMission(SANDORIA,PRESTIGE_OF_THE_PAPSQUE) and player:getVar("MissionStatus") == 1) then
+    -- getCurrentMission takes only the nation log; require Prestige specifically (LSB Prestige of the Papsque)
+    if (player:getCurrentMission(SANDORIA) == PRESTIGE_OF_THE_PAPSQUE and player:getVar("MissionStatus") == 1) then
         if (GetMobAction(17187273) == 0) then
             if (player:getVar("Mission7-1MobKilled") == 1) then
                 player:addKeyItem(ANCIENT_SANDORIAN_TABLET);

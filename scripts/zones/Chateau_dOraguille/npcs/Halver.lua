@@ -61,9 +61,8 @@ function onTrigger(player,npc)
         player:startEvent(565);
     elseif (pNation == NATION_SANDORIA) then
         -- Mission San D'Oria 9-2 The Heir to the Light
-        if (player:hasCompletedMission(SANDORIA,THE_HEIR_TO_THE_LIGHT)) then
-            player:startEvent(31);
-        elseif (currentMission == THE_HEIR_TO_THE_LIGHT and MissionStatus == 7) then
+        -- Do not always play CS 31 after completion (blocks later Halver use). Flag retry is above via Flagsando.
+        if (currentMission == THE_HEIR_TO_THE_LIGHT and MissionStatus == 7) then
             player:startEvent(9);
         elseif (currentMission == THE_HEIR_TO_THE_LIGHT and MissionStatus == 6) then
             player:startEvent(30);
@@ -213,7 +212,8 @@ function onEventFinish(player,csid,option)
         player:setVar("MissionStatus",2);
     elseif (csid == 102) then
         finishMissionTimeline(player,3,csid,option);
-        player:setVar("Wait1DayM8-1_date", os.date("%j"));
+        -- Vana'diel day wait before Lightbringer unlock CS in Northern San d'Oria
+        player:setVar("Wait1DayM8-1_date", VanadielDayOfTheYear());
     elseif (csid == 564 and option == 1) then
         player:completeMission(TOAU,CONFESSIONS_OF_ROYALTY);
         player:addMission(TOAU,EASTERLY_WINDS);
