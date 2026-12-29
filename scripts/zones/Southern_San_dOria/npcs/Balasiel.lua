@@ -2,6 +2,7 @@
 -- Area: Southern San d'Oria
 -- NPC:  Balasiel
 -- Starts and Finishes: A Squire's Test, A Squire's Test II, A Knight's Test
+-- Fixes: re-offer var SquiresTest_Event; Test II lvl 10 (LSB); ADVANCED_JOB_LEVEL; PLD gesture KI
 -- Starts and Finishes: Methods Create Madness (Impulse Drive)
 -- @zone 230
 -- !pos -136 -11 64
@@ -57,7 +58,7 @@ function onTrigger(player,npc)
         player:startEvent(0x029c);
     elseif (LvL >= 7 and ASquiresTest ~= QUEST_COMPLETED) then
         if (ASquiresTest == 0) then
-            if (player:getVar("SquiresTest") == 1) then
+            if (player:getVar("SquiresTest_Event") == 1) then
                 player:startEvent(0x0277);
             else
                 player:startEvent(0x0268);
@@ -65,9 +66,9 @@ function onTrigger(player,npc)
         elseif (ASquiresTest == QUEST_ACCEPTED) then
             player:startEvent(0x029b);
         end
-    elseif (LvL >= 7 and LvL < 15) then
+    elseif (LvL >= 7 and LvL < 10) then
         player:startEvent(0x029f);
-    elseif (LvL >= 15 and ASquiresTestII ~= QUEST_COMPLETED) then
+    elseif (LvL >= 10 and ASquiresTestII ~= QUEST_COMPLETED) then
         local StalactiteDew = player:hasKeyItem(STALACTITE_DEW)
 
         if (ASquiresTestII == QUEST_AVAILABLE) then
@@ -79,9 +80,9 @@ function onTrigger(player,npc)
         else
             player:startEvent(0x029b);
         end
-    elseif (LvL >= 15 and LvL < 30) then
+    elseif (LvL >= 10 and LvL < ADVANCED_JOB_LEVEL) then
         player:startEvent(0x029e);
-    elseif (LvL >= 30 and AKnightsTest ~= QUEST_COMPLETED) then
+    elseif (LvL >= ADVANCED_JOB_LEVEL and AKnightsTest ~= QUEST_COMPLETED) then
         if (AKnightsTest == 0) then
             if (player:getVar("KnightsTest_Event") == 1) then
                 player:startEvent(0x027b);
@@ -195,6 +196,8 @@ function onEventFinish(player,csid,option)
             player:addItem(12306);
             player:messageSpecial(ITEM_OBTAINED, 12306); -- Kite Shield
             player:unlockJob(7); --Paladin
+            player:addKeyItem(JOB_GESTURE_PALADIN); -- LSB ee1f794 A_Knights_Test reward
+            player:messageSpecial(KEYITEM_OBTAINED, JOB_GESTURE_PALADIN);
             player:messageSpecial(UNLOCK_PALADIN);
             player:addFame(SANDORIA,30);
             player:completeQuest(SANDORIA,A_KNIGHT_S_TEST);
