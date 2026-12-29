@@ -45,3 +45,14 @@ Backport of Topaz's emote hook (packet_system.cpp 0x05D -> luautils::OnPlayerEmo
 - Install: `sql/slices/sunbreeze-2021-addon/stage_show_npcs_<zone>.sql` (one per city, each with `_UNINSTALL`), set `SUNBREEZE_2021_ADDON = 1`, restart the map server.
 - Staging positions come from the 2021 captures. Emote/animation timing is shared from capture 479 (the other captures show the same cues on the same lines for most actors; not compared cue for cue).
 - Not captured: Bastok post-show vendor spots (show positions used) and Wahboud's Windurst vendor spot.
+
+## Firesday round and Moogle rewards (2026-12-28)
+
+- All three shows run four Firesday dance calls after "That's our cue" (Crusher, Crusher, Neo, Waltz; capture 441 Perfect run).
+  Answer each with the matching dance emote within 5 s (window is a placeholder). Consecutive matches raise the sync tier 0-3; a miss resets it (inferred).
+- After the show, talk to the zone's Sunbreeze Moogle:
+  - all four synced: Agent set (male) or Starlet set (female), missing pieces only;
+  - otherwise, any synced dance: Cipher: Mumor if not held, else 30 Goshikitenge.
+- The owed reward is kept in the player var `Sunbreeze_Reward` until claimed (needs free slots).
+- Not wired: Trust: Mumor II, Cosmic Designs, After-party Pass, Gobbiedial key, fireworks scaling. Trust: Mumor does not exist on this branch, so the cipher teaches nothing.
+- Tested with a stubbed Lua simulation only; not watched in game.

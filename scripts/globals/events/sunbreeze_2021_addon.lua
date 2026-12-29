@@ -250,6 +250,7 @@ function SUNBREEZE2021.startShow(zoneId, cast, beats)
     local function npcOf(name) local id = cast[name]; return id and GetNPCByID(id) or nil; end
     local key = { ["Uka Totlihn"] = "Uka" };
     local off = {};
+    st.firesday, st.streak, st.danceCall, st.accolades = false, {}, nil, 0;
     for _, beat in ipairs(beats) do
         local ms, who, dialogId = beat[1], beat[2], beat[3];
         if (off[dialogId] == nil) then off[dialogId] = ms; end
@@ -275,6 +276,19 @@ function SUNBREEZE2021.startShow(zoneId, cast, beats)
                     end
                 end
             end);
+        end
+    end
+    -- Firesday Night Fever: four dance calls between "That's our cue" and Ullegore's next line.
+    local F = SUNBREEZE2021.FIRESDAY;
+    if (off[F.first] ~= nil and off[F.last] ~= nil) then
+        at(off[F.first], function() SUNBREEZE2021.state[zoneId].firesday = true; end);
+        at(off[F.last], function() SUNBREEZE2021.state[zoneId].firesday = false; end);
+        for _, c in ipairs(F.calls) do
+            if (off[c[1]] ~= nil) then
+                at(off[c[1]] + F.delayMs, function()
+                    SUNBREEZE2021.callDance(SUNBREEZE2021.state[zoneId], c[2], F.windowMs);
+                end);
+            end
         end
     end
     -- finale: the three henchmen run in at Bongo's "D-d-don't!", everyone runs/fades after "enjoy the festival!"
@@ -379,12 +393,13 @@ function SUNBREEZE2021.onEmote(player, emoteId)
     if (player:checkDistance(st.mumor) > SUNBREEZE2021.CHEER_RANGE) then return; end
 
     if (emoteId == E.CHEER or emoteId == E.CLAP or emoteId == E.WAVE) then
+        if (st.firesday) then return; end -- Firesday calls come from the script, not from cheering
         st.accolades = (st.accolades or 0) + 1;
         if (st.accolades >= SUNBREEZE2021.ACCOLADES_PER_DANCE and st.danceCall == nil) then
             SUNBREEZE2021.callDance(st, st.nextDance or E.DANCE1);
         end
     elseif (emoteId >= E.DANCE1 and emoteId <= E.DANCE4 and st.danceCall ~= nil) then
-        local inWindow = (nowMs() - st.danceStart) <= SUNBREEZE2021.DANCE_WINDOW_MS;
+        local inWindow = (nowMs() - st.danceStart) <= st.windowMs;
         if (inWindow and st.danced[player:getID()] == nil) then
             st.danced[player:getID()] = (emoteId == st.danceCall);
         end
@@ -394,11 +409,22 @@ end;
 -- Mumor announces a dance (the call lines are client dialog ids 10042-10045) and opens the response window.
 SUNBREEZE2021.DANCE_CALL_TEXT = { [65] = 10044, [66] = 10045, [67] = 10042, [68] = 10043 };
 
-function SUNBREEZE2021.callDance(st, emoteId)
+-- Capture 441 (Perfect run): each call follows one of Mumor's verse lines by 3-5 s; calls are
+-- Crusher, Crusher, Neo, Waltz. windowMs is a PLACEHOLDER (captured players answered within ~1 s).
+SUNBREEZE2021.FIRESDAY = { first = 10066, last = 10074, delayMs = 4000, windowMs = 5000,
+    calls = { { 10070, 68 }, { 10071, 68 }, { 10072, 67 }, { 10073, 66 } } };
+
+function SUNBREEZE2021.callDance(st, emoteId, windowMs)
+    st.windowMs = windowMs or SUNBREEZE2021.DANCE_WINDOW_MS;
+    st.callSeq = (st.callSeq or 0) + 1;
+    local seq = st.callSeq;
     st.danceCall, st.danceStart, st.danced = emoteId, nowMs(), {};
     local zoneId = st.mumor:getZoneID();
     SUNBREEZE2021.say(st.mumor, zoneId, SUNBREEZE2021.DANCE_CALL_TEXT[emoteId]);
-    st.mumor:timer(SUNBREEZE2021.DANCE_WINDOW_MS, function(m) SUNBREEZE2021.endDance(zoneId); end);
+    st.mumor:timer(st.windowMs, function(m)
+        local cur = SUNBREEZE2021.state[zoneId];
+        if (cur ~= nil and cur.callSeq == seq) then SUNBREEZE2021.endDance(zoneId); end -- a newer call replaces this one
+    end);
 end;
 
 -- Sync message (decoded from captures 441: Perfect / Trust II, 0x02A packets):
@@ -427,9 +453,10 @@ function SUNBREEZE2021.endDance(zoneId)
                 tier = math.min(st.streak[pid] or 0, 3);
                 st.streak[pid] = (st.streak[pid] or 0) + 1;
             end
-            if (tier == 3) then
-                st.perfect = st.perfect or {};
-                st.perfect[pid] = true;
+            -- remember what the Moogle owes this player (kept across logouts until claimed)
+            local owed = (tier == 3) and SUNBREEZE2021.OWED_PERFECT or SUNBREEZE2021.OWED_SYNC;
+            if (owed > p:getVar(SUNBREEZE2021.REWARD_VAR)) then
+                p:setVar(SUNBREEZE2021.REWARD_VAR, owed);
             end
             if (off ~= nil) then
                 local msg = (st.bondVariant and SUNBREEZE2021.BOND_MSG or SUNBREEZE2021.SYNC_MSG) + off;
@@ -447,38 +474,58 @@ function SUNBREEZE2021.registerMumor(zoneId, mumorNpc)
 end;
 
 -- ---------------------------------------------------------------------------
--- Rewards (Moogle hand-out). Item ids verified three ways: id_bridge (Topaz = LSB),
--- dsp-fresh sql/item_basic.sql, and the 0x020 packets in the Perfect capture; spot-checked in
--- Valhalla's db (db.valhalla.group item 27467).
--- "Perfect" = reached sync tier 3 in Firesday Night Fever. INFERRED from the capture (the Perfect run
--- shows tiers 0-3; no capture shows what the exact threshold is). Other-run rewards from captures
--- (30 Goshikitenge / Cipher of Mumor's alter ego) and Trust Mumor II are NOT wired: their ids are unresolved.
+-- Rewards (Moogle hand-out), claimed by talking to the zone's Sunbreeze Moogle after a show.
+-- Item ids: dsp-fresh item_basic; hood/coat/cuffs/pants/boots, cipher and goshikitenge also seen in capture 0x020 packets.
+--   * perfect (tier 3 = all four Firesday dances) -> Agent set (male) / Starlet set (female). Captured for the Agent set.
+--   * otherwise any synchronized dance -> Cipher: Mumor if not held, else 30 Goshikitenge. Both seen in captures 441;
+--     the choice between them follows the wiki, and the amount (30) is the only one captured (scaling by syncs unknown).
+-- NOT wired: Trust: Mumor II, Cosmic Designs, After-party Pass, Gobbiedial key. Trust: Mumor does not exist on this
+-- branch, so the cipher is held as an item and teaches nothing yet.
 -- ---------------------------------------------------------------------------
-SUNBREEZE2021.AGENT_SET = { 25606, 26974, 27111, 27296, 27467 }; -- hood, coat, cuffs, pants, boots
+SUNBREEZE2021.REWARD_VAR = "Sunbreeze_Reward";
+SUNBREEZE2021.OWED_SYNC = 1;
+SUNBREEZE2021.OWED_PERFECT = 2;
+SUNBREEZE2021.AGENT_SET = { 25606, 26974, 27111, 27296, 27467 };   -- hood, coat, cuffs, pants, boots
+SUNBREEZE2021.STARLET_SET = { 25607, 26975, 27112, 27297, 27468 }; -- flower, jabot, gloves, skirt, boots
+SUNBREEZE2021.CIPHER_MUMOR = 10135;
+SUNBREEZE2021.GOSHIKITENGE = 5725;
+SUNBREEZE2021.GOSHIKITENGE_QTY = 30;
 
--- Call from the Moogle's onTrigger after the show. `textIds` = that zone's TextIDs table
--- (ITEM_OBTAINED, ITEM_CANNOT_BE_OBTAINED). Returns true if the set was given.
-function SUNBREEZE2021.giveAgentSet(player, zoneId, textIds)
+-- `textIds` needs ITEM_OBTAINED and ITEM_CANNOT_BE_OBTAINED for the player's zone.
+-- Returns true when the player was owed something (given, or blocked by a full inventory).
+function SUNBREEZE2021.claimReward(player, textIds)
     if (not isSunbreeze2021AddonEnabled()) then return false; end
-    local st = SUNBREEZE2021.state[zoneId];
-    local pid = player:getID();
-    if (st == nil or st.perfect == nil or st.perfect[pid] ~= true) then return false; end
-    -- the pieces are RaEx (Valhalla db): skip any the player already holds in any container
-    local missing = {};
-    for _, itemId in ipairs(SUNBREEZE2021.AGENT_SET) do
-        if (not player:hasItem(itemId)) then
-            table.insert(missing, itemId);
+    local owed = player:getVar(SUNBREEZE2021.REWARD_VAR);
+    if (owed == 0) then return false; end
+    local st = SUNBREEZE2021.state[player:getZoneID()];
+    if (st ~= nil and (st.showEnd or 0) > os.time()) then return false; end -- after the show only
+
+    local items = {};
+    if (owed == SUNBREEZE2021.OWED_PERFECT) then
+        local set = (player:getGender() == 1) and SUNBREEZE2021.AGENT_SET or SUNBREEZE2021.STARLET_SET;
+        for _, itemId in ipairs(set) do
+            if (not player:hasItem(itemId)) then table.insert(items, { itemId, 1 }); end
         end
     end
-    if (#missing > 0 and player:getFreeSlotsCount() < #missing) then
-        player:messageSpecial(textIds.ITEM_CANNOT_BE_OBTAINED, missing[1]);
-        return false;
-    end
-    for _, itemId in ipairs(missing) do
-        if (player:addItem(itemId)) then
-            player:messageSpecial(textIds.ITEM_OBTAINED, itemId);
+    if (#items == 0) then -- not perfect, or the set is already held
+        if (not player:hasItem(SUNBREEZE2021.CIPHER_MUMOR)) then
+            items = { { SUNBREEZE2021.CIPHER_MUMOR, 1 } };
+        else
+            items = { { SUNBREEZE2021.GOSHIKITENGE, SUNBREEZE2021.GOSHIKITENGE_QTY } };
         end
     end
-    st.perfect[pid] = nil; -- one set per perfect run
-    return #missing > 0;
+
+    if (player:getFreeSlotsCount() < #items) then
+        player:messageSpecial(textIds.ITEM_CANNOT_BE_OBTAINED, items[1][1]);
+        return true; -- still owed
+    end
+    for _, item in ipairs(items) do
+        if (not player:addItem(item[1], item[2])) then
+            player:messageSpecial(textIds.ITEM_CANNOT_BE_OBTAINED, item[1]);
+            return true;
+        end
+        player:messageSpecial(textIds.ITEM_OBTAINED, item[1]);
+    end
+    player:setVar(SUNBREEZE2021.REWARD_VAR, 0);
+    return true;
 end;
