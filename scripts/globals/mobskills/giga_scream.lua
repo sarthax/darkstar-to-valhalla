@@ -3,6 +3,7 @@
 -- Family: Roc / GiantBird
 -- Description: Threefold physical attack on a single target.
 -- Source: LSB ee1f794 scripts/actions/mobskills/giga_scream.lua (adapted to DSP API)
+-- Shadows: LSB NUMSHADOWS_3 (always 3, not hitslanded)
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
@@ -18,7 +19,7 @@ function onMobWeaponSkill(target, mob, skill)
     local accmod = 1;
     local dmgmod = 1.0;
     local info = MobPhysicalMove(mob,target,skill,numhits,accmod,dmgmod,TP_NO_EFFECT);
-    local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_PHYSICAL,MOBPARAM_SLASH,info.hitslanded);
+    local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_PHYSICAL,MOBPARAM_SLASH,MOBPARAM_3_SHADOW);
     target:delHP(dmg);
     return dmg;
 end;
