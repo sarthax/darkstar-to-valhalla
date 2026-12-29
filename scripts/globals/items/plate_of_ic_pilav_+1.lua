@@ -14,6 +14,9 @@
 -- Ranged ATT % 22
 -- Ranged ATT Cap 70
 -----------------------------------------
+---@type TItemFood
+-- Aligned to LSB ee1f794 scripts/items/plate_of_ic_pilav_+1.lua
+-----------------------------------------
 
 require("scripts/globals/status");
 
@@ -37,9 +40,9 @@ function onItemUse(target)
     target:addStatusEffect(EFFECT_FOOD,0,0,14400,5585);
 end;
 
------------------------------------
+-----------------------------------------
 -- onEffectGain Action
------------------------------------
+-----------------------------------------
 
 function onEffectGain(target,effect)
     target:addMod(MOD_FOOD_HPP, 14);
@@ -60,13 +63,13 @@ end;
 
 function onEffectLose(target,effect)
     target:delMod(MOD_FOOD_HPP, 14);
-    target:delMod(MOD_FOOD_HP_CAP, 65);
-    target:delMod(MOD_STR, 4);
-    target:delMod(MOD_VIT, -1);
-    target:delMod(MOD_INT, -1);
+    target:delMod(MOD_FOOD_HP_CAP, 70);
+    target:delMod(MOD_STR, 5);
+    target:delMod(MOD_VIT, -2);
+    target:delMod(MOD_INT, -2);
     target:delMod(MOD_HPHEAL, 1);
     target:delMod(MOD_FOOD_ATTP, 22);
-    target:delMod(MOD_FOOD_ATT_CAP, 65);
+    target:delMod(MOD_FOOD_ATT_CAP, 70);
     target:delMod(MOD_FOOD_RATTP, 22);
-    target:delMod(MOD_FOOD_RATT_CAP, 65);
+    target:delMod(MOD_FOOD_RATT_CAP, 70);
 end;

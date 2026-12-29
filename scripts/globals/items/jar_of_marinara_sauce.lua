@@ -5,6 +5,10 @@
 -----------------------------------------
 -- Mind 2
 -- Intelligence 1
+-- HP recovered while healing +1
+-----------------------------------------
+---@type TItemFood
+-- Aligned to LSB ee1f794 scripts/items/jar_of_marinara_sauce.lua
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -36,6 +40,7 @@ end;
 function onEffectGain(target,effect)
     target:addMod(MOD_MND, 2);
     target:addMod(MOD_INT, 1);
+    target:addMod(MOD_HPHEAL, 1);
 end;
 
 -----------------------------------------
@@ -45,4 +50,5 @@ end;
 function onEffectLose(target,effect)
     target:delMod(MOD_MND, 2);
     target:delMod(MOD_INT, 1);
+    target:delMod(MOD_HPHEAL, 1);
 end;

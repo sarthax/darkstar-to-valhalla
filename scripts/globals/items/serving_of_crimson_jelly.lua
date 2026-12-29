@@ -6,7 +6,10 @@
 -- Magic % 12
 -- Magic Cap 85
 -- Intelligence 6
--- Magic Regen While Healing 1
+-- Magic Regen While Healing 2
+-----------------------------------------
+---@type TItemFood
+-- Aligned to LSB ee1f794 scripts/items/serving_of_crimson_jelly.lua
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -39,7 +42,7 @@ function onEffectGain(target,effect)
     target:addMod(MOD_FOOD_MPP, 12);
     target:addMod(MOD_FOOD_MP_CAP, 85);
     target:addMod(MOD_INT, 6);
-    target:addMod(MOD_MPHEAL, 1);
+    target:addMod(MOD_MPHEAL, 2);
 end;
 
 -----------------------------------------
@@ -50,5 +53,5 @@ function onEffectLose(target,effect)
     target:delMod(MOD_FOOD_MPP, 12);
     target:delMod(MOD_FOOD_MP_CAP, 85);
     target:delMod(MOD_INT, 6);
-    target:delMod(MOD_MPHEAL, 1);
+    target:delMod(MOD_MPHEAL, 2);
 end;

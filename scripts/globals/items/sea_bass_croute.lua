@@ -11,6 +11,9 @@
 -- HP recovered while healing 9
 -- MP recovered while healing 2
 -----------------------------------------
+---@type TItemFood
+-- Aligned to LSB ee1f794 scripts/items/sea_bass_croute.lua
+-----------------------------------------
 
 require("scripts/globals/status");
 
@@ -34,14 +37,15 @@ function onItemUse(target)
     target:addStatusEffect(EFFECT_FOOD,0,0,1800,4353);
 end;
 
------------------------------------
+-----------------------------------------
 -- onEffectGain Action
------------------------------------
+-----------------------------------------
 
 function onEffectGain(target,effect)
     target:addMod(MOD_FOOD_MPP, 5);
     target:addMod(MOD_FOOD_MP_CAP, 150);
     target:addMod(MOD_DEX, 4);
+    target:addMod(MOD_MND, 5);
     target:addMod(MOD_ACC, 3);
     target:addMod(MOD_FOOD_RACCP, 6);
     target:addMod(MOD_FOOD_RACC_CAP, 20);
@@ -57,6 +61,7 @@ function onEffectLose(target,effect)
     target:delMod(MOD_FOOD_MPP, 5);
     target:delMod(MOD_FOOD_MP_CAP, 150);
     target:delMod(MOD_DEX, 4);
+    target:delMod(MOD_MND, 5);
     target:delMod(MOD_ACC, 3);
     target:delMod(MOD_FOOD_RACCP, 6);
     target:delMod(MOD_FOOD_RACC_CAP, 20);

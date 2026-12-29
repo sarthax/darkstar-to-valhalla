@@ -4,11 +4,14 @@
 -- Food Effect: 30Min, All Races
 -----------------------------------------
 -- Dexterity 3
--- Mind -3
+-- Mind -1
 -- Attack % 14
 -- Attack Cap 75
 -- Ranged ATT % 14
 -- Ranged ATT Cap 75
+-----------------------------------------
+---@type TItemFood
+-- Aligned to LSB ee1f794 scripts/items/roast_pipira.lua
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -33,13 +36,13 @@ function onItemUse(target)
     target:addStatusEffect(EFFECT_FOOD,0,0,1800,4538);
 end;
 
------------------------------------
+-----------------------------------------
 -- onEffectGain Action
------------------------------------
+-----------------------------------------
 
 function onEffectGain(target,effect)
     target:addMod(MOD_DEX, 3);
-    target:addMod(MOD_MND, -3);
+    target:addMod(MOD_MND, -1);
     target:addMod(MOD_FOOD_ATTP, 14);
     target:addMod(MOD_FOOD_ATT_CAP, 75);
     target:addMod(MOD_FOOD_RATTP, 14);
@@ -52,7 +55,7 @@ end;
 
 function onEffectLose(target,effect)
     target:delMod(MOD_DEX, 3);
-    target:delMod(MOD_MND, -3);
+    target:delMod(MOD_MND, -1);
     target:delMod(MOD_FOOD_ATTP, 14);
     target:delMod(MOD_FOOD_ATT_CAP, 75);
     target:delMod(MOD_FOOD_RATTP, 14);

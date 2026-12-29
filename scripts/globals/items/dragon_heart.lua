@@ -1,13 +1,16 @@
 -----------------------------------------
 -- ID: 4486
 -- Item: Dragon Heart
--- Food Effect: 3 Hr, Galka Only
+-- Food Effect: 5 Min, Galka Only
 -----------------------------------------
 -- Strength 7
 -- Intelligence -9
 -- MP -40
 -- HP 40
--- Dragon Killer 10
+-- Demon Killer 10
+-----------------------------------------
+-- Review fix: duration 300 (LSB 5*60), keep Galka-only + MOD_EAT_RAW_MEAT
+-- exception from prior DSP script; DEMON_KILLER per LSB ee1f794.
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -35,7 +38,7 @@ end;
 -----------------------------------------
 
 function onItemUse(target)
-    target:addStatusEffect(EFFECT_FOOD,0,0,10800,4486);
+    target:addStatusEffect(EFFECT_FOOD,0,0,300,4486);
 end;
 
 -----------------------------------
@@ -47,7 +50,7 @@ function onEffectGain(target,effect)
     target:addMod(MOD_INT, -9);
     target:addMod(MOD_MP, -40);
     target:addMod(MOD_HP, 40);
-    target:addMod(MOD_DRAGON_KILLER, 10);
+    target:addMod(MOD_DEMON_KILLER, 10);
 end;
 
 -----------------------------------------
@@ -59,5 +62,5 @@ function onEffectLose(target,effect)
     target:delMod(MOD_INT, -9);
     target:delMod(MOD_MP, -40);
     target:delMod(MOD_HP, 40);
-    target:delMod(MOD_DRAGON_KILLER, 10);
+    target:delMod(MOD_DEMON_KILLER, 10);
 end;
