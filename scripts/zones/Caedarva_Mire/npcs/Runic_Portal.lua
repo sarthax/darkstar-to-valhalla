@@ -80,7 +80,7 @@ function onEventFinish(player,csid,option)
     elseif (csid == 125 and option == 1) then
         player:addNationTeleport(AHTURHGAN,4);
         toChamberOfPassage(player);
-    elseif ((csid == 134 or 131) and option == 1) then
+    elseif ((csid == 134 or csid == 131) and option == 1) then
         toChamberOfPassage(player);
     end
 
