@@ -1,0 +1,11 @@
+SELECT VERSION() => 12.3.2-MariaDB
+SELECT @@port => 33907
+SELECT @@bind_address => 127.0.0.1
+SELECT @@datadir => D:\Claude\dsp-wt-ah-txn-1a\tmp\ah-txn-1a-live\data\
+SELECT @@transaction_isolation => REPEATABLE-READ
+SELECT @@global.autocommit => 1
+SELECT @@default_storage_engine => InnoDB
+SELECT @@skip_name_resolve => 1
+SELECT GROUP_CONCAT(schema_name) FROM information_schema.schemata => information_schema,ahq_synth,test
+SELECT GROUP_CONCAT(table_name,':',engine) FROM information_schema.tables WHERE table_schema='ahq_synth' => t_main:InnoDB,t_op:InnoDB
+GRANTS(ahq_obs): ['GRANT USAGE ON *.* TO `ahq_obs`@`127.0.0.1`', 'GRANT SELECT ON `ahq_synth`.* TO `ahq_obs`@`127.0.0.1`', 'GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, EVENT, TRIGGER, DELETE HISTORY, SHOW CREATE ROUTINE ON `test`.* TO PUBLIC', 'GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, EVENT, TRIGGER, DELETE HISTORY, SHOW CREATE ROUTINE ON `test\\_%`.* TO PUBLIC']

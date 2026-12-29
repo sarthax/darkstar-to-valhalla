@@ -1,0 +1,5 @@
+state helper: PASS
+wrapper (real sql.cpp, fake driver): PASS, 1525 checks, 0 failures
+connector probe (real libmariadb64.dll, loopback fake server): PASS, 5 cases
+auction display regression: exit 0
+Release x64 rebuild: 0 errors, 1062 warnings

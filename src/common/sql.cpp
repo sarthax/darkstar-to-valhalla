@@ -26,10 +26,39 @@
 #include "../common/taskmgr.h"
 
 #include "sql.h"
-
 #include <string.h>
 #include <stdlib.h>
 #include <cstdio>
+#include <cctype>
+#include <atomic>
+
+static std::atomic<uint64_t> g_sqlConnectionGeneration{ 0 };
+
+static uint64_t Sql_NextConnectionGeneration()
+{
+    uint64_t generation = ++g_sqlConnectionGeneration;
+    if (generation == 0)
+        generation = ++g_sqlConnectionGeneration;
+    return generation;
+}
+
+// Frees the stored result without an ownership check. Internal use only.
+static void Sql_ReleaseResult(Sql_t* self)
+{
+    if (self->result)
+    {
+        mysql_free_result(self->result);
+        self->result  = NULL;
+        self->row     = NULL;
+        self->lengths = NULL;
+    }
+}
+
+static void Sql_Quarantine(Sql_t* self)
+{
+    Sql_ReleaseResult(self);
+    self->transaction.quarantine();
+}
 
 /************************************************************************
 *																		*
@@ -57,10 +86,31 @@ Sql_t* Sql_Malloc(void)
 
     self = new Sql_t{};
 	mysql_init(&self->handle);
+	self->conn = &self->handle;
 	self->lengths = NULL;
 	self->result  = NULL;
 	self->keepalive = CTaskMgr::TASK_INVALID;
+	self->managed = false;
+	self->connectionGeneration = 0;
+	self->managedThreadId = 0;
 	return self;
+}
+
+Sql_t* Sql_MallocManaged(void)
+{
+    // The connector allocates and sizes its own MYSQL object; the vendored
+    // header does not describe the DLL's layout. mysql_close frees it.
+    MYSQL* conn = mysql_init(nullptr);
+    if (!conn)
+    {
+        ShowSQL("mysql_init failed for a managed handle\n");
+        return nullptr;
+    }
+    Sql_t* self = new Sql_t{};
+    self->conn = conn;
+    self->keepalive = CTaskMgr::TASK_INVALID;
+    self->managed = true;
+    return self;
 }
 
 /************************************************************************
@@ -74,13 +124,39 @@ int32 Sql_Connect(Sql_t* self, const char* user, const char* passwd, const char*
 	if( self == NULL )
 		return SQL_ERROR;
 
-    self->buf.clear();
-	if( !mysql_real_connect(&self->handle, host, user, passwd, db, (uint32)port, NULL/*unix_socket*/, 0/*clientflag*/) )
+	if (self->managed)
 	{
-		ShowSQL("%s\n", mysql_error(&self->handle));
+		// A managed handle is connected once. Never re-run connect on a live,
+		// owned or quarantined handle.
+		if (self->transaction.phase() != SqlManagedTransactionState::Phase::Disconnected)
+			return SQL_ERROR;
+
+		// Verified against the shipped libmariadb64.dll by
+		// tools/tests/sql_connector_probe.py. Do not write MYSQL::reconnect: the
+		// vendored header's struct layout does not match the DLL.
+		my_bool reconnect = 0;
+		if (mysql_options(self->conn, MYSQL_OPT_RECONNECT, &reconnect) != 0)
+			return SQL_ERROR;
+	}
+
+    self->buf.clear();
+	if( !mysql_real_connect(self->conn, host, user, passwd, db, (uint32)port, NULL/*unix_socket*/, 0/*clientflag*/) )
+	{
+		ShowSQL("%s\n", mysql_error(self->conn));
 		return SQL_ERROR;
 	}
-	
+
+	if (self->managed)
+	{
+		self->connectionGeneration = Sql_NextConnectionGeneration();
+		self->managedThreadId = mysql_thread_id(self->conn);
+		if (self->managedThreadId == 0 || !self->transaction.connected(self->connectionGeneration))
+		{
+			Sql_Quarantine(self);
+			return SQL_ERROR;
+		}
+	}
+
 	return SQL_SUCCESS;
 }
 
@@ -151,7 +227,9 @@ int32 Sql_GetColumnNames(Sql_t* self, const char* table, char* out_buf, size_t b
 
 int32 Sql_SetEncoding(Sql_t* self, const char* encoding)
 {
-	if( self && mysql_set_character_set(&self->handle, encoding) == 0 )
+	if (self && self->managed)
+		return SQL_ERROR;
+	if( self && mysql_set_character_set(self->conn, encoding) == 0 )
 	{
 		return SQL_SUCCESS;
 	}
@@ -166,7 +244,9 @@ int32 Sql_SetEncoding(Sql_t* self, const char* encoding)
 
 int32 Sql_Ping(Sql_t* self)
 {
-	if( self && mysql_ping(&self->handle) == 0 )
+	if (self && self->managed)
+		return SQL_ERROR;
+	if( self && mysql_ping(self->conn) == 0 )
 	{
 		return SQL_SUCCESS;
 	}
@@ -199,6 +279,8 @@ static int32 Sql_P_KeepaliveTimer(time_point tick,CTaskMgr::CTask* PTask)
 
 int32 Sql_Keepalive(Sql_t* self)
 {
+	if (self && self->managed)
+		return SQL_ERROR;
 	uint32 timeout, ping_interval;
 
 	// set a default value first
@@ -225,8 +307,14 @@ int32 Sql_Keepalive(Sql_t* self)
 
 size_t Sql_EscapeStringLen(Sql_t* self, char *out_to, const char *from, size_t from_len)
 {
+	if (self && self->managed)
+	{
+		// Managed handles escape through Sql_ManagedEscapeStringLen.
+		out_to[0] = '\0';
+		return 0;
+	}
 	if( self )
-		return (size_t)mysql_real_escape_string(&self->handle, out_to, from, (uint32)from_len);
+		return (size_t)mysql_real_escape_string(self->conn, out_to, from, (uint32)from_len);
 	else
 		return (size_t)mysql_escape_string(out_to, from, (uint32)from_len);
 }
@@ -248,31 +336,35 @@ size_t Sql_EscapeString(Sql_t* self, char *out_to, const char *from)
 *																		*
 ************************************************************************/
 
-int32 Sql_QueryStr(Sql_t* self, const char* query)
+static int32 Sql_ExecStr(Sql_t* self, const char* query)
 {
-	if( self == NULL )
-		return SQL_ERROR;
-
-	Sql_FreeResult(self);
+	Sql_ReleaseResult(self);
     self->buf.clear();
 	self->buf += query;
-	if( mysql_real_query(&self->handle, self->buf.c_str(), self->buf.length()) )
+	if( mysql_real_query(self->conn, self->buf.c_str(), self->buf.length()) )
 	{
 		// 2026-09-14, temporary diagnostic: print the actual failing query text alongside
 		// MariaDB's own truncated "near '...'" fragment, to pin down which query is malformed
 		// instead of guessing from the fragment alone. Safe to remove once root-caused.
-		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
+		ShowSQL("DB error - %s\n", mysql_error(self->conn));
 		ShowSQL("DB error query text - %s\n", self->buf.c_str());
 		return SQL_ERROR;
 	}
-	self->result = mysql_store_result(&self->handle);
-	if( mysql_errno(&self->handle) != 0 )
+	self->result = mysql_store_result(self->conn);
+	if( mysql_errno(self->conn) != 0 )
 	{
-		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
+		ShowSQL("DB error - %s\n", mysql_error(self->conn));
 		ShowSQL("DB error query text - %s\n", self->buf.c_str());
 		return SQL_ERROR;
 	}
 	return SQL_SUCCESS;
+}
+
+int32 Sql_QueryStr(Sql_t* self, const char* query)
+{
+	if( self == NULL || self->managed )
+		return SQL_ERROR;
+	return Sql_ExecStr(self, query);
 }
 
 /************************************************************************
@@ -283,9 +375,10 @@ int32 Sql_QueryStr(Sql_t* self, const char* query)
 
 uint64 Sql_AffectedRows(Sql_t* self)
 {
+	if (self && self->managed) return 0;
 	if( self )
 	{
-		return (uint64)mysql_affected_rows(&self->handle);
+		return (uint64)mysql_affected_rows(self->conn);
 	}
 	return 0;
 }
@@ -299,9 +392,10 @@ uint64 Sql_AffectedRows(Sql_t* self)
 
 uint64 Sql_LastInsertId(Sql_t* self)
 {
+	if (self && self->managed) return 0;
 	if( self )
 	{
-		return (uint64)mysql_insert_id(&self->handle);
+		return (uint64)mysql_insert_id(self->conn);
 	}
 	return 0;
 }
@@ -314,6 +408,7 @@ uint64 Sql_LastInsertId(Sql_t* self)
 
 uint32 Sql_NumColumns(Sql_t* self)
 {
+	if (self && self->managed) return 0;
 	if( self && self->result )
 	{
 		return (uint32)mysql_num_fields(self->result);
@@ -329,6 +424,7 @@ uint32 Sql_NumColumns(Sql_t* self)
 
 uint64 Sql_NumRows(Sql_t* self)
 {
+	if (self && self->managed) return 0;
 	if( self && self->result )
 	{
 		return (uint64)mysql_num_rows(self->result);
@@ -344,6 +440,7 @@ uint64 Sql_NumRows(Sql_t* self)
 
 int32 Sql_NextRow(Sql_t* self)
 {
+	if (self && self->managed) return SQL_ERROR;
 	if( self && self->result )
 	{
 		self->row = mysql_fetch_row(self->result);
@@ -353,7 +450,7 @@ int32 Sql_NextRow(Sql_t* self)
 			return SQL_SUCCESS;
 		}
 		self->lengths = NULL;
-		if( mysql_errno(&self->handle) == 0 )
+		if( mysql_errno(self->conn) == 0 )
 		{
 			return SQL_NO_DATA;
 		}
@@ -370,6 +467,7 @@ int32 Sql_NextRow(Sql_t* self)
 
 int32 Sql_GetData(Sql_t* self, size_t col, char** out_buf, size_t* out_len)
 {
+	if (self && self->managed) return SQL_ERROR;
 	if( self && self->row )
 	{
 		if( col < Sql_NumColumns(self) )
@@ -396,6 +494,7 @@ int32 Sql_GetData(Sql_t* self, size_t col, char** out_buf, size_t* out_len)
 
 int8* Sql_GetData(Sql_t* self, size_t col)
 {
+	if (self && self->managed) return NULL;
 	if( self && self->row )
 	{
 		if( col < Sql_NumColumns(self) )
@@ -415,6 +514,7 @@ int8* Sql_GetData(Sql_t* self, size_t col)
 
 int32 Sql_GetIntData(Sql_t *self, size_t col)
 {
+	if (self && self->managed) return 0;
 	if( self && self->row )
 	{
 		if( col < Sql_NumColumns(self) )
@@ -434,6 +534,7 @@ int32 Sql_GetIntData(Sql_t *self, size_t col)
 
 uint32 Sql_GetUIntData(Sql_t *self, size_t col)
 {
+	if (self && self->managed) return 0;
 	if( self && self->row )
 	{
 		if( col < Sql_NumColumns(self) )
@@ -453,6 +554,7 @@ uint32 Sql_GetUIntData(Sql_t *self, size_t col)
 
 float Sql_GetFloatData(Sql_t *self, size_t col)
 {
+	if (self && self->managed) return 0;
 	if( self && self->row )
 	{
 		if( col < Sql_NumColumns(self) )
@@ -472,12 +574,9 @@ float Sql_GetFloatData(Sql_t *self, size_t col)
 
 void Sql_FreeResult(Sql_t* self)
 {
-	if( self && self->result )
+	if( self && !self->managed )
 	{
-		mysql_free_result(self->result);
-		self->result  = NULL;
-		self->row     = NULL;
-		self->lengths = NULL;
+		Sql_ReleaseResult(self);
 	}
 }
 
@@ -509,7 +608,16 @@ void Sql_Free(Sql_t* self)
 {
 	if( self )
 	{
-        mysql_close(&self->handle);
+		if (self->managed)
+		{
+			if (self->transaction.owned())
+			{
+				ShowSQL("Sql_Free refused: managed handle is owned (use Sql_ManagedDiscard)\n");
+				return;
+			}
+			Sql_ReleaseResult(self);
+		}
+        mysql_close(self->conn);
 		Sql_FreeResult(self);
 		if( self->keepalive != CTaskMgr::TASK_INVALID ) CTaskMgr::getInstance()->RemoveTask("Sql_P_KeepAliveTimer");
 		delete self;
@@ -518,9 +626,10 @@ void Sql_Free(Sql_t* self)
 
 bool Sql_SetAutoCommit(Sql_t* self, bool value)
 {
+    if (self && self->managed) return false;
     uint8 val = (value) ? 1 : 0;
 
-    //if( self && mysql_autocommit(&self->handle, val) == 0)
+    //if( self && mysql_autocommit(self->conn, val) == 0)
     if( self && Sql_Query(self, "SET @@autocommit = %u", val) != SQL_ERROR)
     {
         return true;
@@ -530,18 +639,32 @@ bool Sql_SetAutoCommit(Sql_t* self, bool value)
     return false;
 }
 
+bool Sql_TryGetAutoCommit(Sql_t* self, bool* enabled)
+{
+    if (self && self->managed) return false;
+    if (!self || !enabled || Sql_Query(self, "SELECT @@autocommit;") == SQL_ERROR ||
+        Sql_NumRows(self) != 1 || Sql_NextRow(self) != SQL_SUCCESS)
+    {
+        return false;
+    }
+
+    char* value = nullptr;
+    size_t length = 0;
+    if (Sql_GetData(self, 0, &value, &length) != SQL_SUCCESS || !value ||
+        length != 1 || (value[0] != '0' && value[0] != '1'))
+    {
+        return false;
+    }
+    *enabled = value[0] == '1';
+    return true;
+}
+
 bool Sql_GetAutoCommit(Sql_t* self)
 {
-    if( self )
+    bool enabled = false;
+    if (Sql_TryGetAutoCommit(self, &enabled))
     {
-        int32 ret = Sql_Query(self, "SELECT @@autocommit;");
-
-        if( ret != SQL_ERROR && 
-           Sql_NumRows(self) > 0 && 
-           Sql_NextRow(self) == SQL_SUCCESS )
-        {
-            return (Sql_GetUIntData(self, 0) == 1);
-        }
+        return enabled;
     }
 
     ShowFatalError("Sql_GetAutoCommit: SQL_ERROR\n");
@@ -550,6 +673,7 @@ bool Sql_GetAutoCommit(Sql_t* self)
 
 bool Sql_TransactionStart(Sql_t* self)
 {
+    if (self && self->managed) return false;
     if( self && Sql_Query(self, "START TRANSACTION;") != SQL_ERROR)
     {
         return true;
@@ -561,7 +685,8 @@ bool Sql_TransactionStart(Sql_t* self)
 
 bool Sql_TransactionCommit(Sql_t* self)
 {
-    if( self && mysql_commit(&self->handle) == 0)
+    if (self && self->managed) return false;
+    if( self && mysql_commit(self->conn) == 0)
     {
         return true;
     }
@@ -572,7 +697,8 @@ bool Sql_TransactionCommit(Sql_t* self)
 
 bool Sql_TransactionRollback(Sql_t* self)
 {
-    //if( self && mysql_rollback(&self->handle) == 0)
+    if (self && self->managed) return false;
+    //if( self && mysql_rollback(self->conn) == 0)
     if( self && Sql_Query(self, "ROLLBACK;") != SQL_ERROR)
     {
         return true;
@@ -580,4 +706,210 @@ bool Sql_TransactionRollback(Sql_t* self)
 
     ShowFatalError("Sql_TransactionRollback: SQL_ERROR\n");
     return false;
+}
+
+/************************************************************************
+*																		*
+*  Managed (opt-in) transactions. Every operation after connect needs	*
+*  the owner capability; a refused call reaches no native driver entry.	*
+*																		*
+************************************************************************/
+
+static bool Sql_Owns(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    return self && self->managed &&
+        (self->transaction.validate(owner) || self->transaction.validateAcquired(owner));
+}
+
+static bool Sql_IsActiveOwner(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    return self && self->managed && self->transaction.validate(owner);
+}
+
+static bool Sql_SameConnection(Sql_t* self)
+{
+    return mysql_thread_id(self->conn) == self->managedThreadId;
+}
+
+bool Sql_ManagedAcquire(Sql_t* self, SqlManagedTransactionState::Owner* owner)
+{
+    return self && self->managed && owner && self->transaction.acquire(*owner);
+}
+
+bool Sql_ManagedIsQuarantined(const Sql_t* self)
+{
+    return self && self->managed && self->transaction.phase() == SqlManagedTransactionState::Phase::Quarantined;
+}
+
+bool Sql_ManagedBegin(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!self || !self->managed || !self->transaction.validateAcquired(owner))
+        return false;
+
+    // Admission requires the original connection with autocommit known to be on.
+    // Anything else is an unexplained session state: quarantine it.
+    bool autoCommit = false;
+    if (Sql_SameConnection(self) && Sql_ExecStr(self, "SELECT @@autocommit;") != SQL_ERROR &&
+        self->result && mysql_num_rows(self->result) == 1)
+    {
+        MYSQL_ROW row = mysql_fetch_row(self->result);
+        unsigned long* lengths = row ? mysql_fetch_lengths(self->result) : NULL;
+        autoCommit = row && lengths && row[0] && lengths[0] == 1 && row[0][0] == '1';
+    }
+    Sql_ReleaseResult(self);
+    // Revalidate identity immediately before START TRANSACTION.
+    if (!autoCommit || !Sql_SameConnection(self) ||
+        Sql_ExecStr(self, "START TRANSACTION;") == SQL_ERROR || !Sql_SameConnection(self))
+    {
+        Sql_Quarantine(self);
+        return false;
+    }
+    Sql_ReleaseResult(self);
+    return self->transaction.begin(owner);
+}
+
+// Allow-list of the leading keyword. This is not a SQL parser; see the slice README.
+static bool Sql_ManagedStatementAllowed(const char* query)
+{
+    while (*query == ' ' || *query == '\t' || *query == '\r' || *query == '\n')
+        ++query;
+    std::string word;
+    while (isalpha((unsigned char)*query))
+        word += (char)toupper((unsigned char)*query++);
+    return word == "SELECT" || word == "INSERT" || word == "UPDATE" || word == "DELETE" || word == "REPLACE";
+}
+
+int32 Sql_ManagedQueryStr(Sql_t* self, const SqlManagedTransactionState::Owner& owner, const char* query)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !query || !Sql_ManagedStatementAllowed(query))
+        return SQL_ERROR;
+
+    if (!Sql_SameConnection(self) || Sql_ExecStr(self, query) == SQL_ERROR || !Sql_SameConnection(self))
+    {
+        Sql_Quarantine(self);
+        return SQL_ERROR;
+    }
+    return SQL_SUCCESS;
+}
+
+bool Sql_ManagedEscapeStringLen(Sql_t* self, const SqlManagedTransactionState::Owner& owner,
+    char* out_to, const char* from, size_t from_len, size_t* out_len)
+{
+    if (!Sql_Owns(self, owner) || !out_to || !from)
+        return false;
+    const size_t length = (size_t)mysql_real_escape_string(self->conn, out_to, from, (uint32)from_len);
+    if (out_len)
+        *out_len = length;
+    return true;
+}
+
+bool Sql_ManagedAffectedRows(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_rows)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !out_rows)
+        return false;
+    *out_rows = (uint64)mysql_affected_rows(self->conn);
+    return true;
+}
+
+bool Sql_ManagedLastInsertId(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_id)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !out_id)
+        return false;
+    *out_id = (uint64)mysql_insert_id(self->conn);
+    return true;
+}
+
+bool Sql_ManagedNumRows(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_rows)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !self->result || !out_rows)
+        return false;
+    *out_rows = (uint64)mysql_num_rows(self->result);
+    return true;
+}
+
+bool Sql_ManagedNumColumns(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint32* out_columns)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !self->result || !out_columns)
+        return false;
+    *out_columns = (uint32)mysql_num_fields(self->result);
+    return true;
+}
+
+int32 Sql_ManagedNextRow(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !self->result)
+        return SQL_ERROR;
+    self->row = mysql_fetch_row(self->result);
+    if (self->row)
+    {
+        self->lengths = mysql_fetch_lengths(self->result);
+        return SQL_SUCCESS;
+    }
+    self->lengths = NULL;
+    // A stored (fully buffered) result: a null row is the end of the set.
+    return SQL_NO_DATA;
+}
+
+bool Sql_ManagedGetData(Sql_t* self, const SqlManagedTransactionState::Owner& owner,
+    size_t col, char** out_buf, size_t* out_len)
+{
+    if (!Sql_IsActiveOwner(self, owner) || !self->result || !self->row || !out_buf ||
+        col >= (size_t)mysql_num_fields(self->result))
+        return false;
+    *out_buf = self->row[col];
+    if (out_len)
+        *out_len = (size_t)self->lengths[col];
+    return true;
+}
+
+bool Sql_ManagedFreeResult(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!Sql_IsActiveOwner(self, owner))
+        return false;
+    Sql_ReleaseResult(self);
+    return true;
+}
+
+SqlCommitResult Sql_ManagedCommit(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!Sql_IsActiveOwner(self, owner))
+        return SqlCommitResult::NotAttempted;
+    Sql_ReleaseResult(self);
+    // Once the owner asks to commit, any failure leaves the outcome unknown to
+    // this layer. It is never retried or replayed here.
+    if (!Sql_SameConnection(self) || mysql_commit(self->conn) != 0 || !Sql_SameConnection(self))
+    {
+        Sql_Quarantine(self);
+        return SqlCommitResult::Unknown;
+    }
+    self->transaction.release(owner);
+    return SqlCommitResult::Committed;
+}
+
+bool Sql_ManagedRollback(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!Sql_IsActiveOwner(self, owner))
+        return false;
+    Sql_ReleaseResult(self);
+    if (!Sql_SameConnection(self) || mysql_rollback(self->conn) != 0 || !Sql_SameConnection(self))
+    {
+        Sql_Quarantine(self);
+        return false;
+    }
+    return self->transaction.release(owner);
+}
+
+bool Sql_ManagedRelease(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    return self && self->managed && self->transaction.releaseBeforeBegin(owner);
+}
+
+bool Sql_ManagedDiscard(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
+{
+    if (!Sql_Owns(self, owner))
+        return false;
+    // Closing the connection makes the server roll back anything uncommitted.
+    Sql_Quarantine(self);
+    Sql_Free(self);
+    return true;
 }
