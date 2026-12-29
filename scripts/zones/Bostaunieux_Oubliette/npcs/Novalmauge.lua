@@ -95,14 +95,12 @@ function onTrigger(player,npc)
         player:setVar("troubleAtTheSluiceVar",2);
     elseif (tatsVar == 2) then
         player:startEvent(0x0010);
-    -- The rumor Quest
+    -- The rumor Quest (active / offer)
     elseif (theRumor == QUEST_AVAILABLE and player:getFameLevel(SANDORIA) >= 3 and player:getMainLvl() >= 10) then
         player:startEvent(0x000d);
     elseif (theRumor == QUEST_ACCEPTED) then
         player:startEvent(0x000b);
-    elseif (theRumor == QUEST_COMPLETED) then
-        player:startEvent(0x000e); -- Standard dialog after "The Rumor"
-        player:setVar("theHolyCrestCheck",0);
+    -- Souls in Shadow (WS) above completed-quest defaults
     elseif (souls == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(5);
@@ -118,6 +116,9 @@ function onTrigger(player,npc)
     elseif (souls == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_SYH, wsQuest.ITEM_SCYTHE_OF_TRIALS)) then
         player:startEvent(0);
+    elseif (theRumor == QUEST_COMPLETED) then
+        player:startEvent(0x000e); -- Standard dialog after "The Rumor"
+        player:setVar("theHolyCrestCheck",0);
     else
         player:startEvent(0x000a); -- Standard dialog
     end

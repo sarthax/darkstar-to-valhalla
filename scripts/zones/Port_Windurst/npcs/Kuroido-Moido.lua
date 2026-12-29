@@ -51,6 +51,7 @@ function onTrigger(player,npc)
     local needToZone = player:needToZone();
     local BrokenWand = player:hasKeyItem(128);
 
+    -- Active Making Amends / Making Amens / Wonder Wands steps and chain offers first
     if (MakingAmends == QUEST_ACCEPTED) then -- MAKING AMENDS: During Quest
         player:startEvent(0x0114);
     elseif (MakingAmends == QUEST_COMPLETED and MakingAmens ~= QUEST_COMPLETED and WonderWands ~= QUEST_COMPLETED and needToZone) then -- MAKING AMENDS: After Quest
@@ -65,14 +66,8 @@ function onTrigger(player,npc)
         player:startEvent(0x011b);
     elseif (MakingAmens == QUEST_ACCEPTED and BrokenWand) then -- Complete Making Amens!
         player:startEvent(0x011c,GIL_RATE*6000);
-    elseif (MakingAmens == QUEST_COMPLETED) then
-        if (WonderWands == QUEST_ACCEPTED) then -- During Wonder Wands dialogue
-            player:startEvent(0x0105);
-        elseif (WonderWands == QUEST_COMPLETED) then -- Post Wonder Wands dialogue
-            player:startEvent(0x010a);
-        else
-            player:startEvent(0x011e,0,937); -- Post Making Amens! dialogue (before Wonder Wands)
-        end
+    elseif (WonderWands == QUEST_ACCEPTED) then -- During Wonder Wands dialogue
+        player:startEvent(0x0105);
     elseif (player:getCurrentMission(ASA) == THAT_WHICH_CURDLES_BLOOD) then
         local item = 0;
         local asaStatus = player:getVar("ASA_Status");
@@ -86,6 +81,7 @@ function onTrigger(player,npc)
 
         -- The Parameters are Item IDs for the Recipe
         player:startEvent(0x035a, item, 1134, 2778, 2778, 4099, 2778);
+    -- Orastery Woes (WS) above completed-quest defaults
     elseif (orastery == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(583);
@@ -101,6 +97,10 @@ function onTrigger(player,npc)
     elseif (orastery == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_CLB, wsQuest.ITEM_CLUB_OF_TRIALS, 230)) then
         player:startEvent(578);
+    elseif (WonderWands == QUEST_COMPLETED) then -- Post Wonder Wands dialogue
+        player:startEvent(0x010a);
+    elseif (MakingAmens == QUEST_COMPLETED) then -- Post Making Amens! dialogue (before Wonder Wands)
+        player:startEvent(0x011e,0,937);
     else
         local rand = math.random(1,2);
         if (rand == 1) then
