@@ -1,26 +1,20 @@
 -----------------------------------
 --
+-- EFFECT_DIVINE_EMBLEM
+-- Mirrors LandSandBoat scripts/effects/divine_emblem.lua
 --
---
+-----------------------------------
+require("scripts/globals/status");
 -----------------------------------
 
------------------------------------
--- onEffectGain Action
------------------------------------
-
-function onEffectGain(target,effect)
+function onEffectGain(target, effect)
+    target:delStatusEffectSilent(EFFECT_DARK_SEAL);
+    target:delStatusEffectSilent(EFFECT_DIVINE_SEAL);
+    target:delStatusEffectSilent(EFFECT_ELEMENTAL_SEAL);
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
-function onEffectTick(target,effect)
+function onEffectTick(target, effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
-function onEffectLose(target,effect)
+function onEffectLose(target, effect)
 end;
