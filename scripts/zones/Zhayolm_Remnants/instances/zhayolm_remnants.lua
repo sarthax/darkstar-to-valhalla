@@ -158,6 +158,9 @@ end
 
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(Zhayolm.text.TIME_TO_COMPLETE, instance:getTimeLimit())
     player:messageSpecial(Zhayolm.text.SALVAGE_START, 1)
     player:addStatusEffectEx(EFFECT_ENCUMBRANCE_I, EFFECT_ENCUMBRANCE_I, 0xFFFF, 0, 6000)
@@ -220,6 +223,9 @@ end
 -- Regions 1-11 are the stage telepads, 12/13 the boss-floor exit pair (csid 211)
 function onRegionEnter(player, region)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end

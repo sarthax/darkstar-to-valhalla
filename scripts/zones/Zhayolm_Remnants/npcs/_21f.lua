@@ -25,7 +25,12 @@ function onEventFinish(player, csid, option, npc)
     if csid == 300 and option == 1 then
         npc:setAnimation(ANIMATION_OPEN_DOOR)
         npc:untargetable(true)
-        npc:getInstance():setLocalVar('stageComplete', 6)
+        do
+            local _inst = npc:getInstance()
+            if (_inst ~= nil) then
+                _inst:setLocalVar('stageComplete', 6)
+            end
+        end
     end
 end
 
