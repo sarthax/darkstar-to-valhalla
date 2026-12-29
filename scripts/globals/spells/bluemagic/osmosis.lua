@@ -24,7 +24,13 @@ function onMagicCastingCheck(caster,target,spell)
 end;
 
 function onSpellCast(caster,target,spell)
-    -- Always attempt buff steal (BG: cannot miss), then HP drain
+    -- Ineffective against undead: skip buff steal and HP drain
+    if (target:isUndead()) then
+        spell:setMsg(75);
+        return 0;
+    end
+
+    -- Buff steal cannot miss (BG), then HP drain
     local effect = target:stealStatusEffect();
     if (effect ~= nil) then
         if (caster:hasStatusEffect(effect:getType()) == false) then
@@ -45,11 +51,6 @@ function onSpellCast(caster,target,spell)
 
     if (dmg < 0) then
         dmg = 0;
-    end
-
-    if (target:isUndead()) then
-        spell:setMsg(75);
-        return dmg;
     end
 
     if (target:getHP() < dmg) then

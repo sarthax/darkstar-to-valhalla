@@ -1,11 +1,12 @@
 -----------------------------------------
 -- Spell: Plenilune Embrace
--- Restores HP for the target party member. Also grants Attack Boost and Magic Attack Boost
--- based on moon phase (inverted: fuller moon = more Attack%, less MAB).
+-- Restores HP for the target party member. Also grants Attack Boost and Magic
+-- Attack Boost to the caster based on moon phase (fuller moon = more Attack,
+-- less MAB) — same table as scripts/globals/spells/plenilune_embrace.lua.
 -- Spell cost: 106 MP
 -- Level: 76
--- Sources: BG-Wiki Plenilune_Embrace (cure ~Magic Fruit+100, moon ATTP/MAB table, 90s);
---          LSB scripts/actions/spells/blue/plenilune_embrace.lua ee1f794 (cure formula);
+-- Sources: scripts/globals/spells/plenilune_embrace.lua (moon table + caster buffs);
+--          LSB scripts/actions/spells/blue/plenilune_embrace.lua ee1f794 (cure);
 --          DSP magic_fruit.lua / wild_carrot.lua cure pattern
 -----------------------------------------
 require("scripts/globals/settings");
@@ -13,38 +14,41 @@ require("scripts/globals/status");
 require("scripts/globals/magic");
 -----------------------------------------
 
-local function getPleniluneMoonBoosts()
-    -- VanadielMoonPhase returns 0-100.
-    -- BG-Wiki Plenilune_Embrace moon table (ATTP% / MATT); ATTP rounded to int %.
-    local phase = VanadielMoonPhase();
-
-    if (phase >= 90) then
-        return 15, 1;   -- Full
-    elseif (phase >= 75) then
-        return 12, 3;   -- Gibbous 75-90 (~12.25% / ~2-3)
-    elseif (phase >= 60) then
-        return 10, 5;   -- Gibbous 60-75
-    elseif (phase >= 40) then
-        return 8, 7;    -- Quarter (~7.5% / ~6-7)
-    elseif (phase >= 25) then
-        return 5, 10;   -- Crescent 25-40 (~5.25%)
-    elseif (phase >= 5) then
-        return 5, 12;   -- Crescent 5-25 (~4.5%)
-    else
-        return 1, 15;   -- New
-    end
-end;
-
 function onMagicCastingCheck(caster,target,spell)
     return 0;
 end;
 
 function onSpellCast(caster,target,spell)
     local duration = 90;
-    local atkBoost, mabBoost = getPleniluneMoonBoosts();
-
-    target:addStatusEffect(EFFECT_ATTACK_BOOST, atkBoost, 0, duration);
-    target:addStatusEffect(EFFECT_MAGIC_ATK_BOOST, mabBoost, 0, duration);
+    local attBoost = 1;
+    local magAttBoost = 1;
+    -- Same moon table as scripts/globals/spells/plenilune_embrace.lua
+    local moonPhase = VanadielMoonPhase();
+    if (moonPhase <= 5) then
+        magAttBoost = 15;
+        attBoost = 1;
+    elseif (moonPhase <= 25) then
+        magAttBoost = 12;
+        attBoost = 3;
+    elseif (moonPhase <= 40) then
+        magAttBoost = 10;
+        attBoost = 5;
+    elseif (moonPhase <= 60) then
+        magAttBoost = 7;
+        attBoost = 7;
+    elseif (moonPhase <= 75) then
+        magAttBoost = 5;
+        attBoost = 10;
+    elseif (moonPhase <= 90) then
+        magAttBoost = 3;
+        attBoost = 12;
+    elseif (moonPhase <= 100) then
+        magAttBoost = 1;
+        attBoost = 15;
+    end
+    -- Buffs apply to the caster (existing SCH/BLU spell path), not the cure target
+    caster:addStatusEffect(EFFECT_ATTACK_BOOST, attBoost, 0, duration);
+    caster:addStatusEffect(EFFECT_MAGIC_ATK_BOOST, magAttBoost, 0, duration);
 
     -- Cure: Magic Fruit + ~100 HP before potency (BG-Wiki); LSB minCure 350 / constants
     local minCure = 350;
