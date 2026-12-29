@@ -4,6 +4,7 @@
 -- Ported from LSB ee1f794: petrify additional effect.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 require("scripts/globals/utils");
 
@@ -20,12 +21,13 @@ end;
 -----------------------------------
 
 function onAdditionalEffect(mob, target, damage)
-    local chance = 25;
+    -- LSB ee1f794 xi.mob.ae.PETRIFY: 20% chance, earth resist, 30s * resist
+    local chance = 20;
     local resist = applyResistanceAddEffect(mob, target, ELE_EARTH, EFFECT_PETRIFICATION);
     if (math.random(0, 99) >= chance or resist <= 0.5) then
         return 0, 0, 0;
     end
-    local duration = utils.clamp(math.floor(15 * resist), 1, 15);
+    local duration = utils.clamp(math.floor(30 * resist), 1, 30);
     if (target:hasStatusEffect(EFFECT_PETRIFICATION) == false) then
         target:addStatusEffect(EFFECT_PETRIFICATION, 1, 0, duration);
     end
