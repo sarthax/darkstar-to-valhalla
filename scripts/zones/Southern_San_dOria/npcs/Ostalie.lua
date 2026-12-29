@@ -51,7 +51,9 @@ function onTrigger(player,npc)
              0x3389,2430,3,    -- Lizard Belt
              0x025D,180,3,    -- Pickaxe
              0x3138,216,3,    -- Robe
-             0x3238,172,3}    -- Slops
+             0x3238,172,3,
+     0x338C,11172,1,        -- LSB ee1f794
+}    -- Slops
              
     rank = getNationRank(NATION_SANDORIA);
 

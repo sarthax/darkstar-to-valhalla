@@ -15,7 +15,7 @@ require("scripts/zones/Bastok_Markets/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -33,11 +33,14 @@ function onTrigger(player,npc)
         0x4052,  2182,3,     --Knife
         0x4040,   140,3,     --Bronze Dagger
         0x4041,   837,3,     --Brass Dagger
-        0x4042,  1827,3      --Dagger
-    }
+        0x4042,  1827,3, --Dagger
+
+     0x4059,6151,1,        -- LSB ee1f794
+     0x4103,12150,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

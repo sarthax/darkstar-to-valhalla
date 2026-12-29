@@ -36,7 +36,10 @@ function onTrigger(player,npc)
         0x4341,  2166,3,     --Crossbow
         0x43B8,     3,3,     --Crossbow Bolt
         0x43B9,    21,3,     --Mythril Bolt
-    }
+
+     0x4342,15243,1,        -- LSB ee1f794
+     0x4392,319,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
 end;

@@ -14,17 +14,17 @@ require("scripts/zones/Rabao/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,BRAVEOX_SHOP_DIALOG);
 
-stock = 
+stock =
 {
     0x122E,77350,    --Protect IV
     0x1280,73710,    --Protectra IV
@@ -40,10 +40,11 @@ stock =
     0x1206,141137,    --Cure VI    (Not Implemented yet)
     0x122F,103882,    --Protect V    (Not Implemented yet)
     0x1234,125069,   --Shell V    (Not Implemented yet)
-    0x13CF,143451    --Crusade (RUN)
+    0x13CF,143451, --Crusade (RUN)
+     0x13DA,96075,        -- LSB ee1f794
 }
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

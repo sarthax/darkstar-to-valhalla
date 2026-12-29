@@ -37,8 +37,11 @@ function onTrigger(player,npc)
         0x42A3,    90,3,     --Bronze Rod
         0x42B9,   621,3,     --Brass Rod
         0x42C0,    57,3,     --Ash Staff
-        0x42C7,   386,3      --Ash Pole
-    }
+        0x42C7,   386,3, --Ash Pole
+
+     0x4008,5188,1,        -- LSB ee1f794
+     0x4017,1690,3,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
 end;

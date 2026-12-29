@@ -15,7 +15,7 @@ require("scripts/zones/Bastok_Markets/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -43,11 +43,14 @@ function onTrigger(player,npc)
         0x122B,   219,3,     --Protect
         0x1230,  1584,3,     --Shell
         0x1237,   368,3,     --Aquaveil
-        0x1271, 29700,3      --Repose
-    }
+        0x1271, 29700,3, --Repose
+
+     0x1201,68,3,        -- LSB ee1f794
+     0x1217,91,3,        -- LSB ee1f794
+}
     showNationShop(player, NATION_BASTOK, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

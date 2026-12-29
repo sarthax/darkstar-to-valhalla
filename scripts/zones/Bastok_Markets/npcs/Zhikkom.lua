@@ -15,7 +15,7 @@ require("scripts/zones/Bastok_Markets/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -32,10 +32,15 @@ function onTrigger(player,npc)
         0x40A8,4072,3,       --Scimitar
         0x4092, 618,3,       --Xiphos
         0x40B5,1674,3,       --Spatha
-        0x4080,3215,3        --Bilbo (value may be off)
-    }
+        0x4080,3215,3, --Bilbo (value may be off)
+
+     0x4081,12754,1,        -- LSB ee1f794
+     0x4099,34073,1,        -- LSB ee1f794
+     0x40A1,23185,1,        -- LSB ee1f794
+     0x40AE,67353,1,        -- LSB ee1f794
+}
 showNationShop(player, NATION_BASTOK, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate
