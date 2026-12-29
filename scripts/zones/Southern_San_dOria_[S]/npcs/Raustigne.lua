@@ -4,13 +4,14 @@
 -- @zone 80
 -- !pos 4 -2 44
 -- npc id 17105390 (sql/npc_list.sql)
--- Keep #176 handlers (M11/20/25); add M09 Dancers in Distress alongside.
+-- Keep #113/#176 handlers (M09/11/20/25); add M21 Proof of Valor CS 148.
 -----------------------------------
 package.loaded["scripts/zones/Southern_San_dOria_[S]/TextIDs"] = nil;
 require("scripts/zones/Southern_San_dOria_[S]/TextIDs");
 require("scripts/globals/quests");
 require("scripts/globals/settings");
 require("scripts/globals/missions");
+require("scripts/globals/wotg_proof_of_valor");
 
 -----------------------------------
 -- onTrade Action
@@ -27,6 +28,11 @@ function onTrigger(player,npc)
     -- WotG09 Dancers in Distress (LSB 09_Dancers_in_Distress CS 86)
     if (player:getCurrentMission(WOTG) == DANCERS_IN_DISTRESS and player:getVar("DancersInDistress") == 0) then
         player:startEvent(86, player:getCampaignAllegiance(), 10, 1, 1, 3, 4, 8, 3);
+        return;
+    end
+
+    -- WotG M21 Proof of Valor turn-in (LSB CS 148 @ >=20 signatures)
+    if (wotg_proof_of_valor.onRaustigneTrigger(player)) then
         return;
     end
 
@@ -69,6 +75,10 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    if (wotg_proof_of_valor.onRaustigneFinish(player, csid, option)) then
+        return;
+    end
+
     if (csid == 86) then
         player:setVar("DancersInDistress", 1);
     elseif (csid == 87 and player:getCurrentMission(WOTG) == A_SPOONFUL_OF_SUGAR) then

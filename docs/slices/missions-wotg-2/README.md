@@ -19,9 +19,9 @@ Fill-gaps vs LSB `ee1f794` `21_Proof_of_Valor.lua`. Separate charvars only (no M
 - `TextIDs.lua` — MUST_GATHER / CURRENT_PETITIONS / HAVE_GATHERED from LSB IDs.lua
 - `sql/npc_list.sql` + slice — rename 17105510 `blank` → `Hauberliond` for script bind
 
-## Blocked on #113 (Raustigne)
+## Raustigne CS 148 turn-in
 
-Raustigne CS **148** completion + reward table is owned by open WotG-1. Petitions gather signatures; finish still needs Raustigne when #113 merges (or a follow-up). Helper grants `NORTHBOUND_PETITION` on first petition if missing.
+`wotg_proof_of_valor.onRaustigneTrigger/Finish`: ≥20 `ProofOfValorCount` → CS **148**; option **1** grants tier item (LSB thresholds) + completes → `A_SANGUINARY_PRELUDE`. Shared helper with #167.
 
 ## Deferred (not this pack)
 
