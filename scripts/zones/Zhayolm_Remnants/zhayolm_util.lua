@@ -354,3 +354,16 @@ function onMobDeath(mob)
     return false
 end
 
+return {
+    onDoorOpen = onDoorOpen,
+    sealDoors = sealDoors,
+    unsealDoors = unsealDoors,
+    spawnGroup = spawnGroup,
+    groupKilled = groupKilled,
+    slice = slice,
+    deSpawnStage = deSpawnStage,
+    onTransportUpdate = onTransportUpdate,
+    teleportGroup = teleportGroup,
+    openBossDoor = openBossDoor,
+    onMobDeath = onMobDeath,
+}
