@@ -11,6 +11,7 @@ require("scripts/globals/settings");
 require("scripts/globals/quests");
 require("scripts/globals/keyitems");
 require("scripts/globals/titles");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action
