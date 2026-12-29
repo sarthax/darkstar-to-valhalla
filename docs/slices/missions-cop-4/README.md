@@ -6,7 +6,7 @@ Fill-gaps only vs LSB `ee1f794`. Does **not** touch open CoP-3 owned files (`bcn
 
 | Area | Change |
 |------|--------|
-| Sacrarium Keremet | Stop wrongly advancing Secrets of Worship `PromathiaStatus` (Mariselle only) |
+| Sacrarium Keremet | Keep Valhalla death → `PromathiaStatus` 4 (with Mariselle); do not strip it |
 | Sacrarium qm2/4–7 | Grant `RELIQUIARIUM_KEY` at status 4 on the spawn drawer (not only other drawers); add `missions` require |
 | Spire Holla/Dem/Mea | Mothercrystals leave CS when no other lights yet (param 1); remove debug `print` |
 | Spire of Vahzl desires BCNM | Require own zone TextIDs (was Dem) |
