@@ -562,6 +562,14 @@ INSERT INTO `bcnm_loot` VALUES ('12', '690', '90', '5');
 INSERT INTO `bcnm_loot` VALUES ('12', '1602', '70', '5');
 INSERT INTO `bcnm_loot` VALUES ('14', '939', '50', '0'); --  Temp fix for Chance to get zero items (This item doesnt drop here)  ~5%
 -- Batch 5 (Patch 39): bcnmId 678 (requiem_of_sin) loot from LSB
+-- requiem_of_a_sin LootDropId 678: LSB quantity=2 on first group (duplicate)
+INSERT INTO `bcnm_loot` VALUES (678,0,7500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1763,3500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1762,2500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1771,2500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1767,2500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1769,2500,0);
+INSERT INTO `bcnm_loot` VALUES (678,1764,2500,0);
 INSERT INTO `bcnm_loot` VALUES (678,0,7500,1);
 INSERT INTO `bcnm_loot` VALUES (678,1763,3500,1);
 INSERT INTO `bcnm_loot` VALUES (678,1762,2500,1);
