@@ -11,6 +11,9 @@ require("scripts/globals/settings");
 require("scripts/globals/weather");
 require("scripts/globals/status");
 
+require("scripts/globals/missions");
+require("scripts/globals/teleports");
+
 -----------------------------------
 -- onInitialize
 -----------------------------------
@@ -27,6 +30,11 @@ function onZoneIn(player,prevZone)
     if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         player:setPos(495.063,69.903,924.102,23);
     end
+    -- WotG mission 42
+    if (cs == -1 and player:getCurrentMission(WOTG) == FORGET_ME_NOT and player:getVar("Wotg42Status") == 1) then
+        cs = 33;
+    end
+
     return cs;
 end;
 
@@ -58,6 +66,13 @@ end
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
+    -- WotG mission 42
+    if (csid == 33 and player:getCurrentMission(WOTG) == FORGET_ME_NOT) then
+        if (option == 1) then
+            player:updateEvent(12, 23, 1756, 0, 0, 0, 0, 0);
+        end
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;
@@ -67,6 +82,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 42
+    if (csid == 33 and player:getCurrentMission(WOTG) == FORGET_ME_NOT) then
+        player:setVar("Wotg42Status", 2);
+        toMaw(player, player:getVar("Wotg42Maw"));
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;

@@ -32,6 +32,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 28
+    if (player:getCurrentMission(WOTG) == ANOTHER_WORLD and player:getVar("Wotg28Prog") == 1) then
+        player:startEvent(566, 233, 23, 1756, 0, 0, 0, 1, 1);
+        return;
+    end
+
     --print(player:getVar("MissionStatus"));
     local pNation = player:getNation();
     local currentMission = player:getCurrentMission(pNation);
@@ -162,6 +168,13 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 28
+    if (csid == 566 and player:getCurrentMission(WOTG) == ANOTHER_WORLD) then
+        player:completeMission(WOTG, ANOTHER_WORLD);
+        player:addMission(WOTG, A_HAWK_IN_REPOSE);
+        player:setVar("Wotg28Prog", 0);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 

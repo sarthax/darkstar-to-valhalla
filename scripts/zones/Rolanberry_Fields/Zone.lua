@@ -45,6 +45,9 @@ local itemMap = {
 
 local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
 
+require("scripts/globals/keyitems");
+require("scripts/globals/missions");
+
 -----------------------------------
 -- onChocoboDig
 -----------------------------------
@@ -81,6 +84,18 @@ function onZoneIn( player, prevZone)
         cs = 0x0002;
     elseif (player:getCurrentMission(WINDURST) == VAIN and player:getVar("MissionStatus") ==1) then
         cs = 0x0004;
+    end
+
+    -- WotG mission 42
+    if (player:getCurrentMission(WOTG) == FORGET_ME_NOT and player:getVar("Wotg42Status") == 2) then
+        player:completeMission(WOTG, FORGET_ME_NOT);
+        player:addMission(WOTG, PILLAR_OF_HOPE);
+        player:setVar("Wotg42Status", 0);
+        player:setVar("Wotg42Maw", 0);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT1);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT2);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT3);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT4);
     end
 
     return cs;
