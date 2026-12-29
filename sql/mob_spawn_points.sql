@@ -1645,10 +1645,6 @@ INSERT INTO `mob_spawn_points` VALUES (16810115,'Antiphuss_Spawn','Antiphus\'s S
 INSERT INTO `mob_spawn_points` VALUES (16810116,'Antiphuss_Spawn','Antiphus\'s Spawn',0,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (16810117,'Antiphuss_Spawn','Antiphus\'s Spawn',0,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (16810118,'Antiphuss_Spawn','Antiphus\'s Spawn',0,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (16810128,'Dark_Miasma','Shikaree Z\'s Wyvern',0,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (16810129,'Dark_Miasma','Shikaree X\'s Rabbit',0,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (16810131,'Dark_Miasma','Shikaree Y',0,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (16810133,'Dark_Miasma','Shikaree Z\'s Wyvern',0,0,0,0,0);
 
 -- ------------------------------------------------------------
 -- Pso'Xja (Zone 9)
@@ -31516,6 +31512,7 @@ INSERT INTO `mob_spawn_points` VALUES (17244542,'Sagittarius_XIII-XXVI','Sagitta
 INSERT INTO `mob_spawn_points` VALUES (17244543,'Princeps_XIII-LXXXIX','Princeps XIII-LXXXIX',6295,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17244545,'Hastatus_XIII-CXXVIII','Hastatus XIII-CXXVIII',6280,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17244546,'Triarius_XIII-LIX','Triarius XIII-LIX',6300,0,0,0,0);
+-- Batch 5 (Patch 39)
 INSERT INTO `mob_spawn_points` VALUES (17244547,'Decurio_XIII-LV','Decurio XIII-LV',6263,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17244548,'Centurio_XIII-V','Centurio XIII-V',6256,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17244549,'Satyral','Satyral',6299,0,0,0,0);
@@ -69954,3 +69951,36 @@ INSERT INTO `mob_spawn_points` VALUES (17018893,'Utukku','Utukku',2014,0.861,-7.
 INSERT INTO `mob_spawn_points` VALUES (17018894,'Imp','Imp',2008,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018895,'Air_Elemental','Air Elemental',2001,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018896,'Thunder_Elemental','Thunder Elemental',2013,0.861,-7.16,14.481,0);
+INSERT INTO `mob_spawn_points` VALUES (16810120,'Shikaree_Z','Shikaree Z',18494,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810121,'Shikaree_Y','Shikaree Y',18493,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810122,'Shikaree_X','Shikaree X',18492,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810123,'ShikareeZs_Wyvern','Shikaree Zs Wyvern',18496,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810124,'ShikareeXs_Rabbit','Shikaree Xs Rabbit',18495,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810125,'Shikaree_Z','Shikaree Z',18494,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810126,'Shikaree_Y','Shikaree Y',18493,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810127,'Shikaree_X','Shikaree X',18492,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810128,'ShikareeZs_Wyvern','Shikaree Zs Wyvern',18496,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810129,'ShikareeXs_Rabbit','Shikaree Xs Rabbit',18495,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810130,'Shikaree_Z','Shikaree Z',18494,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810131,'Shikaree_Y','Shikaree Y',18493,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810132,'Shikaree_X','Shikaree X',18492,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810133,'ShikareeZs_Wyvern','Shikaree Zs Wyvern',18496,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (16810134,'ShikareeXs_Rabbit','Shikaree Xs Rabbit',18495,0.000,0.000,0.000,0);
+INSERT INTO `mob_spawn_points` VALUES (17051676,'Shadowhand_Kajeel_Ja','Shadowhand Kajeel Ja',18487,240.000,-31.500,240.000,161);
+INSERT INTO `mob_spawn_points` VALUES (17051677,'Blacktattoo_Vedool_Ja','Blacktattoo Vedool Ja',18488,241.733,-31.500,241.960,161);
+INSERT INTO `mob_spawn_points` VALUES (17051678,'Whitetattoo_Rahool_Ja','Whitetattoo Rahool Ja',18489,238.186,-31.368,237.123,161);
+INSERT INTO `mob_spawn_points` VALUES (17051679,'Wabjahl','Wabjahl',18490,243.526,-31.269,237.983,161);
+INSERT INTO `mob_spawn_points` VALUES (17051680,'Tiyaash','Tiyaash',18491,242.895,-31.240,237.164,161);
+INSERT INTO `mob_spawn_points` VALUES (17051681,'Jasweem','Jasweem',18497,242.492,-31.162,236.115,161);
+INSERT INTO `mob_spawn_points` VALUES (17051682,'Shadowhand_Kajeel_Ja','Shadowhand Kajeel Ja',18487,0.000,8.000,0.000,161);
+INSERT INTO `mob_spawn_points` VALUES (17051683,'Blacktattoo_Vedool_Ja','Blacktattoo Vedool Ja',18488,1.733,8.000,1.960,161);
+INSERT INTO `mob_spawn_points` VALUES (17051684,'Whitetattoo_Rahool_Ja','Whitetattoo Rahool Ja',18489,-1.814,8.000,-2.877,161);
+INSERT INTO `mob_spawn_points` VALUES (17051685,'Wabjahl','Wabjahl',18490,3.526,7.769,-2.017,161);
+INSERT INTO `mob_spawn_points` VALUES (17051686,'Tiyaash','Tiyaash',18491,2.895,7.740,-2.836,161);
+INSERT INTO `mob_spawn_points` VALUES (17051687,'Jasweem','Jasweem',18497,2.492,7.662,-3.885,161);
+INSERT INTO `mob_spawn_points` VALUES (17051688,'Shadowhand_Kajeel_Ja','Shadowhand Kajeel Ja',18487,-240.000,48.000,-240.000,161);
+INSERT INTO `mob_spawn_points` VALUES (17051689,'Blacktattoo_Vedool_Ja','Blacktattoo Vedool Ja',18488,-238.267,48.000,-238.040,161);
+INSERT INTO `mob_spawn_points` VALUES (17051690,'Whitetattoo_Rahool_Ja','Whitetattoo Rahool Ja',18489,-241.814,48.000,-242.887,161);
+INSERT INTO `mob_spawn_points` VALUES (17051691,'Wabjahl','Wabjahl',18490,-236.474,48.000,-242.017,161);
+INSERT INTO `mob_spawn_points` VALUES (17051692,'Tiyaash','Tiyaash',18491,-237.105,48.000,-237.164,161);
+INSERT INTO `mob_spawn_points` VALUES (17051693,'Jasweem','Jasweem',18497,-237.508,48.000,-243.885,161);
