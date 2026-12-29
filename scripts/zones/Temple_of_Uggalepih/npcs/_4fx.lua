@@ -15,7 +15,9 @@ require("scripts/globals/keyitems");
 
 function onTrade(player,npc,trade)
     if (trade:hasItemQty(1143,1) and trade:getItemCount() == 1 and player:getZPos() < 332) then -- Trade cursed key
-        if (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 4) then
+        -- Allow status 3 or 4 (LSB 7_2_Awakening_of_the_Gods); Vanono sets 4 but is skippable
+        if (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS
+            and (player:getVar("MissionStatus") == 3 or player:getVar("MissionStatus") == 4)) then
             player:tradeComplete();
             player:startEvent(0x0017);
         else

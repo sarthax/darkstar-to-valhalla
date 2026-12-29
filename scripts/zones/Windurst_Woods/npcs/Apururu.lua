@@ -201,6 +201,18 @@ function onEventFinish(player,csid,option)
         player:setVar("MissionStatus",9);
     elseif (csid == 0x0261) then
         player:setVar("ShantottoCS",1)
+        -- Clear leftover Jester 8-2 key items (LSB 8_2_The_Jester_Whod_be_King)
+        if (player:hasKeyItem(BOOK_OF_THE_GODS)) then
+            player:delKeyItem(BOOK_OF_THE_GODS);
+        end
+        if (player:hasKeyItem(OPTISTERY_RING)) then player:delKeyItem(OPTISTERY_RING); end
+        if (player:hasKeyItem(ORASTERY_RING)) then player:delKeyItem(ORASTERY_RING); end
+        if (player:hasKeyItem(AURASTERY_RING)) then player:delKeyItem(AURASTERY_RING); end
+        if (player:hasKeyItem(RHINOSTERY_RING)) then player:delKeyItem(RHINOSTERY_RING); end
+        if (player:hasKeyItem(MANUSTERY_RING)) then player:delKeyItem(MANUSTERY_RING); end
+        if (player:hasKeyItem(GLOVE_OF_PERPETUAL_TWILIGHT)) then
+            player:delKeyItem(GLOVE_OF_PERPETUAL_TWILIGHT);
+        end
         finishMissionTimeline(player,3,csid,option);
 
     --Windurst 9-1
