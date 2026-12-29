@@ -9,7 +9,7 @@ require("scripts/globals/monstertpmoves");
 ---------------------------------------------
 
 function onMobSkillCheck(target,mob,skill)
-    return 0;
+    return 1; -- Only scripted use (LSB)
 end;
 
 function onMobWeaponSkill(target, mob, skill)
