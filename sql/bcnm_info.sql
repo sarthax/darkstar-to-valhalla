@@ -195,6 +195,15 @@ INSERT INTO `bcnm_info` VALUES (531,206,'clash_of_the_comrades','Shitstain',1,18
 INSERT INTO `bcnm_info` VALUES (532,206,'those_who_lurk_in_shadows','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (533,206,'beyond_infinity','Shitstain',1,18,600,0,6,0,6);
 INSERT INTO `bcnm_info` VALUES (544,207,'trial_by_fire','Shitstain',1,18,1800,0,6,0,5);
+
+-- feat/bcnm-loot-new: link lootDropIds (UPDATE avoids adjacent INSERT hunks with #136/#148/#151)
+UPDATE `bcnm_info` SET `lootDropId` = 199 WHERE `bcnmId` = 199;
+UPDATE `bcnm_info` SET `lootDropId` = 514 WHERE `bcnmId` = 514;
+UPDATE `bcnm_info` SET `lootDropId` = 1089 WHERE `bcnmId` = 1089;
+UPDATE `bcnm_info` SET `lootDropId` = 1121 WHERE `bcnmId` = 1121;
+UPDATE `bcnm_info` SET `lootDropId` = 1152 WHERE `bcnmId` = 1152;
+UPDATE `bcnm_info` SET `lootDropId` = 1153 WHERE `bcnmId` = 1153;
+
 INSERT INTO `bcnm_info` VALUES (545,207,'trial-size_trial_by_fire','Shitstain',1,18,900,20,1,0,5);
 INSERT INTO `bcnm_info` VALUES (546,207,'waking_the_beast','Shitstain',1,18,1800,0,18,0,5);
 INSERT INTO `bcnm_info` VALUES (547,207,'sugar-coated_directive','Shitstain',1,18,1800,80,6,0,5);
