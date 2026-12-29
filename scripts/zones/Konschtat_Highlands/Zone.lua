@@ -12,6 +12,7 @@ require("scripts/globals/zone");
 require("scripts/globals/icanheararainbow");
 require("scripts/globals/chocobo_digging");
 require("scripts/globals/voidwalker");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- Chocobo Digging vars

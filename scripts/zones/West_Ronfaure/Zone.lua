@@ -14,6 +14,7 @@ require("scripts/globals/conquest");
 require("scripts/globals/icanheararainbow");
 require("scripts/zones/West_Ronfaure/TextIDs");
 require("scripts/globals/chocobo_digging");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- Chocobo Digging vars
