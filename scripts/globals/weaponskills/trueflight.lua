@@ -10,10 +10,11 @@
 -- Properties
 -- Element: Light
 -- Skillchain Properties: Fragmentation/Scission
--- Modifiers: AGI:30%
+-- Modifiers: AGI:100%
 -- Damage Multipliers by TP:
 --  100%TP    200%TP    300%TP
---   4.0    4.25    4.75
+--  3.890625  4.390625  4.890625
+-- Sources: LSB ee1f794 (pre-Adoulin)
 -----------------------------------
 require("scripts/globals/magic");
 require("scripts/globals/status");
@@ -24,17 +25,16 @@ require("scripts/globals/weaponskills");
 function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
-    params.ftp100 = 4; params.ftp200 = 4.25; params.ftp300 = 4.75;
+    params.ftp100 = 3.890625; params.ftp200 = 4.390625; params.ftp300 = 4.890625;
     params.str_wsc = 0.0; params.dex_wsc = 0.0; params.vit_wsc = 0.0;
-    params.agi_wsc = 0.3; params.int_wsc = 0.0; params.mnd_wsc = 0.0;
+    params.agi_wsc = 1.0; params.int_wsc = 0.0; params.mnd_wsc = 0.0;
     params.chr_wsc = 0.0;
     params.ele = ELE_LIGHT;
     params.skill = SKILL_MRK;
     params.includemab = true;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
-        params.ftp100 = 3.8906; params.ftp200 = 6.3906; params.ftp300 = 9.3906;
-        params.agi_wsc = 1.0;
+        params.ftp100 = 3.890625; params.ftp200 = 6.4921875; params.ftp300 = 9.671875;
     end
 
     local damage, tpHits, extraHits = doMagicWeaponskill(player, target, wsID, tp, primary, action, params);
