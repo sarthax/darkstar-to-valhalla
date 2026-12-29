@@ -1,4 +1,4 @@
-﻿-----------------------------------
+-----------------------------------
 -- Area: Nyzul Isle
 --  Mob: Dvali Jonah (boss floor 100, Uncharted Area Survey, instance 52)
 -----------------------------------
