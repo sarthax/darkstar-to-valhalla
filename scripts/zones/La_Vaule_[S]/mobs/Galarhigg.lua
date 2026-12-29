@@ -13,7 +13,6 @@ local VULTURE_4 = 627;
 local FLAME_BREATH = 642;
 local POISON_BREATH = 643;
 local WIND_BREATH = 644;
-<<<<<<< HEAD
 
 -----------------------------------
 -- onMobSpawn
@@ -45,32 +44,11 @@ function onMobWeaponSkill(mob, target, skill)
         mob:setMod(MOD_WIND_ABSORB, 100);
         mob:useMobAbility(WIND_BREATH);
     end
-=======
-
-function onMobSpawn(mob)
->>>>>>> f7acfba1bc (fix(nms): nm-scripts-8 kickback — renames, AE, Ghelsba, Galarhigg)
 end;
 
-function onMobWeaponSkill(mob, target, skill)
-    local id = skill:getID();
-
-    if (id == VULTURE_1 or id == VULTURE_2 or id == VULTURE_3) then
-        mob:delMod(MOD_FIRE_ABSORB, 100);
-        mob:delMod(MOD_WATER_ABSORB, 100);
-        mob:delMod(MOD_WIND_ABSORB, 100);
-    end
-
-    if (id == VULTURE_1) then
-        mob:setMod(MOD_FIRE_ABSORB, 100);
-        mob:useMobAbility(FLAME_BREATH);
-    elseif (id == VULTURE_2) then
-        mob:setMod(MOD_WATER_ABSORB, 100);
-        mob:useMobAbility(POISON_BREATH);
-    elseif (id == VULTURE_3) then
-        mob:setMod(MOD_WIND_ABSORB, 100);
-        mob:useMobAbility(WIND_BREATH);
-    end
-end;
+-----------------------------------
+-- onMobDeath
+-----------------------------------
 
 function onMobDeath(mob, player, isKiller)
     -- Win handled by BCNM battlefield condition (bcnm_battlefield 2721)
