@@ -6,7 +6,7 @@
 -- Aligned with the Aqua Gorget & Soil Gorget.
 -- Aligned with the Aqua Belt & Soil Belt.
 -- Element: Water
--- Modifiers: DEX:50% ; INT:50%
+-- Modifiers: DEX:28% ; INT:28% (LSB ee1f794 pre-Adoulin)
 -- 100%TP    200%TP    300%TP
 -- 2.25      2.25      2.25
 -----------------------------------
@@ -20,7 +20,7 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
     params.ftp100 = 2.25; params.ftp200 = 2.25; params.ftp300 = 2.25;
-    params.str_wsc = 0.0; params.dex_wsc = 0.5; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.5; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
+    params.str_wsc = 0.0; params.dex_wsc = 0.28; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.28; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
     params.ele = ELE_WATER;
     params.skill = SKILL_KAT;
     params.includemab = true;

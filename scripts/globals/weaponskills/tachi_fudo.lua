@@ -7,9 +7,9 @@
 -- Aligned with Light Gorget, Snow Gorget & Aqua Gorget.
 -- Aligned with Light Belt, Snow Belt & Aqua Belt.
 -- Element: None
--- Modifiers: STR:80%
+-- Modifiers: STR:60% (pre-Adoulin); Adoulin STR:80%
 -- 100%TP    200%TP    300%TP
--- 3.75      5.75        8
+-- 3.50      4.25      5.50 (FFO / LSB ee1f794); Adoulin 3.50 / 5.75 / 8
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/settings");
@@ -20,17 +20,17 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
     params.numHits = 1;
-    params.ftp100 = 3.75; params.ftp200 = 4.75; params.ftp300 = 5.75;
+    params.ftp100 = 3.5; params.ftp200 = 4.25; params.ftp300 = 5.5;
     params.str_wsc = 0.60; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.0; params.mnd_wsc = 0.0; params.chr_wsc = 0.0;
     params.crit100 = 0.0; params.crit200 = 0.0; params.crit300 = 0.0;
     params.canCrit = false;
     params.acc100 = 0.0; params.acc200= 0.0; params.acc300= 0.0;
-    params.atkmulti = 2;
+    -- No attack bonus (BG / FFO / LSB); DSP previously had atkmulti 2 pre-Adoulin
+    params.atkmulti = 1;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
-        params.ftp100 = 3.75; params.ftp200 = 5.75; params.ftp300 = 8;
+        params.ftp100 = 3.5; params.ftp200 = 5.75; params.ftp300 = 8;
         params.str_wsc = 0.8;
-        params.atkmulti = 1;
     end
 
     local damage, criticalHit, tpHits, extraHits = doPhysicalWeaponskill(player, target, wsID, tp, primary, action, taChar, params);
