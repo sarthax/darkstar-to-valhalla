@@ -16,6 +16,11 @@ ITEM_DELIVERY_DIALOG = 11210; -- If'n ye have goods tae deliver, then Nembet be 
 -- NPC Dialogs
 WYATT_DIALOG = 11079; -- Ahhh, sorry, sorry. The name's Wyatt, an' I be an armor merchant from Jeuno. Ended up 'ere in San d'Oria some way or another, though.
 
+-- WotG M21 Proof of Valor (LSB Southern_San_dOria_[S]/IDs.lua @ ee1f794)
+MUST_GATHER_SIGNATURES  = 14025; -- You must gather signatures from at least <number> knights of the Kingdom.
+CURRENT_PETITIONS       = 14026; -- Current <keyitem>: <number>.
+HAVE_GATHERED_SIGNATURE = 14297; -- You have gathered <number> [signature/signatures] for the <keyitem>!
+
 -- Porter Moogle
     RETRIEVE_DIALOG_ID = 15574; -- You retrieve$ from the porter moogle's care.
 COMMON_SENSE_SURVIVAL = 15646; -- new survival guide registered (client DAT, verified)
