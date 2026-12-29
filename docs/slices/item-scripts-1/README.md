@@ -11,9 +11,9 @@ Base: `03aa232`. Cap filter: armor `level <= 90` where applicable; consumables f
 | 5824–5826 | lucid_potion_i/ii/iii | **add** — HP 500/1000/2000 × ITEM_POWER from LSB |
 | 5827–5829 | lucid_ether_i/ii/iii | **add** — MP 250/500/1000 × ITEM_POWER from LSB |
 | 5830–5831 | lucid_elixir_i/ii | **add** — 50%/75% HP+MP from LSB |
-| 6459 | bowl_of_soy_ramen_+1 | **add** correct filename (script existed as `bowl_of_soy_ramen+1.lua`; loader uses `item_basic.name`) |
-| 6461 | bowl_of_miso_ramen_+1 | **add** correct filename (same as above for miso) |
-| 15444–15451 | craft belts (8) | **fix** — drop undefined `MOD_SKILL_*`; duration 480s / power 3 per LSB (imagery effect applies `MOD_WOOD` etc.) |
+| 6459 | bowl_of_soy_ramen_+1 | **rename** `bowl_of_soy_ramen+1.lua` → `bowl_of_soy_ramen_+1.lua` (item_basic/usable name) |
+| 6461 | bowl_of_miso_ramen_+1 | **rename** `bowl_of_miso_ramen+1.lua` → `bowl_of_miso_ramen_+1.lua` |
+| 15444–15451 | craft belts (8) | **fix** — drop undefined `MOD_SKILL_*`; drop undefined `MOD_SKILL_*` only; keep existing 120s duration/power 3 |
 | 15452 | fishermans_belt | **add** — FISHING_IMAGERY power 2, 7200s from LSB |
 | 15453 | lugworm_belt | **add** — dispense lugworm ×12 (item 17395) |
 | 15454 | little_worm_belt | **add** — dispense little_worm ×12 (item 17396) |

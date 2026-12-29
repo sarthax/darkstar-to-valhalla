@@ -1,13 +1,15 @@
 -----------------------------------------
 -- ID: 15448
--- Item: Tanner's Belt
+-- Item: Tanner's belt
 -- Enchantment: Synthesis image support
--- Duration: 8 Min
--- Skill +3 (via imagery power; applied by effects/leathercraft_imagery.lua)
+-- 2Min, All Races
 -----------------------------------------
--- Sourced from LSB ee1f794 scripts/items/tanners_belt.lua
--- (imagery power 3, duration 480). Removed undefined MOD_SKILL_* calls;
--- imagery effect scripts apply MOD_WOOD/MOD_SMITH/etc. from power.
+-- Enchantment: Synthesis image support
+-- Duration: 2Min
+-- Leathercraft Skill +3
+-----------------------------------------
+-- Review fix: keep existing 120s duration/power; drop only undefined MOD_SKILL_* handlers.
+-- Imagery effect scripts apply MOD_WOOD/MOD_SMITH/etc. from power.
 -----------------------------------------
 
 require("scripts/globals/status");
@@ -29,5 +31,5 @@ end;
 -----------------------------------------
 
 function onItemUse(target)
-    target:addStatusEffect(EFFECT_LEATHERCRAFT_IMAGERY,3,0,480);
+    target:addStatusEffect(EFFECT_LEATHERCRAFT_IMAGERY,3,0,120);
 end;

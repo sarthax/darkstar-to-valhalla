@@ -12,9 +12,6 @@
 -- Resist Slow +15
 -----------------------------------------
 
--- Filename fix: item_basic name uses _+1; prior script was bowl_of_miso_ramen+1.lua
--- Effects match LSB ee1f794 (FOOD_HP expressed as MOD_HP per DSP food convention).
-
 require("scripts/globals/status");
 
 -----------------------------------------
