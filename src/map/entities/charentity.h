@@ -26,6 +26,7 @@ This file is part of DarkStar-server source code.
 
 #include "../../common/cbasetypes.h"
 #include "../../common/mmo.h"
+#include "../chocobo_playback.h"
 
 #include <map>
 #include <deque>
@@ -58,6 +59,7 @@ struct event_t
 
     string_t Script;                // путь к файлу, отвечающему за обработку события
     string_t Function;              // не используется
+    chocobo_playback::Session playback;
 
     void reset()
     {
@@ -66,6 +68,7 @@ struct event_t
         Target = 0;
         Script.clear();
         Function.clear();
+        playback = {};
     }
 };
 

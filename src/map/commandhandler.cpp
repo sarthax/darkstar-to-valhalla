@@ -22,6 +22,7 @@
 */
 
 #include <sstream>
+#include "chocobo_playback.h"
 #include "commandhandler.h"
 #include "entities/charentity.h"
 #include "lua/lua_baseentity.h"
@@ -47,6 +48,13 @@ int32 CCommandHandler::call(CCharEntity* PChar, const int8* commandline)
     {
         ShowError("cmdhandler::call: function name was empty\n");
         return -1;
+    }
+
+    if (cmdname == "chocoboplayback")
+    {
+        std::string argument;
+        chocobo_playback::HandleCommand(*PChar, static_cast<bool>(clstream >> argument));
+        return 0;
     }
 
     int8 filePath[255] = { 0 };
