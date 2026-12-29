@@ -46,9 +46,6 @@ function onMobSkillCheck(target, mob, skill)
     -- base HP condition passed (0) but we're in Nyzul on the wrong floor.
     local zoneid = mob:getZoneID()
     local instance = mob:getInstance()
-    if (instance == nil) then
-        return
-    end
     local floor = instance and instance:getLocalVar("Nyzul_Current_Floor")
     if (result == 0 and zoneid == NYZUL_ISLE) then
         if (not floor or floor ~= 100) then
