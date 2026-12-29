@@ -42,6 +42,10 @@ function onZoneIn(player,prevZone)
         cs = 0x0000;
     elseif (currentMission == COMING_OF_AGE and MissionStatus == 0) then
         cs = 0x0074;
+    elseif (player:getCurrentMission(TOAU) == CONFESSIONS_OF_ROYALTY
+        and player:getVar("ToauConfessionsForceIn") == 1) then
+        -- LSB 05_Confessions_of_Royalty: forced Chateau CS 563 for low-rank players
+        cs = 563;
     end
     
     return cs;
@@ -95,6 +99,13 @@ function onEventFinish(player,csid,option)
         player:setVar("MissionStatus",2)
     elseif (csid == 0x0074) then
         player:setVar("MissionStatus",1)
+    elseif (csid == 563) then
+        player:setVar("ToauConfessionsForceIn", 0);
+        player:delKeyItem(RAILLEFALS_LETTER);
+        player:completeMission(TOAU, CONFESSIONS_OF_ROYALTY);
+        player:addMission(TOAU, EASTERLY_WINDS);
+        -- Eject players who lack normal Chateau access (LSB setPos to Northern San d'Oria)
+        player:setPos(0, 0, 100, 64, 231);
     end
     
 end;        

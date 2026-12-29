@@ -39,7 +39,8 @@ function onTrigger(player,npc)
        player:startEvent(854);
     elseif (player:getCurrentMission(TOAU) == KNIGHT_OF_GOLD and player:getVar("AhtUrganStatus") == 0) then
         player:startEvent(3035,0,0,0,0,0,0,0,0,0);
-    elseif (player:getVar("AhtUrganStatus") == 1) then
+    elseif (player:getCurrentMission(TOAU) == KNIGHT_OF_GOLD and player:getVar("AhtUrganStatus") == 1) then
+        -- Scope to Knight of Gold (LSB 04_Knight_of_Gold); avoid leaking CS 3036 to other ToAU missions
         player:startEvent(3036,0,0,0,0,0,0,0,0,0);
     else
         player:startEvent(248);
@@ -62,8 +63,13 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
-    if (csid == 3035 and option == 1) then
-        player:setVar("AhtUrganStatus", 1);
+    if (csid == 3035) then
+        -- LSB: option 0 accepts Cacaroon's lead (status 1); other options skip ahead (status 2)
+        if (option == 0) then
+            player:setVar("AhtUrganStatus", 1);
+        else
+            player:setVar("AhtUrganStatus", 2);
+        end
     elseif (csid == 3022) then
         player:tradeComplete();
         player:setVar("AhtUrganStatus", 2);

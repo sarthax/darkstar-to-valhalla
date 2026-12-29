@@ -38,8 +38,8 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    printf("CSID: %u",csid);
-    printf("RESULT: %u",option);
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -47,8 +47,8 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    printf("CSID: %u",csid);
-    printf("RESULT: %u",option);
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 
     if (csid == 3137) then
         player:completeMission(TOAU,LIGHT_OF_JUDGMENT);
@@ -56,8 +56,10 @@ function onEventFinish(player,csid,option)
     end
 
     if (csid == 3137 or csid == 3141) then
-        player:addKeyItem(NYZUL_ISLE_ROUTE);
-        player:messageSpecial(KEYITEM_OBTAINED,NYZUL_ISLE_ROUTE);
+        if (player:hasKeyItem(NYZUL_ISLE_ROUTE) == false) then
+            player:addKeyItem(NYZUL_ISLE_ROUTE);
+            player:messageSpecial(KEYITEM_OBTAINED,NYZUL_ISLE_ROUTE);
+        end
     end
 
 end;
