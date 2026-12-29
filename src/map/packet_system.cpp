@@ -853,12 +853,16 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             PChar->pushPacket(new CMessageSystemPacket(0, 0, 142));
     }
     break;
-    case 0x1A: // mounts (ported from Topaz; client sends MountID at 0x0C, key item 3072 + MountID)
+    case 0x1A: // mounts (ported from Topaz; client sends MountID at 0x0C)
     {
         uint8 MountID = RBUFB(data, (0x0C));
 
-        if (MountID > 3108 - 3072) // LSB bound: mount key items 3072..3108
+        if (MountID > 3108 - 3072) // existing bound: mount key items 3072..3108 for MountID >= 1
             return;
+
+        // MountID 0 (chocobo) uses DSP CHOCOBO_LICENSE 138 — not LSB companion 3072 (sarthax#83).
+        // MountID >= 1 keep the previous 3072+MountID key-item gate unchanged.
+        const uint16 requiredKeyItem = (MountID == 0) ? KEYITEM_CHOCOBO_LICENSE : static_cast<uint16>(3072 + MountID);
 
         if (PChar->animation != ANIMATION_NONE || PChar->StatusEffectContainer->HasPreventActionEffect())
         {
@@ -872,7 +876,7 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, 20, 0, 773));
         }
-        else if (charutils::hasKeyItem(PChar, 3072 + MountID))
+        else if (charutils::hasKeyItem(PChar, requiredKeyItem))
         {
             if (PChar->PRecastContainer->HasRecast(RECAST_ABILITY, 256, 60))
             {
