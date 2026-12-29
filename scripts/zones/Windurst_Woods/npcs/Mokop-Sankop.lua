@@ -1,9 +1,14 @@
 -----------------------------------
 -- Area: Windurst Woods
---  NPC: Mokop-Sankop
--- Type: Conquest Troupe
--- !pos 11.542 1.05 -53.217 241
+-- NPC:  Mokop-Sankop
+-- Member of the traveling troupe. Only appears if Windurst is in 1st and there is NOT a tie
+-- !pos 11.542 2.050 -53.217 241
 -----------------------------------
+package.loaded["scripts/zones/Windurst_Woods/TextIDs"] = nil;
+-----------------------------------
+
+require("scripts/globals/conquest");
+require("scripts/zones/Windurst_Woods/TextIDs");
 
 -----------------------------------
 -- onTrade Action
@@ -17,7 +22,13 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    player:startEvent(0x0032);
+    local pNation = player:getNation();
+
+    if (pNation == NATION_WINDURST) then
+        player:showText(npc, MOKOP_WINDY_CIT);
+    else
+        player:showText(npc, MOKOP_NOT_WINDY_CIT);
+    end
 end;
 
 -----------------------------------
@@ -25,8 +36,6 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -34,7 +43,4 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
-

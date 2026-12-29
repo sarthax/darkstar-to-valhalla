@@ -100,6 +100,18 @@ FERDOULEMIONT_SHOP_DIALOG = 7957; -- Hello!
      CARAUTIA_SHOP_DIALOG = 8418; -- Well, what sort of armor would you like?
     VALERIANO_SHOP_DIALOG = 8129; -- Oh, a fellow outsider! We are Troupe Valeriano. I am Valeriano, at your service!
 
+-- Conquest Troupe Valeriano members (LSB ee1f794 IDs.lua; DSP value = LSB - 46
+-- VALERIANO_SHOP_DIALOG delta so ids match this tree's TextIDs / pre-Adoulin DAT).
+-- Claude: verify each string against client DAT.
+         DAHJAL_NOT_BASTOK_CIT = 8130; -- LSB 8176: Watch this.
+         DAHJAL_BASTOK_CIT = 8131; -- LSB 8177: I worry for Bastok... Our Hume leaders rely too much on technology.
+         MOKOP_NOT_SANDY_CIT = 8132; -- LSB 8178: To be honest, I'm not fond of San d'Orians. Tall and snooty but misers through and thro...
+         MOKOP_SANDY_CIT = 8133; -- LSB 8179: What a huge city-witty! San d'Oria towers above the other nations! How can they possibl...
+         CHEH_WINDY_CIT = 8134; -- LSB 8180: The food arrround here's not bad, but our Windurstian chefs could do better. If they co...
+         CHEH_NOT_WINDY_CIT = 8135; -- LSB 8181: Nobody tops my trrricks. Stand back if you value your ears and moustaches!
+         NALTA_SANDY_CIT = 8136; -- LSB 8182: San d'Oria owes its victories to the Elvaan.
+         NALTA_NOT_SANDY_CIT = 8137; -- LSB 8183: Shhh.
+
         RAMINEL_DELIVERY  = 8094; -- Here's your delivery!
             LUSIANE_THANK = 8095; -- Thank you!?Prompt?
        RAMINEL_DELIVERIES = 8096; -- Sorry, I have deliveries to make!

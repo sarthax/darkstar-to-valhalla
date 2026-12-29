@@ -1,24 +1,34 @@
 -----------------------------------
 -- Area: Windurst Woods
 -- NPC:  Cheh Raihah
--- 
+-- Member of the traveling troupe. Only appears if Windurst is in 1st and there is NOT a tie
+-- !pos 13.191 2.000 -52.660 241
+-----------------------------------
+package.loaded["scripts/zones/Windurst_Woods/TextIDs"] = nil;
 -----------------------------------
 
-require("scripts/globals/settings");
+require("scripts/globals/conquest");
+require("scripts/zones/Windurst_Woods/TextIDs");
 
 -----------------------------------
 -- onTrade Action
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    --player:startEvent(0xf7); or player:showText(npc,801); ???
+    local pNation = player:getNation();
+
+    if (pNation == NATION_WINDURST) then
+        player:showText(npc, CHEH_WINDY_CIT);
+    else
+        player:showText(npc, CHEH_NOT_WINDY_CIT);
+    end
 end;
 
 -----------------------------------
@@ -26,8 +36,6 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -35,9 +43,4 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
-
-
-
