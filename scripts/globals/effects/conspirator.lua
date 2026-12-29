@@ -1,26 +1,21 @@
 -----------------------------------
 --
+-- EFFECT_CONSPIRATOR
+-- Mirrors LandSandBoat scripts/effects/conspirator.lua
 --
---
+-----------------------------------
+require("scripts/globals/status");
 -----------------------------------
 
------------------------------------
--- onEffectGain Action
------------------------------------
-
-function onEffectGain(target,effect)
+function onEffectGain(target, effect)
+    target:addMod(MOD_SUBTLE_BLOW, effect:getPower());
+    target:addMod(MOD_ACC, effect:getSubPower());
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
-function onEffectTick(target,effect)
+function onEffectTick(target, effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
-function onEffectLose(target,effect)
+function onEffectLose(target, effect)
+    target:delMod(MOD_SUBTLE_BLOW, effect:getPower());
+    target:delMod(MOD_ACC, effect:getSubPower());
 end;
