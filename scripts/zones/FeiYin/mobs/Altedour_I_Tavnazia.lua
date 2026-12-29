@@ -22,6 +22,7 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    mob:setMod(MOD_UDMGMAGIC, -5000); -- LSB ee1f794
     mob:setMod(MOD_STORETP, 140);
 end;
 

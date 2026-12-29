@@ -26,7 +26,14 @@ function onAdditionalEffect(mob, target, damage)
         return 0, 0, 0;
     end
     local drain = math.random(250, 500);
+    if (target:getTP() < drain) then
+        drain = target:getTP();
+    end
+    if (drain == 0) then
+        return 0, 0, 0;
+    end
     target:delTP(drain);
+    mob:addTP(drain);
     return SUBEFFECT_TP_DRAIN, msgBasic.ADD_EFFECT_TP_DRAIN, drain;
 end;
 

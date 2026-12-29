@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Rolanberry Fields [S]
 --   NM: Lamina
--- Ported from LSB ee1f794: ADD_EFFECT on spawn; slow additional effect.
+-- Ported from LSB ee1f794: ADD_EFFECT on spawn; slow AE (SUBEFFECT_DEFENSE_DOWN).
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/msg");
@@ -24,7 +24,8 @@ function onAdditionalEffect(mob, target, damage)
         return 0, 0, 0;
     end
     target:addStatusEffect(EFFECT_SLOW, 10, 0, 30);
-    return SUBEFFECT_SLOW, msgBasic.ADD_EFFECT_STATUS, EFFECT_SLOW;
+    -- LSB ae.SLOW uses subEffect DEFENSE_DOWN; DSP has no SUBEFFECT_SLOW
+    return SUBEFFECT_DEFENSE_DOWN, msgBasic.ADD_EFFECT_STATUS, EFFECT_SLOW;
 end;
 
 -----------------------------------
