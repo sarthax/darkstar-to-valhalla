@@ -1404,6 +1404,15 @@ bool CBattleEntity::OnAttack(CAttackState& state, action_t& action)
         return false;
     }
 
+    // PLD Cover: redirect mob melee attacks to covering party member (LSB battleutils.cpp:6287)
+    if (this->objtype == TYPE_MOB)
+    {
+        if (CBattleEntity* PCoverUser = battleutils::GetCoverAbilityUser(PTarget, this))
+        {
+            PTarget = PCoverUser;
+        }
+    }
+
     // Create a new attack round.
     CAttackRound attackRound(this, PTarget);
 
