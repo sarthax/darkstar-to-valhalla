@@ -11,6 +11,7 @@ package.loaded["scripts/zones/FeiYin/TextIDs"] = nil;
 
 require("scripts/globals/quests");
 require("scripts/globals/settings");
+require("scripts/globals/missions");
 require("scripts/zones/FeiYin/TextIDs");
 require("scripts/globals/keyitems");
 

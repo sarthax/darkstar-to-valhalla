@@ -191,6 +191,10 @@ function onEventFinish(player,csid,option)
         player:addTitle(FUGITIVE_MINISTER_BOUNTY_HUNTER);
 
     elseif (csid == 0x02F6) then
+        -- LSB 8_1_Vain: remove Magic Drained Star Seeker on complete
+        if (player:hasKeyItem(MAGIC_DRAINED_STAR_SEEKER)) then
+            player:delKeyItem(MAGIC_DRAINED_STAR_SEEKER);
+        end
         finishMissionTimeline(player,3,csid,option);
     end
 end;

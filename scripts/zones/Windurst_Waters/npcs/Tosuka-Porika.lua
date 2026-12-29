@@ -126,6 +126,10 @@ function onEventFinish(player,csid,option)
         player:messageSpecial(KEYITEM_OBTAINED,OPTISTERY_RING);
         player:setVar("MissionStatus",1);
     elseif (csid == 0x02d4) then
+        -- LSB 7_1_The_Sixth_Ministry: consume Optistery Ring on complete (blank book via timeline)
+        if (player:hasKeyItem(OPTISTERY_RING)) then
+            player:delKeyItem(OPTISTERY_RING);
+        end
         finishMissionTimeline(player,3,csid,option);
     elseif (csid == 0x0321) then
         player:addKeyItem(OPTISTERY_RING);
