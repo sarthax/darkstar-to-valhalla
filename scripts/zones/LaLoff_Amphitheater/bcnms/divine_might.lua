@@ -29,7 +29,7 @@ end;
 
 -- Physically entering the BCNM via bcnmEnter(bcnmid)
 function onBcnmEnter(player,instance)
-    player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,1);
+    -- Do not start the win CS on enter (LSB divine_might has no enter-time CS).
 end;
 
 -- Leaving the BCNM by every mean possible, given by the LeaveCode

@@ -30,7 +30,7 @@ function onTrigger(player,npc)
             player:setVar("ZilartStatus",ZilartStatus + 8);
             player:messageSpecial(YOU_PLACE_THE,ICE_FRAGMENT);
 
-            if (ZilartStatus == 255) then
+            if (ZilartStatus + 8 == 255) then
                 player:startEvent(0x0001);
             end
         elseif (ZilartStatus == 255) then -- Execute cutscene if the player is interrupted.

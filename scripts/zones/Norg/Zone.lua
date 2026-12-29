@@ -43,7 +43,9 @@ function onZoneIn(player,prevZone)
     end
     if (player:getCurrentMission(ZILART) == THE_NEW_FRONTIER) then
         cs = 0x0001;
-    elseif (player:getCurrentMission(ZILART) == AWAKENING and player:getVar("ZilartStatus") == 0 or player:getVar("ZilartStatus") == 2) then
+    -- Parenthesize: only fire Awakening CS while on Awakening (LSB 17_Awakening).
+    -- Bare "or ZilartStatus==2" also matched ZM8/ZM12 and corrupted their status.
+    elseif (player:getCurrentMission(ZILART) == AWAKENING and (player:getVar("ZilartStatus") == 0 or player:getVar("ZilartStatus") == 2)) then
         cs = 0x00B0;
     end
 

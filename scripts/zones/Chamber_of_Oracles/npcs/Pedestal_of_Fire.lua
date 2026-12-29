@@ -30,7 +30,8 @@ function onTrigger(player,npc)
             player:setVar("ZilartStatus",ZilartStatus + 1);
             player:messageSpecial(YOU_PLACE_THE,FIRE_FRAGMENT);
 
-            if (ZilartStatus == 255) then
+            -- Check the NEW status after placing this fragment (LSB Chamber of Oracles)
+            if (ZilartStatus + 1 == 255) then
                 player:startEvent(0x0001);
             end
         elseif (ZilartStatus == 255) then -- Execute cutscene if the player is interrupted.
