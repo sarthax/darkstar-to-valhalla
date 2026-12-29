@@ -57,8 +57,9 @@ local function verifyInstance(filePath)
     if content:match("DOOR_PROPS\\s*=") then
         local props = content:match("%{[^%}]+%}")
         if props and #props > 0 then
-            print(string.format("INFO: Door props registered: %d entries",
-                #(content:gmatch("%d+")))
+            local count = 0
+            for _ in content:gmatch("%d+") do count = count + 1 end
+            print(string.format("INFO: Door props registered: %d entries", count))
         end
     end
 
