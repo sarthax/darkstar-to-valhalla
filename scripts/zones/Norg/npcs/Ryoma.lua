@@ -35,23 +35,6 @@ end;
 function onTrigger(player,npc)
 
     local bugiStatus = player:getQuestStatus(OUTLANDS, BUGI_SODEN);
-
-    -- Bugi Soden (Blade: Ku) -- events from LSB ee1f794
-    if (bugiStatus == QUEST_ACCEPTED) then
-        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
-            player:startEvent(189); -- complete
-        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
-            player:startEvent(188); -- cont 2
-        else
-            player:startEvent(185); -- cont 1
-        end
-        return;
-    elseif (bugiStatus == QUEST_AVAILABLE
-        and wsQuest.canStart(player, SKILL_KAT, wsQuest.ITEM_KODACHI_OF_TRIALS, 250)) then
-        player:startEvent(184); -- start
-        return;
-    end
-
     local twentyInPirateYears = player:getQuestStatus(OUTLANDS,TWENTY_IN_PIRATE_YEARS);
     local illTakeTheBigBox = player:getQuestStatus(OUTLANDS,I_LL_TAKE_THE_BIG_BOX);
     local trueWill = player:getQuestStatus(OUTLANDS,TRUE_WILL);
@@ -77,6 +60,18 @@ function onTrigger(player,npc)
         player:startEvent(0x0089);
     elseif (player:getVar("trueWillCS") == 1) then
         player:startEvent(0x008a);
+    elseif (bugiStatus == QUEST_ACCEPTED) then
+        -- Bugi Soden (Blade: Ku) -- events from LSB ee1f794
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(189); -- complete
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(188); -- cont 2
+        else
+            player:startEvent(185); -- cont 1
+        end
+    elseif (bugiStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_KAT, wsQuest.ITEM_KODACHI_OF_TRIALS, 250)) then
+        player:startEvent(184); -- start
     else
         player:startEvent(0x005e);
     end
@@ -105,7 +100,7 @@ function onEventFinish(player,csid,option)
     if (csid == 184) then
         wsQuest.begin(player, OUTLANDS, BUGI_SODEN, wsQuest.ITEM_KODACHI_OF_TRIALS, option, true);
     elseif (csid == 185) then
-        wsQuest.onContEvent(player, OUTLANDS, BUGI_SODEN, wsQuest.ITEM_KODACHI_OF_TRIALS, option, 2);
+        wsQuest.onContEvent(player, OUTLANDS, BUGI_SODEN, wsQuest.ITEM_KODACHI_OF_TRIALS, option, 2, true);
     elseif (csid == 187) then
         wsQuest.onFinishedWeapon(player);
     elseif (csid == 189) then

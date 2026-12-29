@@ -34,8 +34,14 @@ function onTrigger(player,npc)
 
     local cloakStatus = player:getQuestStatus(OUTLANDS, CLOAK_AND_DAGGER);
 
-    -- Cloak and Dagger (Evisceration) -- events from LSB ee1f794
-    if (cloakStatus == QUEST_ACCEPTED) then
+    if (player:getCurrentMission(ZILART) == KAZAMS_CHIEFTAINESS) then
+        player:startEvent(0x0072);
+    elseif (player:getCurrentMission(ZILART) == THE_TEMPLE_OF_UGGALEPIH) then
+        player:startEvent(0x0073);
+    elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 2) then
+        player:startEvent(0x0109);
+    elseif (cloakStatus == QUEST_ACCEPTED) then
+        -- Cloak and Dagger (Evisceration) -- events from LSB ee1f794
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(284); -- complete
         elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
@@ -47,19 +53,9 @@ function onTrigger(player,npc)
             end
             player:startEvent(280, 0, wsQuest.ITEM_DAGGER_OF_TRIALS, 0, 0, hasDagger); -- cont 1
         end
-        return;
     elseif (cloakStatus == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_DAG, wsQuest.ITEM_DAGGER_OF_TRIALS, 230)) then
         player:startEvent(279); -- start
-        return;
-    end
-
-    if (player:getCurrentMission(ZILART) == KAZAMS_CHIEFTAINESS) then
-        player:startEvent(0x0072);
-    elseif (player:getCurrentMission(ZILART) == THE_TEMPLE_OF_UGGALEPIH) then
-        player:startEvent(0x0073);
-    elseif (player:getCurrentMission(WINDURST) == AWAKENING_OF_THE_GODS and player:getVar("MissionStatus") == 2) then
-        player:startEvent(0x0109);
     else
         player:startEvent(0x0071);
     end
