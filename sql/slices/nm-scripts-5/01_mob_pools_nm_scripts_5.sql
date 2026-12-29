@@ -64,3 +64,9 @@ UPDATE `mob_pools` SET immunity = 17, cmbDmgMult = 150 WHERE `poolid` = 3558;
 
 -- Giollemitte_B_Feroun poolid 1605 (immunity 0->24)
 UPDATE `mob_pools` SET immunity = 24 WHERE `poolid` = 1605;
+
+-- Bendigeit_Vran group 5968 (zone 108): was SPAWNTYPE_ATEVENING (2) → SCRIPTED (128)
+UPDATE `mob_groups` SET spawntype = 128 WHERE `groupid` = 5968 AND `zoneid` = 108 AND `poolid` = 390;
+
+-- SHARED-POOL NOTE: Zizzy_Zillah / Nightmare_Vase pools also appear on Nyzul (zone 77)
+-- under the same names (scripted). Fills still match those copies.

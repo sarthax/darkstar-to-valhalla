@@ -2,30 +2,27 @@
 -- Area: Konschtat Highlands
 --   NM: Bendigeit Vran
 -- Ported from LSB ee1f794 scripts/zones/Konschtat_Highlands/mobs/Bendigeit_Vran.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Spawn: scripted via Zone.lua onGameHour (night + new moon + cooldown).
+-- Skipped: xi.hunts, additional-effect EVASION_DOWN table
 -----------------------------------
 require("scripts/globals/status");
-require("scripts/globals/weather");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    -- (AE EVASION_DOWN not ported — no DSP AE table helper used here)
 end;
-
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
 
 -----------------------------------
 -- onMobRoam
 -----------------------------------
 
 function onMobRoam(mob)
-    -- LSB: night + new moon only (VanadielHour / NEW_MOON)
+    -- LSB: night + NEW_MOON only. DSP: low moon phase as new-moon stand-in.
     local hour = VanadielHour();
-    local moon = VanadielMoonPhase(); -- 0-100; new moon ~= low phase
+    local moon = VanadielMoonPhase();
     if ((hour >= 5 and hour < 17) or moon > 5) then
         DespawnMob(mob:getID());
     end
