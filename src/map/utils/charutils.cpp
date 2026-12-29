@@ -4602,6 +4602,10 @@ namespace charutils
             {
                 PChar->StatusEffectContainer->DelStatusEffect(EFFECT_ACCESSION);
             }
+            if (PSpell->getSkillType() == SKILL_ENH)
+            {
+                PChar->StatusEffectContainer->DelStatusEffect(EFFECT_PERPETUANCE);
+            }
         }
         else if (PSpell->getSpellGroup() == SPELLGROUP_BLACK)
         {
