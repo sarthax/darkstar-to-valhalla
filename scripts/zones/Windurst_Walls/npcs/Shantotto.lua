@@ -9,6 +9,8 @@ package.loaded["scripts/zones/Windurst_Walls/TextIDs"] = nil;
 require("scripts/zones/Windurst_Walls/TextIDs");
 require("scripts/globals/settings");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/globals/keyitems");
 require("scripts/globals/titles");
 
@@ -17,6 +19,23 @@ require("scripts/globals/titles");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+
+    if (player:getQuestStatus(WINDURST,BLOOD_AND_GLORY) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (trade:hasItemQty(wsQuest.ITEM_POLE_OF_TRIALS,1) and trade:getItemCount() == 1) then
+            local traded = trade:getItem();
+            local wsPoints = 0;
+            if (traded ~= nil and traded.getWeaponskillPoints ~= nil) then
+                wsPoints = traded:getWeaponskillPoints();
+            end
+            if (wsPoints < wsQuest.WS_POINTS_REQUIRED) then
+                player:startEvent(447);
+            else
+                player:startEvent(448, 0, 0, ANNALS_OF_TRUTH);
+            end
+            return;
+        end
+    end
 
     local count = trade:getItemCount();
     -- Curses Foiled Again!
@@ -44,6 +63,26 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+
+    local blood = player:getQuestStatus(WINDURST, BLOOD_AND_GLORY);
+    if (blood == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(450);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(449);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_POLE_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(446, 0, wsQuest.ITEM_POLE_OF_TRIALS, 0, 0, hasParam);
+        end
+        return;
+    elseif (blood == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_STF, wsQuest.ITEM_POLE_OF_TRIALS)) then
+        player:startEvent(445);
+        return;
+    end
 
     local foiledAgain = player:getQuestStatus(WINDURST,CURSES_FOILED_AGAIN_1);
     local CFA2 = player:getQuestStatus(WINDURST,CURSES_FOILED_AGAIN_2);
@@ -130,7 +169,16 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
-    if (csid == 0xad) then
+    if (csid == 445) then
+        wsQuest.begin(player, WINDURST, BLOOD_AND_GLORY, wsQuest.ITEM_POLE_OF_TRIALS, option, false);
+    elseif (csid == 446) then
+        wsQuest.onContEvent(player, WINDURST, BLOOD_AND_GLORY, wsQuest.ITEM_POLE_OF_TRIALS, option, 3);
+    elseif (csid == 448) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 450) then
+        -- TODO(ID needs Claude lookup): RETRIBUTION_LEARNED TextID
+        wsQuest.complete(player, WINDURST, BLOOD_AND_GLORY, wsQuest.UNLOCK_RETRIBUTION, WINDURST, 20, nil);
+    elseif (csid == 0xad) then
         if (player:getFreeSlotsCount() == 0) then
             player:messageSpecial(ITEM_CANNOT_BE_OBTAINED,17081);
         else

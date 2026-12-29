@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Port Windurst
 --  NPC: Kuriodo-Moido
--- Involved In Quest: Making Amends, Wonder Wands
+-- Involved In Quest: Making Amends, Wonder Wands, Orastery Woes
 --  Starts and Finishes: Making Amens!
 --    Working 100%
 -----------------------------------
@@ -9,6 +9,8 @@ package.loaded["scripts/zones/Port_Windurst/TextIDs"] = nil;
 -----------------------------------
 require("scripts/globals/missions");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/globals/settings");
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
@@ -19,6 +21,21 @@ require("scripts/zones/Port_Windurst/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(WINDURST,ORASTERY_WOES) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (trade:hasItemQty(wsQuest.ITEM_CLUB_OF_TRIALS,1) and trade:getItemCount() == 1) then
+            local traded = trade:getItem();
+            local wsPoints = 0;
+            if (traded ~= nil and traded.getWeaponskillPoints ~= nil) then
+                wsPoints = traded:getWeaponskillPoints();
+            end
+            if (wsPoints < wsQuest.WS_POINTS_REQUIRED) then
+                player:startEvent(580);
+            else
+                player:startEvent(581, 0, 0, ANNALS_OF_TRUTH);
+            end
+        end
+    end
 end;
 
 -----------------------------------
@@ -26,6 +43,26 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    local orastery = player:getQuestStatus(WINDURST, ORASTERY_WOES);
+    if (orastery == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(583);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(582);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_CLUB_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(579, 0, wsQuest.ITEM_CLUB_OF_TRIALS, 0, 0, hasParam);
+        end
+        return;
+    elseif (orastery == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_CLB, wsQuest.ITEM_CLUB_OF_TRIALS)) then
+        player:startEvent(578);
+        return;
+    end
+
     MakingAmends = player:getQuestStatus(WINDURST,MAKING_AMENDS); --First quest in series
     MakingAmens = player:getQuestStatus(WINDURST,MAKING_AMENS); --Second quest in series
     WonderWands = player:getQuestStatus(WINDURST,WONDER_WANDS); --Third and final quest in series
@@ -94,7 +131,16 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
-    if (csid == 0x0118) then
+    if (csid == 578) then
+        wsQuest.begin(player, WINDURST, ORASTERY_WOES, wsQuest.ITEM_CLUB_OF_TRIALS, option, false);
+    elseif (csid == 579) then
+        wsQuest.onContEvent(player, WINDURST, ORASTERY_WOES, wsQuest.ITEM_CLUB_OF_TRIALS, option, 3);
+    elseif (csid == 581) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 583) then
+        -- TODO(ID needs Claude lookup): BLACK_HALO_LEARNED TextID
+        wsQuest.complete(player, WINDURST, ORASTERY_WOES, wsQuest.UNLOCK_BLACK_HALO, WINDURST, 20, nil);
+    elseif (csid == 0x0118) then
         player:addQuest(WINDURST,MAKING_AMENS);
     elseif (csid == 0x011c) then
         player:needToZone(true);

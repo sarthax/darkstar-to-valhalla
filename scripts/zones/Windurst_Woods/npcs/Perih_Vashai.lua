@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Windurst Woods
 --  NPC: Parih Vashai
--- Starts and Finishes Quest: The Fanged One
+-- Starts and Finishes Quest: The Fanged One, From Saplings Grow
 -- !pos 117 -3 92 241
 -----------------------------------
 package.loaded["scripts/zones/Windurst_Woods/TextIDs"] = nil;
@@ -12,12 +12,31 @@ require("scripts/globals/keyitems");
 require("scripts/globals/missions");
 require("scripts/globals/titles");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 
 -----------------------------------
 -- onTrade Action
 -----------------------------------
 
 function onTrade(player,npc,trade)
+
+    if (player:getQuestStatus(WINDURST,FROM_SAPLINGS_GROW) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (trade:hasItemQty(wsQuest.ITEM_BOW_OF_TRIALS,1) and trade:getItemCount() == 1) then
+            local traded = trade:getItem();
+            local wsPoints = 0;
+            if (traded ~= nil and traded.getWeaponskillPoints ~= nil) then
+                wsPoints = traded:getWeaponskillPoints();
+            end
+            if (wsPoints < wsQuest.WS_POINTS_REQUIRED) then
+                player:startEvent(663);
+            else
+                player:startEvent(664, 0, 0, ANNALS_OF_TRUTH);
+            end
+            return;
+        end
+    end
 
     if (trade:hasItemQty(1113,1) and trade:getItemCount() == 1) then -- Trade old earring (complete Rng AF2 quest) -- oldEarring
         local FireAndBrimstoneCS = player:getVar("fireAndBrimstone");
@@ -34,6 +53,27 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+
+    local wsStatus = player:getQuestStatus(WINDURST, FROM_SAPLINGS_GROW);
+    if (wsStatus == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(666);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(665);
+        else
+            local hasParam = 0;
+            if (player:hasItem(wsQuest.ITEM_BOW_OF_TRIALS)) then
+                hasParam = 2;
+            end
+            player:startEvent(662, 0, wsQuest.ITEM_BOW_OF_TRIALS, 0, 0, hasParam);
+        end
+        return;
+    elseif (wsStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_ARC, wsQuest.ITEM_BOW_OF_TRIALS)) then
+        player:startEvent(661);
+        return;
+    end
+
 
     local TheFangedOne = player:getQuestStatus(WINDURST,THE_FANGED_ONE); -- RNG flag quest
 
@@ -116,7 +156,16 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x015f) then
+    if (csid == 661) then
+        wsQuest.begin(player, WINDURST, FROM_SAPLINGS_GROW, wsQuest.ITEM_BOW_OF_TRIALS, option, false);
+    elseif (csid == 662) then
+        wsQuest.onContEvent(player, WINDURST, FROM_SAPLINGS_GROW, wsQuest.ITEM_BOW_OF_TRIALS, option, 3);
+    elseif (csid == 664) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 666) then
+        -- TODO(ID needs Claude lookup): learned-WS TextID
+        wsQuest.complete(player, WINDURST, FROM_SAPLINGS_GROW, wsQuest.UNLOCK_EMPYREAL_ARROW, WINDURST, 20, nil);
+    elseif (csid == 0x015f) then
         player:addQuest(WINDURST,THE_FANGED_ONE);
         player:setVar("TheFangedOneCS", 1);
     elseif (csid == 0x0165 or csid == 0x0166) then
