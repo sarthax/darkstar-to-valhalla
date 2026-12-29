@@ -20,8 +20,8 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
     params.numHits = 7;
-    -- Pre-Adoulin fTP 0.59375; Adoulin 0.9 (LSB ee1f794). WSC left as Valhalla 0.85+merit/100.
-    params.ftp100 = 0.59375; params.ftp200 = 0.59375; params.ftp300 = 0.59375;
+    -- Valhalla-tuned fTP 0.88 (with Valhalla WSC 0.85+merit/100); leave fTP alone.
+    params.ftp100 = 0.88; params.ftp200 = 0.88; params.ftp300 = 0.88;
     params.str_wsc = 0.0; params.dex_wsc = 0.0; params.vit_wsc = 0.0; params.agi_wsc = 0.0; params.int_wsc = 0.0; params.mnd_wsc = 0.85 + (player:getMerit(MERIT_REALMRAZER) / 100); params.chr_wsc = 0.0;
     params.crit100 = 0.0; params.crit200 = 0.0; params.crit300 = 0.0;
     params.canCrit = false;
@@ -29,7 +29,6 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
     params.atkmulti = 1;
 
     if (USE_ADOULIN_WEAPON_SKILL_CHANGES == true) then
-        params.ftp100 = 0.9; params.ftp200 = 0.9; params.ftp300 = 0.9;
         params.mnd_wsc = 0.7 + (player:getMerit(MERIT_REALMRAZER) / 100);
     end
 
