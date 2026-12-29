@@ -8,3 +8,6 @@
 - Kirtimukha Death Jacket via mob_pets 17170499
 - Galarhigg: WotG BCNM death + LSB elemental absorbs
 - SQL: slice removed; pools 3218/3824 in sql/mob_pools.sql; mob_pets Kirtimukha
+
+## Kickback (skill list)
+- Galarhigg skill list **9008** (was 1160; 1160 is Virvatuli in voidwatch-vwnm).
