@@ -8,6 +8,7 @@ package.loaded["scripts/zones/La_Theine_Plateau/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/zones/La_Theine_Plateau/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

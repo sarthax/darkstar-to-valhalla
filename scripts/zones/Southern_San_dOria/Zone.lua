@@ -10,6 +10,7 @@ require("scripts/globals/events/harvest_festivals");
 require("scripts/globals/zone");
 require("scripts/globals/settings");
 require("scripts/zones/Southern_San_dOria/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onInitialize

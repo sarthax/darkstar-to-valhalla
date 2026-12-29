@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Tahrongi_Canyon/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/zones/Tahrongi_Canyon/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

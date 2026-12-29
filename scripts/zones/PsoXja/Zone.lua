@@ -55,7 +55,7 @@ function onZoneIn(player,prevZone)
             player:addStatusEffect(EFFECT_LEVEL_RESTRICTION,LVLcap,0,0);-- ZONE LEVEL RESTRICTION
         end
      end
-    if (playerX == -300 and player:getCurrentMission(COP) == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus")==2) then
+    if (playerX == -300 and prevZone == 111 and player:getCurrentMission(COP) == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus")==2) then
         cs = 0x0001; -- COP event
     elseif (playerX == 220 and player:getCurrentMission(COP) == THREE_PATHS and player:getVar("COP_Tenzen_s_Path") == 8) then
         cs = 0x0004;
