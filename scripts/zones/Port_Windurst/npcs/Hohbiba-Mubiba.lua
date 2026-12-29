@@ -14,7 +14,7 @@ require("scripts/zones/Port_Windurst/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -39,11 +39,13 @@ function onTrigger(player,npc)
         0x4281,  1600,3,     --Chestnut Club
         0x42C0,    58,3,     --Ash Staff
         0x42C7,   386,3,     --Ash Pole
-        0x4040,   143,3      --Bronze Dagger
-    }
+        0x4040,   143,3, --Bronze Dagger
+
+     0x42B9,690,3,        -- LSB ee1f794
+}
     showNationShop(player, NATION_WINDURST, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

@@ -1936,7 +1936,25 @@ INSERT INTO `guild_shops` VALUES (60431,1475,579,1188,255,48,100);
 INSERT INTO `guild_shops` VALUES (60431,5164,1945,2854,255,48,100);
 INSERT INTO `guild_shops` VALUES (60431,1652,150,160,255,48,100);
 INSERT INTO `guild_shops` VALUES (60431,5235,187,200,255,48,100);
-
+-- BEGIN missing pre-SoA guild stock guildid=517 [windurst] from LSB legacy SQL
+INSERT INTO `guild_shops` VALUES (517,17400,691,5036,120,0,0);
+INSERT INTO `guild_shops` VALUES (517,17403,540,2480,120,0,0);
+-- END missing pre-SoA guild stock guildid=517
+-- BEGIN missing pre-SoA guild stock guildid=530 [windurst] from LSB legacy SQL
+INSERT INTO `guild_shops` VALUES (530,619,36,42,240,48,144);
+INSERT INTO `guild_shops` VALUES (530,1475,411,4985,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4354,120,644,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4355,1946,5515,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4391,18,274,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4401,91,191,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4472,30,238,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,4483,195,1848,240,0,0);
+INSERT INTO `guild_shops` VALUES (530,5684,1900,11661,240,12,144);
+-- END missing pre-SoA guild stock guildid=530
+-- BEGIN missing pre-SoA guild stock guildid=5152 [windurst] from LSB legacy SQL
+INSERT INTO `guild_shops` VALUES (5152,829,35070,102480,240,0,0);
+INSERT INTO `guild_shops` VALUES (5152,13085,918,4838,60,0,0);
+-- END missing pre-SoA guild stock guildid=5152
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
