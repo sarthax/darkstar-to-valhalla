@@ -568,7 +568,6 @@ INSERT INTO `item_mods_pet` VALUES (28432,384,51,3); -- Automaton: Haste+5%
 INSERT INTO `item_mods_pet` VALUES (28432,170,5,3); -- Automaton: "Fast Cast"+5%
 
 -- Rimeice Earring
-INSERT INTO `item_mods_pet` VALUES (28495,384,30,0); -- Pet: Haste+3%
 -- Missing Lv75-90 verified item_mods_pet (sourced from LSB ee1f794)
 INSERT INTO `item_mods_pet` VALUES (10703,163,-700,2); -- LSB ee1f794 DMGMAGIC
 INSERT INTO `item_mods_pet` VALUES (10723,161,-700,2); -- LSB ee1f794 DMGPHYS
@@ -577,5 +576,6 @@ INSERT INTO `item_mods_pet` VALUES (10972,164,-300,0); -- LSB ee1f794 DMGRANGE
 INSERT INTO `item_mods_pet` VALUES (14922,163,-500,2); -- LSB ee1f794 DMGMAGIC
 INSERT INTO `item_mods_pet` VALUES (15593,161,-600,2); -- LSB ee1f794 DMGPHYS
 INSERT INTO `item_mods_pet` VALUES (15593,164,-600,2); -- LSB ee1f794 DMGRANGE
+INSERT INTO `item_mods_pet` VALUES (28495,384,30,0); -- Pet: Haste+3%
 INSERT INTO `item_mods_pet` VALUES (28495,27,5,0); -- Pet: Enmity+5
 INSERT INTO `item_mods_pet` VALUES (28495,160,1,0); -- Pet: Damage taken -1%
