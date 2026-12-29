@@ -32,6 +32,7 @@
 
 #include "../packets/char.h"
 #include "../packets/char_health.h"
+#include "../packets/char_recast.h"
 #include "../packets/char_update.h"
 #include "../packets/entity_update.h"
 #include "../packets/message_basic.h"
@@ -4901,6 +4902,72 @@ namespace battleutils
     *	Does the wild card effect to a specific character                   *
     *                                                                       *
     ************************************************************************/
+    bool DoRandomDealToEntity(CCharEntity* PChar, CBattleEntity* PTarget)
+    {
+        std::vector<uint16> resetCandidateList;
+        std::vector<uint16> activeCooldownList;
+
+        if (PChar == nullptr || PTarget == nullptr)
+        {
+            return false;
+        }
+
+        RecastList_t* recastList = PTarget->PRecastContainer->GetRecastList(RECAST_ABILITY);
+        for (size_t i = 0; i < recastList->size(); ++i)
+        {
+            Recast_t* recast = &recastList->at(i);
+            // Do not reset 1-hour specials (0, 254) or Random Deal (196)
+            if (recast->ID != 0 && recast->ID != 254 && recast->ID != 196)
+            {
+                resetCandidateList.push_back(static_cast<uint16>(i));
+                if (recast->RecastTime > 0)
+                {
+                    activeCooldownList.push_back(static_cast<uint16>(i));
+                }
+            }
+        }
+
+        if (resetCandidateList.empty() || activeCooldownList.empty())
+        {
+            return false;
+        }
+
+        uint8 loadedDeck = PChar->PMeritPoints->GetMeritValue(MERIT_LOADED_DECK, PChar);
+        uint8 loadedDeckChance = 50 + loadedDeck;
+
+        if (loadedDeck > 0)
+        {
+            if (activeCooldownList.size() > 1)
+            {
+                std::random_shuffle(activeCooldownList.begin(), activeCooldownList.end());
+                loadedDeckChance = 100;
+            }
+            if (loadedDeckChance >= dsprand::GetRandomNumber(100))
+            {
+                PTarget->PRecastContainer->DeleteByIndex(RECAST_ABILITY, static_cast<uint8>(activeCooldownList.at(0)));
+                if (PChar != PTarget && PTarget->objtype == TYPE_PC)
+                {
+                    static_cast<CCharEntity*>(PTarget)->pushPacket(new CCharRecastPacket(static_cast<CCharEntity*>(PTarget)));
+                }
+                return true;
+            }
+            return false;
+        }
+        else
+        {
+            if (resetCandidateList.size() > 1)
+            {
+                std::random_shuffle(resetCandidateList.begin(), resetCandidateList.end());
+            }
+            PTarget->PRecastContainer->DeleteByIndex(RECAST_ABILITY, static_cast<uint8>(resetCandidateList.at(0)));
+            if (PChar != PTarget && PTarget->objtype == TYPE_PC)
+            {
+                static_cast<CCharEntity*>(PTarget)->pushPacket(new CCharRecastPacket(static_cast<CCharEntity*>(PTarget)));
+            }
+            return true;
+        }
+    }
+
     void DoWildCardToEntity(CCharEntity* PCaster, CCharEntity* PTarget, uint8 roll)
     {
         uint8 TotalRecasts = PTarget->PRecastContainer->GetRecastList(RECAST_ABILITY)->size();
