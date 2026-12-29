@@ -11700,6 +11700,19 @@ INSERT INTO `mob_spawn_points` VALUES (17006807,'Magic_Shields','Magic Shields',
 
 -- instance 1
 -- Original
+-- Batch 4 (Patch 35): Missing BCNM mob spawn points ported verbatim from LSB ee1f794
+INSERT INTO `mob_spawn_points` VALUES (17010695,'Imp_Bandsman','Imp Bandsman',18168,-180.000,39.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010701,'Imp_Bandsman','Imp Bandsman',18168,20.000,-0.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010707,'Imp_Bandsman','Imp Bandsman',18168,220.000,-40.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010713,'Angler_Orobon','Angler Orobon',18169,-180.000,39.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010715,'Angler_Orobon','Angler Orobon',18169,20.000,-0.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010717,'Angler_Orobon','Angler Orobon',18169,220.000,-40.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010719,'Valkeng','Valkeng',18170,-180.000,39.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010720,'Valkeng','Valkeng',18170,20.000,-0.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010721,'Valkeng','Valkeng',18170,220.000,-40.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010722,'Qultada','Qultada',18167,-180.000,39.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010723,'Qultada','Qultada',18167,20.000,-0.500,185.000,65);
+INSERT INTO `mob_spawn_points` VALUES (17010724,'Qultada','Qultada',18167,220.000,-40.500,185.000,65);
 INSERT INTO `mob_spawn_points` VALUES (17010725,'Gessho','Gessho',1974,-175.757,38.881,169.654,214);
 -- copy
 INSERT INTO `mob_spawn_points` VALUES (17010726,'Gessho','Gessho',1974,14086);-185.968,38.819,175.188,242
@@ -12680,6 +12693,36 @@ INSERT INTO `mob_spawn_points` VALUES (17035470,'Black_Shuck','Black Shuck',2133
 -- Navukgo Execution Chamber (Zone 64)
 -- ------------------------------------------------------------
 
+INSERT INTO `mob_spawn_points` VALUES (17039361,'Watch_Wamoura','Watch Wamoura',18186,380.000,-116.000,380.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039363,'Watch_Wamoura','Watch Wamoura',18186,-20.000,-16.000,-20.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039365,'Watch_Wamoura','Watch Wamoura',18186,380.000,84.000,-420.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039367,'Two-faced_Flan','Two-faced Flan',18184,380.000,-116.000,380.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039369,'Two-faced_Flan','Two-faced Flan',18184,-20.000,-16.000,-20.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039371,'Two-faced_Flan','Two-faced Flan',18184,380.000,84.000,-420.000,125);
+INSERT INTO `mob_spawn_points` VALUES (17039374,'Immortal_Flan','Immortal Flan',18185,384.000,-116.500,383.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039375,'Immortal_Flan','Immortal Flan',18185,384.000,-116.500,374.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039376,'Immortal_Flan','Immortal Flan',18185,382.000,-116.500,390.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039377,'Immortal_Flan','Immortal Flan',18185,382.000,-116.500,368.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039378,'Immortal_Flan','Immortal Flan',18185,378.000,-116.500,394.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039379,'Immortal_Flan','Immortal Flan',18185,378.000,-116.500,366.000,128);
+INSERT INTO `mob_spawn_points` VALUES (17039381,'Immortal_Flan','Immortal Flan',18185,-16.212,-16.434,-17.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039382,'Immortal_Flan','Immortal Flan',18185,-16.212,-16.434,-26.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039383,'Immortal_Flan','Immortal Flan',18185,-18.712,-16.434,-10.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039384,'Immortal_Flan','Immortal Flan',18185,-18.712,-16.434,-32.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039385,'Immortal_Flan','Immortal Flan',18185,-22.712,-16.434,-6.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039386,'Immortal_Flan','Immortal Flan',18185,-22.712,-16.434,-34.053,128);
+INSERT INTO `mob_spawn_points` VALUES (17039388,'Immortal_Flan','Immortal Flan',18185,384.269,83.596,-417.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039389,'Immortal_Flan','Immortal Flan',18185,384.269,83.596,-426.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039390,'Immortal_Flan','Immortal Flan',18185,382.269,83.596,-410.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039391,'Immortal_Flan','Immortal Flan',18185,382.269,83.596,-432.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039392,'Immortal_Flan','Immortal Flan',18185,378.269,83.596,-406.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039393,'Immortal_Flan','Immortal Flan',18185,378.269,83.596,-434.301,128);
+INSERT INTO `mob_spawn_points` VALUES (17039394,'Shamarhaan','Shamarhaan',18182,382.000,-116.000,381.500,128);
+INSERT INTO `mob_spawn_points` VALUES (17039395,'Valkeng','Valkeng',18183,382.000,-116.000,378.500,128);
+INSERT INTO `mob_spawn_points` VALUES (17039396,'Shamarhaan','Shamarhaan',18182,-22.000,-16.000,-21.125,128);
+INSERT INTO `mob_spawn_points` VALUES (17039397,'Valkeng','Valkeng',18183,-22.000,-16.000,-18.125,128);
+INSERT INTO `mob_spawn_points` VALUES (17039398,'Shamarhaan','Shamarhaan',18182,382.000,84.000,-421.125,128);
+INSERT INTO `mob_spawn_points` VALUES (17039399,'Valkeng','Valkeng',18183,382.000,84.000,-418.125,128);
 INSERT INTO `mob_spawn_points` VALUES (17039400,'Khimaira13','Khimaira 13',2158,383.144,-116.5,381.355,128);
 -- karababa appears as white while in bcnm and seems to be in mob list even if it's a fighting npc
 INSERT INTO `mob_spawn_points` VALUES (17039401,'Karababa','Karababa',2157,360.937,-116.5,376.937,0);
@@ -13178,6 +13221,9 @@ INSERT INTO `mob_spawn_points` VALUES (17047806,'Orochi','Orochi',2251,-440,2.49
 -- Jade Sepulcher (Zone 67)
 -- ------------------------------------------------------------
 
+INSERT INTO `mob_spawn_points` VALUES (17051649,'Mocking_Colibri','Mocking Colibri',18172,240.000,-32.000,240.000,156);
+INSERT INTO `mob_spawn_points` VALUES (17051651,'Mocking_Colibri','Mocking Colibri',18172,0.000,8.000,0.000,156);
+INSERT INTO `mob_spawn_points` VALUES (17051653,'Mocking_Colibri','Mocking Colibri',18172,-240.000,48.000,-240.000,156);
 INSERT INTO `mob_spawn_points` VALUES (17051694,'Lancelord_Gaheel_ja','Lancelord Gaheel Ja',2267,238.707,-32,240.117,170);
 
 -- ------------------------------------------------------------
@@ -47103,6 +47149,9 @@ INSERT INTO `mob_spawn_points` VALUES (17444915,'Hyohh_the_Conchblower','Hyohh t
 INSERT INTO `mob_spawn_points` VALUES (17444916,'Pevv_the_Riverleaper','Pevv the Riverleaper',8592,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17444918,'Sahagin_s_Wyvern','Sahagin\'s Wyvern',8596,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17444919,'Shantotto','Shantotto',8597,0,0,0,0);
+INSERT INTO `mob_spawn_points` VALUES (17444920,'D_Shantotto','D. Shantotto',18171,-284.213,-32.500,321.266,32);
+INSERT INTO `mob_spawn_points` VALUES (17444922,'D_Shantotto','D. Shantotto',18171,-4.428,-0.500,41.902,32);
+INSERT INTO `mob_spawn_points` VALUES (17444924,'D_Shantotto','D. Shantotto',18171,277.795,31.500,-278.929,32);
 INSERT INTO `mob_spawn_points` VALUES (17444921,'Shantotto','Shantotto',8597,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17444923,'Shantotto','Shantotto',8597,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17445152,'Grav_iton','Grav\'iton',8588,0,0,0,0);
@@ -48483,6 +48532,30 @@ INSERT INTO `mob_spawn_points` VALUES (17473590,'Leviathan_Prime','Leviathan Pri
 -- Crawler's Nest [S] (Zone 171)
 -- ------------------------------------------------------------
 
+INSERT INTO `mob_spawn_points` VALUES (17473591,'Clone_of_Flames','Clone of Flames',18174,336.000,47.300,-353.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473593,'Clone_of_Torrents','Clone of Torrents',18175,339.000,47.300,-353.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473595,'Clone_of_Boulders','Clone of Boulders',18176,342.000,47.300,-353.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473597,'Clone_of_Gusts','Clone of Gusts',18177,345.000,47.300,-353.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473599,'Clone_of_Sparks','Clone of Sparks',18178,336.000,47.300,-351.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473601,'Clone_of_Glaciers','Clone of Glaciers',18179,339.000,47.300,-351.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473603,'Clone_of_Lights','Clone of Lights',18180,342.000,47.300,-351.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473605,'Clone_of_Shadows','Clone of Shadows',18181,345.000,47.300,-351.200,64);
+INSERT INTO `mob_spawn_points` VALUES (17473607,'Clone_of_Flames','Clone of Flames',18174,-64.727,9.300,44.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473609,'Clone_of_Torrents','Clone of Torrents',18175,-61.727,9.300,44.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473611,'Clone_of_Boulders','Clone of Boulders',18176,-58.727,9.300,44.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473613,'Clone_of_Gusts','Clone of Gusts',18177,-55.727,9.300,44.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473615,'Clone_of_Sparks','Clone of Sparks',18178,-64.727,9.300,46.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473617,'Clone_of_Glaciers','Clone of Glaciers',18179,-61.727,9.300,46.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473619,'Clone_of_Lights','Clone of Lights',18180,-58.727,9.300,46.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473621,'Clone_of_Shadows','Clone of Shadows',18181,-55.727,9.300,46.558,64);
+INSERT INTO `mob_spawn_points` VALUES (17473623,'Clone_of_Flames','Clone of Flames',18174,-383.943,-52.700,406.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473625,'Clone_of_Torrents','Clone of Torrents',18175,-380.943,-52.700,406.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473627,'Clone_of_Boulders','Clone of Boulders',18176,-377.943,-52.700,406.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473629,'Clone_of_Gusts','Clone of Gusts',18177,-374.943,-52.700,406.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473631,'Clone_of_Sparks','Clone of Sparks',18178,-383.943,-52.700,408.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473633,'Clone_of_Glaciers','Clone of Glaciers',18179,-380.943,-52.700,408.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473635,'Clone_of_Lights','Clone of Lights',18180,-377.943,-52.700,408.774,64);
+INSERT INTO `mob_spawn_points` VALUES (17473637,'Clone_of_Shadows','Clone of Shadows',18181,-374.943,-52.700,408.774,64);
 INSERT INTO `mob_spawn_points` VALUES (17477633,'Witch_Hazel','Witch Hazel',8980,36.506,-23.826,19.659,123);
 INSERT INTO `mob_spawn_points` VALUES (17477634,'Witch_Hazel','Witch Hazel',8980,19.366,-17.469,5.929,61);
 INSERT INTO `mob_spawn_points` VALUES (17477635,'Witch_Hazel','Witch Hazel',8980,35.783,-9.292,-20.906,255);
@@ -58254,6 +58327,9 @@ INSERT INTO `mob_spawn_points` VALUES (17621301,'Seed_Goblin','Seed Goblin',1003
 -- Cloister of Flames(Zone 207)
 -- ------------------------------------------------------------
 
+INSERT INTO `mob_spawn_points` VALUES (17621302,'Atori-Tutori_qm','Atori-Tutori ???',18166,-399.000,-201.000,399.000,190);
+INSERT INTO `mob_spawn_points` VALUES (17621303,'Atori-Tutori_qm','Atori-Tutori ???',18166,1.073,-1.000,-0.901,190);
+INSERT INTO `mob_spawn_points` VALUES (17621304,'Atori-Tutori_qm','Atori-Tutori ???',18166,401.028,199.000,-400.677,190);
 INSERT INTO `mob_spawn_points` VALUES (17625089,'Ifrit_Prime','Ifrit Prime',10895,503,41,-367,105);
 INSERT INTO `mob_spawn_points` VALUES (17625090,'Ifrit_Prime','Ifrit Prime',10895,21,-18,29,100);
 INSERT INTO `mob_spawn_points` VALUES (17625091,'Ifrit_Prime','Ifrit Prime',10895,-377,-78,510,95);
@@ -69954,81 +70030,3 @@ INSERT INTO `mob_spawn_points` VALUES (17018893,'Utukku','Utukku',2014,0.861,-7.
 INSERT INTO `mob_spawn_points` VALUES (17018894,'Imp','Imp',2008,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018895,'Air_Elemental','Air Elemental',2001,0.861,-7.16,14.481,0);
 INSERT INTO `mob_spawn_points` VALUES (17018896,'Thunder_Elemental','Thunder Elemental',2013,0.861,-7.16,14.481,0);
--- Batch 4 (Patch 35): Missing BCNM mob spawn points ported verbatim from LSB ee1f794
-INSERT INTO `mob_spawn_points` VALUES (17010695,'Imp_Bandsman','Imp Bandsman',18168,-180.000,39.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010701,'Imp_Bandsman','Imp Bandsman',18168,20.000,-0.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010707,'Imp_Bandsman','Imp Bandsman',18168,220.000,-40.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010713,'Angler_Orobon','Angler Orobon',18169,-180.000,39.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010715,'Angler_Orobon','Angler Orobon',18169,20.000,-0.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010717,'Angler_Orobon','Angler Orobon',18169,220.000,-40.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010719,'Valkeng','Valkeng',18170,-180.000,39.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010720,'Valkeng','Valkeng',18170,20.000,-0.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010721,'Valkeng','Valkeng',18170,220.000,-40.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010722,'Qultada','Qultada',18167,-180.000,39.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010723,'Qultada','Qultada',18167,20.000,-0.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17010724,'Qultada','Qultada',18167,220.000,-40.500,185.000,65);
-INSERT INTO `mob_spawn_points` VALUES (17039361,'Watch_Wamoura','Watch Wamoura',18186,380.000,-116.000,380.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039363,'Watch_Wamoura','Watch Wamoura',18186,-20.000,-16.000,-20.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039365,'Watch_Wamoura','Watch Wamoura',18186,380.000,84.000,-420.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039367,'Two-faced_Flan','Two-faced Flan',18184,380.000,-116.000,380.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039369,'Two-faced_Flan','Two-faced Flan',18184,-20.000,-16.000,-20.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039371,'Two-faced_Flan','Two-faced Flan',18184,380.000,84.000,-420.000,125);
-INSERT INTO `mob_spawn_points` VALUES (17039374,'Immortal_Flan','Immortal Flan',18185,384.000,-116.500,383.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039375,'Immortal_Flan','Immortal Flan',18185,384.000,-116.500,374.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039376,'Immortal_Flan','Immortal Flan',18185,382.000,-116.500,390.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039377,'Immortal_Flan','Immortal Flan',18185,382.000,-116.500,368.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039378,'Immortal_Flan','Immortal Flan',18185,378.000,-116.500,394.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039379,'Immortal_Flan','Immortal Flan',18185,378.000,-116.500,366.000,128);
-INSERT INTO `mob_spawn_points` VALUES (17039381,'Immortal_Flan','Immortal Flan',18185,-16.212,-16.434,-17.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039382,'Immortal_Flan','Immortal Flan',18185,-16.212,-16.434,-26.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039383,'Immortal_Flan','Immortal Flan',18185,-18.712,-16.434,-10.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039384,'Immortal_Flan','Immortal Flan',18185,-18.712,-16.434,-32.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039385,'Immortal_Flan','Immortal Flan',18185,-22.712,-16.434,-6.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039386,'Immortal_Flan','Immortal Flan',18185,-22.712,-16.434,-34.053,128);
-INSERT INTO `mob_spawn_points` VALUES (17039388,'Immortal_Flan','Immortal Flan',18185,384.269,83.596,-417.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039389,'Immortal_Flan','Immortal Flan',18185,384.269,83.596,-426.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039390,'Immortal_Flan','Immortal Flan',18185,382.269,83.596,-410.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039391,'Immortal_Flan','Immortal Flan',18185,382.269,83.596,-432.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039392,'Immortal_Flan','Immortal Flan',18185,378.269,83.596,-406.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039393,'Immortal_Flan','Immortal Flan',18185,378.269,83.596,-434.301,128);
-INSERT INTO `mob_spawn_points` VALUES (17039394,'Shamarhaan','Shamarhaan',18182,382.000,-116.000,381.500,128);
-INSERT INTO `mob_spawn_points` VALUES (17039395,'Valkeng','Valkeng',18183,382.000,-116.000,378.500,128);
-INSERT INTO `mob_spawn_points` VALUES (17039396,'Shamarhaan','Shamarhaan',18182,-22.000,-16.000,-21.125,128);
-INSERT INTO `mob_spawn_points` VALUES (17039397,'Valkeng','Valkeng',18183,-22.000,-16.000,-18.125,128);
-INSERT INTO `mob_spawn_points` VALUES (17039398,'Shamarhaan','Shamarhaan',18182,382.000,84.000,-421.125,128);
-INSERT INTO `mob_spawn_points` VALUES (17039399,'Valkeng','Valkeng',18183,382.000,84.000,-418.125,128);
-INSERT INTO `mob_spawn_points` VALUES (17051649,'Mocking_Colibri','Mocking Colibri',18172,240.000,-32.000,240.000,156);
-INSERT INTO `mob_spawn_points` VALUES (17051651,'Mocking_Colibri','Mocking Colibri',18172,0.000,8.000,0.000,156);
-INSERT INTO `mob_spawn_points` VALUES (17051653,'Mocking_Colibri','Mocking Colibri',18172,-240.000,48.000,-240.000,156);
-INSERT INTO `mob_spawn_points` VALUES (17051676,'Shadowhand_Kajeel_Ja','Shadowhand Kajeel Ja',18173,240.000,-31.500,240.000,161);
-INSERT INTO `mob_spawn_points` VALUES (17444920,'D_Shantotto','D. Shantotto',18171,-284.213,-32.500,321.266,32);
-INSERT INTO `mob_spawn_points` VALUES (17444922,'D_Shantotto','D. Shantotto',18171,-4.428,-0.500,41.902,32);
-INSERT INTO `mob_spawn_points` VALUES (17444924,'D_Shantotto','D. Shantotto',18171,277.795,31.500,-278.929,32);
-INSERT INTO `mob_spawn_points` VALUES (17473591,'Clone_of_Flames','Clone of Flames',18174,336.000,47.300,-353.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473593,'Clone_of_Torrents','Clone of Torrents',18175,339.000,47.300,-353.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473595,'Clone_of_Boulders','Clone of Boulders',18176,342.000,47.300,-353.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473597,'Clone_of_Gusts','Clone of Gusts',18177,345.000,47.300,-353.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473599,'Clone_of_Sparks','Clone of Sparks',18178,336.000,47.300,-351.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473601,'Clone_of_Glaciers','Clone of Glaciers',18179,339.000,47.300,-351.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473603,'Clone_of_Lights','Clone of Lights',18180,342.000,47.300,-351.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473605,'Clone_of_Shadows','Clone of Shadows',18181,345.000,47.300,-351.200,64);
-INSERT INTO `mob_spawn_points` VALUES (17473607,'Clone_of_Flames','Clone of Flames',18174,-64.727,9.300,44.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473609,'Clone_of_Torrents','Clone of Torrents',18175,-61.727,9.300,44.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473611,'Clone_of_Boulders','Clone of Boulders',18176,-58.727,9.300,44.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473613,'Clone_of_Gusts','Clone of Gusts',18177,-55.727,9.300,44.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473615,'Clone_of_Sparks','Clone of Sparks',18178,-64.727,9.300,46.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473617,'Clone_of_Glaciers','Clone of Glaciers',18179,-61.727,9.300,46.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473619,'Clone_of_Lights','Clone of Lights',18180,-58.727,9.300,46.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473621,'Clone_of_Shadows','Clone of Shadows',18181,-55.727,9.300,46.558,64);
-INSERT INTO `mob_spawn_points` VALUES (17473623,'Clone_of_Flames','Clone of Flames',18174,-383.943,-52.700,406.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473625,'Clone_of_Torrents','Clone of Torrents',18175,-380.943,-52.700,406.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473627,'Clone_of_Boulders','Clone of Boulders',18176,-377.943,-52.700,406.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473629,'Clone_of_Gusts','Clone of Gusts',18177,-374.943,-52.700,406.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473631,'Clone_of_Sparks','Clone of Sparks',18178,-383.943,-52.700,408.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473633,'Clone_of_Glaciers','Clone of Glaciers',18179,-380.943,-52.700,408.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473635,'Clone_of_Lights','Clone of Lights',18180,-377.943,-52.700,408.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17473637,'Clone_of_Shadows','Clone of Shadows',18181,-374.943,-52.700,408.774,64);
-INSERT INTO `mob_spawn_points` VALUES (17621302,'Atori-Tutori_qm','Atori-Tutori ???',18166,-399.000,-201.000,399.000,190);
-INSERT INTO `mob_spawn_points` VALUES (17621303,'Atori-Tutori_qm','Atori-Tutori ???',18166,1.073,-1.000,-0.901,190);
-INSERT INTO `mob_spawn_points` VALUES (17621304,'Atori-Tutori_qm','Atori-Tutori ???',18166,401.028,199.000,-400.677,190);
-
