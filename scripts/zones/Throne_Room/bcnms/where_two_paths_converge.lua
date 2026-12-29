@@ -47,5 +47,8 @@ end;
 
 function onEventFinish(player,csid,option)
     -- print("bc finish csid "..csid.." and option "..option);
-    player:setVar("BASTOK92",2); -- This should be MissionStatus..But all instances of same var need updated.
+    -- Only advance Bastok 9-2 on the win CS (0x7d01). Loss CS 0x7d02 must not set BASTOK92.
+    if (csid == 0x7d01 and player:getCurrentMission(BASTOK) == WHERE_TWO_PATHS_CONVERGE) then
+        player:setVar("BASTOK92",2);
+    end
 end;

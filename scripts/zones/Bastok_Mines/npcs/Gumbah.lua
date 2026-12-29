@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Bastok_Mines/TextIDs"] = nil;
 
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/globals/quests");
 require("scripts/zones/Bastok_Mines/TextIDs");
 
@@ -65,6 +66,10 @@ function onEventFinish(player,csid,option)
         player:addKeyItem(LETTER_FROM_ZEID);
         player:messageSpecial(KEYITEM_OBTAINED,LETTER_FROM_ZEID);
     elseif (csid == 0x00b1) then
+        -- Bastok 7-2 optional follow-up: clear Letter from Werei (LSB On My Way)
         player:setVar("[B7-2]Werei", 1);
+        if (player:hasKeyItem(LETTER_FROM_WEREI)) then
+            player:delKeyItem(LETTER_FROM_WEREI);
+        end
     end
 end;

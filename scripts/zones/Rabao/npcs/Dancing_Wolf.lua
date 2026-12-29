@@ -9,6 +9,9 @@
 -----------------------------------
 package.loaded["scripts/zones/Rabao/TextIDs"] = nil;
 -----------------------------------
+require("scripts/zones/Rabao/TextIDs");
+require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action
@@ -22,17 +25,17 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-if (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 1) then
-player:startEvent(0x0066);
-elseif (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 2) then
-player:startEvent(0x0067);
-elseif (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 3 and player:hasKeyItem(MIRACLESALT)) then
-player:startEvent(0x0068);
-elseif (player:getVar("BASTOK91") == 4) then
-player:startEvent(0x0069);
-else
-player:startEvent(0x006A);
-end
+    if (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 1) then
+        player:startEvent(0x0066);
+    elseif (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 2) then
+        player:startEvent(0x0067);
+    elseif (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH and player:getVar("BASTOK91") == 3 and player:hasKeyItem(MIRACLESALT)) then
+        player:startEvent(0x0068);
+    elseif (player:getVar("BASTOK91") == 4) then
+        player:startEvent(0x0069);
+    else
+        player:startEvent(0x006A);
+    end
 end;
 -----------------------------------
 -- onEventUpdate
@@ -50,10 +53,10 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
-if (csid == 0x0066) then
-player:setVar("BASTOK91",2);
-elseif (csid == 0x0068) then
-player:setVar("BASTOK91",4);
-end
+    if (csid == 0x0066) then
+        player:setVar("BASTOK91",2);
+    elseif (csid == 0x0068) then
+        player:setVar("BASTOK91",4);
+    end
 end;
 

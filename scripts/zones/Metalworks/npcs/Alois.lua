@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Metalworks/TextIDs"] = nil;
 
 require("scripts/globals/settings");
 require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 require("scripts/zones/Metalworks/TextIDs");
 
 -----------------------------------
@@ -64,12 +65,16 @@ function onEventFinish(player,csid,option)
     if (csid == 0x0174 or csid == 0x0175) then
         finishMissionTimeline(player,1,csid,option);
     elseif (csid == 0x0305) then
-    player:setVar("BASTOK91",1);
+        player:setVar("BASTOK91",1);
     elseif (csid == 0x0308) then
-    player:setVar("BASTOK91",0);
-    player:completeMission(BASTOK,THE_SALT_OF_THE_EARTH);
-    player:addRankPoints(1500);
-    player:setVar("OptionalcsCornelia",1);
+        -- Bastok 9-1 finish: clear Miraclesalt (LSB 9_1_The_Salt_of_the_Earth)
+        if (player:getCurrentMission(BASTOK) == THE_SALT_OF_THE_EARTH) then
+            player:setVar("BASTOK91",0);
+            player:delKeyItem(MIRACLESALT);
+            player:completeMission(BASTOK,THE_SALT_OF_THE_EARTH);
+            player:addRankPoints(1500);
+            player:setVar("OptionalcsCornelia",1);
+        end
     end
 
 end;

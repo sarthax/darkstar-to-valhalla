@@ -65,10 +65,12 @@ function onEventFinish(player,csid,option)
     if (csid == 0x00c8) then
         player:setVar("MissionStatus",2);
     elseif (csid == 0x00ca) then
-        player:setVar("Missionstatus",1);
+        -- Bastok 8-2: start Kuftal Tunnel segment (LSB 8_2_Enter_the_Talekeeper)
+        player:setVar("MissionStatus",1);
     elseif (csid == 0x00cc) then
-        player:setVar("Missionstatus",5);
+        -- Bastok 8-2: warp to Bastok Mines for finish CS 0x00b0 (LSB setPos + zone 234)
+        player:setVar("MissionStatus",5);
         player:delKeyItem(OLD_PIECE_OF_WOOD);
-        player:setPos(23,0,4);
+        player:setPos(-178.352, -8.430, -23.347, 6, 234);
     end
 end;
