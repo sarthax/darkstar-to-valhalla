@@ -27,6 +27,9 @@ function onEquip(pet)
     pet:addListener("WEAPONSKILL_STATE_ENTER", "AUTO_FLAME_HOLDER_START", function(pet, skill)
         if not validskills[skill] then return end
         local master = pet:getMaster()
+        if (master == nil) then
+            return
+        end
         local maneuvers = master:countEffect(EFFECT_FIRE_MANEUVER)
         local amount = 0
         if maneuvers == 1 then
@@ -46,6 +49,9 @@ function onEquip(pet)
     end)
     pet:addListener("WEAPONSKILL_STATE_EXIT", "AUTO_FLAME_HOLDER_END", function(pet, skill)
         local master = pet:getMaster()
+        if (master == nil) then
+            return
+        end
         local toremove = pet:getLocalVar("flameholdermaneuvers")
         if toremove == 0 then return end
         for i = 1, toremove do
