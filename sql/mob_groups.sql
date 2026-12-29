@@ -12140,7 +12140,7 @@ INSERT INTO `mob_groups` VALUES (17058,3236,56,0,128,0,0,0,77,78,0);
 INSERT INTO `mob_groups` VALUES (17059,1097,56,0,128,0,0,0,77,78,0);
 INSERT INTO `mob_groups` VALUES (17060,942,56,0,128,0,0,0,77,78,0);
 INSERT INTO `mob_groups` VALUES (17061,431,56,0,128,0,14270,0,75,78,0);
-INSERT INTO `mob_groups` VALUES (17062,1112,56,0,128,0,0,0,77,78,0);
+INSERT INTO `mob_groups` VALUES (17062,7060,56,0,128,0,0,0,77,78,0);
 INSERT INTO `mob_groups` VALUES (17063,3119,56,0,128,0,0,0,77,78,0);
 
 -- 2026-09-14, Nyzul Isle Investigation mob spawn gap closure: user-reported live "no mobs spawning",

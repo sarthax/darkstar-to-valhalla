@@ -1170,6 +1170,10 @@ INSERT INTO `mob_pools` VALUES (1109,'Draklix_Scalecrust','Draklix_Scalecrust',3
 INSERT INTO `mob_pools` VALUES (1110,'Draugar','Draugar',89,0x0000E60600000000000000000000000000000000,4,4,12,240,100,0,1,0,0,16,0,0,1,131,0,0,2,1,0,89);
 INSERT INTO `mob_pools` VALUES (1111,'Draugar_Servant','Draugar_Servant',89,0x0000D60600000000000000000000000000000000,8,8,8,240,100,0,1,0,0,0,0,0,143,131,0,0,5,1,0,89);
 INSERT INTO `mob_pools` VALUES (1112,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,0,0,1,131,0,0,0,1,0,714);
+-- Periqia Assault (Requiem): dedicated copy of pool 1112 with IMMUNITY_SLEEP (0x01).
+-- Placed next to 1112 (not EOF) so merges with upstream #149/#235 keep their 6695/6996 appends.
+-- Poolid 7060: free vs main dump, all sql/slices (7058=Voidwrought), and open fork/upstream PRs.
+INSERT INTO `mob_pools` VALUES (7060,'Draugar_s_Wyvern','Draugar_s_Wyvern',193,0x0000F90200000000000000000000000000000000,1,1,7,200,100,0,0,0,0,0,1,0,1,131,0,0,0,1,0,714);
 INSERT INTO `mob_pools` VALUES (1113,'Dreadbug','Dreadbug',79,0x00008C0100000000000000000000000000000000,1,1,11,240,100,0,1,0,0,2,0,0,7,131,0,0,0,1,0,79);
 INSERT INTO `mob_pools` VALUES (1114,'Dread_Dealing_Dredodak','Dread_Dealing_Dredodak',184,0x0000CF0200000000000000000000000000000000,8,8,2,240,100,0,1,0,1,0,0,0,0,0,0,0,5,1,0,184);
 INSERT INTO `mob_pools` VALUES (1115,'Dread_Demon','Dread_Demon',169,0x0000E70200000000000000000000000000000000,4,1,3,240,100,0,1,0,1,0,0,0,80,131,0,0,2,1,0,169);

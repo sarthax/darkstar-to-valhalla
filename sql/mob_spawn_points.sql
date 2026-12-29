@@ -12622,16 +12622,17 @@ INSERT INTO `mob_spawn_points` VALUES (17035278,'Qiqirn_Ceramist','Qiqirn Cerami
 INSERT INTO `mob_spawn_points` VALUES (17035279,'Qiqirn_Volcanist','Qiqirn Volcanist',17024,330.191,-30.537,339.25,253);
 INSERT INTO `mob_spawn_points` VALUES (17035280,'Volcanic_Bomb','Volcanic Bomb',17019,372.723,-30.584,332.945,38);
 INSERT INTO `mob_spawn_points` VALUES (17035281,'Volcanic_Bomb','Volcanic Bomb',17019,252.169,-30.026,341.965,78);
-INSERT INTO `mob_spawn_points` VALUES (17035282,'Brittle_Rock','Brittle Rock',17021,179,-42.362,380,0);
-INSERT INTO `mob_spawn_points` VALUES (17035283,'Brittle_Rock','Brittle Rock',2134,179,-42.362,380,0);
-INSERT INTO `mob_spawn_points` VALUES (17035284,'Brittle_Rock','Brittle Rock',2134,17021);179,-32.992,100,0);
-INSERT INTO `mob_spawn_points` VALUES (17035285,'Brittle_Rock','Brittle Rock',2134,179,-32.992,100,0
-INSERT INTO `mob_spawn_points` VALUES (17035286,'Brittle_Rock','Brittle Rock',2134,17021);259,-32.862,220,0);
-INSERT INTO `mob_spawn_points` VALUES (17035287,'Brittle_Rock','Brittle Rock',2134,259,-32.862,220,0
-INSERT INTO `mob_spawn_points` VALUES (17035288,'Brittle_Rock','Brittle Rock',2134,17021);300,-32.909,341,0);
-INSERT INTO `mob_spawn_points` VALUES (17035289,'Brittle_Rock','Brittle Rock',2134,300,-32.909,341,0
-
-INSERT INTO `mob_spawn_points` VALUES (17035291,'Brittle_Rock','Brittle Rock',2134,339,-32.901,300,0
+-- Brittle_Rock: repaired from assault-sql-fixes (base dump had truncated/corrupt VALUES lines).
+INSERT INTO `mob_spawn_points` VALUES (17035282,'Brittle_Rock','Brittle Rock',2134,179.0,-42.362,380.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035283,'Brittle_Rock','Brittle Rock',2134,179.0,-42.362,380.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035284,'Brittle_Rock','Brittle Rock',2134,179.0,-32.992,100.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035285,'Brittle_Rock','Brittle Rock',2134,179.0,-32.992,100.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035286,'Brittle_Rock','Brittle Rock',2134,259.0,-32.862,220.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035287,'Brittle_Rock','Brittle Rock',2134,259.0,-32.862,220.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035288,'Brittle_Rock','Brittle Rock',2134,300.0,-32.909,341.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035289,'Brittle_Rock','Brittle Rock',2134,300.0,-32.909,341.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035290,'Brittle_Rock','Brittle Rock',2134,339.0,-32.901,300.0,0);
+INSERT INTO `mob_spawn_points` VALUES (17035291,'Brittle_Rock','Brittle Rock',2134,339.0,-32.901,300.0,0);
 
 -- Lebros Supplies
 
