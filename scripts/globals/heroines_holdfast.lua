@@ -516,18 +516,24 @@ end
 -- (matching CHEERS[5]'s own existing phase-3 threshold) is used as the switch here -- inferred from
 -- the dialog block's placement/tone, not a decoded phase variable.
 tpz.heroines.MUMOR_LINES = {
-    shining_summer_samba  = { short = 7643 },                 -- no full/berserk variant in this range
-    lovely_miracle_waltz  = { short = 7644, full = 7657 },
-    neo_crystal_jig       = { short = 7645, full = 7656 },
-    super_crusher_jig     = { short = 7645, full = 7658 },    -- shares the short "...Jig!" line with Neo Crystal Jig
+    shining_summer_samba  = { encore = 8034, short = 7643 },                 -- no full/berserk variant in this range
+    lovely_miracle_waltz  = { encore = 8035, short = 7644, full = 7657 },
+    neo_crystal_jig       = { encore = 8032, short = 7645, full = 7656 },
+    super_crusher_jig     = { encore = 8033, short = 7645, full = 7658 },    -- shares the short "...Jig!" line with Neo Crystal Jig
     eternal_vana_illusion = { short = 7646, full = 7659 },
     final_eternal_heart   = { full = 7660 },                  -- ultimate move, always the full line
 }
 
 tpz.heroines.mumorSay = function(mob, skillname)
     local lines = tpz.heroines.MUMOR_LINES[skillname]
-    -- the chant text ids are Nyzul Isle's: stay quiet in Qu'Bia Arena (206, Mumor's Encore)
-    if not lines or mob:getZoneID() == 206 or not tpz.heroines.skillLatch(mob) then
+    if not lines or not tpz.heroines.skillLatch(mob) then
+        return
+    end
+    -- Qu'Bia Arena (206, Mumor's Encore) has its own text ids and no instance
+    if mob:getZoneID() == 206 then
+        if lines.encore then
+            mob:messageText(mob, lines.encore, true)
+        end
         return
     end
     -- a cheerleader-called move already sent its chant when it started (tickMumorCalls)

@@ -7,6 +7,7 @@
 -- Sleep/Gloom/HP-1 effects live in mobskills/eternal_vana_dullness.lua. Aura numbers are PLACEHOLDERS.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/zones/QuBia_Arena/TextIDs");
 
 local PHASE3_HP_PCT = 66
 local EVD = 4114
@@ -15,6 +16,17 @@ local EVD_DELAY = 5 -- seconds: let Mumor's Illusion go first
 function onMobSpawn(mob)
     mob:setLocalVar("phase3", 0)
     mob:setLocalVar("evd", 0)
+    mob:setLocalVar("greeted", 0)
+    mob:setLocalVar("farewell", 0)
+    mob:setMobMod(MOBMOD_HP_STANDBACK, 0) -- black mage job would hold position
+end;
+
+function onMobEngaged(mob, target)
+    if (mob:getLocalVar("greeted") == 0) then
+        mob:setLocalVar("greeted", 1)
+        mob:messageText(mob, ENCORE_ULL_THE_FUN, true)
+        mob:messageText(mob, ENCORE_ULL_I_NEED_MORE, true)
+    end
 end;
 
 function onMobFight(mob, target)
@@ -32,4 +44,9 @@ function onMobFight(mob, target)
 end;
 
 function onMobDeath(mob, player, isKiller)
+    if (mob:getLocalVar("farewell") == 0) then -- called once per party member
+        mob:setLocalVar("farewell", 1)
+        mob:messageText(mob, ENCORE_ULL_UNGH, true)
+        mob:messageText(mob, ENCORE_ULL_TRUE_FUN, true)
+    end
 end;

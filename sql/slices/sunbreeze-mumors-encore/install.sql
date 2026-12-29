@@ -50,8 +50,8 @@ REPLACE INTO `mob_skills` VALUES (4110,2592,'shining_epilogue',1,30.0,2000,1500,
 REPLACE INTO `mob_skills` VALUES (4109,2542,'firesday_night_fever',1,15.0,2000,1500,4,0,0,0,0,0,0);
 REPLACE INTO `mob_skills` VALUES (307,439,'substitute',0,7.0,2000,1500,1,0,0,0,0,0,0);
 -- skill lists (capture 473, plus Dullness on the Corse per bg-wiki): Corse = Memento Mori 530, Silence Seal 531, Envoutement 532, Dullness; Elvaan = Dullness, Smash,
--- Hand, Substitute (Vana Illusion, Vana Dullness + Shining Epilogue are script-forced); Mumor reuses HH dances 2900-2902. Flag 64 = weapon skill.
-DELETE FROM `mob_skill_lists` WHERE `skill_list_id` IN (9008,9009);
+-- Hand, Substitute (Vana Illusion, Vana Dullness, Shining Epilogue + Firesday Night Fever are script-forced); Mumor reuses HH dances 2900-2902. Flag 64 = weapon skill.
+DELETE FROM `mob_skill_lists` WHERE `skill_list_id` IN (9008,9009,9010);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,530);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,531);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,532);
@@ -63,7 +63,6 @@ REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,307);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2900);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2901);
 REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,2902);
-REPLACE INTO `mob_skill_lists` VALUES ('Mumor_Encore',9010,4109);
 -- spell lists (name,id,spell,min,max); spell ids verified in spell_list
 REPLACE INTO `mob_spell_lists` VALUES ('Ullegore_Corse',459,146,1,255);
 REPLACE INTO `mob_spell_lists` VALUES ('Ullegore_Corse',459,151,1,255);
