@@ -27,6 +27,7 @@ end;
 
 function onItemUse(target)
     local pet = target:getPet();
+    if pet == nil then return end
     local totalHP = (pet:getMaxHP()/100)*50;
     pet:addHP(totalHP);
     pet:messageBasic(24,0,totalHP);
