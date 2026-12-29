@@ -9,6 +9,7 @@ require("scripts/zones/Southern_San_dOria_[S]/TextIDs");
 require("scripts/globals/quests");
 
 require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 
 
 -----------------------------------

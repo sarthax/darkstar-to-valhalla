@@ -7,6 +7,9 @@ package.loaded["scripts/zones/Windurst_Waters_[S]/TextIDs"] = nil;
 -----------------------------------
 require("scripts/globals/quests");
 require("scripts/globals/settings");
+require("scripts/globals/missions");
+require("scripts/globals/keyitems");
+require("scripts/zones/Windurst_Waters_[S]/TextIDs");
 
 -----------------------------------
 -- onTrade Action
