@@ -18,7 +18,7 @@ require("scripts/globals/msg");
 
 function onAbilityCheck(player,target,ability)
     local pet = player:getPetID();
-    if (pet >= 0 and pet <= 7) then -- spirits
+    if (pet ~= nil and pet >= 0 and pet <= 7) then -- spirits
         return 0,0;
     else
         return msgBasic.UNABLE_TO_USE_JA,0;
