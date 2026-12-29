@@ -23,8 +23,8 @@ end;
 function onTrigger(player,npc)
     if (player:getCurrentMission(COP) == AN_ETERNAL_MELODY and player:getVar("PromathiaStatus") == 1) then
         player:startEvent(0x0005);
-    -- LSB 4_1: CS 7 when Status >= 2
-    elseif (player:getCurrentMission(COP) == SHELTERING_DOUBT and player:getVar("PromathiaStatus") >= 2) then
+    -- Valhalla: CS 7 only after Justinius CS 109 advances status to 3 (do not skip at status 2).
+    elseif (player:getCurrentMission(COP) == SHELTERING_DOUBT and player:getVar("PromathiaStatus") == 3) then
         player:startEvent(0x0007);
     elseif (player:getCurrentMission(COP) == A_PLACE_TO_RETURN  and player:getVar("PromathiaStatus") == 1) then
         if (player:getVar("Warder_Aglaia_KILL") == 1 and player:getVar("Warder_Euphrosyne_KILL") == 1 and player:getVar("Warder_Thalia_KILL") == 1) then

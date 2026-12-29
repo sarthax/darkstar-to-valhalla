@@ -122,7 +122,7 @@ function onEventFinish(player,csid,option)
             player:delKeyItem(579);
         end
         player:setVar("PromathiaStatus",1);
-        player:setVar("PXPassGetGems",0);
+        -- Do not clear PXPassGetGems here — gem/pass ladder is independent of CS 82.
     elseif (csid == 0x004B) then
         player:setVar("PromathiaStatus",0);
         player:completeMission(COP,DARKNESS_NAMED);
