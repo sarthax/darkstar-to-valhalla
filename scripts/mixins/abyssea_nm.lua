@@ -51,7 +51,7 @@ g_mixins.abyssea_nm = function(mob)
         local ki1 = mob:getLocalVar("ABYSSEA_PKI_DROP")
         local ki2 = mob:getLocalVar("ABYSSEA_TKI_DROP")
         if ki1 ~= 0 or ki2 ~= 0 then
-            for _,player in killer:getAlliance() do
+            for _,player in pairs(killer:getAlliance()) do
                 local chance = 100 - ((mob:getLocalVar("abyssea_red_proc_count") - 1) * 10)
                 if mob:getLocalVar("abyssea_red_proc_count") == 0 then
                     chance = 10

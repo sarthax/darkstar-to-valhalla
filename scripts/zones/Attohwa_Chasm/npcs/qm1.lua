@@ -22,11 +22,16 @@ function onTrade(player,npc,trade)
     local npcY    = npc:getYPos();
     local npcZ    = npc:getZPos();
 
-    feelerAntlion:setSpawn(npcX-3,npcY-2,npcZ-1);
+    if (feelerAntlion ~= nil) then
+        feelerAntlion:setSpawn(npcX-3,npcY-2,npcZ-1);
+    end
 
     if (GetMobAction(feelerID) == 0 and trade:hasItemQty(1825,1) and trade:getItemCount() == 1) then
         player:tradeComplete();
-        SpawnMob(feelerID):updateClaim(player);
+        local spawned = SpawnMob(feelerID);
+        if (spawned ~= nil) then
+            spawned:updateClaim(player);
+        end
     end
 end;
 

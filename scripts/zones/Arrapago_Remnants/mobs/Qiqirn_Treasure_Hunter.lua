@@ -103,9 +103,12 @@ end
 
 function onMobEngaged(mob, target)
 
-    local target = mob:getTarget()
+    local engaged = mob:getTarget()
+    if (engaged == nil) then
+        return
+    end
 
-    if (target:isPC() or target:isPet()) then
+    if (engaged:isPC() or engaged:isPet()) then
         mob:setLocalVar("runTime", os.time())
     end
 

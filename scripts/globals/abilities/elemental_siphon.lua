@@ -18,7 +18,7 @@ require("scripts/globals/msg");
 
 function onAbilityCheck(player,target,ability)
     local pet = player:getPetID();
-    if (pet >= 0 and pet <= 7) then -- spirits
+    if (pet ~= nil and pet >= 0 and pet <= 7) then -- spirits
         return 0,0;
     else
         return msgBasic.UNABLE_TO_USE_JA,0;
@@ -73,6 +73,9 @@ function onUseAbility(player,target,ability)
 
     local power = math.floor(basePower * weatherDayBonus);
     local spirit = player:getPet();
+    if (spirit == nil) then
+        return 0;
+    end
     power = utils.clamp(power, 0, spirit:getMP()); -- cap MP drained at spirit's MP
     power = utils.clamp(power, 0, player:getMaxMP() - player:getMP()); -- cap MP drained at the max MP - current MP
 

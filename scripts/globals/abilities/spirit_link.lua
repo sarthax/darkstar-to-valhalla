@@ -13,10 +13,11 @@ require("scripts/globals/msg");
 -----------------------------------
 
 function onAbilityCheck(player,target,ability)
-    if (player:getPet() == nil) then
+    local pet = player:getPet();
+    if (pet == nil) then
         return msgBasic.REQUIRES_A_PET,0;
     else
-        if (player:getPet():getHP() == player:getPet():getMaxHP() and player:getMerit(MERIT_EMPATHY) == 0) then
+        if (pet:getHP() == pet:getMaxHP() and player:getMerit(MERIT_EMPATHY) == 0) then
             return msgBasic.UNABLE_TO_USE_JA,0;
         else
             return 0,0;
@@ -29,10 +30,14 @@ end;
 -----------------------------------
 
 function onUseAbility(player,target,ability)
+    local pet = player:getPet();
+    if (pet == nil) then
+        return;
+    end
 
     local playerHP = player:getHP();
     local drainamount = (math.random(25,35) / 100) * playerHP;
-    if (player:getPet():getHP() == player:getPet():getMaxHP()) then
+    if (pet:getHP() == pet:getMaxHP()) then
         drainamount = 0; -- Prevents player HP lose if wyvern is at full HP
     end
 
@@ -57,7 +62,6 @@ function onUseAbility(player,target,ability)
         player:delHP(drainamount);
     end
 
-    local pet = player:getPet();
     local healPet = drainamount * 2;
     local petTP = pet:getTP();
     local regenAmount = player:getMainLvl()/3; -- level/3 tic regen

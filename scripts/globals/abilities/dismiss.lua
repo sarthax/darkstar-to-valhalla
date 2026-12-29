@@ -24,6 +24,9 @@ end;
 function onUseAbility(player,target,ability)
     -- Reset the Call Wyvern Ability.
     local pet = player:getPet();
+    if (pet == nil) then
+        return;
+    end
     if pet:getHP() == pet:getMaxHP() then
         player:resetRecast(RECAST_ABILITY, 163); -- call_wyvern
     end;

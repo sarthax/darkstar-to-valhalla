@@ -37,6 +37,9 @@ local wyvernTypes = {
 
 function onMobSpawn(mob)
     local master = mob:getMaster()
+    if (master == nil) then
+        return
+    end
     mob:addMod(MOD_DMG, -40);
     local wyvernType = wyvernTypes[master:getSubJob()]
     local healingbreath = 624
@@ -45,22 +48,26 @@ function onMobSpawn(mob)
     elseif mob:getMainLvl() >= 20 then healingbreath = 625 end
     if wyvernType == WYVERN_DEFENSIVE then
         master:addListener("WEAPONSKILL_USE", "PET_WYVERN_WS", function(player, target, skillid)
+            local pet = player:getPet()
+            if (pet == nil) then
+                return
+            end
             local party = player:getParty()
             for _,member in ipairs(party) do
                 if member:hasStatusEffect(EFFECT_POISON) then
-                    player:getPet():useJobAbility(627, member)
+                    pet:useJobAbility(627, member)
                     break
-                elseif member:hasStatusEffect(EFFECT_BLINDNESS) and player:getPet():getMainLvl() > 20 then
-                    player:getPet():useJobAbility(628, member)
+                elseif member:hasStatusEffect(EFFECT_BLINDNESS) and pet:getMainLvl() > 20 then
+                    pet:useJobAbility(628, member)
                     break
-                elseif member:hasStatusEffect(EFFECT_PARALYSIS) and player:getPet():getMainLvl() > 40 then
-                    player:getPet():useJobAbility(629, member)
+                elseif member:hasStatusEffect(EFFECT_PARALYSIS) and pet:getMainLvl() > 40 then
+                    pet:useJobAbility(629, member)
                     break
-                elseif (member:hasStatusEffect(EFFECT_CURSE_I) or member:hasStatusEffect(EFFECT_DOOM)) and player:getPet():getMainLvl() > 60 then
-                    player:getPet():useJobAbility(637, member)
+                elseif (member:hasStatusEffect(EFFECT_CURSE_I) or member:hasStatusEffect(EFFECT_DOOM)) and pet:getMainLvl() > 60 then
+                    pet:useJobAbility(637, member)
                     break
-                elseif (member:hasStatusEffect(EFFECT_DISEASE) or member:hasStatusEffect(EFFECT_PLAGUE)) and player:getPet():getMainLvl() > 80 then
-                    player:getPet():useJobAbility(638, member)
+                elseif (member:hasStatusEffect(EFFECT_DISEASE) or member:hasStatusEffect(EFFECT_PLAGUE)) and pet:getMainLvl() > 80 then
+                    pet:useJobAbility(638, member)
                     break
                 end
             end
@@ -95,7 +102,10 @@ function onMobSpawn(mob)
             else
                 breaths = {630, 631, 632, 633, 634, 635}
             end
-            player:getPet():useJobAbility(breaths[math.random(#breaths)], target)
+            local pet = player:getPet()
+            if (pet ~= nil) then
+                pet:useJobAbility(breaths[math.random(#breaths)], target)
+            end
         end);
     end
     if wyvernType == WYVERN_MULTI then
@@ -111,6 +121,9 @@ function onMobSpawn(mob)
 
     master:addListener("ATTACK", "PET_WYVERN_ENGAGE", function(player, target, action)
         local pet = player:getPet()
+        if (pet == nil) then
+            return
+        end
         if (pet:getTarget() == nil or target:getID() ~= pet:getTarget():getID()) then
             player:petAttack(target);
         end
@@ -122,6 +135,9 @@ function onMobSpawn(mob)
 
     master:addListener("EXPERIENCE_POINTS", "PET_WYVERN_EXP", function(player, exp)
         local pet = player:getPet()
+        if (pet == nil) then
+            return
+        end
         local prev_exp = pet:getLocalVar("wyvern_exp")
         if (prev_exp < 1000) then
         -- cap exp at 1000 to prevent wyvern leveling up many times from large exp awards
@@ -149,6 +165,9 @@ end;
 
 function onMobDeath(mob)
     local master = mob:getMaster();
+    if (master == nil) then
+        return
+    end
     master:removeListener("PET_WYVERN_WS");
     master:removeListener("PET_WYVERN_MAGIC");
     master:removeListener("PET_WYVERN_ENGAGE");
@@ -158,13 +177,17 @@ end;
 
 
 function doHealingBreath(player, threshold, breath)
+    local pet = player:getPet()
+    if (pet == nil) then
+        return
+    end
     if player:getHPP() < threshold then
-        player:getPet():useJobAbility(breath, player)
+        pet:useJobAbility(breath, player)
     else
         local party = player:getParty()
         for _,member in ipairs(party) do
             if member:getHPP() < threshold then
-                player:getPet():useJobAbility(breath, member)
+                pet:useJobAbility(breath, member)
                 break
             end
         end

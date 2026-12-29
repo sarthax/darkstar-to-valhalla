@@ -39,8 +39,13 @@ function onMobWeaponSkill(target, mob, skill)
 
         if (spawnId > 0) then
             local executioner = GetMobByID(spawnId);
-            executioner:setSpawn(npcX-1,npcY-2,npcZ-1); -- Set its spawn location.
-            SpawnMob(spawnId):updateEnmity(target);
+            if (executioner ~= nil) then
+                executioner:setSpawn(npcX-1,npcY-2,npcZ-1); -- Set its spawn location.
+                local spawned = SpawnMob(spawnId);
+                if (spawned ~= nil) then
+                    spawned:updateEnmity(target);
+                end
+            end
         end;
     end;
 

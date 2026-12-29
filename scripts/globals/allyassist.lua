@@ -18,6 +18,8 @@ function startAllyAssist(entity, assistMode)
     elseif (entity:getInstance() ~= nil) then
         mobs = entity:getInstance():getMobs();
         players = entity:getInstance():getChars();
+    else
+        return;
     end
 
     print("start inserting mob")

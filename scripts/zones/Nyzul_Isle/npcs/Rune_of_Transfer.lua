@@ -484,9 +484,11 @@ function onEventFinish(player, csid, option, npc)
                 players:delStatusEffectSilent(EFFECT_DEBILITATION)
                 if players:hasPet() then
                     local pet = players:getPet()
-                    pet:delStatusEffectSilent(EFFECT_DEBILITATION)
-                    pet:delStatusEffectSilent(EFFECT_IMPAIRMENT)
-                    pet:delStatusEffectSilent(EFFECT_OMERTA)
+                    if pet then
+                        pet:delStatusEffectSilent(EFFECT_DEBILITATION)
+                        pet:delStatusEffectSilent(EFFECT_IMPAIRMENT)
+                        pet:delStatusEffectSilent(EFFECT_OMERTA)
+                    end
                 end
             end
             instance:setLocalVar("runeHandler", 0)

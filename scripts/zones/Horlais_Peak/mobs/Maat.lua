@@ -34,6 +34,9 @@ end;
 
 function onMobFight(mob, target)
     local bf = mob:getBattlefield();
+    if (bf == nil) then
+        return;
+    end
 
     if (mob:getHPP() <20) then
         bf:win();

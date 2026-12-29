@@ -18,6 +18,9 @@ function onEquip(pet)
 
         if pet:getMainLvl() < target:getMainLvl() then
             local master = pet:getMaster()
+            if (master == nil) then
+                return
+            end
             local maneuvers = master:countEffect(EFFECT_THUNDER_MANEUVER)
             local eva = target:getEVA()
             local percentage = 0.05

@@ -14,14 +14,15 @@ require("scripts/globals/msg");
 -----------------------------------
 
 function onAbilityCheck(player,target,ability)
-    if (player:getPet() == nil) then
+    local pet = player:getPet();
+    if (pet == nil) then
         return msgBasic.REQUIRES_A_PET,0;
     else
-        if (player:getPet():getHP() == 0) then
+        if (pet:getHP() == 0) then
             return msgBasic.UNABLE_TO_USE_JA,0;
-        elseif (player:getPet():getTarget() == nil) then
+        elseif (pet:getTarget() == nil) then
             return msgBasic.PET_CANNOT_DO_ACTION,0;
-        elseif (not player:getPet():hasTPMoves()) then
+        elseif (not pet:hasTPMoves()) then
             return msgBasic.UNABLE_TO_USE_JA,0;
         else
             return 0,0;
@@ -34,6 +35,11 @@ end;
 -----------------------------------
 
 function onUseAbility(player,target,ability)
+    local pet = player:getPet();
+    if (pet == nil) then
+        return;
+    end
+
     local function doSic(mob)
         if mob:getTP() >= 1000 then
             mob:useMobAbility()
@@ -45,5 +51,5 @@ function onUseAbility(player,target,ability)
 
     end
 
-    player:getPet():queue(0, doSic)
+    pet:queue(0, doSic)
 end;
