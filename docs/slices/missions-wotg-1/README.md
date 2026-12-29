@@ -3,12 +3,13 @@
 WotG mission gap pack vs LSB ee1f794: M07 Purple BCNM + sourced NPC/CS hooks for M09,14,19,21-deferred,23,24,31–33,37-deferred,41-deferred,46-partial,50,51-deferred,54-deferred.
 
 
-## SQL note (merge hygiene)
+## SQL note (merge hygiene / DBtool)
 
-BCNM **2721** (`purple_the_new_black`) and its `bcnm_battlefield` rows live **only** in
-`sql/slices/missions-wotg-1/01_purple_bcnm_and_spawns.sql` — not in `sql/bcnm_info.sql` /
-`sql/bcnm_battlefield.sql` dumps — so this branch merges cleanly with #148
-(`fix/bcnm-dynamic-fights`), which inserts before `ENABLE KEYS` after bcnm 1307.
+BCNM **2721** and its `bcnm_battlefield` rows are in the **dumps** (`sql/bcnm_info.sql`
+appended after `ENABLE KEYS`/`UNLOCK` so #148’s Batch-4 comment before `ENABLE KEYS`
+does not collide; `sql/bcnm_battlefield.sql` appended before dump footer).
+`tools/DBtool.py` imports `sql/*.sql` only — not `sql/slices/` — so dump rows are required.
+The slice retains spawn/NPC UPDATEs only.
 
 ## Vars (DSP named; avoid shared `MissionStatus`)
 

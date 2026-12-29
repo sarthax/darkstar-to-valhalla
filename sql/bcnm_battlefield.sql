@@ -2724,4 +2724,8 @@ INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929085,1);-- Temenos Aern
 INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929086,1);-- Temenos Aern
 INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929087,1);-- Temenos Aern
 
+INSERT INTO `bcnm_battlefield` VALUES (2721,1,17125681,3); -- Galarhigg (Purple, The New Black)
+INSERT INTO `bcnm_battlefield` VALUES (2721,2,17125682,3); -- Galarhigg
+INSERT INTO `bcnm_battlefield` VALUES (2721,3,17125683,3); -- Galarhigg
+
 -- Dump completed on 2017-01-31 10:38:38
