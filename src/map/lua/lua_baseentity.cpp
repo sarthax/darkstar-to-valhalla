@@ -7634,7 +7634,9 @@ inline int32 CLuaBaseEntity::isFurnitureInstalled(lua_State* L)
 
 /************************************************************************
 *                                                                       *
-*  GM debug: player:gardenDebug(action, value, slot)                    *
+*  GM debug: player:gardenDebug(action, value, slot, container)         *
+*  container: 1 = Mog Safe, 9 = Mog Safe 2; omit (-1) for both.         *
+*  Mutating actions with slot-only selection fail closed if ambiguous.  *
 *                                                                       *
 ************************************************************************/
 
@@ -7643,11 +7645,12 @@ inline int32 CLuaBaseEntity::gardenDebug(lua_State* L)
     DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
     DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
 
-    std::string action = lua_isstring(L, 1) ? lua_tostring(L, 1) : "info";
-    int32       value  = lua_isnumber(L, 2) ? (int32)lua_tointeger(L, 2) : 0;
-    int32       slot   = lua_isnumber(L, 3) ? (int32)lua_tointeger(L, 3) : -1;
+    std::string action    = lua_isstring(L, 1) ? lua_tostring(L, 1) : "info";
+    int32       value     = lua_isnumber(L, 2) ? (int32)lua_tointeger(L, 2) : 0;
+    int32       slot      = lua_isnumber(L, 3) ? (int32)lua_tointeger(L, 3) : -1;
+    int32       container = lua_isnumber(L, 4) ? (int32)lua_tointeger(L, 4) : -1;
 
-    std::string result = gardenutils::DebugCommand((CCharEntity*)m_PBaseEntity, action, value, slot);
+    std::string result = gardenutils::DebugCommand((CCharEntity*)m_PBaseEntity, action, value, slot, container);
     lua_pushstring(L, result.c_str());
     return 1;
 }

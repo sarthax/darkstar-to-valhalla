@@ -22,6 +22,7 @@
 */
 
 #include "gardenutils.h"
+#include "garden_debug_select.h"
 
 #include <array>
 #include <cmath>
@@ -29,6 +30,8 @@
 #include <map>
 #include <string>
 #include <tuple>
+#include <utility>
+#include <vector>
 
 #include "../entities/charentity.h"
 #include "../item_container.h"
@@ -608,156 +611,194 @@ namespace gardenutils
         }
     } // namespace
 
-    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter)
+    static bool IsFlowerpotItem(CItem* PItem)
     {
-        std::string out;
-        int         count = 0;
+        return PItem != nullptr && PItem->isType(ITEM_FURNISHING) && PItem->getID() >= 216 && PItem->getID() <= 221;
+    }
+
+    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter, int32 containerFilter)
+    {
+        if (action != "info" && action != "results" && action != "stage" && action != "grow" && action != "mature" && action != "wilt" &&
+            action != "ready" && action != "plant" && action != "clean" && action != "crystal1" && action != "crystal2" && action != "strength" &&
+            action != "dry" && action != "examined")
+        {
+            return "unknown action";
+        }
+
+        std::vector<std::pair<uint8, uint8>> candidates;
         for (uint8 containerID : { (uint8)LOC_MOGSAFE, (uint8)LOC_MOGSAFE2 })
         {
             CItemContainer* PContainer = PChar->getStorage(containerID);
+            if (PContainer == nullptr)
+            {
+                continue;
+            }
             for (int slotID = 0; slotID < PContainer->GetSize(); ++slotID)
             {
-                CItem* PItem = PContainer->GetItem(slotID);
-                if (PItem == nullptr || !PItem->isType(ITEM_FURNISHING) || PItem->getID() < 216 || PItem->getID() > 221)
+                if (IsFlowerpotItem(PContainer->GetItem(slotID)))
                 {
-                    continue;
+                    candidates.emplace_back(containerID, (uint8)slotID);
                 }
-                if (slotFilter >= 0 && slotFilter != slotID)
-                {
-                    continue;
-                }
-                CItemFlowerpot* PPot = static_cast<CItemFlowerpot*>(PItem);
-                ++count;
-                bool   changed = false;
-                uint32 now     = CVanaTime::getInstance()->getVanaTime();
+            }
+        }
 
-                if (action == "stage")
+        std::vector<std::pair<uint8, uint8>> selected;
+        std::string                          selectError = SelectDebugTargets(candidates, action, slotFilter, containerFilter, selected);
+        if (!selectError.empty())
+        {
+            return selectError;
+        }
+
+        // Re-validate pot identity for every selected target before any mutation.
+        if (!IsReadOnlyGardenAction(action))
+        {
+            for (const auto& key : selected)
+            {
+                CItemContainer* PContainer = PChar->getStorage(key.first);
+                if (PContainer == nullptr || !IsFlowerpotItem(PContainer->GetItem(key.second)))
                 {
-                    if (value >= 1 && value <= FLOWERPOT_STAGE_WILTED && PPot->getPlant() != FLOWERPOT_PLANT_NONE)
-                    {
-                        PPot->setStage((FLOWERPOT_STAGE_TYPE)value);
-                        PPot->setStageTimestamp(now + GetStageDuration(PPot) * VANADAY_SECONDS);
-                        changed = true;
-                    }
+                    return "precondition failed: pot identity missing before mutation; no state changed";
                 }
-                else if (action == "grow")
+            }
+        }
+
+        std::string out;
+        for (const auto& key : selected)
+        {
+            uint8           containerID = key.first;
+            uint8           slotID      = key.second;
+            CItemContainer* PContainer  = PChar->getStorage(containerID);
+            if (PContainer == nullptr)
+            {
+                continue;
+            }
+            CItem* PItem = PContainer->GetItem(slotID);
+            if (!IsFlowerpotItem(PItem))
+            {
+                continue;
+            }
+            CItemFlowerpot* PPot    = static_cast<CItemFlowerpot*>(PItem);
+            bool            changed = false;
+            uint32          now     = CVanaTime::getInstance()->getVanaTime();
+
+            if (action == "stage")
+            {
+                if (value >= 1 && value <= FLOWERPOT_STAGE_WILTED && PPot->getPlant() != FLOWERPOT_PLANT_NONE)
                 {
-                    if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
-                    {
-                        for (int i = 0; i < std::max(1, (int)value); ++i)
-                        {
-                            GrowToNextStage(PPot);
-                        }
-                        changed = true;
-                    }
-                }
-                else if (action == "mature")
-                {
-                    if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
-                    {
-                        PPot->setStage(FLOWERPOT_STAGE_MATURE_PLANT);
-                        PPot->setStageTimestamp(now + GetStageDuration(PPot) * VANADAY_SECONDS);
-                        changed = true;
-                    }
-                }
-                else if (action == "wilt")
-                {
-                    if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
-                    {
-                        PPot->setStage(FLOWERPOT_STAGE_WILTED);
-                        PPot->setStageTimestamp(now + VANATIME_FOR_WILT_STAGE);
-                        changed = true;
-                    }
-                }
-                else if (action == "ready")
-                {
-                    // make the current stage due now; the normal tick advances it (feeding stages still wait for a crystal)
-                    PPot->setStageTimestamp(now);
+                    PPot->setStage((FLOWERPOT_STAGE_TYPE)value);
+                    PPot->setStageTimestamp(now + GetStageDuration(PPot) * VANADAY_SECONDS);
                     changed = true;
                 }
-                else if (action == "plant")
+            }
+            else if (action == "grow")
+            {
+                if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
                 {
-                    if (value >= FLOWERPOT_PLANT_FRUIT_SEEDS && value <= FLOWERPOT_PLANT_WILDGRASS_SEEDS)
+                    for (int i = 0; i < std::max(1, (int)value); ++i)
                     {
-                        PPot->cleanPot();
-                        PPot->setPlant((FLOWERPOT_PLANT_TYPE)value);
-                        PPot->setPlantTimestamp(now);
-                        PPot->setStrength(dsprand::GetRandomNumber(32));
                         GrowToNextStage(PPot);
-                        changed = true;
                     }
+                    changed = true;
                 }
-                else if (action == "clean")
+            }
+            else if (action == "mature")
+            {
+                if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
+                {
+                    PPot->setStage(FLOWERPOT_STAGE_MATURE_PLANT);
+                    PPot->setStageTimestamp(now + GetStageDuration(PPot) * VANADAY_SECONDS);
+                    changed = true;
+                }
+            }
+            else if (action == "wilt")
+            {
+                if (PPot->getPlant() != FLOWERPOT_PLANT_NONE)
+                {
+                    PPot->setStage(FLOWERPOT_STAGE_WILTED);
+                    PPot->setStageTimestamp(now + VANATIME_FOR_WILT_STAGE);
+                    changed = true;
+                }
+            }
+            else if (action == "ready")
+            {
+                // make the current stage due now; the normal tick advances it (feeding stages still wait for a crystal)
+                PPot->setStageTimestamp(now);
+                changed = true;
+            }
+            else if (action == "plant")
+            {
+                if (value >= FLOWERPOT_PLANT_FRUIT_SEEDS && value <= FLOWERPOT_PLANT_WILDGRASS_SEEDS)
                 {
                     PPot->cleanPot();
+                    PPot->setPlant((FLOWERPOT_PLANT_TYPE)value);
+                    PPot->setPlantTimestamp(now);
+                    PPot->setStrength(dsprand::GetRandomNumber(32));
+                    GrowToNextStage(PPot);
                     changed = true;
                 }
-                else if (action == "crystal1" || action == "crystal2")
+            }
+            else if (action == "clean")
+            {
+                PPot->cleanPot();
+                changed = true;
+            }
+            else if (action == "crystal1" || action == "crystal2")
+            {
+                if (value >= 0 && value <= FLOWERPOT_ELEMENT_DARK)
                 {
-                    if (value >= 0 && value <= FLOWERPOT_ELEMENT_DARK)
+                    if (action == "crystal1")
                     {
-                        if (action == "crystal1")
-                        {
-                            PPot->setFirstCrystalFeed((FLOWERPOT_ELEMENT_TYPE)value);
-                        }
-                        else
-                        {
-                            PPot->setSecondCrystalFeed((FLOWERPOT_ELEMENT_TYPE)value);
-                        }
-                        changed = true;
-                    }
-                }
-                else if (action == "strength")
-                {
-                    if (value >= 0 && value <= 31)
-                    {
-                        PPot->setStrength((uint8)value);
-                        changed = true;
-                    }
-                }
-                else if (action == "dry")
-                {
-                    PPot->setDried(value != 0);
-                    changed = true;
-                }
-                else if (action == "examined")
-                {
-                    if (value != 0)
-                    {
-                        PPot->markExamined();
+                        PPot->setFirstCrystalFeed((FLOWERPOT_ELEMENT_TYPE)value);
                     }
                     else
                     {
-                        PPot->clearExamined();
+                        PPot->setSecondCrystalFeed((FLOWERPOT_ELEMENT_TYPE)value);
                     }
                     changed = true;
                 }
-                else if (action == "results")
-                {
-                    uint16 resultID;
-                    uint8  qty;
-                    std::tie(resultID, qty) = CalculateResults(PChar, PPot);
-                    char buf[120];
-                    snprintf(buf, sizeof(buf), "[c%u s%u] harvest would give item %u x%u", (uint32)containerID, (uint32)slotID, (uint32)resultID, (uint32)qty);
-                    out += std::string(buf) + "\n";
-                }
-                else if (action != "info")
-                {
-                    return "unknown action";
-                }
-
-                if (changed)
-                {
-                    SavePot(PChar, PPot, containerID, slotID);
-                    PChar->pushPacket(new CFurnitureInteractPacket(PPot, containerID, slotID));
-                    PChar->pushPacket(new CInventoryFinishPacket());
-                }
-                out += Describe(PPot, containerID, slotID) + (changed ? "  (updated)" : "") + "\n";
             }
-        }
-        if (count == 0)
-        {
-            return "no flowerpot found in Mog Safe / Safe 2 (or slot filter matched nothing)";
+            else if (action == "strength")
+            {
+                if (value >= 0 && value <= 31)
+                {
+                    PPot->setStrength((uint8)value);
+                    changed = true;
+                }
+            }
+            else if (action == "dry")
+            {
+                PPot->setDried(value != 0);
+                changed = true;
+            }
+            else if (action == "examined")
+            {
+                if (value != 0)
+                {
+                    PPot->markExamined();
+                }
+                else
+                {
+                    PPot->clearExamined();
+                }
+                changed = true;
+            }
+            else if (action == "results")
+            {
+                uint16 resultID;
+                uint8  qty;
+                std::tie(resultID, qty) = CalculateResults(PChar, PPot);
+                char buf[120];
+                snprintf(buf, sizeof(buf), "[c%u s%u] harvest would give item %u x%u", (uint32)containerID, (uint32)slotID, (uint32)resultID, (uint32)qty);
+                out += std::string(buf) + "\n";
+            }
+
+            if (changed)
+            {
+                SavePot(PChar, PPot, containerID, slotID);
+                PChar->pushPacket(new CFurnitureInteractPacket(PPot, containerID, slotID));
+                PChar->pushPacket(new CInventoryFinishPacket());
+            }
+            out += Describe(PPot, containerID, slotID) + (changed ? "  (updated)" : "") + "\n";
         }
         return out;
     }

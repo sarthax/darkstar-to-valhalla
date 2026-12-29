@@ -25,8 +25,10 @@
 #define _GARDENUTILS_H
 
 #include "../../common/cbasetypes.h"
+#include "garden_debug_select.h"
 #include <string>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 class CCharEntity;
@@ -53,8 +55,13 @@ namespace gardenutils
     void                      GrowToNextStage(CItemFlowerpot* PItem, bool growFromFeed = false);
     uint8                     GetStageDuration(CItemFlowerpot* PItem, bool growFromFeed = false);
 
-    // GM debug helper behind the !garden command; returns text lines
-    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter);
+    // GM debug helper behind the !garden command; returns text lines.
+    // slotFilter / containerFilter: GARDEN_FILTER_OMITTED (-1) means no filter.
+    // Any other negative is rejected. Mutating slot-only selection fails closed
+    // when that slot matches pots in more than one Safe (sarthax#60 / GARD-09).
+    // Selection policy lives in garden_debug_select.h (shared with offline C++ tests).
+    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter,
+                             int32 containerFilter = GARDEN_FILTER_OMITTED);
 } // namespace gardenutils
 
 #endif // _GARDENUTILS_H
