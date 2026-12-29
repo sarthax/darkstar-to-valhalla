@@ -80,7 +80,8 @@ function onEventFinish(player,csid,option)
         player:setVar("FirstPromyvionDem",1);
     elseif (csid == 0x003A) then
         player:setVar("COP_Tenzen_s_Path",4);
-    elseif (csid == 0x273E or 0x2741) then
+    elseif (csid == 0x273E or csid == 0x2741) then
+        -- Was `csid == 0x273E or 0x2741` (always true in Lua) — corrupted every finish
         player:setVar("PromathiaStatus",1);
     end
 end;
