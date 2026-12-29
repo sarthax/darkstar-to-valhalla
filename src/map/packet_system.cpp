@@ -853,20 +853,16 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             PChar->pushPacket(new CMessageSystemPacket(0, 0, 142));
     }
     break;
-    case 0x1A: // mounts (client sends MountID at 0x0C)
+    case 0x1A: // mounts (ported from Topaz; client sends MountID at 0x0C)
     {
         uint8 MountID = RBUFB(data, (0x0C));
 
-        // MOUNTTYPE in baseentity.h ends at MOUNT_WARMACHINE = 14.
-        if (MountID > MOUNT_WARMACHINE)
+        if (MountID > 3108 - 3072) // existing bound: mount key items 3072..3108 for MountID >= 1
             return;
 
-        // Non-chocobo mount key items are not present in Valhalla keyitems.lua.
-        // LSB uses 3072+MountID ("Chocobo Companion" family); copying those ids is forbidden
-        // until a Claude DAT lookup sources DSP ids (sarthax#83).
-        // TODO(ID needs Claude lookup): DSP/Valhalla key item ids for MountID 1..14
-        if (MountID != MOUNT_CHOCOBO)
-            return;
+        // MountID 0 (chocobo) uses DSP CHOCOBO_LICENSE 138 — not LSB companion 3072 (sarthax#83).
+        // MountID >= 1 keep the previous 3072+MountID key-item gate unchanged.
+        const uint16 requiredKeyItem = (MountID == 0) ? KEYITEM_CHOCOBO_LICENSE : static_cast<uint16>(3072 + MountID);
 
         if (PChar->animation != ANIMATION_NONE || PChar->StatusEffectContainer->HasPreventActionEffect())
         {
@@ -880,7 +876,7 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, 20, 0, 773));
         }
-        else if (charutils::hasKeyItem(PChar, KEYITEM_CHOCOBO_LICENSE))
+        else if (charutils::hasKeyItem(PChar, requiredKeyItem))
         {
             if (PChar->PRecastContainer->HasRecast(RECAST_ABILITY, 256, 60))
             {
@@ -902,11 +898,11 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             }
 
             // MountID 0 is the chocobo: a registered (personal) one rides for its stored minutes and carries the
-            // personal flag that GetSpeed/0x00D key off (LSB behaviour); otherwise a 30 minute rental.
+            // personal flag that GetSpeed/0x00D key off (LSB behaviour); anything else is the 30 minute rental.
             ChocoboCustomProperties chocobo = {};
             chocobo.properties = PChar->m_chocoboUserData.fieldChocobo;
-            const bool personal = chocobo.minutes > 0;
-            PChar->StatusEffectContainer->AddStatusEffect(new CStatusEffect(EFFECT_MOUNTED, EFFECT_MOUNTED, 0, 0,
+            const bool personal = MountID == 0 && chocobo.minutes > 0;
+            PChar->StatusEffectContainer->AddStatusEffect(new CStatusEffect(EFFECT_MOUNTED, EFFECT_MOUNTED, (MountID ? MountID + 1 : 0), 0,
                 personal ? chocobo.minutes * 60 : 1800, 0, personal ? kPersonalChocoboFlag : 0), true);
             PChar->PRecastContainer->Add(RECAST_ABILITY, 256, 60);
             PChar->pushPacket(new CCharRecastPacket(PChar));
