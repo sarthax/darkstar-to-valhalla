@@ -39,6 +39,9 @@ end
 
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local count = instance:getLocalVar("bhootSpawnCount") + 1
     instance:setLocalVar("bhootSpawnCount", count)
     if math.random(count) == 1 then
@@ -49,6 +52,9 @@ end
 
 function onMobFight(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getLocalVar("bhootNM") ~= mob:getID() then
         return
     end
@@ -65,6 +71,9 @@ end
 -- plus this file's own pre-existing Deimos's Mask NM-drop check.
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getLocalVar("bhootNM") == mob:getID() and math.random(100) <= 5 then
         player:addTreasure(DEIMOSS_MASK, mob)
     end

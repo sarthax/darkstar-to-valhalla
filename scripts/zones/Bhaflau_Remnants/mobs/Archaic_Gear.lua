@@ -39,6 +39,9 @@ require("scripts/zones/Bhaflau_Remnants/IDs")
 -----------------------------------
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not (instance and instance:getStage() == 4) then
         return
     end
@@ -56,6 +59,9 @@ end
 
 function onMobEngaged(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not (instance and instance:getStage() == 4) then
         return
     end
@@ -73,6 +79,9 @@ end
 
 function onMobFight(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not (instance and instance:getStage() == 4) then
         return
     end
@@ -98,6 +107,9 @@ function onMobDeath(mob, player, isKiller)
     salvageUtil.spawnTempChest(mob)
 
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not (instance and instance:getStage() == 4) then
         return
     end

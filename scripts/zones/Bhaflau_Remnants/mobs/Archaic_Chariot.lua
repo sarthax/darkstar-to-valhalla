@@ -18,6 +18,9 @@ end
 
 function onMobDeath(mob, player, isKiller)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance then
         instance:setLocalVar('bossModifier', instance:getProgress())
     end

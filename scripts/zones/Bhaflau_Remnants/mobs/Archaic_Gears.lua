@@ -36,6 +36,9 @@ function onMobDeath(mob, player, isKiller)
     end
 
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end

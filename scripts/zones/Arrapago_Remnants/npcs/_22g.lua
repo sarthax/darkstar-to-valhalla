@@ -2,7 +2,8 @@
 require("scripts/zones/Arrapago_Remnants/IDs")
 -----------------------------------
 function onTrigger(entity, npc)
-    if (npc:getInstance():getStage() == 7) then
+    local instance = npc:getInstance()
+    if (instance ~= nil and instance:getStage() == 7) then
         entity:startEvent(300)
     else
         entity:messageSpecial(Arrapago.text.DOOR_IS_SEALED)

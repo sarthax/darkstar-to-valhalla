@@ -12,6 +12,9 @@ function onEventFinish(entity, eventid, result, door)
     if (eventid == 300 and result == 1) then
         door:setAnimation(8)
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
         -- spawn mobs, etc
         for i, v in pairs(Arrapago.npcs[1][2]) do
             local npc = instance:getEntity(bit.band(v, 0xFFF), TYPE_NPC)

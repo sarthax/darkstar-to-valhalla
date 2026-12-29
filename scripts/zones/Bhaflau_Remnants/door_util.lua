@@ -24,6 +24,9 @@ require("scripts/globals/status")
 -- unseal-chain data).
 function onDoorOpen(door, stage, progress)
     local instance = door:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if door:getAnimation() == ANIMATION_CLOSE_DOOR and door:getLocalVar('unSealed') == 1 then
         door:setLocalVar('unSealed', 0)
@@ -133,6 +136,9 @@ end
 function openAndAdvance(door, group, nextGroup, onOpen)
     door:setAnimation(8)
     local instance = door:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if nextGroup then
         for _, id in ipairs(nextGroup) do

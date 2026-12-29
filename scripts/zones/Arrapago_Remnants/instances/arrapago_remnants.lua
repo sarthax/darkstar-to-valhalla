@@ -6,6 +6,9 @@ require("scripts/zones/Arrapago_Remnants/IDs")
 -----------------------------------
 function afterInstanceRegister(player)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     player:messageSpecial(Arrapago.text.TIME_TO_COMPLETE, instance:getTimeLimit())
     player:messageSpecial(Arrapago.text.SALVAGE_START, 1)
     -- 2026-09-04: real fix -- these were all applied with duration=0 (permanent, no natural

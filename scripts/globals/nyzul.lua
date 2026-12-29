@@ -211,6 +211,9 @@ end
 -- diskHolder) -- kept consistent here rather than reintroducing the other real historical variant.
 Nyzul.handleRunicKey = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if instance:getLocalVar("Nyzul_Current_Floor") == 100 then
         local chars = instance:getChars()
@@ -359,7 +362,11 @@ Nyzul.bossArmorDrop = function(player, mob)
         return
     end
 
-    local currentFloor = mob:getInstance():getLocalVar("Nyzul_Current_Floor")
+    local _inst = mob:getInstance()
+    if (_inst == nil) then
+        return
+    end
+    local currentFloor = _inst:getLocalVar("Nyzul_Current_Floor")
 
     if player:getCurrentAssault() == 52 then
         local drops = Nyzul.unchartedBossArmorDrops[currentFloor]
@@ -385,6 +392,9 @@ Nyzul.vigilWeaponDrop = function(player, mob)
     end
 
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     if instance:getLocalVar("Nyzul_Current_Floor") == 100 then
         local diskHolder = GetPlayerByID(instance:getLocalVar("diskHolder"))
@@ -560,6 +570,9 @@ end
 
 local function dropArmouryCrate(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local crate = findFreeCrateSlot(instance)
     if crate then
         local pos = mob:getPos()
@@ -574,6 +587,9 @@ end
 -- Mob-kill hooks -- call these from each floor mob's onMobDeath.
 Nyzul.enemyLeaderKill = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     -- Stage guard added (LSB's own version doesn't have one either, but this codebase shares
     -- Imp.lua's onMobDeath across every real Imp group in the zone, including Path of Darkness's
     -- own unrelated ones -- a leader mob dying on the wrong objective/instance should never
@@ -593,6 +609,9 @@ end
 -- Nyzul Weapons" for these NMs.
 Nyzul.floorNMKill = function(mob, player)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
 
     dropArmouryCrate(mob)
     Nyzul.vigilWeaponDrop(player, mob)
@@ -723,6 +742,9 @@ end
 Nyzul.floorNMKillShared = function(mob, player)
     if player and player:getCurrentAssault() == 52 then
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
 
         dropArmouryCrate(mob)
         Nyzul.unchartedFloorNMDrop(player, mob)
@@ -825,7 +847,11 @@ Nyzul.unchartedAstrariaFragmentGain = function(player, mob)
         return
     end
 
-    local currentFloor = mob:getInstance():getLocalVar("Nyzul_Current_Floor")
+    local _inst = mob:getInstance()
+    if (_inst == nil) then
+        return
+    end
+    local currentFloor = _inst:getLocalVar("Nyzul_Current_Floor")
     local tier = unchartedFloorToAstrariaTier[currentFloor]
     if not tier then
         return
@@ -875,6 +901,9 @@ end
 
 Nyzul.specifiedGroupKill = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getStage() == Nyzul.objective.ELIMINATE_SPECIFIED_ENEMIES then
         instance:setProgress(instance:getProgress() + 1)
     end
@@ -882,6 +911,9 @@ end
 
 Nyzul.specifiedEnemySet = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local targetId = instance:getLocalVar("Nyzul_Specified_Enemy")
 
     -- DSP-PORT-TODO: tpz\.mobMod\.CHECK_AS_NM -- see data/dsp_namespace_map.json
@@ -910,6 +942,9 @@ end
 -- eliminateAllKill's job alone.
 Nyzul.specifiedEnemyKill = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local stage = instance:getStage()
 
     if stage == Nyzul.objective.ELIMINATE_SPECIFIED_ENEMY then
@@ -922,6 +957,9 @@ end
 
 Nyzul.eliminateAllKill = function(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     if instance:getStage() == Nyzul.objective.ELIMINATE_ALL_ENEMIES then
         instance:setProgress(instance:getProgress() + 1)
     end

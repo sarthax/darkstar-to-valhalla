@@ -7,6 +7,9 @@ require("scripts/globals/status")
 -----------------------------------
 function onMobSpawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     instance:getEntity(bit.band(Arrapago.npcs[2][2].SOCKET, 0xFFF), TYPE_NPC):setStatus(STATUS_DISAPPEAR)
 end
 

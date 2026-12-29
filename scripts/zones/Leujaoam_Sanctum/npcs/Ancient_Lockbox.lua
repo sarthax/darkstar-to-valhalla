@@ -117,7 +117,11 @@ function onTrigger(player, npc)
     -- Only Leujaoam Cleansing (ASSAULT_ID) has confirmed reward data -- see the file header for
     -- why this guard exists. Orichalcum Survey/Escort Professor Chanoix correctly get no items
     -- here (still get XP/gil below) until real data is found for them.
-    if npc:getInstance():getID() == ASSAULT_ID then
+    local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
+    if instance:getID() == ASSAULT_ID then
         -- The "???" items are exclusive to whoever opens the lockbox, and only
         -- if the assault was completed at or above the recommended level.
         -- Batched into a single giveItem call - npcUtil.giveItem checks free
@@ -150,13 +154,13 @@ function onTrigger(player, npc)
                 end)
             end
         end
-    elseif OTHER_MISSION_ITEMS[npc:getInstance():getID()] then
-        local reward = OTHER_MISSION_ITEMS[npc:getInstance():getID()]
+    elseif OTHER_MISSION_ITEMS[instance:getID()] then
+        local reward = OTHER_MISSION_ITEMS[instance:getID()]
         -- 2026-08-19: this branch never had the level-gate check the ASSAULT_ID==1 branch above
         -- always had -- real gap, not previously known, per the same user-provided mechanics
         -- writeup ("must complete at or above the mission's Recommended Level to be eligible for
         -- a ??? drop").
-        local recommendedLevel = getRecommendedAssaultLevel(npc:getInstance():getID())
+        local recommendedLevel = getRecommendedAssaultLevel(instance:getID())
         if player:getMainLvl() >= recommendedLevel and math.random(100) <= QITEM_DROP_CHANCE_PCT then
             if reward.randomPick then
                 npcUtil.giveItem(player, reward.direct[math.random(#reward.direct)])
@@ -178,13 +182,10 @@ function onTrigger(player, npc)
     end
 
     -- XP/gil reward for the whole party in the instance, not just the opener.
-    local instance = npc:getInstance()
-    if instance then
-        local chars = instance:getChars()
-        for _, char in pairs(chars) do
-            char:addExp(XP_REWARD)
-            char:addGil(GIL_REWARD)
-        end
+    local chars = instance:getChars()
+    for _, char in pairs(chars) do
+        char:addExp(XP_REWARD)
+        char:addGil(GIL_REWARD)
     end
 end
 
