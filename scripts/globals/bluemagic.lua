@@ -103,11 +103,18 @@ function BluePhysicalSpell(caster, target, spell, params)
 
     local multiplier = params.multiplier;
 
-    -- If under CA, replace multiplier with fTP(multiplier, tp150, tp300)
+    -- If under CA or Efflux, replace multiplier with fTP(multiplier, tp150, tp300)
     local chainAffinity = caster:getStatusEffect(EFFECT_CHAIN_AFFINITY);
-    if chainAffinity ~= nil then
-        -- Calculate the total TP available for the fTP multiplier.
-        local tp = caster:getTP() + caster:getMerit(MERIT_ENCHAINMENT);
+    local efflux = caster:getStatusEffect(EFFECT_EFFLUX);
+    if (chainAffinity ~= nil or efflux ~= nil) then
+        local tp = caster:getTP();
+        if (chainAffinity ~= nil) then
+            tp = tp + caster:getMerit(MERIT_ENCHAINMENT);
+        end
+        if (efflux ~= nil) then
+            tp = tp + efflux:getPower();
+            caster:delStatusEffectSilent(EFFECT_EFFLUX);
+        end
         if tp > 3000 then
             tp = 3000;
         end;

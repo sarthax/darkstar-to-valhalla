@@ -1,26 +1,15 @@
 -----------------------------------
 --
---
+-- EFFECT_EFFLUX
+-- Mirrors LandSandBoat scripts/effects/efflux.lua
 --
 -----------------------------------
 
------------------------------------
--- onEffectGain Action
------------------------------------
-
-function onEffectGain(target,effect)
+function onEffectGain(target, effect)
 end;
 
------------------------------------
--- onEffectTick Action
------------------------------------
-
-function onEffectTick(target,effect)
+function onEffectTick(target, effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
-function onEffectLose(target,effect)
+function onEffectLose(target, effect)
 end;
