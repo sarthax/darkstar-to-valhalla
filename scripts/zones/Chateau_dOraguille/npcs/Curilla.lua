@@ -1,7 +1,8 @@
 -----------------------------------
 -- Area: Chateau d'Oraguille
 -- NPC:  Curilla
--- Starts and Finishes Quest: The General's Secret, Enveloped in Darkness, Peace for the Spirit, Lure of the Wildcat (San d'Oria)
+-- Starts and Finishes Quest: The General's Secret, Enveloped in Darkness, Peace for the Spirit,
+-- Old Wounds, Lure of the Wildcat (San d'Oria)
 -- !pos 27 0.1 0.1 233
 -----------------------------------
 package.loaded["scripts/zones/Chateau_dOraguille/TextIDs"] = nil;
@@ -9,6 +10,8 @@ package.loaded["scripts/zones/Chateau_dOraguille/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/zones/Chateau_dOraguille/TextIDs");
 
 -----------------------------------
@@ -16,6 +19,13 @@ require("scripts/zones/Chateau_dOraguille/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+
+    if (player:getQuestStatus(SANDORIA,OLD_WOUNDS) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_SAPARA_OF_TRIALS, 45, 44)) then
+            return;
+        end
+    end
 
     if (player:getQuestStatus(SANDORIA,FLYERS_FOR_REGINE) == QUEST_ACCEPTED) then
         if (trade:hasItemQty(532,1) and trade:getItemCount() == 1) then -- Trade Magicmart_flyer
@@ -31,6 +41,7 @@ end;
 
 function onTrigger(player,npc)
 
+    local oldWounds = player:getQuestStatus(SANDORIA, OLD_WOUNDS);
     local mLvL = player:getMainLvl();
     local mJob = player:getMainJob();
     local theGeneralSecret = player:getQuestStatus(SANDORIA,THE_GENERAL_S_SECRET);
@@ -62,6 +73,22 @@ function onTrigger(player,npc)
         player:startEvent(0x0035);
     elseif (theGeneralSecret == QUEST_ACCEPTED and player:hasKeyItem(CURILLAS_BOTTLE_FULL)) then
         player:startEvent(0x0036);
+    -- Old Wounds (WS) above completed-quest defaults
+    elseif (oldWounds == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(48);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(47);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_SAPARA_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(46, hasItem);
+        end
+    elseif (oldWounds == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_SWD, wsQuest.ITEM_SAPARA_OF_TRIALS)) then
+        player:startEvent(43);
     elseif (envelopedInDarkness == QUEST_COMPLETED and peaceForTheSpirit == QUEST_AVAILABLE) then
         player:startEvent(0x0072); -- Standard dialog after Enveloped in darkness
     elseif (peaceForTheSpirit == QUEST_COMPLETED) then
@@ -89,7 +116,15 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x0037 and option == 1) then
+    if (csid == 43) then
+        wsQuest.begin(player, SANDORIA, OLD_WOUNDS, wsQuest.ITEM_SAPARA_OF_TRIALS, option);
+    elseif (csid == 46) then
+        wsQuest.onContEvent(player, SANDORIA, OLD_WOUNDS, wsQuest.ITEM_SAPARA_OF_TRIALS, option);
+    elseif (csid == 44) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 48) then
+        wsQuest.complete(player, SANDORIA, OLD_WOUNDS, wsQuest.UNLOCK_SAVAGE_BLADE, SANDORIA, 20, SAVAGE_BLADE_LEARNED);
+    elseif (csid == 0x0037 and option == 1) then
         player:addQuest(SANDORIA,THE_GENERAL_S_SECRET)
         player:addKeyItem(CURILLAS_BOTTLE_EMPTY);
         player:messageSpecial(KEYITEM_OBTAINED,CURILLAS_BOTTLE_EMPTY);

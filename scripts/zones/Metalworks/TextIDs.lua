@@ -42,3 +42,4 @@ VICIOUS_EYE_SHOP_DIALOG =  8000; -- Hi. This is where blacksmiths buy what they 
 
 -- conquest Base
 CONQUEST_BASE = 6530; -- Tallying conquest results...
+STEEL_CYCLONE_LEARNED = 9014; -- You have learned the weapon skill Steel Cyclone! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

@@ -2,8 +2,11 @@
 -- Area: Southern San d'Oria
 -- NPC:  Balasiel
 -- Starts and Finishes: A Squire's Test, A Squire's Test II, A Knight's Test
+-- Starts and Finishes: Methods Create Madness (Impulse Drive)
 -- @zone 230
 -- !pos -136 -11 64
+-- Methods Create Madness events 8-13 from LSB ee1f794 Methods_Create_Madness.lua
+-- (also noted in prior commented stubs in this file)
 -------------------------------------
 package.loaded["scripts/zones/Southern_San_dOria/TextIDs"] = nil;
 -----------------------------------
@@ -11,6 +14,8 @@ require("scripts/globals/settings");
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 require("scripts/zones/Southern_San_dOria/TextIDs");
 
 -----------------------------------
@@ -18,6 +23,13 @@ require("scripts/zones/Southern_San_dOria/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+
+    if (player:getQuestStatus(SANDORIA,METHODS_CREATE_MADNESS) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        if (wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_SPEAR_OF_TRIALS, 10, 9)) then
+            return;
+        end
+    end
 
     if (player:getQuestStatus(SANDORIA,A_SQUIRE_S_TEST) == QUEST_ACCEPTED) then
         if (trade:hasItemQty(940,1) and trade:getItemCount() == 1) then
@@ -33,6 +45,7 @@ end;
 
 function onTrigger(player,npc)
 
+    local methodsStatus = player:getQuestStatus(SANDORIA, METHODS_CREATE_MADNESS);
     local LvL = player:getMainLvl();
     local ASquiresTest = player:getQuestStatus(SANDORIA, A_SQUIRE_S_TEST);
     local ASquiresTestII = player:getQuestStatus(SANDORIA,A_SQUIRE_S_TEST_II);
@@ -80,6 +93,22 @@ function onTrigger(player,npc)
         else
             player:startEvent(0x029d);
         end
+    elseif (methodsStatus == QUEST_ACCEPTED) then
+        -- Methods Create Madness (Impulse Drive) -- events from LSB ee1f794
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(13); -- complete
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(12); -- cont 2
+        else
+            local hasSpear = 0;
+            if (player:hasItem(wsQuest.ITEM_SPEAR_OF_TRIALS)) then
+                hasSpear = 1;
+            end
+            player:startEvent(11, hasSpear); -- cont 1
+        end
+    elseif (methodsStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_POL, wsQuest.ITEM_SPEAR_OF_TRIALS)) then
+        player:startEvent(8); -- start
     else
         player:startEvent(0x029b);
     end
@@ -103,7 +132,17 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x0268) then
+    -- Methods Create Madness (LSB ee1f794 events 8-13)
+    if (csid == 8) then
+        wsQuest.begin(player, SANDORIA, METHODS_CREATE_MADNESS, wsQuest.ITEM_SPEAR_OF_TRIALS, option);
+    elseif (csid == 11) then
+        wsQuest.onContEvent(player, SANDORIA, METHODS_CREATE_MADNESS, wsQuest.ITEM_SPEAR_OF_TRIALS, option);
+    elseif (csid == 9) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 13) then
+        wsQuest.complete(player, SANDORIA, METHODS_CREATE_MADNESS, wsQuest.UNLOCK_IMPULSE_DRIVE, SANDORIA, 20, IMPULSE_DRIVE_LEARNED);
+
+    elseif (csid == 0x0268) then
         if (option == 0) then
             player:addQuest(SANDORIA,A_SQUIRE_S_TEST);
         else
@@ -167,10 +206,3 @@ function onEventFinish(player,csid,option)
     end
 
 end;
---    player:startEvent(0x7fb2)     -- starlight celebration
---    player:startEvent(0x000a)     -- methods create madness you havent used the weapon to full extent
---    player:startEvent(0x0008)      -- methods create madness start
---    player:startEvent(0x000b)      -- methods create nadness menu
---    player:startEvent(0x0009)      -- methods create madness map
---    player:startEvent(0x000c)     -- methods create madness map reminder
---    player:startEvent(0x000d)     -- methods create madness end

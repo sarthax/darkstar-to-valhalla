@@ -29,4 +29,5 @@ CONQUEST_BASE = 6497; -- Tallying conquest results...
 
 -- Porter Moogle
         RETRIEVE_DIALOG_ID = 10994; -- You retrieve$ from the porter moogle's care.
+EVISCERATION_LEARNED = 10644; -- You have learned the weapon skill Evisceration! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 11854; -- new survival guide registered (client DAT, verified)

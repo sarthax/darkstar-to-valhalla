@@ -1,7 +1,8 @@
 -----------------------------------
 -- Area: Upper Jeuno
 -- NPC: Brutus
--- Starts Quest: Chocobo's Wounds, Save My Son, Path of the Beastmaster, Wings of gold, Scattered into Shadow, Chocobo on the Loose!
+-- Starts Quest: Chocobo's Wounds, Save My Son, Path of the Beastmaster, Wings of gold,
+-- Scattered into Shadow, Chocobo on the Loose!, Axe the Competition
 -- !pos -55 8 95 244
 -----------------------------------
 package.loaded["scripts/zones/Upper_Jeuno/TextIDs"] = nil;
@@ -11,12 +12,18 @@ require("scripts/globals/settings");
 require("scripts/globals/titles");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 
 -----------------------------------
 -- onTrade Action
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(JEUNO,AXE_THE_COMPETITION) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_PICK_OF_TRIALS, 14, 13);
+    end
 end;
 
 -----------------------------------
@@ -25,6 +32,7 @@ end;
 
 function onTrigger(player,npc)
 
+    local axeComp = player:getQuestStatus(JEUNO, AXE_THE_COMPETITION);
     local chocoboOnTheLoose = player:getQuestStatus(JEUNO,CHOCOBO_ON_THE_LOOSE);
     local chocoboOnTheLooseStatus = player:getVar("ChocoboOnTheLoose");
     local ChocobosWounds = player:getQuestStatus(JEUNO,CHOCOBO_S_WOUNDS);
@@ -96,6 +104,22 @@ function onTrigger(player,npc)
         elseif (scatIntoShadowCS == 2) then
             player:startEvent(0x0087);
         end
+    -- Axe the Competition (WS) above completed-quest defaults
+    elseif (axeComp == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(17);
+        elseif (player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+            player:startEvent(16);
+        else
+            local hasItem = 0;
+            if (player:hasItem(wsQuest.ITEM_PICK_OF_TRIALS)) then
+                hasItem = 1;
+            end
+            player:startEvent(15, hasItem);
+        end
+    elseif (axeComp == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_AXE, wsQuest.ITEM_PICK_OF_TRIALS)) then
+        player:startEvent(12);
     elseif (scatIntoShadow == QUEST_COMPLETED) then
         player:startEvent(0x0097);
     elseif (player:getQuestStatus(JEUNO,PATH_OF_THE_BEASTMASTER) == QUEST_COMPLETED) then
@@ -122,7 +146,24 @@ function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 
-    if (csid == 0x276D) then
+    if (csid == 12) then
+        wsQuest.begin(player, JEUNO, AXE_THE_COMPETITION, wsQuest.ITEM_PICK_OF_TRIALS, option);
+    elseif (csid == 15) then
+        wsQuest.onContEvent(player, JEUNO, AXE_THE_COMPETITION, wsQuest.ITEM_PICK_OF_TRIALS, option);
+    elseif (csid == 13) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 17) then
+        -- Axe the Competition awards fame to all three nations (LSB ee1f794)
+        player:delKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH);
+        player:delKeyItem(ANNALS_OF_TRUTH);
+        player:delKeyItem(WEAPON_TRAINING_GUIDE);
+        player:addLearnedWeaponskill(wsQuest.UNLOCK_DECIMATION);
+        player:messageSpecial(DECIMATION_LEARNED);
+        player:addFame(SANDORIA, 7);
+        player:addFame(BASTOK, 7);
+        player:addFame(WINDURST, 7);
+        player:completeQuest(JEUNO, AXE_THE_COMPETITION);
+    elseif (csid == 0x276D) then
         player:addQuest(JEUNO,CHOCOBO_ON_THE_LOOSE);
     elseif (csid == 0x276E) then
         player:setVar("ChocoboOnTheLoose", 1);
