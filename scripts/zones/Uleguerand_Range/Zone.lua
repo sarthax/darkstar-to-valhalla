@@ -82,6 +82,9 @@ end;
 function onZoneWeatherChange(weather)
 
     local waterfall = GetNPCByID(16798112);
+    if (waterfall == nil) then
+        return;
+    end
 
     if (weather == WEATHER_SNOW or weather == WEATHER_BLIZZARDS) then
         if (waterfall:getAnimation() ~= 9) then

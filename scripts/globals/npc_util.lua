@@ -9,6 +9,9 @@ npcUtil = {};
 -- RETURN: table index
 function npcUtil.pickNewPosition(npc, positionTable, allowCurrentPosition)
     local npc = GetNPCByID(npc);
+    if (npc == nil) then
+        return {["x"] = positionTable[1][1], ["y"] = positionTable[1][2], ["z"] = positionTable[1][3]};
+    end
     local positionIndex = 1; -- Default to position one in the table if it can't be found.
     local tableSize = 0;
     local newPosition = 0;
@@ -225,6 +228,9 @@ end
 
 function npcUtil.UpdateNPCSpawnPoint(id, minTime, maxTime, posTable, serverVar)
     local npc = GetNPCByID(id);
+    if (npc == nil) then
+        return;
+    end
     local respawnTime = math.random(minTime, maxTime);
     local newPosition = npcUtil.pickNewPosition(npc:getID(), posTable, true);
     serverVar = serverVar or nil; -- serverVar is optional

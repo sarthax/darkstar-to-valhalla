@@ -322,7 +322,9 @@ function onPath(npc)
 
     if (npc:atPoint(pathfind.get(path, 45))) then
         local Gachemage = GetNPCByID(npc:getID() + 3);
-        Gachemage:showText(npc, PALCOMONDAU_REPORT);
+        if (Gachemage ~= nil) then
+            Gachemage:showText(npc, PALCOMONDAU_REPORT);
+        end
         -- small delay after path finish
         npc:wait(8000);
     end

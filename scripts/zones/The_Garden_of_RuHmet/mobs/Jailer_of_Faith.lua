@@ -48,7 +48,9 @@ end;
 
 function onMobDespawn(mob)
     local qm3 = GetNPCByID(Jailer_of_Faith_QM);
-    qm3:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
-    local qm3position = math.random(1,5);
-    qm3:setPos(Jailer_of_Faith_QM_POS[qm3position][1], Jailer_of_Faith_QM_POS[qm3position][2], Jailer_of_Faith_QM_POS[qm3position][3]);
+    if (qm3 ~= nil) then
+        qm3:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
+        local qm3position = math.random(1,5);
+        qm3:setPos(Jailer_of_Faith_QM_POS[qm3position][1], Jailer_of_Faith_QM_POS[qm3position][2], Jailer_of_Faith_QM_POS[qm3position][3]);
+    end
 end;

@@ -39,6 +39,8 @@ function onMobDespawn(mob)
 
     if (GetServerVariable("BastokFight8_1") == 0) then
         local npc = GetNPCByID(17629738); -- qm6
-        npc:setStatus(0); -- Reappear
+        if (npc ~= nil) then
+            npc:setStatus(0); -- Reappear
+        end
     end
 end;

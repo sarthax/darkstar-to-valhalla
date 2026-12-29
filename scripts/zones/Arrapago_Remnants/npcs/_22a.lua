@@ -3,7 +3,8 @@ require("scripts/zones/Arrapago_Remnants/IDs")
 require("scripts/globals/status")
 -----------------------------------
 function onTrigger(entity, npc)
-    if (npc:getInstance():getStage() == 3) then
+    local instance = npc:getInstance()
+    if (instance ~= nil and instance:getStage() == 3) then
         entity:startEvent(300)
     else
         entity:messageSpecial(Arrapago.text.DOOR_IS_SEALED)
@@ -16,6 +17,9 @@ end
 function onEventFinish(entity, eventid, result, door)
     if (eventid == 300 and result == 1) then
         local instance = door:getInstance()
+        if (instance == nil) then
+            return
+        end
         instance:setStage(4)
         instance:setProgress(3)
         door:setAnimation(8)

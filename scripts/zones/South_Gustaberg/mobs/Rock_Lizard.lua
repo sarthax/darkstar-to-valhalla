@@ -29,6 +29,9 @@ function onMobDespawn(mob)
         -- printf("%u is a PH",mob);
         -- Get LL's previous ToD
         local nm = GetMobByID(nmID)
+        if (nm == nil) then
+            return
+        end
         local ToD = nm:getLocalVar("ToD")
 
         -- Check if LL window is open, and there is not an LL popped already (or waiting to pop)
@@ -47,7 +50,12 @@ function onMobDespawn(mob)
                     -- Set PH back to normal, then set to respawn spawn
                     local PH = mobID
                     DisallowRespawn(PH, false)
-                    GetMobByID(PH):setRespawnTime(GetMobRespawnTime(PH))
+                    do
+                        local phMob = GetMobByID(PH)
+                        if (phMob ~= nil) then
+                            phMob:setRespawnTime(GetMobRespawnTime(PH))
+                        end
+                    end
                     mob:removeListener("LL_PH")
                 end)
                 DisallowRespawn(mobID, true)
