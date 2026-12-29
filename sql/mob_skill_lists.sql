@@ -1227,7 +1227,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,788);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,920);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,921);
 -- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1724);
--- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723);
+INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723); -- ill_wind LSB ee1f794
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1722);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1721);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1720);
@@ -1259,7 +1259,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,479);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,484);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
--- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
+INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156); -- marrow_drain LSB ee1f794
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
 -- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
@@ -2983,7 +2983,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Myrmecoleon',847,2516); -- gravitic horn
 
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,437); -- death ray
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,438); -- hex eye
--- INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,439); -- petro gaze
+INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,439); -- petro_gaze LSB ee1f794
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,440); -- cartharsis
 
 INSERT INTO `mob_skill_lists` VALUES ('Tefenet',849,652); -- blaster
@@ -3021,7 +3021,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Amun',856,440); -- Catharsis
 INSERT INTO `mob_skill_lists` VALUES ('Berstuk',857,2185); -- corrosive_ooze
 
 -- The incinerate script needs adjustment.. Max HP of NM (30k) and regular mob (way less), and is breath dmg..
--- INSERT INTO `mob_skill_lists` VALUES ('Blazing_Eruca',858,1791); -- incinerate
+INSERT INTO `mob_skill_lists` VALUES ('Blazing_Eruca',858,1791); -- incinerate LSB ee1f794
 
 INSERT INTO `mob_skill_lists` VALUES ('Drekavac',859,472); -- grave reel
 
