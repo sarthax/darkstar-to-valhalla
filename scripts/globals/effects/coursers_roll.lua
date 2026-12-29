@@ -1,14 +1,16 @@
 -----------------------------------
 --
---
+--    EFFECT_COURSERS_ROLL
 --
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    -- LSB ee1f794 leaves Courser's Roll snapshot commented out (TODO).
 end;
 
 -----------------------------------
@@ -23,4 +25,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    -- LSB ee1f794 leaves Courser's Roll snapshot commented out (TODO).
 end;
