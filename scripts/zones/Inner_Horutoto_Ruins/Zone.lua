@@ -79,15 +79,17 @@ function onRegionEnter(player,region)
                 if (white:getAnimation() == 8 and black:getAnimation() == 8) then
                     do
                         local _e = GetNPCByID(circle+3)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                     do
                         local _e = GetNPCByID(circle+4)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                 end
             end
@@ -98,15 +100,17 @@ function onRegionEnter(player,region)
                 if (red:getAnimation() == 8 and black:getAnimation() == 8) then
                     do
                         local _e = GetNPCByID(circle+3)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                     do
                         local _e = GetNPCByID(circle+4)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                 end
             end
@@ -117,15 +121,17 @@ function onRegionEnter(player,region)
                 if (red:getAnimation() == 8 and white:getAnimation() == 8) then
                     do
                         local _e = GetNPCByID(circle+3)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                     do
                         local _e = GetNPCByID(circle+4)
-                        if (_e ~= nil) then
-                            _e:openDoor(30);
+                        if (_e == nil) then
+                            return
                         end
+                        _e:openDoor(30);
                     end
                 end
             end

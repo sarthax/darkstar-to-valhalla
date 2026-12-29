@@ -62,7 +62,10 @@ function onMobFight(mob, target)
 
     for i = BASE + 1, BASE + 4 do
         local pet = GetMobByID(i, instance)
-        if pet ~= nil and pet:getCurrentAction() == ACTION_ROAMING then
+        if pet == nil then
+            return
+        end
+        if pet:getCurrentAction() == ACTION_ROAMING then
             pet:updateEnmity(target)
         end
     end

@@ -76,16 +76,20 @@ function onEventFinish(player,csid,option)
         -- lamp is now lit
         do
             local _e = GetNPCByID(lampId)
-            if (_e ~= nil) then
-                _e:setAnimation(ANIMATION_OPEN_DOOR);
+            if (_e == nil) then
+                return
             end
+            _e:setAnimation(ANIMATION_OPEN_DOOR);
         end
 
         -- tell player how many remain
         local lampsRemaining = 12;
         for i=0,11 do
             local lamp = GetNPCByID(lampIdOffset + i);
-            if lamp ~= nil and lamp:getAnimation() == ANIMATION_OPEN_DOOR then
+            if lamp == nil then
+                return
+            end
+            if lamp:getAnimation() == ANIMATION_OPEN_DOOR then
                 lampsRemaining = lampsRemaining - 1;
             end
         end
