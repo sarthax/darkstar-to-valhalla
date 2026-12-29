@@ -16,11 +16,12 @@ require("scripts/zones/Ifrits_Cauldron/TextIDs");
 
 function onTrade(player,npc,trade)
 
+    -- Bastok 6-2: trade Adaman Ore → Salamander + Magma (LSB 6_2_The_Pirates_Cove qm4)
     if (player:getCurrentMission(BASTOK) == THE_PIRATE_S_COVE and player:getVar("MissionStatus") == 2) then
         if (GetMobAction(17616897) == 0 and GetMobAction(17616898) == 0 and trade:hasItemQty(646,1) and trade:getItemCount() == 1) then
             player:tradeComplete();
-            SpawnMob(17616897):updateClaim(player);
-            SpawnMob(17616898):updateClaim(player);
+            SpawnMob(17616897); -- Salamander
+            SpawnMob(17616898):updateClaim(player); -- Magma (drops Frag Rock)
             npc:setStatus(STATUS_DISAPPEAR);
         end
     end
