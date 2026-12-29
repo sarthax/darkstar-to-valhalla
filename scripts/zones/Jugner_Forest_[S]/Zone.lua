@@ -9,6 +9,8 @@ package.loaded["scripts/zones/Jugner_Forest_[S]/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/zones/Jugner_Forest_[S]/TextIDs");
 require("scripts/globals/voidwalker");
+require("scripts/globals/quests");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onInitialize
@@ -26,6 +28,11 @@ function onZoneIn(player,prevZone)
     local cs = -1;
     if ((player:getXPos() == 0) and (player:getYPos() == 0) and (player:getZPos() == 0)) then
         player:setPos(621.865,-6.665,300.264,149);
+    end
+
+    -- WotG09: clear must-zone after Elegant Footprints quiz (LSB mustZone)
+    if (player:getVar("DancersMustZone") == 1) then
+        player:setVar("DancersMustZone", 0);
     end
 
     if (player:getQuestStatus(CRYSTAL_WAR,CLAWS_OF_THE_GRIFFON) == QUEST_ACCEPTED and player:getVar("ClawsOfGriffonProg") == 0) then

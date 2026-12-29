@@ -2070,7 +2070,6 @@ INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945617,3); -- statue
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945625,3); -- statue
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945626,3); -- statue
 
-
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945480,3); -- statue  timer +10
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945509,3); -- statue  timer +10
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945530,3); -- statue  timer +20
@@ -2435,7 +2434,6 @@ INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932899,1);-- 'Armoury_Crate'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932900,1);-- 'Armoury_Crate'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932901,1);-- 'Armoury_Crate'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932902,1);-- 'Armoury_Crate'
-
 
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932910,1);-- 'Air_Elemental'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932911,1);-- 'Dark_Elemental'
