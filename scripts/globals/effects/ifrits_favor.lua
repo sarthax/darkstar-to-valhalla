@@ -1,14 +1,16 @@
 -----------------------------------
 --
---
+--    EFFECT_IFRITS_FAVOR
 --
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_DOUBLE_ATTACK, effect:getPower());
 end;
 
 -----------------------------------
@@ -23,4 +25,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_DOUBLE_ATTACK, effect:getPower());
 end;

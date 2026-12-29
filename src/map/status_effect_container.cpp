@@ -1489,7 +1489,8 @@ void CStatusEffectContainer::TickEffects(time_point tick)
                 PStatusEffect->GetElapsedTickCount() <= std::chrono::duration_cast<std::chrono::milliseconds>(tick - PStatusEffect->GetStartTime()).count() / PStatusEffect->GetTickTime())
             {
                 PStatusEffect->IncrementElapsedTickCount();
-                if (PStatusEffect->GetStatusID() == EFFECT_COLURE_ACTIVE)
+                if (PStatusEffect->GetStatusID() == EFFECT_COLURE_ACTIVE ||
+                    ((PStatusEffect->GetFlag() & EFFECTFLAG_AURA) != 0 && PStatusEffect->GetSubID() != 0))
                 {
                     HandleAura(PStatusEffect);
                 }
