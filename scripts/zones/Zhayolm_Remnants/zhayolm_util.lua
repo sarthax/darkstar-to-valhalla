@@ -9,7 +9,6 @@
 -- shared scripts/globals/salvage.lua.
 -----------------------------------
 require("scripts/globals/status")
-require("scripts/globals/world")
 require("scripts/globals/salvage")
 require("scripts/zones/Zhayolm_Remnants/IDs")
 -----------------------------------
