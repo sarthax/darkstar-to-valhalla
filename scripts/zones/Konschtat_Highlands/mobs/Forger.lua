@@ -25,6 +25,8 @@ end;
 
 function onMobSpawn(mob)
     -- LSB BASE_DAMAGE_MULTIPLIER 175 -> cmbDmgMult SQL if default 100
+    mob:setMod(MOD_DMG, 7500);
+
 end;
 
 -- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
