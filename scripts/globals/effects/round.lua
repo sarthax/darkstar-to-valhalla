@@ -1,14 +1,18 @@
 -----------------------------------
 --
---
+--    EFFECT_ROUND
 --
 -----------------------------------
+
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_CURSERES,effect:getPower());
+    target:addMod(MOD_CHR,effect:getSubPower());
 end;
 
 -----------------------------------
@@ -23,4 +27,6 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_CURSERES,effect:getPower());
+    target:delMod(MOD_CHR,effect:getSubPower());
 end;

@@ -1,14 +1,18 @@
 -----------------------------------
 --
---
+--    EFFECT_GAVOTTE
 --
 -----------------------------------
+
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_BINDRES,effect:getPower());
+    target:addMod(MOD_STR,effect:getSubPower());
 end;
 
 -----------------------------------
@@ -23,4 +27,6 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_BINDRES,effect:getPower());
+    target:delMod(MOD_STR,effect:getSubPower());
 end;
