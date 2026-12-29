@@ -51,7 +51,8 @@ function onUseAbility(player,target,ability)
 
             local playerEnmityBonus = 1
             local petEnmityBonus = 1
-            if target:getTarget():getShortID() == player:getShortID() or ((playerCE + playerVE) >= (petCE + petVE) and target:getTarget():getShortID() ~= pet:getShortID()) then
+            local mobTarget = target:getTarget()
+            if (mobTarget ~= nil and mobTarget:getShortID() == player:getShortID()) or ((playerCE + playerVE) >= (petCE + petVE) and (mobTarget == nil or mobTarget:getShortID() ~= pet:getShortID())) then
                 playerEnmityBonus = playerEnmityBonus + bonus
                 petEnmityBonus = petEnmityBonus - bonus
             else
