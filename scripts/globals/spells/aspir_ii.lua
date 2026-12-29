@@ -28,6 +28,10 @@ function onSpellCast(caster,target,spell)
     dmg = dmg*resist;
     --add on bonuses (staff/day/weather/jas/mab/etc all go in this function)
     dmg = addBonuses(caster,spell,target,dmg);
+    if (caster:hasStatusEffect(EFFECT_NETHER_VOID)) then
+        dmg = math.floor(dmg * (1 + caster:getStatusEffect(EFFECT_NETHER_VOID):getPower() / 100));
+        caster:delStatusEffectSilent(EFFECT_NETHER_VOID);
+    end
     --add in target adjustment
     dmg = adjustForTarget(target,dmg,spell:getElement());
     --add in final adjustments
