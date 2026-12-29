@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Alzadaal_Undersea_Ruins/TextIDs"] = nil;
 -----------------------------------
 require("scripts/zones/Alzadaal_Undersea_Ruins/TextIDs");
 require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 require("scripts/globals/besieged");
 require("scripts/globals/settings");
 require("scripts/globals/titles");
