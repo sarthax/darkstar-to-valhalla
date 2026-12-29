@@ -24,7 +24,7 @@ end;
 
 function onMobSpawn(mob)
     mob:setMod(MOD_DOUBLE_ATTACK, 0);
-    mob:setMod(MOD_DMG, 7500); -- Takes x1.75 damage (all types)
+    mob:setMod(MOD_DMG, 75); -- Takes x1.75 damage (Valhalla MOD_DMG is /100)
     -- LSB BASE_DAMAGE_MULTIPLIER 175 -> cmbDmgMult SQL if default 100
 end;
 
