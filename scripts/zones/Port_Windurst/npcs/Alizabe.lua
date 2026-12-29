@@ -37,7 +37,8 @@ function onTrigger(player,npc)
                 0x05F3,   290,   --Apple Mint
                 0x142C,  1945,   --Ground Wasabi
                 0x426D,    99,   --Lufaise Fly
-                0x144B,   233    --Misareaux Parsley
+                0x144B,   233,   --Misareaux Parsley
+                1695,    1050,   --BUNCH_OF_HABANERO_PEPPERS (LSB ee1f794)
             }
             showShop(player,WINDURST,stock);
         end
