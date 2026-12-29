@@ -3077,4 +3077,8 @@ INSERT INTO `item_latents` VALUES(16756,68,20,31,0);
 -- Futsuno Mitama
 -- Latent effect: STR+8
 -- -------------------------------------------------------
+-- Missing Lv75-90 verified item_latents (sourced from LSB ee1f794)
+INSERT INTO `item_latents` VALUES (11123,175,1000,13,470); -- LSB ee1f794 SKILLCHAINDMG / LATENT_STATUS_EFFECT_ACTIVE
+INSERT INTO `item_latents` VALUES (11223,175,500,13,470); -- LSB ee1f794 SKILLCHAINDMG / LATENT_STATUS_EFFECT_ACTIVE
+INSERT INTO `item_latents` VALUES (16058,164,-100,52,7); -- LSB ee1f794 DMGRANGE / LATENT_WEATHER_ELEMENT
 INSERT INTO `item_latents` VALUES(17810,8,8,6,1);
