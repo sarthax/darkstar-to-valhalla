@@ -5,7 +5,7 @@
 -- Mods : STR:32% VIT:32% (LSB ee1f794 pre-Adoulin)
 -- 100%TP     200%TP     300%TP
 -- 2.25x       2.75x     3.5x
--- Delivers a threefold attack. Damage varies with TP.
+-- Delivers a twofold attack in DSP (H2H kicks are one hit below LSB).
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/settings");
@@ -15,8 +15,8 @@ require("scripts/globals/weaponskills");
 function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
 
     local params = {};
-    -- number of normal hits for ws
-    params.numHits = 3;
+    -- number of normal hits for ws (DSP H2H kick convention: LSB 3 → DSP 2)
+    params.numHits = 2;
 
     -- stat-modifiers (0.0 = 0%, 0.2 = 20%, 0.5 = 50%..etc)
     params.str_wsc = 0.32;       params.dex_wsc = 0.0;
