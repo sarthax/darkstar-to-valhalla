@@ -98,8 +98,10 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    -- printf("Update CSID: %u",csid);
-    -- printf("Update RESULT: %u",option);
+    -- LSB 40_Unraveling_Reason: CS 11/21 updateEvent on option == 0 (not 1)
+    if ((csid == 11 or csid == 21) and option == 0) then
+        player:updateEvent(0, 4, 0, 0, 0, 0, 0, 3, 0);
+    end
 end;
 
 -----------------------------------

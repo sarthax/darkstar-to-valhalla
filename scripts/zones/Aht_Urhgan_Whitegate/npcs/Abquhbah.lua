@@ -10,6 +10,7 @@
 -- trigger-area walk-in there -- see this file's own onTrigger for the routing correction).
 -----------------------------------
 require("scripts/globals/keyitems")
+require("scripts/globals/missions")
 require("scripts/globals/titles")
 require("scripts/globals/npc_util")
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
@@ -20,6 +21,12 @@ function onTrade(player, npc, trade)
 end
 
 function onTrigger(player, npc)
+    -- ToAU-19 Sweets for the Soul (LSB CS 3106 before whitegate region 3092)
+    if (player:getCurrentMission(TOAU) == SWEETS_FOR_THE_SOUL and player:getVar("SeenAbquhbah") == 0) then
+        player:startEvent(3106, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        return
+    end
+
     local stage = player:getVar("PromotionLC")
 
     if stage == questCommon.stage.WAIT then
@@ -89,7 +96,9 @@ function onEventUpdate(player, csid, option)
 end
 
 function onEventFinish(player, csid, option)
-    if csid == 5030 then
+    if csid == 3106 then
+        player:setVar("SeenAbquhbah", 1)
+    elseif csid == 5030 then
         player:setVar("PromotionLC", questCommon.stage.START)
     elseif csid == 5031 then
         -- 2026-08-31 CORRECTED against real capture (LC Rank Mission Pt.2, Rabadaba,

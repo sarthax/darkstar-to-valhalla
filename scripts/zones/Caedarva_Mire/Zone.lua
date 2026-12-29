@@ -9,6 +9,8 @@ package.loaded["scripts/zones/Caedarva_Mire/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/titles");
 require("scripts/globals/zone");
+require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 require("scripts/zones/Caedarva_Mire/TextIDs");
 
 -----------------------------------

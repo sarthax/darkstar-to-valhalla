@@ -6,6 +6,7 @@ package.loaded["scripts/zones/Navukgo_Execution_Chamber/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/zones/Navukgo_Execution_Chamber/TextIDs");
 
 ----------------------------------------
