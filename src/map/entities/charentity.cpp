@@ -999,6 +999,94 @@ void CCharEntity::OnCastFinished(CMagicState& state, action_t& action)
 
                 StatusEffectContainer->DelStatusEffectSilent(EFFECT_CHAIN_AFFINITY);
             }
+            // Immanence: create or extend a skillchain for elemental / helix black magic spells (LSB char_entity.cpp:1583)
+            else if (PTarget->health.hp > 0 && actionTarget.param >= 0 && PSpell->dealsDamage() &&
+                PSpell->getSpellGroup() == SPELLGROUP_BLACK &&
+                StatusEffectContainer->HasStatusEffect(EFFECT_IMMANENCE))
+            {
+                bool immanenceApplies = true;
+                bool isHelix = false;
+                SKILLCHAIN_ELEMENT scElem = SC_NONE;
+                uint16 spellId = static_cast<uint16>(PSpell->getID());
+
+                if ((spellId >= 159 && spellId <= 163) || spellId == 278) // Stone I-V, Geohelix
+                {
+                    isHelix = (spellId == 278);
+                    scElem = SC_SCISSION;
+                }
+                else if ((spellId >= 169 && spellId <= 173) || spellId == 279) // Water I-V, Hydrohelix
+                {
+                    isHelix = (spellId == 279);
+                    scElem = SC_REVERBERATION;
+                }
+                else if ((spellId >= 154 && spellId <= 158) || spellId == 280) // Aero I-V, Anemohelix
+                {
+                    isHelix = (spellId == 280);
+                    scElem = SC_DETONATION;
+                }
+                else if ((spellId >= 144 && spellId <= 148) || spellId == 281) // Fire I-V, Pyrohelix
+                {
+                    isHelix = (spellId == 281);
+                    scElem = SC_LIQUEFACTION;
+                }
+                else if ((spellId >= 149 && spellId <= 153) || spellId == 282) // Blizzard I-V, Cryohelix
+                {
+                    isHelix = (spellId == 282);
+                    scElem = SC_INDURATION;
+                }
+                else if ((spellId >= 164 && spellId <= 168) || spellId == 283) // Thunder I-V, Ionohelix
+                {
+                    isHelix = (spellId == 283);
+                    scElem = SC_IMPACTION;
+                }
+                else if (spellId == 284) // Noctohelix
+                {
+                    isHelix = true;
+                    scElem = SC_COMPRESSION;
+                }
+                else if (spellId == 285) // Luminohelix
+                {
+                    isHelix = true;
+                    scElem = SC_TRANSFIXION;
+                }
+                else
+                {
+                    immanenceApplies = false;
+                }
+
+                if (immanenceApplies)
+                {
+                    StatusEffectContainer->DelStatusEffectSilent(EFFECT_IMMANENCE);
+                    SUBEFFECT effect = battleutils::GetSkillChainEffect(PTarget, spellId, { scElem });
+                    if (effect != SUBEFFECT_NONE)
+                    {
+                        uint16 skillChainDamage = battleutils::TakeSkillchainDamage(static_cast<CBattleEntity*>(this), PTarget, actionTarget.param, nullptr);
+                        actionTarget.addEffectParam = skillChainDamage;
+                        actionTarget.addEffectMessage = 287 + effect;
+                        actionTarget.additionalEffect = effect;
+
+                        if (isHelix)
+                        {
+                            if (CStatusEffect* scEffect = PTarget->StatusEffectContainer->GetStatusEffect(EFFECT_SKILLCHAIN, 0))
+                            {
+                                scEffect->SetDuration(scEffect->GetDuration() + 2000);
+                            }
+                        }
+                    }
+                }
+            }
+            // Perpetuance: doubles duration of ALL White Magic Enhancing spells (covers every enhancing spell)
+            else if (PSpell->getSpellGroup() == SPELLGROUP_WHITE && PSpell->getSkillType() == SKILL_ENH &&
+                StatusEffectContainer->HasStatusEffect(EFFECT_PERPETUANCE) && actionTarget.param > 0)
+            {
+                if (CBattleEntity* PActTarget = dynamic_cast<CBattleEntity*>(GetEntity(actionList.ActionTargetID)))
+                {
+                    if (CStatusEffect* PApplied = PActTarget->StatusEffectContainer->GetStatusEffect(static_cast<EFFECT>(actionTarget.param)))
+                    {
+                        PApplied->SetDuration(PApplied->GetDuration() * 2);
+                    }
+                }
+            }
         }
     }
     charutils::RemoveStratagems(this, PSpell);
