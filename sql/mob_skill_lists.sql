@@ -1258,8 +1258,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,478);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,479);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,484);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
-INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
-INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156); -- marrow_drain LSB ee1f794
+-- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
+-- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
 -- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
@@ -3014,7 +3014,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,277); -- venom spr
 INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,279); -- mandibular bite
 -- INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,2517); -- quake blast
 
--- INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze
+INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze (LSB ee1f794)
 INSERT INTO `mob_skill_lists` VALUES ('Amun',856,440); -- Catharsis
 
 -- Berstuk
