@@ -1,20 +1,11 @@
 -----------------------------------
 -- Area: Castle Oztroja [S]
 --   NM: Loo Kutto the Pensive
--- Ported from LSB ee1f794 scripts/zones/Castle_Oztroja_[S]/mobs/Loo_Kutto_the_Pensive.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: HP-based STORETP (20 at 100% … 200 at ≤25%).
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/utils");
 require("scripts/mixins/job_special");
-
------------------------------------
--- onMobInitialize
------------------------------------
-
-function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
-end;
 
 -----------------------------------
 -- onMobSpawn
@@ -38,6 +29,9 @@ end;
 
 function onMobFight(mob, target)
     JobSpecialMix.onFight(mob, target);
+    -- 100% HP -> 20 STORETP; 25% HP -> 200 STORETP (caps)
+    local power = 20 + math.floor(utils.clamp(100 - mob:getHPP(), 0, 75) * 2.4);
+    mob:setMod(MOD_STORETP, power);
 end;
 
 -----------------------------------
@@ -45,7 +39,6 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------
@@ -53,5 +46,5 @@ end;
 -----------------------------------
 
 function onMobDespawn(mob)
-    mob:setRespawnTime(math.random(900, 10800)); -- LSB 900-10800s
+    mob:setRespawnTime(math.random(7200, 14400)); -- LSB despawn 7200-14400s
 end;

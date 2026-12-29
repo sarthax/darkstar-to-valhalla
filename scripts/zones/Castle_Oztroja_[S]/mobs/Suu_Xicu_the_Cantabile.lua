@@ -53,5 +53,5 @@ end;
 -----------------------------------
 
 function onMobDespawn(mob)
-    mob:setRespawnTime(math.random(900, 10800)); -- LSB 900-10800s
+    mob:setRespawnTime(math.random(14400, 18000)); -- LSB despawn 14400, 18000s
 end;

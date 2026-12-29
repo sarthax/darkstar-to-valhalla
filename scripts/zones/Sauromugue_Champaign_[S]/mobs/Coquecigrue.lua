@@ -1,28 +1,42 @@
 -----------------------------------
 -- Area: Sauromugue Champaign [S]
 --   NM: Coquecigrue
--- Ported from LSB ee1f794 scripts/zones/Sauromugue_Champaign_[S]/mobs/Coquecigrue.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: petrify additional effect.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
+require("scripts/globals/utils");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    local chance = 25;
+    local resist = applyResistanceAddEffect(mob, target, ELE_EARTH, EFFECT_PETRIFICATION);
+    if (math.random(0, 99) >= chance or resist <= 0.5) then
+        return 0, 0, 0;
+    end
+    local duration = utils.clamp(math.floor(15 * resist), 1, 15);
+    if (target:hasStatusEffect(EFFECT_PETRIFICATION) == false) then
+        target:addStatusEffect(EFFECT_PETRIFICATION, 1, 0, duration);
+    end
+    return SUBEFFECT_PETRIFY, msgBasic.ADD_EFFECT_STATUS, EFFECT_PETRIFICATION;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------

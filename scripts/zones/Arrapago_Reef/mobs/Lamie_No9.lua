@@ -29,5 +29,5 @@ end;
 
 function onMobDespawn(mob)
     UpdateNMSpawnPoint(mob:getID());
-    mob:setRespawnTime(math.random(208800, 216000)); -- LSB 208800-216000s
+    mob:setRespawnTime(math.random(252000, 259200)); -- LSB despawn 252000-259200s
 end;

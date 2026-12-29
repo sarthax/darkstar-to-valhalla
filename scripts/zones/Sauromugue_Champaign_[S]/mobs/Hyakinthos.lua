@@ -1,28 +1,36 @@
 -----------------------------------
 -- Area: Sauromugue Champaign [S]
 --   NM: Hyakinthos
--- Ported from LSB ee1f794 scripts/zones/Sauromugue_Champaign_[S]/mobs/Hyakinthos.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: paralysis additional effect.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 
 -----------------------------------
 -- onMobInitialize
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, 1);
 end;
 
--- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
+-----------------------------------
+-- onAdditionalEffect
+-----------------------------------
+
+function onAdditionalEffect(mob, target, damage)
+    if ((math.random(1, 100) > 50) or (target:hasStatusEffect(EFFECT_PARALYSIS) == true)) then
+        return 0, 0, 0;
+    end
+    target:addStatusEffect(EFFECT_PARALYSIS, 20, 0, 30);
+    return SUBEFFECT_PARALYSIS, msgBasic.ADD_EFFECT_STATUS, EFFECT_PARALYSIS;
+end;
 
 -----------------------------------
 -- onMobDeath
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------

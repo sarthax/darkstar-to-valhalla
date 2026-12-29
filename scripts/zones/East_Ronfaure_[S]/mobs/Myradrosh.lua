@@ -1,9 +1,7 @@
 -----------------------------------
 -- Area: East Ronfaure [S]
 --   NM: Myradrosh
--- Ported from LSB ee1f794 scripts/zones/East_Ronfaure_[S]/mobs/Myradrosh.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: REGAIN 50.
 -----------------------------------
 require("scripts/globals/status");
 
@@ -12,7 +10,7 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:addMod(MOD_REGAIN, 50);
 end;
 
 -----------------------------------
@@ -20,7 +18,6 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------

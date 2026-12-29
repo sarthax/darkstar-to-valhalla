@@ -1,9 +1,7 @@
 -----------------------------------
 -- Area: Castle Oztroja [S]
 --   NM: Dee Zelko the Esoteric
--- Ported from LSB ee1f794 scripts/zones/Castle_Oztroja_[S]/mobs/Dee_Zelko_the_Esoteric.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: MAGIC_COOL 14, UFASTCAST 100.
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/mixins/job_special");
@@ -13,7 +11,8 @@ require("scripts/mixins/job_special");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMobMod(MOBMOD_MAGIC_COOL, 14);
+    mob:setMod(MOD_UFASTCAST, 100);
 end;
 
 -----------------------------------
@@ -45,7 +44,6 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------
@@ -53,5 +51,5 @@ end;
 -----------------------------------
 
 function onMobDespawn(mob)
-    mob:setRespawnTime(math.random(900, 10800)); -- LSB 900-10800s
+    mob:setRespawnTime(math.random(7200, 14400)); -- LSB despawn 7200-14400s
 end;

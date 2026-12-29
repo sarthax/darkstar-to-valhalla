@@ -1,9 +1,7 @@
 -----------------------------------
 -- Area: Fort Karugo-Narugo [S]
 --   NM: Emela-ntouka
--- Ported from LSB ee1f794 scripts/zones/Fort_Karugo-Narugo_[S]/mobs/Emela-ntouka.lua
--- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
--- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
+-- Ported from LSB ee1f794: REGAIN 200, TRIPLE_ATTACK 25.
 -----------------------------------
 require("scripts/globals/status");
 
@@ -12,7 +10,8 @@ require("scripts/globals/status");
 -----------------------------------
 
 function onMobInitialize(mob)
-    -- (no convertible init mods beyond SQL immunities)
+    mob:setMod(MOD_REGAIN, 200);
+    mob:setMod(MOD_TRIPLE_ATTACK, 25);
 end;
 
 -----------------------------------
@@ -20,7 +19,6 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    -- LSB: xi.hunts.checkHunt — no hunts module; skipped.
 end;
 
 -----------------------------------

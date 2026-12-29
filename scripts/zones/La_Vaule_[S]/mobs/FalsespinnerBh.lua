@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: La Vaule [S]
---   NM: Feeblescheme Bhogbigg
--- Ported from LSB ee1f794 scripts/zones/La_Vaule_[S]/mobs/Feeblescheme_Bhogbigg.lua
+--   NM: Falsespinner Bhudbrodd
+-- Renamed to mob_spawn_points name; ported from LSB ee1f794.
 -- Immunities: DB-only in DSP; slice SQL only fills immunity/cmbDmgMult when still 0/default.
 -- Skipped: xi.hunts, addImmunity Lua, setMobPet, spell/skill-choose tables, unsupported RES_RANK mods
 -----------------------------------
