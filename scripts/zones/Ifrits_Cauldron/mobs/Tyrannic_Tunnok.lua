@@ -5,6 +5,7 @@
 -- Pool 4066 shared with Nyzul Isle — no pool UPDATE.
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 
 -----------------------------------
@@ -30,12 +31,13 @@ end;
 -----------------------------------
 
 function onAdditionalEffect(mob, target, damage)
-    local chance = 40;
+    -- LSB ee1f794 xi.mob.ae.POISON defaults: 25% chance, water resist, 30s * resist, power 50
+    local chance = 25;
     local resist = applyResistanceAddEffect(mob, target, ELE_WATER, EFFECT_POISON);
     if (math.random(0, 99) >= chance or resist <= 0.5) then
         return 0, 0, 0;
     end
-    local duration = 15;
+    local duration = 30 * resist;
     if (target:hasStatusEffect(EFFECT_POISON) == false) then
         target:addStatusEffect(EFFECT_POISON, 50, 3, duration);
     end

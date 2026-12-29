@@ -5,6 +5,7 @@
 -- cmbDmgMult 150 in sql/mob_pools.sql (pool 1362).
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 require("scripts/mixins/job_special");
 
