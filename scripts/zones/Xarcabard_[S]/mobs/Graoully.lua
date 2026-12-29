@@ -2,8 +2,14 @@
 -- Area: Xarcabard [S]
 --   NM: Graoully
 -- Ported from LSB ee1f794 (ADD_EFFECT Plague — water resist, power 1, 60s)
+-- Stacked with upstream #257 red_dragon family mixin
 -- Immunities: sql/mob_pools.sql pool 1790
+-- LSB also sets sleep/silence immunities via addImmunity; Valhalla has no Lua addImmunity
+-- binding (SQL pool immunities only). Silence-regain from red_dragon will not fire if the
+-- pool is silence-immune — verify pool flags locally.
 -----------------------------------
+mixins = { require("scripts/mixins/families/red_dragon") }
+
 require("scripts/globals/status");
 require("scripts/globals/magic");
 require("scripts/globals/msg");
