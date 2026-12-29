@@ -72,17 +72,15 @@ function onTrigger(player,npc)
     -- COP mission
     if (player:getCurrentMission(COP) == THREE_PATHS and player:getVar("COP_Louverance_s_Path") == 1) then
             player:startEvent(0x02AE);
-    -- the fanged one
-    elseif (TheFangedOne ~= QUEST_COMPLETED) then
-        if (TheFangedOne == QUEST_AVAILABLE and player:getMainLvl() >= ADVANCED_JOB_LEVEL) then
-            player:startEvent(0x015f);
-        elseif (TheFangedOne == QUEST_ACCEPTED and player:hasKeyItem(OLD_TIGERS_FANG) == false) then
-            player:startEvent(0x0160);
-        elseif (player:hasKeyItem(OLD_TIGERS_FANG) and player:getVar("TheFangedOne_Event") ~= 1) then
-            player:startEvent(0x0165);
-        elseif (player:getVar("TheFangedOne_Event") == 1) then
-            player:startEvent(0x0166);
-        end
+    -- the fanged one (active / offer only — do not swallow fallthrough)
+    elseif (TheFangedOne == QUEST_AVAILABLE and player:getMainLvl() >= ADVANCED_JOB_LEVEL) then
+        player:startEvent(0x015f);
+    elseif (TheFangedOne == QUEST_ACCEPTED and player:hasKeyItem(OLD_TIGERS_FANG) == false) then
+        player:startEvent(0x0160);
+    elseif (TheFangedOne == QUEST_ACCEPTED and player:hasKeyItem(OLD_TIGERS_FANG) and player:getVar("TheFangedOne_Event") ~= 1) then
+        player:startEvent(0x0165);
+    elseif (TheFangedOne == QUEST_ACCEPTED and player:getVar("TheFangedOne_Event") == 1) then
+        player:startEvent(0x0166);
 
     -- sin hunting
     elseif (SinHunting == QUEST_AVAILABLE and Job == 11 and LvL >= 40 and SinHuntingCS == 0) then
@@ -103,7 +101,7 @@ function onTrigger(player,npc)
         player:startEvent(0x0218,0,13360,1113); -- during second part RNG AF2
 
     -- Unbridled Passion
-    elseif (FireAndBrimstone == QUEST_COMPLETED and Job == 11 and UnbridledPassion == QUEST_AVAILABLE and UnbridledPassion == 0) then
+    elseif (FireAndBrimstone == QUEST_COMPLETED and Job == 11 and UnbridledPassion == QUEST_AVAILABLE and UnbridledPassionCS == 0) then
         player:startEvent(0x021d, 0, 13360); -- start RNG AF3
     elseif (UnbridledPassionCS > 0 and UnbridledPassionCS < 3) then
         player:startEvent(0x021e);-- during RNG AF3
@@ -112,6 +110,7 @@ function onTrigger(player,npc)
     elseif (UnbridledPassionCS == 7) then
         player:startEvent(0x0222, 0, 14099); -- complete RNG AF3
 
+    -- From Saplings Grow (WS) above standard dialog
     elseif (wsStatus == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(666);

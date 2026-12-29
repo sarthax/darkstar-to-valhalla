@@ -104,10 +104,7 @@ function onTrigger(player,npc)
         elseif (scatIntoShadowCS == 2) then
             player:startEvent(0x0087);
         end
-    elseif (scatIntoShadow == QUEST_COMPLETED) then
-        player:startEvent(0x0097);
-    elseif (player:getQuestStatus(JEUNO,PATH_OF_THE_BEASTMASTER) == QUEST_COMPLETED) then
-        player:startEvent(0x0014);
+    -- Axe the Competition (WS) above completed-quest defaults
     elseif (axeComp == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(17);
@@ -123,6 +120,10 @@ function onTrigger(player,npc)
     elseif (axeComp == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_AXE, wsQuest.ITEM_PICK_OF_TRIALS)) then
         player:startEvent(12);
+    elseif (scatIntoShadow == QUEST_COMPLETED) then
+        player:startEvent(0x0097);
+    elseif (player:getQuestStatus(JEUNO,PATH_OF_THE_BEASTMASTER) == QUEST_COMPLETED) then
+        player:startEvent(0x0014);
     else
         player:startEvent(0x0042, player:getMainLvl());
     end

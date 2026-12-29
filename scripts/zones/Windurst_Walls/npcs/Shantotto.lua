@@ -116,16 +116,9 @@ function onTrigger(player,npc)
         player:startEvent(0x0156);  -- finish
     elseif (FoiledAGolem == QUEST_ACCEPTED) then
         player:startEvent(0x0155);  -- reminder dialog
-
-
-    -- Standard dialog
-    elseif (FoiledAGolem == QUEST_COMPLETED) then
-        player:startEvent(0x0157);  -- new standard dialog after Curses,Foiled A-Golem!?
-
-    elseif (CFA2 == QUEST_COMPLETED) then
-        player:startEvent(0x00B8);     -- New standard dialog after CFA2
     elseif (player:hasCompletedMission(WINDURST,THE_JESTER_WHO_D_BE_KING) and player:getVar("ShantottoCS") == 1) then
         player:startEvent(0x18f,0,0,282);
+    -- Blood and Glory (WS) above completed-quest defaults
     elseif (blood == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(450);
@@ -141,6 +134,10 @@ function onTrigger(player,npc)
     elseif (blood == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_STF, wsQuest.ITEM_POLE_OF_TRIALS, 230)) then
         player:startEvent(445);
+    elseif (FoiledAGolem == QUEST_COMPLETED) then
+        player:startEvent(0x0157);  -- new standard dialog after Curses,Foiled A-Golem!?
+    elseif (CFA2 == QUEST_COMPLETED) then
+        player:startEvent(0x00B8);     -- New standard dialog after CFA2
     else
         player:startEvent(0xa4);
     end

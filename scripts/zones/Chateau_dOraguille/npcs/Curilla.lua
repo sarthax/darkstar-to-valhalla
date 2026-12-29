@@ -73,10 +73,7 @@ function onTrigger(player,npc)
         player:startEvent(0x0035);
     elseif (theGeneralSecret == QUEST_ACCEPTED and player:hasKeyItem(CURILLAS_BOTTLE_FULL)) then
         player:startEvent(0x0036);
-    elseif (envelopedInDarkness == QUEST_COMPLETED and peaceForTheSpirit == QUEST_AVAILABLE) then
-        player:startEvent(0x0072); -- Standard dialog after Enveloped in darkness
-    elseif (peaceForTheSpirit == QUEST_COMPLETED) then
-        player:startEvent(0x0034); -- Standard dialog after Peace of the spirit
+    -- Old Wounds (WS) above completed-quest defaults
     elseif (oldWounds == QUEST_ACCEPTED) then
         if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
             player:startEvent(48);
@@ -92,6 +89,10 @@ function onTrigger(player,npc)
     elseif (oldWounds == QUEST_AVAILABLE
         and wsQuest.canStart(player, SKILL_SWD, wsQuest.ITEM_SAPARA_OF_TRIALS)) then
         player:startEvent(43);
+    elseif (envelopedInDarkness == QUEST_COMPLETED and peaceForTheSpirit == QUEST_AVAILABLE) then
+        player:startEvent(0x0072); -- Standard dialog after Enveloped in darkness
+    elseif (peaceForTheSpirit == QUEST_COMPLETED) then
+        player:startEvent(0x0034); -- Standard dialog after Peace of the spirit
     else
         player:startEvent(0x0212); -- Standard dialog
     end
