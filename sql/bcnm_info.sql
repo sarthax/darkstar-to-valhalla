@@ -175,7 +175,7 @@ INSERT INTO `bcnm_info` VALUES (484,203,'sugar-coated_directive','Shitstain',1,1
 INSERT INTO `bcnm_info` VALUES (512,206,'rank_5_mission','Shitstain',1,18,900,50,6,0,5);
 INSERT INTO `bcnm_info` VALUES (513,206,'come_into_my_parlor','Shitstain',1,18,1800,0,6,513,15);
 INSERT INTO `bcnm_info` VALUES (514,206,'e-vase-ive_action','Shitstain',1,18,1800,0,6,514,15);
-INSERT INTO `bcnm_info` VALUES (515,206,'infernal_swarm','Shitstain',1,18,1800,0,6,0,15);
+INSERT INTO `bcnm_info` VALUES (515,206,'infernal_swarm','Shitstain',1,18,1800,0,6,515,15);
 INSERT INTO `bcnm_info` VALUES (516,206,'heir_to_the_light','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (517,206,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (518,206,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
