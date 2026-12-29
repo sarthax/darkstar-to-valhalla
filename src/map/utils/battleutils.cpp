@@ -2402,8 +2402,19 @@ namespace battleutils
             int32 defenderagi = PDefender->AGI();
 
             int32 dDEX = dsp_cap(attackerdex - defenderagi, 0, 50);
+            int32 dDexCrit = 0;
+            if (dDEX > 39)
+                dDexCrit = dDEX - 35;
+            else if (dDEX > 29)
+                dDexCrit = 4;
+            else if (dDEX > 19)
+                dDexCrit = 3;
+            else if (dDEX > 13)
+                dDexCrit = 2;
+            else if (dDEX > 6)
+                dDexCrit = 1;
 
-            crithitrate += (dDEX * 30) / 100 + PAttacker->getMod(Mod::CRITHITRATE) + PDefender->getMod(Mod::ENEMYCRITRATE);
+            crithitrate += dDexCrit + PAttacker->getMod(Mod::CRITHITRATE) + PDefender->getMod(Mod::ENEMYCRITRATE);
             crithitrate = dsp_cap(crithitrate, 0, 100);
         }
         return (uint8)crithitrate;
