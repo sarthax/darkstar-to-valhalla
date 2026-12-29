@@ -40,18 +40,19 @@ REPLACE INTO `mob_spawn_points` VALUES (17621561,'Ullegore_Elvaan','Ullegore',18
 -- mob skills: retail ids, anim ids from capture 473 --------------------------
 -- valid_targets 4 = aimed at the players; a self-targeted AoE from a mob only reaches other mobs
 REPLACE INTO `mob_skills` VALUES (4108,2042,'eternal_vana_illusion',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (4113,250,'ullegores_dullness',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (4112,253,'ullegores_smash',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (4111,190,'hand_of_ullegore',0,7.0,2000,1500,4,0,0,0,0,0,0);
-REPLACE INTO `mob_skills` VALUES (4114,149,'eternal_vana_dullness',1,25.0,2000,1500,4,0,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4113,250,'ullegores_dullness',0,7.0,2000,1500,4,64,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4112,253,'ullegores_smash',0,7.0,2000,1500,4,64,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4111,190,'hand_of_ullegore',0,7.0,2000,1500,4,64,0,0,0,0,0);
+REPLACE INTO `mob_skills` VALUES (4114,149,'eternal_vana_dullness',1,25.0,2000,1500,4,64,0,0,0,0,0);
 REPLACE INTO `mob_skills` VALUES (4110,2592,'shining_epilogue',1,30.0,2000,1500,1,0,0,0,0,0,0);
 REPLACE INTO `mob_skills` VALUES (4109,2542,'firesday_night_fever',1,15.0,2000,1500,4,0,0,0,0,0,0);
 REPLACE INTO `mob_skills` VALUES (307,439,'substitute',0,7.0,2000,1500,1,0,0,0,0,0,0);
--- skill lists: Corse = Memento Mori 530, Silence Seal 531, Dullness; Elvaan adds Smash/Hand/Substitute (Vana Illusion, Vana Dullness + Shining Epilogue are script-forced); Mumor reuses HH dances 2900-2902
+-- skill lists (who used what in capture 473): Corse = Memento Mori 530, Silence Seal 531, Envoutement 532; Elvaan = Dullness, Smash,
+-- Hand, Substitute (Vana Illusion, Vana Dullness + Shining Epilogue are script-forced); Mumor reuses HH dances 2900-2902. Flag 64 = weapon skill.
+DELETE FROM `mob_skill_lists` WHERE `skill_list_id` IN (9008,9009);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,530);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,531);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,4113);
-REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,531);
+REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Corse',9008,532);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4113);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4112);
 REPLACE INTO `mob_skill_lists` VALUES ('Ullegore_Elvaan',9009,4111);

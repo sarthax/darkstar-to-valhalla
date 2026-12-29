@@ -35,7 +35,9 @@ enum SKILLFLAG
     SKILLFLAG_SPECIAL        = 0x004,
     SKILLFLAG_HIT_ALL        = 0x008,
     SKILLFLAG_REPLACE_ATTACK = 0x010,
-    SKILLFLAG_DRAW_IN        = 0x020
+    SKILLFLAG_DRAW_IN        = 0x020,
+    // Sent to the client as a weapon skill, so the animation id is a weapon skill animation
+    SKILLFLAG_WEAPONSKILL    = 0x040
 };
 
 class CMobSkill
