@@ -27,12 +27,19 @@ end;
 function onTrigger(player,npc)
 
     local gotItAllProg = player:getVar("gotitallCS");
+    local artsAccepted = player:getQuestStatus(AHT_URHGAN, ARTS_AND_CRAFTS) == QUEST_ACCEPTED
+        and bit.band(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 3)) == 0;
+
+    -- Active Got It All steps win; Arts must sit above the completed-default
+    -- so players who finished Got It All can still set bit 4 (event 513).
     if (gotItAllProg == 1) then
        player:startEvent(0x0219);
     elseif (gotItAllProg == 2) then
        player:startEvent(0x0218);
     elseif (gotItAllProg == 3) then
        player:startEvent(0x020c);
+    elseif (artsAccepted) then
+       player:startEvent(513);
     elseif (player:getQuestStatus(AHT_URHGAN,GOT_IT_ALL) == QUEST_COMPLETED) then
        player:startEvent(0x0213);
     else
@@ -62,6 +69,8 @@ function onEventFinish(player,csid,option)
        player:addKeyItem(VIAL_OF_LUMINOUS_WATER);
        player:messageSpecial(KEYITEM_OBTAINED,VIAL_OF_LUMINOUS_WATER);
        player:setVar("gotitallCS",4);
+    elseif (csid == 513) then
+       player:setVar("ArtsAndCrafts_Prog", bit.bor(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 3)));
     end
 end;
 
