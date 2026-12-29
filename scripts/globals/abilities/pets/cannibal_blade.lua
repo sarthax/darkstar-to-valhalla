@@ -10,7 +10,7 @@ require("scripts/globals/msg");
 function onMobSkillCheck(target, automaton, skill)
     local master = automaton:getMaster()
     if (master == nil) then
-        return 0
+        return -1
     end
     return master:countEffect(EFFECT_DARK_MANEUVER)
 end
