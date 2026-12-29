@@ -1,19 +1,16 @@
 -----------------------------------
 -- Area: Ghelsba Outpost
---  MOB: Fodderchief Vokdek
--- Involved in Mission: Save the Children
+--   NM: Fodderchief Vokdek
+-- Ported from LSB ee1f794: EXP_BONUS -100, SUPERLINK 17350662
 -----------------------------------
+require("scripts/globals/status");
 
------------------------------------
--- onMobSpawn Action
------------------------------------
-
-function onMobSpawn(mob)
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ALWAYS_AGGRO, 1);
+    mob:setMobMod(MOBMOD_EXP_BONUS, -100);
+    mob:setMobMod(MOBMOD_GIL_MAX, -1);
+    mob:setMobMod(MOBMOD_SUPERLINK, 17350662);
 end;
-
------------------------------------
--- onMobDeath Action
------------------------------------
 
 function onMobDeath(mob, player, isKiller)
 end;
