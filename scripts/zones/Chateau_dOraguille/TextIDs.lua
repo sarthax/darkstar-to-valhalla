@@ -16,3 +16,4 @@ HALVER_OFFSET = 6791; -- The princess is always speaking of your deeds for the K
 -- Conquest Base
 
 CONQUEST_BASE = 6877; -- Tallying conquest results...
+SAVAGE_BLADE_LEARNED = 7938; -- You have learned the weapon skill Savage Blade! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs

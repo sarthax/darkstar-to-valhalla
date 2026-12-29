@@ -71,4 +71,5 @@ CONQUEST_BASE = 4424;
 
 -- Porter Moogle
             RETRIEVE_DIALOG_ID = 15873; -- You retrieve$ from the porter moogle's care.
+BLACK_HALO_LEARNED = 12643; -- You have learned the weapon skill Black Halo! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
 COMMON_SENSE_SURVIVAL = 16276; -- new survival guide registered (client DAT, verified)
