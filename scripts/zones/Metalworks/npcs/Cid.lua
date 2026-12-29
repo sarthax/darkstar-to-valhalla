@@ -95,9 +95,7 @@ function onTrigger(player,npc)
             player:startEvent(0x0351); -- COP event
     elseif (currentCOPMission == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus") > 1) then
             player:startEvent(0x035F); -- LSB CS 863 reminder
-    elseif (currentCOPMission == THE_CALL_OF_THE_WYRMKING
-        and (player:getVar("PromathiaStatus")==1 or player:getVar("PromathiaStatus")==2)) then
-            -- Valhalla Status 1; LSB Status 2 also accepted
+    elseif (currentCOPMission == THE_CALL_OF_THE_WYRMKING and player:getVar("PromathiaStatus")==1) then
             player:startEvent(0x034D); -- COP event
     elseif (currentCOPMission == THE_ROAD_FORKS and player:getVar("EMERALD_WATERS_Status")== 7 and player:getVar("MEMORIES_OF_A_MAIDEN_Status")== 12) then --two paths are finished ?
             player:startEvent(0x034F); -- COP event 3.3

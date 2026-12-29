@@ -73,9 +73,7 @@ end;
 function onRegionEnter(player,region)
     local regionID =region:GetRegionID();
     -- printf("regionID: %u",regionID);
-    -- Valhalla Status 0 → 1; also accept LSB Status 1 → 2
-    if (regionID == 1 and player:getCurrentMission(COP) == THE_CALL_OF_THE_WYRMKING
-        and (player:getVar("PromathiaStatus") == 0 or player:getVar("PromathiaStatus") == 1)) then
+    if (regionID == 1 and player:getCurrentMission(COP) == THE_CALL_OF_THE_WYRMKING and player:getVar("PromathiaStatus") == 0) then
         player:startEvent(0x0131);
     end
 end;
@@ -117,11 +115,7 @@ function onEventFinish(player,csid,option)
         player:setHomePoint();
         player:messageSpecial(HOMEPOINT_SET);
     elseif (csid == 0x0131) then
-        if (player:getVar("PromathiaStatus") == 0) then
-            player:setVar("PromathiaStatus",1); -- Valhalla
-        else
-            player:setVar("PromathiaStatus",2); -- LSB compat
-        end
+        player:setVar("PromathiaStatus",1);
     elseif (csid == 0x0132) then
         player:setVar("COP_optional_CS_chasalvigne",0);
         player:setVar("COP_optional_CS_Anoki",0);

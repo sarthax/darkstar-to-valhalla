@@ -50,11 +50,8 @@ function onZoneIn(player,prevZone)
         player:setPos(-14.744,0.036,-119.736,1); -- To Floor 1 {R}
     end    
     
-    -- LSB 5_1: Enduring Status 4 → CS 50 (0x32) grants light + completes
-    if (player:getCurrentMission(COP) == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus")==4) then
-        cs = 0x0032;
-    elseif (player:getCurrentMission(COP) == DESIRES_OF_EMPTINESS and player:getVar("PromathiaStatus")==0) then
-        cs = 0x0032;
+    if (player:getCurrentMission(COP) == DESIRES_OF_EMPTINESS and player:getVar("PromathiaStatus")==0) then
+        cs = 0x0032;    
     elseif (ENABLE_COP_ZONE_CAP == 1) then
         player:addStatusEffect(EFFECT_LEVEL_RESTRICTION,50,0,0);-- ZONE LEVEL RESTRICTION    
     end
@@ -155,17 +152,7 @@ function onEventFinish(player,csid,option)
     --printf("CSID: %u",csid);
     --printf("RESULT: %u",option);
     if (csid ==0x0032) then
-        if (player:getCurrentMission(COP) == THE_ENDURING_TUMULT_OF_WAR and player:getVar("PromathiaStatus") == 4) then
-            -- LSB 5_1 CS 50: grant light, complete, start Desires
-            player:addKeyItem(LIGHT_OF_VAHZL);
-            player:messageSpecial(KEYITEM_OBTAINED, LIGHT_OF_VAHZL);
-            -- TODO(ID needs Claude lookup): MYSTERIOUS_AMULET_DRAINED message if retail shows it here
-            player:setVar("PromathiaStatus",0);
-            player:completeMission(COP,THE_ENDURING_TUMULT_OF_WAR);
-            player:addMission(COP,DESIRES_OF_EMPTINESS);
-        elseif (player:getCurrentMission(COP) == DESIRES_OF_EMPTINESS) then
-            player:setVar("PromathiaStatus",1);
-        end
+        player:setVar("PromathiaStatus",1);
         if (ENABLE_COP_ZONE_CAP == 1) then
             player:addStatusEffect(EFFECT_LEVEL_RESTRICTION,50,0,0);-- ZONE LEVEL RESTRICTION
         end

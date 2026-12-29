@@ -44,13 +44,12 @@ function onTrigger(player,npc)
     -- COP mission 1-2
     elseif (player:getCurrentMission(COP) == BELOW_THE_ARKS  and  player:getVar("PromathiaStatus") == 0) then
         player:startEvent(0x0009);--9
-     -- COP mission 3-5 Darkness Named (CS 82 Status 0→1; complete CS 75 at Valhalla Status 3 or LSB Status 5)
+     -- COP mission 3-5
     elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 0) then
         player:startEvent(0x0052);-- 82
     elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 1) then
-        player:startEvent(0x0003); -- reminder (LSB event 3)
-    elseif (player:getCurrentMission(COP) == DARKNESS_NAMED
-        and (player:getVar("PromathiaStatus") == 3 or player:getVar("PromathiaStatus") == 5)) then
+        player:startEvent(0x0003); -- reminder (does not change PromathiaStatus)
+    elseif (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 3) then
         player:startEvent(0x004B); --75
     elseif (player:getCurrentMission(COP) == THREE_PATHS  and  player:getVar("COP_Tenzen_s_Path") == 2) then
         player:startEvent(0x004A); --74
@@ -116,17 +115,16 @@ function onEventFinish(player,csid,option)
         player:addMission(COP,BELOW_THE_ARKS); -- start the mission 1-2
         player:startEvent(0x00cf);  --207
     elseif (csid == 0x0052) then
-        -- LSB 3_5_Darkness_Named CS 82: lend Prishe the Mysterious Amulet (579)
+        -- LSB 3_5_Darkness_Named CS 82: lend Prishe the Mysterious Amulet
         -- TODO(ID needs Claude lookup): LEND_PRISHE_AMULET TextID for messageSpecial
-        -- Delete KI 579 explicitly; MYSTERIOUS_AMULET_PRISHE (708) must stay for later CoP
+        -- Delete KI 579 (Mysterious Amulet); do not touch MYSTERIOUS_AMULET_PRISHE (708)
         if (player:hasKeyItem(579)) then
             player:delKeyItem(579);
         end
         player:setVar("PromathiaStatus",1);
-        player:setVar("PXPassGetGems",0); -- clear legacy DN gem var
+        player:setVar("PXPassGetGems",0);
     elseif (csid == 0x004B) then
         player:setVar("PromathiaStatus",0);
-        player:setVar("PXPassGetGems",0);
         player:completeMission(COP,DARKNESS_NAMED);
         player:addMission(COP,SHELTERING_DOUBT);
     elseif (csid == 0x005b) then

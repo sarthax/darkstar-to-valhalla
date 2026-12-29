@@ -70,15 +70,9 @@ function onBcnmLeave(player,instance,leavecode)
     
     if (leavecode == 2) then -- play end CS. Need time and battle id for record keeping + storage
         player:addExp(1000);
-        -- Valhalla Status 2 → 3; LSB Status 4 → 5; Monberaux CS 75 completes
-        if (player:getCurrentMission(COP) == DARKNESS_NAMED
-            and (player:getVar("PromathiaStatus") == 2 or player:getVar("PromathiaStatus") == 4)) then
+        if (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 2) then
             player:addTitle(TRANSIENT_DREAMER);
-            if (player:getVar("PromathiaStatus") == 2) then
-                player:setVar("PromathiaStatus",3); -- Valhalla
-            else
-                player:setVar("PromathiaStatus",5); -- LSB
-            end
+            player:setVar("PromathiaStatus",3);
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,0);
         else
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,0); 

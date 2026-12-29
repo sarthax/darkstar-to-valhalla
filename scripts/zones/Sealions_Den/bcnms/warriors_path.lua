@@ -47,18 +47,11 @@ function onBcnmLeave(player,instance,leavecode)
     if (leavecode == 2) then -- play end CS. Need time and battle id for record keeping + storage
         player:addExp(1000);
         if (player:getCurrentMission(COP) == THE_WARRIOR_S_PATH) then
-            local status = player:getVar("PromathiaStatus");
-            if (status == 1) then
-                -- Additive LSB ladder: win → Status 2, stay for CS 34
-                player:setVar("PromathiaStatus",2);
-                player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,0);
-            else
-                -- Valhalla: complete in BCNM, exit to Al'Taieu
-                player:setVar("PromathiaStatus",0);
-                player:completeMission(COP,THE_WARRIOR_S_PATH);
-                player:addMission(COP,GARDEN_OF_ANTIQUITY);
-                player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,0);
-            end
+            player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,0);
+            player:setVar("PromathiaStatus",0);
+            player:setVar("WarriorsPathGate",0);
+            player:completeMission(COP,THE_WARRIOR_S_PATH);
+            player:addMission(COP,GARDEN_OF_ANTIQUITY);
         else
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,1,1);
         end
@@ -75,12 +68,7 @@ end;
 function onEventFinish(player,csid,option)
 -- print("bc finish csid "..csid.." and option "..option);
     if (csid == 0x7d01) then
-       if (player:getCurrentMission(COP) == THE_WARRIOR_S_PATH and player:getVar("PromathiaStatus") == 2) then
-           -- Stay in Sealion's Den for CS 34 (LSB Status 2 → 3)
-           player:setPos(600.101,130.355,797.612,50,32);
-       else
-           player:setPos(-25,-1 ,-620 ,208 ,33);-- al'taieu
-       end
+       player:setPos(-25,-1 ,-620 ,208 ,33);-- al'taieu
        player:addTitle(THE_CHEBUKKIS_WORST_NIGHTMARE);
     end
 end;

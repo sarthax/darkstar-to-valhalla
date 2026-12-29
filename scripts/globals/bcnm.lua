@@ -461,8 +461,7 @@ function checkNonTradeBCNM(player, npc, mode)
                     [673] = function() return (player:hasKeyItem(MIASMA_FILTER)==true)  end,
                 },
         [10] =  {
-                    -- Valhalla Status 2; LSB Status 4 after Shrouded Maw CS
-                    [704] = function() return (player:getCurrentMission(COP) == DARKNESS_NAMED  and  (player:getVar("PromathiaStatus") == 2 or player:getVar("PromathiaStatus") == 4))  end,-- DARKNESS_NAMED
+                    [704] = function() return (player:getCurrentMission(COP) == DARKNESS_NAMED  and  player:getVar("PromathiaStatus") == 2)  end,-- DARKNESS_NAMED
                     [706] = function() return (player:hasKeyItem(VIAL_OF_DREAM_INCENSE)==true)  end, -- waking_dreams (diabolos avatar quest)
                 },
         [13] =  {
