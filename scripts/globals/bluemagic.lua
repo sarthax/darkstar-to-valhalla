@@ -187,15 +187,12 @@ function BlueMagicalSpell(caster, target, spell, params, statMod)
 
     local convergenceBonus = 1.0;
     if (caster:hasStatusEffect(EFFECT_CONVERGENCE)) then
-        convergenceEffect = getStatusEffect(EFFECT_CONVERGENCE);
-        local convLvl = convergenceEffect:getPower();
-        if (convLvl == 1) then
-            convergenceBonus = 1.05;
-        elseif (convLvl == 2) then
-            convergenceBonus = 1.1;
-        elseif (convLvl == 3) then
-            convergenceBonus = 1.15;
+        local convergenceEffect = caster:getStatusEffect(EFFECT_CONVERGENCE);
+        local convPower = convergenceEffect:getPower();
+        if (convPower > 0) then
+            convergenceBonus = 1.0 + (convPower / 100.0);
         end
+        caster:delStatusEffect(EFFECT_CONVERGENCE);
     end
 
     local statBonus = 0;

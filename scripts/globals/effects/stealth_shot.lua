@@ -1,26 +1,17 @@
 -----------------------------------
 --
+--    EFFECT_STEALTH_SHOT
 --
---
 -----------------------------------
-
------------------------------------
--- onEffectGain Action
------------------------------------
+require("scripts/globals/status");
 
 function onEffectGain(target,effect)
+    target:addMod(MOD_ENMITY, -target:getMerit(MERIT_STEALTH_SHOT));
 end;
-
------------------------------------
--- onEffectTick Action
------------------------------------
 
 function onEffectTick(target,effect)
 end;
 
------------------------------------
--- onEffectLose Action
------------------------------------
-
 function onEffectLose(target,effect)
+    target:delMod(MOD_ENMITY, -target:getMerit(MERIT_STEALTH_SHOT));
 end;
