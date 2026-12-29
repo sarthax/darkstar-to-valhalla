@@ -20,6 +20,9 @@ function onMobDespawn(mob)
     end
 
     local CRAB = GetMobByID(17002541, instance)
+    if (CRAB == nil) then
+        return
+    end
     local RAND = math.random(1, 5)
     local alreadySpawned = CRAB:getLocalVar("CrabSpawned")
 

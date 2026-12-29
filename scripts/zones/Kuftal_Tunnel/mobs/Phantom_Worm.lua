@@ -16,6 +16,9 @@ end;
 
 function onMobDespawn(mob)
     local npc = GetNPCByID(17490253);
+    if (npc == nil) then
+        return
+    end
     npc:updateNPCHideTime(FORCE_SPAWN_QM_RESET_TIME);
 
     local randpos = math.random(1,16);

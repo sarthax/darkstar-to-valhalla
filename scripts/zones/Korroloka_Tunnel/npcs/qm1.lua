@@ -26,6 +26,9 @@ function onTrade(player,npc,trade)
     local z = npc:getZPos();
     local mob = GetMobByID(17486190);
 
+    if (mob == nil) then
+        return
+    end
     -- Trade Iron ore
     if (GetMobAction(17486190) == 0 and trade:hasItemQty(643,1) and trade:getItemCount() == 1) then
         player:tradeComplete();

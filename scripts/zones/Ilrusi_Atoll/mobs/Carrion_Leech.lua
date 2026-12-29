@@ -10,6 +10,9 @@ end
 function onMobDespawn(mob)
     local instance = mob:getInstance()
     local LEECH = GetMobByID(17002542, instance)
+    if (LEECH == nil) then
+        return
+    end
     local RAND = math.random(1, 5)
     local alreadySpawned = LEECH:getLocalVar("LeechSpawned")
 

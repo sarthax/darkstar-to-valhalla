@@ -141,6 +141,9 @@ function onRegionEnter(player,region)
 
         if (player:hasKeyItem(LOADSTONE) or totalWeight >= 3) then
             local door = GetNPCByID(base_id + RegionID - 1);
+            if (door == nil) then
+                return
+            end
             door:openDoor(15); -- open door with a 15 second time delay.
             --platform = GetNPCByID(base_id + RegionID + 1);
             --platform:setAnimation(8); -- this is supposed to light up the platform but it's not working. Tried other values too.

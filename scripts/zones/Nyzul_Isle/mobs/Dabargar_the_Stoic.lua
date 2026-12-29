@@ -26,22 +26,45 @@ function onMobFight(mob, target)
     local instance = mob:getInstance()
     if mob:getBattleTime() % 60 < 2 and mob:getBattleTime() > 10 then
         if not GetMobByID(BASE + 1, instance):isSpawned() then
-            GetMobByID(BASE + 1, instance):setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+            do
+                local _e = GetMobByID(BASE + 1, instance)
+                if (_e ~= nil) then
+                    _e:setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+                end
+            end
             SpawnMob(BASE + 1, instance):updateEnmity(target)
         elseif not GetMobByID(BASE + 2, instance):isSpawned() then
-            GetMobByID(BASE + 2, instance):setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+            do
+                local _e = GetMobByID(BASE + 2, instance)
+                if (_e ~= nil) then
+                    _e:setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+                end
+            end
             SpawnMob(BASE + 2, instance):updateEnmity(target)
         elseif not GetMobByID(BASE + 3, instance):isSpawned() then
-            GetMobByID(BASE + 3, instance):setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+            do
+                local _e = GetMobByID(BASE + 3, instance)
+                if (_e ~= nil) then
+                    _e:setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+                end
+            end
             SpawnMob(BASE + 3, instance):updateEnmity(target)
         elseif not GetMobByID(BASE + 4, instance):isSpawned() then
-            GetMobByID(BASE + 4, instance):setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+            do
+                local _e = GetMobByID(BASE + 4, instance)
+                if (_e ~= nil) then
+                    _e:setSpawn(mob:getXPos()+math.random(1, 5), mob:getYPos(), mob:getZPos()+math.random(1, 5))
+                end
+            end
             SpawnMob(BASE + 4, instance):updateEnmity(target)
         end
     end
 
     for i = BASE + 1, BASE + 4 do
         local pet = GetMobByID(i, instance)
+        if pet == nil then
+            return
+        end
         if pet:getCurrentAction() == ACTION_ROAMING then
             pet:updateEnmity(target)
         end

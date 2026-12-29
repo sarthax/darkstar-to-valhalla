@@ -65,7 +65,11 @@ function onInstanceProgressUpdate(instance, progress)
     elseif (progress >= 10 and instance:completed() == false) then
         local v = GetMobByID(TheAshuTalif.mobs.GESSHO, instance);
 
-        if(v:isAlive()) then
+        if (v == nil) then
+            return
+        end
+
+        if (v:isAlive()) then
             v:setLocalVar("ready",2);
         end
 

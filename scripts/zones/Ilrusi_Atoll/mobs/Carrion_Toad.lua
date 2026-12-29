@@ -10,6 +10,9 @@ end
 function onMobDespawn(mob)
     local instance = mob:getInstance()
     local TOAD = GetMobByID(17002544, instance)
+    if (TOAD == nil) then
+        return
+    end
     local RAND = math.random(1, 5)
     local alreadySpawned = TOAD:getLocalVar("ToadSpawned")
 
