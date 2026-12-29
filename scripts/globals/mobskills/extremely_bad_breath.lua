@@ -9,7 +9,7 @@ require("scripts/globals/status");
 require("scripts/globals/monstertpmoves");
 ---------------------------------------------
 function onMobSkillCheck(target,mob,skill)
-    if (mob:getLocalVar("VW_DEADLINE") == 0) then return 1; end
+    -- LIVE Abyssea lists need this; VW_DEADLINE gate removed (batch 18).
     return 0;
 end;
 
