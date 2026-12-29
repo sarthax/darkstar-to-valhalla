@@ -71,6 +71,8 @@ function onTrigger(player,npc)
         end
     elseif (player:getCurrentMission(WINDURST) == TO_EACH_HIS_OWN_RIGHT and player:getVar("MissionStatus") == 2) then
         player:startEvent(0x0093);
+    elseif (player:getCurrentMission(WINDURST) == TO_EACH_HIS_OWN_RIGHT and player:getVar("MissionStatus") == 3) then
+        player:startEvent(0x0094); -- LSB CS 148 reminder
 -- Begin Making Amends Section
     elseif (MakingAmends == QUEST_AVAILABLE and pFame >= 2) then
             player:startEvent(0x0112,0,937); -- MAKING AMENDS + ANIMAL GLUE: Quest Start

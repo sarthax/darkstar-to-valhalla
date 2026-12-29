@@ -78,7 +78,7 @@ function onRegionEnter(player,region)
     {
         [1] = function (x)  -- Windurst Mission 1-3, final cutscene with Leepe-Hoppe
             -- If we're on Windurst Mission 1-3
-            if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and player:getVar("MissionStatus") == 2) then
+            if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and player:getVar("MissionStatus") == 3) then
                 player:startEvent(0x0092);
             end
         end,
@@ -108,7 +108,7 @@ function onEventFinish(player,csid,option)
         player:setHomePoint();
         player:messageSpecial(HOMEPOINT_SET);
     elseif (csid == 146) then -- Returned from Giddeus, Windurst 1-3
-        player:setVar("MissionStatus", 3);
+        player:setVar("MissionStatus", 4);
         player:setVar("ghoo_talk", 0);
         player:setVar("laa_talk", 0);
     end

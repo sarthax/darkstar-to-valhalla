@@ -31,6 +31,12 @@ function onZoneIn(player,prevZone)
         cs = 42;
     elseif (player:getCurrentMission(WINDURST) == DOLL_OF_THE_DEAD and player:getVar("MissionStatus") == 1) then
         cs = 335;
+    -- WotG? no — Windurst 5-2 Shadow Awaits return (LSB CS 215)
+    elseif (player:getCurrentMission(WINDURST) == THE_SHADOW_AWAITS
+        and player:getVar("MissionStatus") == 4
+        and player:hasKeyItem(SHADOW_FRAGMENT)
+        and player:getVar("ShadowAwaitsReturnCS") == 0) then
+        cs = 215;
     end
 
     return cs;
@@ -101,5 +107,7 @@ function onEventFinish(player,csid,option)
         else
             player:setVar("MissionStatus",3);
         end
+    elseif (csid == 215) then
+        player:setVar("ShadowAwaitsReturnCS", 1);
     end
 end;

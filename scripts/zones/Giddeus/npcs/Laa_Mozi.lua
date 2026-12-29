@@ -69,7 +69,7 @@ function onEventFinish(player,csid,option)
         player:setVar("laa_talk",1);
 
         if (player:hasKeyItem(DRINK_OFFERINGS) == false) then
-            player:setVar("MissionStatus",2);
+            player:setVar("MissionStatus",3); -- both offerings delivered (LSB)
         end
     elseif (csid == 0x002e) then
         player:setVar("laa_talk",2);

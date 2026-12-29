@@ -64,6 +64,9 @@ function onEventFinish(player,csid,option)
     if (csid == 0x0028) then
         finishMissionTimeline(player,1,csid,option);
     elseif (csid == 0x0083 and option == 1) then
+        if (player:getCurrentMission(WINDURST) == 255) then
+            player:addMission(WINDURST, MAGICITE);
+        end
         player:setVar("MissionStatus",1);
         if (player:hasKeyItem(ARCHDUCAL_AUDIENCE_PERMIT) == false) then
             player:addKeyItem(ARCHDUCAL_AUDIENCE_PERMIT);

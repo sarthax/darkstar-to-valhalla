@@ -27,13 +27,16 @@ function onTrigger(player,npc)
     local CurrentMission = player:getCurrentMission(WINDURST);
     local MissionStatus = player:getVar("MissionStatus");
 
-    if (CurrentMission == A_NEW_JOURNEY and MissionStatus == 0) then
+    -- Final Seal completion before leftover Jeuno KI (LSB: status 12 + BURNT_SEAL → 192)
+    if (CurrentMission == THE_FINAL_SEAL and MissionStatus == 12 and player:hasKeyItem(BURNT_SEAL)) then
+        player:startEvent(0x00C0);
+    elseif (CurrentMission == A_NEW_JOURNEY and MissionStatus == 0 and player:hasKeyItem(STAR_CRESTED_SUMMONS)) then
         player:startEvent(0x0099);
     elseif (player:hasKeyItem(MESSAGE_TO_JEUNO_WINDURST)) then
         player:startEvent(0x00A6);
     elseif (player:getRank() == 5 and CurrentMission == 255 and player:hasCompletedMission(WINDURST,THE_FINAL_SEAL) == false) then
         player:startEvent(0x00BE);
-    elseif (player:hasKeyItem(BURNT_SEAL)) then
+    elseif (player:hasKeyItem(BURNT_SEAL) and CurrentMission ~= THE_FINAL_SEAL) then
         player:startEvent(0x00C0);
     elseif (CurrentMission == THE_SHADOW_AWAITS and MissionStatus == 0) then
         player:startEvent(0x00D6);
