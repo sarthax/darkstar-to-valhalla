@@ -69,7 +69,8 @@ function onEventFinish(player,csid,option)
         player:setVar("ghoo_talk",1);
 
         if (player:hasKeyItem(FOOD_OFFERINGS) == false) then
-            player:setVar("MissionStatus",3); -- both offerings delivered (LSB)
+            -- Valhalla flow: both offerings → status 2 (Waters region CS / Leepe-Hoppe < 3)
+            player:setVar("MissionStatus",2);
         end
     elseif (csid == 0x0032) then
         player:setVar("ghoo_talk",2);

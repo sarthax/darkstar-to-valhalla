@@ -10,8 +10,8 @@ Avoids `feat/missions-windurst-1` owned files.
 | M1-3 Giddeus | Both offerings → `MissionStatus` **3** (was 2) |
 | M1-3 Waters | Region at status **3**; CS 146 → status **4** |
 | M2-1 Fossil Rock | Apply rolled `randfoss` immediately |
-| M4-1 Magicite | Lion CS via other-KI check; status 4 only when all three held |
-| M4-1 `_6r8` | `addMission(MAGICITE)` with permit |
+| M4-1 Magicite | Lion CS via other-KI check; MissionStatus 4 on each KI (Valhalla Lion CS) |
+| M4-1 `_6r8` | permit only; `_6r9` still addMission |
 | M5-1 Fei'Yin | Drop `prevZone==111` for intro CS |
 | M5-1 Qu'Bia | Burn seal only on mission 14 + status 11 |
 | M5-1 `_6q2` | Final Seal completion before Jeuno KI; STAR gate on 0x99 |

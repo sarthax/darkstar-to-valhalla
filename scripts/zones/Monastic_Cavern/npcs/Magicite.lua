@@ -24,7 +24,7 @@ end;
 function onTrigger(player,npc)
 
     if (player:getCurrentMission(player:getNation()) == 13 and player:hasKeyItem(MAGICITE_OPTISTONE) == false) then
-        if (player:hasKeyItem(MAGICITE_AURASTONE) == false or player:hasKeyItem(MAGICITE_ORASTONE) == false) then
+        if (player:getVar("MissionStatus") < 4) then
             player:startEvent(0x0000,1,1,1,1,1,1,1,1); -- play Lion part of the CS (this is first magicite)
         else
             player:startEvent(0x0000); -- don't play Lion part of the CS
@@ -53,12 +53,9 @@ function onEventFinish(player,csid,option)
     -- printf("RESULT: %u",option);
 
     if (csid == 0x0000) then
+        player:setVar("MissionStatus",4);
         player:addKeyItem(MAGICITE_OPTISTONE);
         player:messageSpecial(KEYITEM_OBTAINED,MAGICITE_OPTISTONE);
-        -- LSB keeps MissionStatus 3 through collection; set 4 only when all three held
-        if (player:hasKeyItem(MAGICITE_OPTISTONE) and player:hasKeyItem(MAGICITE_AURASTONE) and player:hasKeyItem(MAGICITE_ORASTONE)) then
-            player:setVar("MissionStatus",4);
-        end
     end
 
 end;
