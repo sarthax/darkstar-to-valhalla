@@ -1,6 +1,9 @@
 ---------------------------------------------------
 -- Painful Whip
--- Deals Water damage to targets in a fan-shaped area of effect. Additional effect: Poison
+-- Family: Uragnite (Amphitrite)
+-- Description: Single-target physical damage.
+-- Type: Physical (blunt)
+-- Notes: LSB ee1f794 fTP 3.0; not magical water / not poison AoE.
 ---------------------------------------------------
 
 require("scripts/globals/settings");
@@ -15,7 +18,7 @@ end;
 
 function onMobWeaponSkill(target, mob, skill)
     local numhits = 1;
-    local dmgmod = 2.5;
+    local dmgmod = 3.0;
     local accmod = 1;
     local info = MobPhysicalMove(mob,target,skill,numhits,accmod,dmgmod,TP_NO_EFFECT);
 
