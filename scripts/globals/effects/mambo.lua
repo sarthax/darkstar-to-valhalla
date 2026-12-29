@@ -10,6 +10,7 @@ require("scripts/globals/status");
 
 function onEffectGain(target,effect)
     target:addMod(MOD_EVA, effect:getPower());
+    target:addMod(MOD_AGI, effect:getSubPower()); -- AUGMENT_SONG_STAT
 end;
 
 -----------------------------------
@@ -25,4 +26,5 @@ end;
 
 function onEffectLose(target,effect)
     target:delMod(MOD_EVA, effect:getPower());
+    target:delMod(MOD_AGI, effect:getSubPower());
 end;

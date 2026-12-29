@@ -1,15 +1,21 @@
 -----------------------------------
 --
 -- Effect: Multi Strikes
+-- Tier 2 = Triple Attack; otherwise Double Attack (LSB ee1f794)
 --
 -----------------------------------
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
 -----------------------------------
 
 function onEffectGain(target,effect)
-    target:addMod(MOD_DOUBLE_ATTACK, effect:getPower());
+    if (effect:getTier() == 2) then
+        target:addMod(MOD_TRIPLE_ATTACK, effect:getPower());
+    else
+        target:addMod(MOD_DOUBLE_ATTACK, effect:getPower());
+    end
 end;
 
 -----------------------------------
@@ -24,5 +30,9 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
-    target:delMod(MOD_DOUBLE_ATTACK, effect:getPower());
+    if (effect:getTier() == 2) then
+        target:delMod(MOD_TRIPLE_ATTACK, effect:getPower());
+    else
+        target:delMod(MOD_DOUBLE_ATTACK, effect:getPower());
+    end
 end;
