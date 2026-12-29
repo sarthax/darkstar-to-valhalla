@@ -11,6 +11,7 @@ package.loaded["scripts/zones/Port_Windurst/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/zones/Port_Windurst/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action
