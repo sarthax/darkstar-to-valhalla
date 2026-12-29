@@ -130,8 +130,8 @@ INSERT INTO `bcnm_info` VALUES (193,168,'legion_xi_comitatensis','Shitstain',1,1
 INSERT INTO `bcnm_info` VALUES (194,168,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (195,168,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (196,168,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
-INSERT INTO `bcnm_info` VALUES (197,168,'cactuar_suave','Shitstain',1,18,1800,0,6,0,15);
-INSERT INTO `bcnm_info` VALUES (198,168,'eye_of_the_storm','Shitstain',1,18,1800,0,6,0,15);
+INSERT INTO `bcnm_info` VALUES (197,168,'cactuar_suave','Shitstain',1,18,1800,0,6,197,15);
+INSERT INTO `bcnm_info` VALUES (198,168,'eye_of_the_storm','Shitstain',1,18,1800,0,6,198,15);
 INSERT INTO `bcnm_info` VALUES (199,168,'scarlet_king','Shitstain',1,18,1800,0,6,199,15);
 INSERT INTO `bcnm_info` VALUES (200,168,'cat_burglar_bares_fangs','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (201,168,'dragon_scales','Shitstain',1,18,600,99,1,0,6);
@@ -173,7 +173,7 @@ INSERT INTO `bcnm_info` VALUES (482,203,'trial-size_trial_by_ice','Shitstain',1,
 INSERT INTO `bcnm_info` VALUES (483,203,'waking_the_beast','Shitstain',1,18,1800,0,18,0,5);
 INSERT INTO `bcnm_info` VALUES (484,203,'sugar-coated_directive','Shitstain',1,18,1800,80,6,0,5);
 INSERT INTO `bcnm_info` VALUES (512,206,'rank_5_mission','Shitstain',1,18,900,50,6,0,5);
-INSERT INTO `bcnm_info` VALUES (513,206,'come_into_my_parlor','Shitstain',1,18,1800,0,6,0,15);
+INSERT INTO `bcnm_info` VALUES (513,206,'come_into_my_parlor','Shitstain',1,18,1800,0,6,513,15);
 INSERT INTO `bcnm_info` VALUES (514,206,'e-vase-ive_action','Shitstain',1,18,1800,0,6,514,15);
 INSERT INTO `bcnm_info` VALUES (515,206,'infernal_swarm','Shitstain',1,18,1800,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (516,206,'heir_to_the_light','Shitstain',1,18,1800,99,6,0,5);
@@ -257,7 +257,7 @@ INSERT INTO `bcnm_info` VALUES (993,32,'warriors_path','Shitstain',1,18,1800,99,
 INSERT INTO `bcnm_info` VALUES (1024,35,'when_angels_fall','Shitstain',1,18,1800,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (1056,36,'dawn','Shitstain',1,18,1800,85,6,0,5);
 INSERT INTO `bcnm_info` VALUES (1057,36,'apocalypse_nigh','Shitstain',1,18,1800,75,6,0,7);
-INSERT INTO `bcnm_info` VALUES (1088,57,'call_to_arms','Shitstain',1,18,1800,60,6,0,15);
+INSERT INTO `bcnm_info` VALUES (1088,57,'call_to_arms','Shitstain',1,18,1800,60,6,1088,15);
 INSERT INTO `bcnm_info` VALUES (1089,57,'compliments_to_the_chef','Shitstain',1,18,1800,75,6,1089,15);
 INSERT INTO `bcnm_info` VALUES (1090,57,'puppetmaster_blues','Shitstain',1,18,1800,75,6,0,7);
 INSERT INTO `bcnm_info` VALUES (1091,57,'breaking_the_bonds_of_fate','Shitstain',1,18,600,75,1,0,6);

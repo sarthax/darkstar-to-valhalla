@@ -207,6 +207,84 @@ INSERT INTO `bcnm_loot` VALUES ('105', '17820', '255', '6');
 INSERT INTO `bcnm_loot` VALUES ('105', '1601', '260', '6');
 INSERT INTO `bcnm_loot` VALUES ('105', '4853', '250', '6');
 INSERT INTO `bcnm_loot` VALUES ('105', '930', '190', '6');
+
+-- ------------------------------------------------------------
+-- Missing ≤90 battlefield armoury loot (LSB ee1f794) — lids not claimed by open PRs
+-- ------------------------------------------------------------
+-- scarlet_king (bcnmId 199, LootDropId 199)
+-- Source: LSB ee1f794 scripts/battlefields/Chamber_of_Oracles/the_scarlet_king.lua content.loot
+-- SKIPPED: gil_not_representable:10000:24000
+-- feat/bcnm-loot-new box 199
+INSERT INTO `bcnm_loot` VALUES ('199','1116','10000','0'); -- MANTICORE_HIDE
+INSERT INTO `bcnm_loot` VALUES ('199','1163','10000','1'); -- LOCK_OF_MANTICORE_HAIR
+INSERT INTO `bcnm_loot` VALUES ('199','18372','1875','2'); -- BALANS_SWORD
+INSERT INTO `bcnm_loot` VALUES ('199','18048','1875','2'); -- KING_MAKER
+INSERT INTO `bcnm_loot` VALUES ('199','17577','1875','2'); -- CAPRICORN_STAFF
+INSERT INTO `bcnm_loot` VALUES ('199','17997','1875','2'); -- ARGENT_DAGGER
+INSERT INTO `bcnm_loot` VALUES ('199','658','625','2'); -- DAMASCUS_INGOT
+INSERT INTO `bcnm_loot` VALUES ('199','837','625','2'); -- SPOOL_OF_MALBORO_FIBER
+INSERT INTO `bcnm_loot` VALUES ('199','836','625','2'); -- SQUARE_OF_DAMASCENE_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('199','1110','625','2'); -- VIAL_OF_BLACK_BEETLE_BLOOD
+INSERT INTO `bcnm_loot` VALUES ('199','17825','2500','3'); -- HONEBAMI
+INSERT INTO `bcnm_loot` VALUES ('199','19026','1500','3'); -- SPEAR_STRAP
+INSERT INTO `bcnm_loot` VALUES ('199','19024','1500','3'); -- SWORD_STRAP
+INSERT INTO `bcnm_loot` VALUES ('199','19027','2000','3'); -- CLAYMORE_GRIP
+INSERT INTO `bcnm_loot` VALUES ('199','4175','1250','3'); -- VILE_ELIXIR_P1
+INSERT INTO `bcnm_loot` VALUES ('199','4174','1250','3'); -- VILE_ELIXIR
+INSERT INTO `bcnm_loot` VALUES ('199','0','1500','4'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('199','17998','1500','4'); -- THANATOS_BASELARD
+INSERT INTO `bcnm_loot` VALUES ('199','18373','1500','4'); -- BALINS_SWORD
+INSERT INTO `bcnm_loot` VALUES ('199','17579','1500','4'); -- WYVERN_PERCH
+INSERT INTO `bcnm_loot` VALUES ('199','17938','1500','4'); -- WOODVILLES_AXE
+INSERT INTO `bcnm_loot` VALUES ('199','4902','500','4'); -- LIGHT_SPIRIT_PACT
+INSERT INTO `bcnm_loot` VALUES ('199','4613','500','4'); -- SCROLL_OF_CURE_V
+INSERT INTO `bcnm_loot` VALUES ('199','4748','500','4'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('199','4659','500','4'); -- SCROLL_OF_SHELL_IV
+INSERT INTO `bcnm_loot` VALUES ('199','4774','500','4'); -- SCROLL_OF_THUNDER_III
+INSERT INTO `bcnm_loot` VALUES ('199','645','550','5'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','737','560','5'); -- CHUNK_OF_GOLD_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','644','560','5'); -- CHUNK_OF_MYTHRIL_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','738','550','5'); -- CHUNK_OF_PLATINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','702','560','5'); -- EBONY_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','700','560','5'); -- MAHOGANY_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','703','550','5'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','942','550','5'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('199','823','560','5'); -- SPOOL_OF_GOLD_THREAD
+INSERT INTO `bcnm_loot` VALUES ('199','830','560','5'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('199','1132','550','5'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('199','887','550','5'); -- CORAL_FRAGMENT
+INSERT INTO `bcnm_loot` VALUES ('199','902','550','5'); -- DEMON_HORN
+INSERT INTO `bcnm_loot` VALUES ('199','866','550','5'); -- HANDFUL_OF_WYVERN_SCALES
+INSERT INTO `bcnm_loot` VALUES ('199','895','560','5'); -- RAM_HORN
+INSERT INTO `bcnm_loot` VALUES ('199','1465','560','5'); -- SLAB_OF_GRANITE
+INSERT INTO `bcnm_loot` VALUES ('199','4172','560','5'); -- RERAISER
+INSERT INTO `bcnm_loot` VALUES ('199','4173','560','5'); -- HI_RERAISER
+INSERT INTO `bcnm_loot` VALUES ('199','0','3600','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('199','645','400','6'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','737','400','6'); -- CHUNK_OF_GOLD_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','644','400','6'); -- CHUNK_OF_MYTHRIL_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','738','400','6'); -- CHUNK_OF_PLATINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('199','702','400','6'); -- EBONY_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','700','400','6'); -- MAHOGANY_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','703','400','6'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('199','942','400','6'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('199','823','400','6'); -- SPOOL_OF_GOLD_THREAD
+INSERT INTO `bcnm_loot` VALUES ('199','830','400','6'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('199','1132','400','6'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('199','887','400','6'); -- CORAL_FRAGMENT
+INSERT INTO `bcnm_loot` VALUES ('199','902','400','6'); -- DEMON_HORN
+INSERT INTO `bcnm_loot` VALUES ('199','866','400','6'); -- HANDFUL_OF_WYVERN_SCALES
+INSERT INTO `bcnm_loot` VALUES ('199','895','400','6'); -- RAM_HORN
+INSERT INTO `bcnm_loot` VALUES ('199','1465','400','6'); -- SLAB_OF_GRANITE
+INSERT INTO `bcnm_loot` VALUES ('199','0','3000','7'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('199','1110','435','7'); -- VIAL_OF_BLACK_BEETLE_BLOOD
+INSERT INTO `bcnm_loot` VALUES ('199','836','435','7'); -- SQUARE_OF_DAMASCENE_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('199','658','435','7'); -- DAMASCUS_INGOT
+INSERT INTO `bcnm_loot` VALUES ('199','837','435','7'); -- SPOOL_OF_MALBORO_FIBER
+INSERT INTO `bcnm_loot` VALUES ('199','942','1400','7'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('199','844','2450','7'); -- PHOENIX_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('199','1132','1400','7'); -- SQUARE_OF_RAXA
+
 INSERT INTO `bcnm_loot` VALUES ('81', '1473', '813', '0');
 INSERT INTO `bcnm_loot` VALUES ('81', '13552', '55', '0');
 INSERT INTO `bcnm_loot` VALUES ('81', '901', '123', '0');
@@ -942,6 +1020,105 @@ INSERT INTO `bcnm_loot` VALUES ('115', '1941', '53', '5'); -- THF,
 INSERT INTO `bcnm_loot` VALUES ('115', '1939', '112', '5'); -- RDM
 INSERT INTO `bcnm_loot` VALUES ('115', '2657', '477', '5'); -- BLU,
 
+-- e-vase-ive_action (bcnmId 514, LootDropId 514)
+-- Source: LSB ee1f794 scripts/battlefields/QuBia_Arena/e_vase_ive_action.lua content.loot
+-- SKIPPED: gil_not_representable:10000:24000
+-- feat/bcnm-loot-new box 514
+INSERT INTO `bcnm_loot` VALUES ('514','0','1000','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('514','13425','600','0'); -- GUARDIAN_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13420','600','0'); -- KAMPFER_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13433','600','0'); -- CONJURERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13431','600','0'); -- SHINOBI_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13429','600','0'); -- TRACKERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13422','600','0'); -- SORCERERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13419','600','0'); -- SOLDIERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13427','600','0'); -- TAMERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13421','600','0'); -- MEDICINE_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13432','600','0'); -- DRAKE_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13423','600','0'); -- FENCERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13428','600','0'); -- MINSTRELS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13424','600','0'); -- ROGUES_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13430','600','0'); -- RONIN_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13426','600','0'); -- SLAYERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','0','3000','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('514','1110','435','1'); -- VIAL_OF_BLACK_BEETLE_BLOOD
+INSERT INTO `bcnm_loot` VALUES ('514','836','435','1'); -- SQUARE_OF_DAMASCENE_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('514','658','435','1'); -- DAMASCUS_INGOT
+INSERT INTO `bcnm_loot` VALUES ('514','837','435','1'); -- SPOOL_OF_MALBORO_FIBER
+INSERT INTO `bcnm_loot` VALUES ('514','942','1400','1'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('514','844','2450','1'); -- PHOENIX_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('514','1132','1400','1'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('514','4613','1500','2'); -- SCROLL_OF_CURE_V
+INSERT INTO `bcnm_loot` VALUES ('514','4659','1500','2'); -- SCROLL_OF_SHELL_IV
+INSERT INTO `bcnm_loot` VALUES ('514','4902','1500','2'); -- LIGHT_SPIRIT_PACT
+INSERT INTO `bcnm_loot` VALUES ('514','4748','1500','2'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('514','4774','1500','2'); -- SCROLL_OF_THUNDER_III
+INSERT INTO `bcnm_loot` VALUES ('514','4174','1250','2'); -- VILE_ELIXIR
+INSERT INTO `bcnm_loot` VALUES ('514','4175','1250','2'); -- VILE_ELIXIR_P1
+INSERT INTO `bcnm_loot` VALUES ('514','0','7000','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('514','13425','200','3'); -- GUARDIAN_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13420','200','3'); -- KAMPFER_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13433','200','3'); -- CONJURERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13431','200','3'); -- SHINOBI_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13429','200','3'); -- TRACKERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13422','200','3'); -- SORCERERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13419','200','3'); -- SOLDIERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13427','200','3'); -- TAMERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13421','200','3'); -- MEDICINE_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13432','200','3'); -- DRAKE_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13423','200','3'); -- FENCERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13428','200','3'); -- MINSTRELS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13424','200','3'); -- ROGUES_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13430','200','3'); -- RONIN_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','13426','200','3'); -- SLAYERS_EARRING
+INSERT INTO `bcnm_loot` VALUES ('514','0','3600','4'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('514','645','400','4'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','737','400','4'); -- CHUNK_OF_GOLD_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','644','400','4'); -- CHUNK_OF_MYTHRIL_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','738','400','4'); -- CHUNK_OF_PLATINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','702','400','4'); -- EBONY_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','700','400','4'); -- MAHOGANY_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','703','400','4'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','942','400','4'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('514','823','400','4'); -- SPOOL_OF_GOLD_THREAD
+INSERT INTO `bcnm_loot` VALUES ('514','830','400','4'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('514','1132','400','4'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('514','887','400','4'); -- CORAL_FRAGMENT
+INSERT INTO `bcnm_loot` VALUES ('514','902','400','4'); -- DEMON_HORN
+INSERT INTO `bcnm_loot` VALUES ('514','866','400','4'); -- HANDFUL_OF_WYVERN_SCALES
+INSERT INTO `bcnm_loot` VALUES ('514','895','400','4'); -- RAM_HORN
+INSERT INTO `bcnm_loot` VALUES ('514','1465','400','4'); -- SLAB_OF_GRANITE
+INSERT INTO `bcnm_loot` VALUES ('514','0','5000','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('514','19027','1500','5'); -- CLAYMORE_GRIP
+INSERT INTO `bcnm_loot` VALUES ('514','19025','2000','5'); -- POLE_GRIP
+INSERT INTO `bcnm_loot` VALUES ('514','19024','1500','5'); -- SWORD_STRAP
+INSERT INTO `bcnm_loot` VALUES ('514','645','550','6'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','737','560','6'); -- CHUNK_OF_GOLD_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','644','560','6'); -- CHUNK_OF_MYTHRIL_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','738','550','6'); -- CHUNK_OF_PLATINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('514','702','560','6'); -- EBONY_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','700','560','6'); -- MAHOGANY_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','703','550','6'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('514','942','550','6'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('514','823','560','6'); -- SPOOL_OF_GOLD_THREAD
+INSERT INTO `bcnm_loot` VALUES ('514','830','560','6'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('514','1132','550','6'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('514','887','550','6'); -- CORAL_FRAGMENT
+INSERT INTO `bcnm_loot` VALUES ('514','902','550','6'); -- DEMON_HORN
+INSERT INTO `bcnm_loot` VALUES ('514','866','550','6'); -- HANDFUL_OF_WYVERN_SCALES
+INSERT INTO `bcnm_loot` VALUES ('514','895','560','6'); -- RAM_HORN
+INSERT INTO `bcnm_loot` VALUES ('514','1465','560','6'); -- SLAB_OF_GRANITE
+INSERT INTO `bcnm_loot` VALUES ('514','4172','560','6'); -- RERAISER
+INSERT INTO `bcnm_loot` VALUES ('514','4173','560','6'); -- HI_RERAISER
+INSERT INTO `bcnm_loot` VALUES ('514','1110','625','7'); -- VIAL_OF_BLACK_BEETLE_BLOOD
+INSERT INTO `bcnm_loot` VALUES ('514','836','625','7'); -- SQUARE_OF_DAMASCENE_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('514','658','625','7'); -- DAMASCUS_INGOT
+INSERT INTO `bcnm_loot` VALUES ('514','837','625','7'); -- SPOOL_OF_MALBORO_FIBER
+INSERT INTO `bcnm_loot` VALUES ('514','942','2000','7'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('514','844','3500','7'); -- PHOENIX_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('514','1132','2000','7'); -- SQUARE_OF_RAXA
+
+
 --  ----NE APOLLYON thIRd FLOOR ----------------------------
 INSERT INTO `bcnm_loot` VALUES ('116', '1875', '1000', '0');
 INSERT INTO `bcnm_loot` VALUES ('116', '1875', '1000', '1');
@@ -1113,6 +1290,53 @@ INSERT INTO `bcnm_loot` VALUES ('125', '1311', '50', '6');--  Oxblood,
 INSERT INTO `bcnm_loot` VALUES ('125', '1681', '50', '6');--  Light Steel,
 INSERT INTO `bcnm_loot` VALUES ('125', '821', '50', '6');--  Rainbow Thread,
 INSERT INTO `bcnm_loot` VALUES ('125', '1883', '50', '6');--  Shell Powder
+
+-- compliments_to_the_chef (bcnmId 1089, LootDropId 1089)
+-- Source: LSB ee1f794 scripts/battlefields/Talacca_Cove/compliments_to_the_chef.lua content.loot
+-- SKIPPED: gil_not_representable:50:12000
+-- feat/bcnm-loot-new box 1089
+INSERT INTO `bcnm_loot` VALUES ('1089','4211','50','0'); -- CHARISMA_POTION
+INSERT INTO `bcnm_loot` VALUES ('1089','4213','50','0'); -- ICARUS_WING
+INSERT INTO `bcnm_loot` VALUES ('1089','4207','50','0'); -- INTELLIGENCE_POTION
+INSERT INTO `bcnm_loot` VALUES ('1089','4209','50','0'); -- MIND_POTION
+INSERT INTO `bcnm_loot` VALUES ('1089','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
+INSERT INTO `bcnm_loot` VALUES ('1089','1656','50','1'); -- BRASS_TANK
+INSERT INTO `bcnm_loot` VALUES ('1089','2146','50','1'); -- MERROW_SCALE
+INSERT INTO `bcnm_loot` VALUES ('1089','935','50','1'); -- AHRIMAN_WING
+INSERT INTO `bcnm_loot` VALUES ('1089','4751','70','2'); -- SCROLL_OF_ERASE
+INSERT INTO `bcnm_loot` VALUES ('1089','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
+INSERT INTO `bcnm_loot` VALUES ('1089','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
+INSERT INTO `bcnm_loot` VALUES ('1089','4868','50','2'); -- SCROLL_OF_DISPEL
+INSERT INTO `bcnm_loot` VALUES ('1089','4654','50','2'); -- SCROLL_OF_PROTECT_IV
+INSERT INTO `bcnm_loot` VALUES ('1089','4818','50','2'); -- SCROLL_OF_QUAKE
+INSERT INTO `bcnm_loot` VALUES ('1089','4750','50','2'); -- SCROLL_OF_RERAISE_III
+INSERT INTO `bcnm_loot` VALUES ('1089','4780','50','2'); -- SCROLL_OF_WATER_IV
+INSERT INTO `bcnm_loot` VALUES ('1089','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
+INSERT INTO `bcnm_loot` VALUES ('1089','5563','50','4'); -- CHUNK_OF_OROBON_MEAT
+INSERT INTO `bcnm_loot` VALUES ('1089','0','140','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1089','1765','50','5'); -- PIECE_OF_HABU_SKIN
+INSERT INTO `bcnm_loot` VALUES ('1089','830','50','5'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1089','1615','30','5'); -- BUFFALO_HORN
+INSERT INTO `bcnm_loot` VALUES ('1089','2289','30','5'); -- SQUARE_OF_WAMOURA_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1089','1829','10','5'); -- SQUARE_OF_RED_GRASS_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1089','2288','10','5'); -- SQUARE_OF_KARAKUL_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1089','1132','10','5'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('1089','1415','10','5'); -- POT_OF_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('1089','0','140','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1089','15894','10','6'); -- BITTER_CORSET
+INSERT INTO `bcnm_loot` VALUES ('1089','16071','10','6'); -- KAWAHORI_KABUTO
+INSERT INTO `bcnm_loot` VALUES ('1089','17852','10','6'); -- REQUIEM_FLUTE
+INSERT INTO `bcnm_loot` VALUES ('1089','2241','2','6'); -- TENSION_SPRING_II
+INSERT INTO `bcnm_loot` VALUES ('1089','2249','2','6'); -- ACCELERATOR_II
+INSERT INTO `bcnm_loot` VALUES ('1089','2253','2','6'); -- ARMOR_PLATE_II
+INSERT INTO `bcnm_loot` VALUES ('1089','2265','2','6'); -- AUTO_REPAIR_KIT_II
+INSERT INTO `bcnm_loot` VALUES ('1089','2269','2','6'); -- MANA_TANK_II
+INSERT INTO `bcnm_loot` VALUES ('1089','2257','2','6'); -- STABILIZER_II
+INSERT INTO `bcnm_loot` VALUES ('1089','883','50','7'); -- BEHEMOTH_HORN
+INSERT INTO `bcnm_loot` VALUES ('1089','903','50','7'); -- DRAGON_TALON
+INSERT INTO `bcnm_loot` VALUES ('1089','685','50','7'); -- CHUNK_OF_KHROMA_ORE
+INSERT INTO `bcnm_loot` VALUES ('1089','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
+
 --  ----NW APOLLYON FOURTH FLOOR ----------------------------
 INSERT INTO `bcnm_loot` VALUES ('126', '1875', '1000', '0');
 INSERT INTO `bcnm_loot` VALUES ('126', '1875', '1000', '1');
@@ -1315,6 +1539,48 @@ INSERT INTO `bcnm_loot` VALUES ('135', '1936', '53', '5'); -- BLM
 INSERT INTO `bcnm_loot` VALUES ('135', '1950', '158', '5'); -- RNG
 INSERT INTO `bcnm_loot` VALUES ('135', '2716', '105', '5'); -- SCH
 
+-- happy_caster (bcnmId 1121, LootDropId 1121)
+-- Source: LSB ee1f794 scripts/battlefields/Navukgo_Execution_Chamber/happy_caster.lua content.loot
+-- SKIPPED: gil_not_representable:50:12000
+-- feat/bcnm-loot-new box 1121
+INSERT INTO `bcnm_loot` VALUES ('1121','4211','50','0'); -- CHARISMA_POTION
+INSERT INTO `bcnm_loot` VALUES ('1121','4213','50','0'); -- ICARUS_WING
+INSERT INTO `bcnm_loot` VALUES ('1121','4207','50','0'); -- INTELLIGENCE_POTION
+INSERT INTO `bcnm_loot` VALUES ('1121','4209','50','0'); -- MIND_POTION
+INSERT INTO `bcnm_loot` VALUES ('1121','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
+INSERT INTO `bcnm_loot` VALUES ('1121','1656','50','1'); -- BRASS_TANK
+INSERT INTO `bcnm_loot` VALUES ('1121','2146','50','1'); -- MERROW_SCALE
+INSERT INTO `bcnm_loot` VALUES ('1121','935','50','1'); -- AHRIMAN_WING
+INSERT INTO `bcnm_loot` VALUES ('1121','4751','70','2'); -- SCROLL_OF_ERASE
+INSERT INTO `bcnm_loot` VALUES ('1121','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
+INSERT INTO `bcnm_loot` VALUES ('1121','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
+INSERT INTO `bcnm_loot` VALUES ('1121','4868','50','2'); -- SCROLL_OF_DISPEL
+INSERT INTO `bcnm_loot` VALUES ('1121','4654','50','2'); -- SCROLL_OF_PROTECT_IV
+INSERT INTO `bcnm_loot` VALUES ('1121','4818','50','2'); -- SCROLL_OF_QUAKE
+INSERT INTO `bcnm_loot` VALUES ('1121','4750','50','2'); -- SCROLL_OF_RERAISE_III
+INSERT INTO `bcnm_loot` VALUES ('1121','4780','50','2'); -- SCROLL_OF_WATER_IV
+INSERT INTO `bcnm_loot` VALUES ('1121','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
+INSERT INTO `bcnm_loot` VALUES ('1121','2175','50','4'); -- CHUNK_OF_FLAN_MEAT
+INSERT INTO `bcnm_loot` VALUES ('1121','0','140','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1121','14536','30','5'); -- ARAKAN_SAMUE
+INSERT INTO `bcnm_loot` VALUES ('1121','17719','30','5'); -- MENSUR_EPEE
+INSERT INTO `bcnm_loot` VALUES ('1121','18389','30','5'); -- CRUDE_SWORD
+INSERT INTO `bcnm_loot` VALUES ('1121','18486','30','5'); -- WARDANCER
+INSERT INTO `bcnm_loot` VALUES ('1121','0','140','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1121','1765','50','6'); -- PIECE_OF_HABU_SKIN
+INSERT INTO `bcnm_loot` VALUES ('1121','830','50','6'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1121','1615','30','6'); -- BUFFALO_HORN
+INSERT INTO `bcnm_loot` VALUES ('1121','2289','30','6'); -- SQUARE_OF_WAMOURA_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1121','1829','10','6'); -- SQUARE_OF_RED_GRASS_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1121','2288','10','6'); -- SQUARE_OF_KARAKUL_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1121','1132','10','6'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('1121','1415','10','6'); -- POT_OF_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('1121','883','50','7'); -- BEHEMOTH_HORN
+INSERT INTO `bcnm_loot` VALUES ('1121','903','50','7'); -- DRAGON_TALON
+INSERT INTO `bcnm_loot` VALUES ('1121','685','50','7'); -- CHUNK_OF_KHROMA_ORE
+INSERT INTO `bcnm_loot` VALUES ('1121','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
+
+
 -- F7
 INSERT INTO `bcnm_loot` VALUES ('136', '1875', '1000', '0');
 INSERT INTO `bcnm_loot` VALUES ('136', '1875', '1000', '1');
@@ -1486,6 +1752,50 @@ INSERT INTO `bcnm_loot` VALUES ('145', '1944', '76', '7'); -- DRK
 INSERT INTO `bcnm_loot` VALUES ('145', '1948', '95', '7'); -- BRD
 INSERT INTO `bcnm_loot` VALUES ('145', '2658', '67', '7'); -- COR
 INSERT INTO `bcnm_loot` VALUES ('145', '1946', '133', '7'); -- BST
+
+-- making_a_mockery (bcnmId 1152, LootDropId 1152)
+-- Source: LSB ee1f794 scripts/battlefields/Jade_Sepulcher/making_a_mockery.lua content.loot
+-- SKIPPED: gil_not_representable:50:8000
+-- feat/bcnm-loot-new box 1152
+INSERT INTO `bcnm_loot` VALUES ('1152','4205','50','0'); -- AGILITY_POTION
+INSERT INTO `bcnm_loot` VALUES ('1152','4203','50','0'); -- VITALITY_POTION
+INSERT INTO `bcnm_loot` VALUES ('1152','4199','50','0'); -- STRENGTH_POTION
+INSERT INTO `bcnm_loot` VALUES ('1152','4201','50','0'); -- DEXTERITY_POTION
+INSERT INTO `bcnm_loot` VALUES ('1152','2301','70','1'); -- SQUARE_OF_POLYFLAN
+INSERT INTO `bcnm_loot` VALUES ('1152','2309','50','1'); -- BUNDLE_OF_HOMUNCULUS_NERVES
+INSERT INTO `bcnm_loot` VALUES ('1152','1887','30','1'); -- GLASS_SHEET
+INSERT INTO `bcnm_loot` VALUES ('1152','703','30','1'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('1152','4765','50','2'); -- SCROLL_OF_AERO_IV
+INSERT INTO `bcnm_loot` VALUES ('1152','5074','50','2'); -- SCROLL_OF_MAIDENS_VIRELAI
+INSERT INTO `bcnm_loot` VALUES ('1152','5030','50','2'); -- SCROLL_OF_CARNAGE_ELEGY
+INSERT INTO `bcnm_loot` VALUES ('1152','4812','50','2'); -- SCROLL_OF_FLARE
+INSERT INTO `bcnm_loot` VALUES ('1152','4822','50','2'); -- SCROLL_OF_FLOOD
+INSERT INTO `bcnm_loot` VALUES ('1152','4816','50','2'); -- SCROLL_OF_TORNADO
+INSERT INTO `bcnm_loot` VALUES ('1152','4903','50','2'); -- DARK_SPIRIT_PACT
+INSERT INTO `bcnm_loot` VALUES ('1152','4902','50','2'); -- LIGHT_SPIRIT_PACT
+INSERT INTO `bcnm_loot` VALUES ('1152','2245','10','2'); -- LOUDSPEAKER_II
+INSERT INTO `bcnm_loot` VALUES ('1152','2249','10','2'); -- ACCELERATOR_II
+INSERT INTO `bcnm_loot` VALUES ('1152','2257','10','2'); -- STABILIZER_II
+INSERT INTO `bcnm_loot` VALUES ('1152','2318','50','3'); -- CHOCOBO_EGG_A_LITTLE_WARM
+INSERT INTO `bcnm_loot` VALUES ('1152','2150','50','4'); -- COLIBRI_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('1152','0','140','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1152','645','50','5'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('1152','902','50','5'); -- DEMON_HORN
+INSERT INTO `bcnm_loot` VALUES ('1152','2006','30','5'); -- IYO_SCALE
+INSERT INTO `bcnm_loot` VALUES ('1152','1636','30','5'); -- SQUARE_OF_MOBLINWEAVE
+INSERT INTO `bcnm_loot` VALUES ('1152','670','10','5'); -- ALUMINUM_SHEET
+INSERT INTO `bcnm_loot` VALUES ('1152','2308','10','5'); -- MYTHRIL_COIL
+INSERT INTO `bcnm_loot` VALUES ('1152','0','140','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1152','16217','30','6'); -- IMMORTALS_CAPE
+INSERT INTO `bcnm_loot` VALUES ('1152','14944','30','6'); -- DEADEYE_GLOVES
+INSERT INTO `bcnm_loot` VALUES ('1152','17718','30','6'); -- LEECH_SCIMITAR
+INSERT INTO `bcnm_loot` VALUES ('1152','15976','30','6'); -- PIRATES_EARRING
+INSERT INTO `bcnm_loot` VALUES ('1152','738','100','7'); -- CHUNK_OF_PLATINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('1152','645','100','7'); -- CHUNK_OF_DARKSTEEL_ORE
+INSERT INTO `bcnm_loot` VALUES ('1152','646','50','7'); -- CHUNK_OF_ADAMAN_ORE
+INSERT INTO `bcnm_loot` VALUES ('1152','739','30','7'); -- CHUNK_OF_ORICHALCUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('1152','902','30','7'); -- DEMON_HORN
+
 
 -- F3
 INSERT INTO `bcnm_loot` VALUES ('146', '1875', '1000', '0');
@@ -1662,6 +1972,48 @@ INSERT INTO `bcnm_loot` VALUES ('155', '1958', '200', '6'); -- SMN
 INSERT INTO `bcnm_loot` VALUES ('155', '2658', '400', '6'); -- COR
 INSERT INTO `bcnm_loot` VALUES ('155', '1940', '200', '6'); -- THF
 
+-- shadows_of_the_mind (bcnmId 1153, LootDropId 1153)
+-- Source: LSB ee1f794 scripts/battlefields/Jade_Sepulcher/Shadows_of_the_Mind.lua content.loot
+-- SKIPPED: gil_not_representable:50:12000
+-- feat/bcnm-loot-new box 1153
+INSERT INTO `bcnm_loot` VALUES ('1153','4211','50','0'); -- CHARISMA_POTION
+INSERT INTO `bcnm_loot` VALUES ('1153','4213','50','0'); -- ICARUS_WING
+INSERT INTO `bcnm_loot` VALUES ('1153','4207','50','0'); -- INTELLIGENCE_POTION
+INSERT INTO `bcnm_loot` VALUES ('1153','4209','50','0'); -- MIND_POTION
+INSERT INTO `bcnm_loot` VALUES ('1153','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
+INSERT INTO `bcnm_loot` VALUES ('1153','1656','50','1'); -- BRASS_TANK
+INSERT INTO `bcnm_loot` VALUES ('1153','2146','50','1'); -- MERROW_SCALE
+INSERT INTO `bcnm_loot` VALUES ('1153','935','50','1'); -- AHRIMAN_WING
+INSERT INTO `bcnm_loot` VALUES ('1153','4751','70','2'); -- SCROLL_OF_ERASE
+INSERT INTO `bcnm_loot` VALUES ('1153','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
+INSERT INTO `bcnm_loot` VALUES ('1153','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
+INSERT INTO `bcnm_loot` VALUES ('1153','4868','50','2'); -- SCROLL_OF_DISPEL
+INSERT INTO `bcnm_loot` VALUES ('1153','4654','50','2'); -- SCROLL_OF_PROTECT_IV
+INSERT INTO `bcnm_loot` VALUES ('1153','4818','50','2'); -- SCROLL_OF_QUAKE
+INSERT INTO `bcnm_loot` VALUES ('1153','4750','50','2'); -- SCROLL_OF_RERAISE_III
+INSERT INTO `bcnm_loot` VALUES ('1153','4780','50','2'); -- SCROLL_OF_WATER_IV
+INSERT INTO `bcnm_loot` VALUES ('1153','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
+INSERT INTO `bcnm_loot` VALUES ('1153','2148','50','4'); -- PUK_WING
+INSERT INTO `bcnm_loot` VALUES ('1153','0','140','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1153','17720','30','5'); -- COMPANY_FLEURET
+INSERT INTO `bcnm_loot` VALUES ('1153','18026','30','5'); -- MAGNET_KNIFE
+INSERT INTO `bcnm_loot` VALUES ('1153','15528','30','5'); -- SACRIFICE_TORQUE
+INSERT INTO `bcnm_loot` VALUES ('1153','18114','30','5'); -- TOURNAMENT_LANCE
+INSERT INTO `bcnm_loot` VALUES ('1153','0','140','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('1153','1765','50','6'); -- PIECE_OF_HABU_SKIN
+INSERT INTO `bcnm_loot` VALUES ('1153','830','50','6'); -- SQUARE_OF_RAINBOW_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1153','1615','30','6'); -- BUFFALO_HORN
+INSERT INTO `bcnm_loot` VALUES ('1153','2289','30','6'); -- SQUARE_OF_WAMOURA_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1153','1829','10','6'); -- SQUARE_OF_RED_GRASS_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1153','2288','10','6'); -- SQUARE_OF_KARAKUL_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('1153','1132','10','6'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('1153','1415','10','6'); -- POT_OF_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('1153','883','50','7'); -- BEHEMOTH_HORN
+INSERT INTO `bcnm_loot` VALUES ('1153','903','50','7'); -- DRAGON_TALON
+INSERT INTO `bcnm_loot` VALUES ('1153','685','50','7'); -- CHUNK_OF_KHROMA_ORE
+INSERT INTO `bcnm_loot` VALUES ('1153','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
+
+
 -- BCNM Amphibian Assualt
 INSERT INTO `bcnm_loot` VALUES ('156', '13155', '100', '0');
 INSERT INTO `bcnm_loot` VALUES ('156', '13152', '100', '0');
@@ -1736,344 +2088,3 @@ INSERT INTO `bcnm_loot` VALUES ('180','17277','163','2');
 INSERT INTO `bcnm_loot` VALUES ('180','17707','167','2');
 INSERT INTO `bcnm_loot` VALUES ('180','18098','153','2');
 INSERT INTO `bcnm_loot` VALUES ('180','4748','271','2');
-
--- ------------------------------------------------------------
--- Missing ≤90 battlefield armoury loot (LSB ee1f794) — lids not claimed by open PRs
--- ------------------------------------------------------------
-
--- scarlet_king (bcnmId 199, LootDropId 199)
--- Source: LSB ee1f794 scripts/battlefields/Chamber_of_Oracles/the_scarlet_king.lua content.loot
--- SKIPPED: gil_not_representable:10000:24000
-INSERT INTO `bcnm_loot` VALUES ('199','1116','10000','0'); -- MANTICORE_HIDE
-INSERT INTO `bcnm_loot` VALUES ('199','1163','10000','1'); -- LOCK_OF_MANTICORE_HAIR
-INSERT INTO `bcnm_loot` VALUES ('199','18372','1875','2'); -- BALANS_SWORD
-INSERT INTO `bcnm_loot` VALUES ('199','18048','1875','2'); -- KING_MAKER
-INSERT INTO `bcnm_loot` VALUES ('199','17577','1875','2'); -- CAPRICORN_STAFF
-INSERT INTO `bcnm_loot` VALUES ('199','17997','1875','2'); -- ARGENT_DAGGER
-INSERT INTO `bcnm_loot` VALUES ('199','658','625','2'); -- DAMASCUS_INGOT
-INSERT INTO `bcnm_loot` VALUES ('199','837','625','2'); -- SPOOL_OF_MALBORO_FIBER
-INSERT INTO `bcnm_loot` VALUES ('199','836','625','2'); -- SQUARE_OF_DAMASCENE_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('199','1110','625','2'); -- VIAL_OF_BLACK_BEETLE_BLOOD
-INSERT INTO `bcnm_loot` VALUES ('199','17825','2500','3'); -- HONEBAMI
-INSERT INTO `bcnm_loot` VALUES ('199','19026','1500','3'); -- SPEAR_STRAP
-INSERT INTO `bcnm_loot` VALUES ('199','19024','1500','3'); -- SWORD_STRAP
-INSERT INTO `bcnm_loot` VALUES ('199','19027','2000','3'); -- CLAYMORE_GRIP
-INSERT INTO `bcnm_loot` VALUES ('199','4175','1250','3'); -- VILE_ELIXIR_P1
-INSERT INTO `bcnm_loot` VALUES ('199','4174','1250','3'); -- VILE_ELIXIR
-INSERT INTO `bcnm_loot` VALUES ('199','0','1500','4'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('199','17998','1500','4'); -- THANATOS_BASELARD
-INSERT INTO `bcnm_loot` VALUES ('199','18373','1500','4'); -- BALINS_SWORD
-INSERT INTO `bcnm_loot` VALUES ('199','17579','1500','4'); -- WYVERN_PERCH
-INSERT INTO `bcnm_loot` VALUES ('199','17938','1500','4'); -- WOODVILLES_AXE
-INSERT INTO `bcnm_loot` VALUES ('199','4902','500','4'); -- LIGHT_SPIRIT_PACT
-INSERT INTO `bcnm_loot` VALUES ('199','4613','500','4'); -- SCROLL_OF_CURE_V
-INSERT INTO `bcnm_loot` VALUES ('199','4748','500','4'); -- SCROLL_OF_RAISE_III
-INSERT INTO `bcnm_loot` VALUES ('199','4659','500','4'); -- SCROLL_OF_SHELL_IV
-INSERT INTO `bcnm_loot` VALUES ('199','4774','500','4'); -- SCROLL_OF_THUNDER_III
-INSERT INTO `bcnm_loot` VALUES ('199','645','550','5'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','737','560','5'); -- CHUNK_OF_GOLD_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','644','560','5'); -- CHUNK_OF_MYTHRIL_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','738','550','5'); -- CHUNK_OF_PLATINUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','702','560','5'); -- EBONY_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','700','560','5'); -- MAHOGANY_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','703','550','5'); -- PETRIFIED_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','942','550','5'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('199','823','560','5'); -- SPOOL_OF_GOLD_THREAD
-INSERT INTO `bcnm_loot` VALUES ('199','830','560','5'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('199','1132','550','5'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('199','887','550','5'); -- CORAL_FRAGMENT
-INSERT INTO `bcnm_loot` VALUES ('199','902','550','5'); -- DEMON_HORN
-INSERT INTO `bcnm_loot` VALUES ('199','866','550','5'); -- HANDFUL_OF_WYVERN_SCALES
-INSERT INTO `bcnm_loot` VALUES ('199','895','560','5'); -- RAM_HORN
-INSERT INTO `bcnm_loot` VALUES ('199','1465','560','5'); -- SLAB_OF_GRANITE
-INSERT INTO `bcnm_loot` VALUES ('199','4172','560','5'); -- RERAISER
-INSERT INTO `bcnm_loot` VALUES ('199','4173','560','5'); -- HI_RERAISER
-INSERT INTO `bcnm_loot` VALUES ('199','0','3600','6'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('199','645','400','6'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','737','400','6'); -- CHUNK_OF_GOLD_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','644','400','6'); -- CHUNK_OF_MYTHRIL_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','738','400','6'); -- CHUNK_OF_PLATINUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('199','702','400','6'); -- EBONY_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','700','400','6'); -- MAHOGANY_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','703','400','6'); -- PETRIFIED_LOG
-INSERT INTO `bcnm_loot` VALUES ('199','942','400','6'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('199','823','400','6'); -- SPOOL_OF_GOLD_THREAD
-INSERT INTO `bcnm_loot` VALUES ('199','830','400','6'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('199','1132','400','6'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('199','887','400','6'); -- CORAL_FRAGMENT
-INSERT INTO `bcnm_loot` VALUES ('199','902','400','6'); -- DEMON_HORN
-INSERT INTO `bcnm_loot` VALUES ('199','866','400','6'); -- HANDFUL_OF_WYVERN_SCALES
-INSERT INTO `bcnm_loot` VALUES ('199','895','400','6'); -- RAM_HORN
-INSERT INTO `bcnm_loot` VALUES ('199','1465','400','6'); -- SLAB_OF_GRANITE
-INSERT INTO `bcnm_loot` VALUES ('199','0','3000','7'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('199','1110','435','7'); -- VIAL_OF_BLACK_BEETLE_BLOOD
-INSERT INTO `bcnm_loot` VALUES ('199','836','435','7'); -- SQUARE_OF_DAMASCENE_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('199','658','435','7'); -- DAMASCUS_INGOT
-INSERT INTO `bcnm_loot` VALUES ('199','837','435','7'); -- SPOOL_OF_MALBORO_FIBER
-INSERT INTO `bcnm_loot` VALUES ('199','942','1400','7'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('199','844','2450','7'); -- PHOENIX_FEATHER
-INSERT INTO `bcnm_loot` VALUES ('199','1132','1400','7'); -- SQUARE_OF_RAXA
-
--- e-vase-ive_action (bcnmId 514, LootDropId 514)
--- Source: LSB ee1f794 scripts/battlefields/QuBia_Arena/e_vase_ive_action.lua content.loot
--- SKIPPED: gil_not_representable:10000:24000
-INSERT INTO `bcnm_loot` VALUES ('514','0','1000','0'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('514','13425','600','0'); -- GUARDIAN_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13420','600','0'); -- KAMPFER_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13433','600','0'); -- CONJURERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13431','600','0'); -- SHINOBI_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13429','600','0'); -- TRACKERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13422','600','0'); -- SORCERERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13419','600','0'); -- SOLDIERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13427','600','0'); -- TAMERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13421','600','0'); -- MEDICINE_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13432','600','0'); -- DRAKE_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13423','600','0'); -- FENCERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13428','600','0'); -- MINSTRELS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13424','600','0'); -- ROGUES_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13430','600','0'); -- RONIN_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13426','600','0'); -- SLAYERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','0','3000','1'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('514','1110','435','1'); -- VIAL_OF_BLACK_BEETLE_BLOOD
-INSERT INTO `bcnm_loot` VALUES ('514','836','435','1'); -- SQUARE_OF_DAMASCENE_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('514','658','435','1'); -- DAMASCUS_INGOT
-INSERT INTO `bcnm_loot` VALUES ('514','837','435','1'); -- SPOOL_OF_MALBORO_FIBER
-INSERT INTO `bcnm_loot` VALUES ('514','942','1400','1'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('514','844','2450','1'); -- PHOENIX_FEATHER
-INSERT INTO `bcnm_loot` VALUES ('514','1132','1400','1'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('514','4613','1500','2'); -- SCROLL_OF_CURE_V
-INSERT INTO `bcnm_loot` VALUES ('514','4659','1500','2'); -- SCROLL_OF_SHELL_IV
-INSERT INTO `bcnm_loot` VALUES ('514','4902','1500','2'); -- LIGHT_SPIRIT_PACT
-INSERT INTO `bcnm_loot` VALUES ('514','4748','1500','2'); -- SCROLL_OF_RAISE_III
-INSERT INTO `bcnm_loot` VALUES ('514','4774','1500','2'); -- SCROLL_OF_THUNDER_III
-INSERT INTO `bcnm_loot` VALUES ('514','4174','1250','2'); -- VILE_ELIXIR
-INSERT INTO `bcnm_loot` VALUES ('514','4175','1250','2'); -- VILE_ELIXIR_P1
-INSERT INTO `bcnm_loot` VALUES ('514','0','7000','3'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('514','13425','200','3'); -- GUARDIAN_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13420','200','3'); -- KAMPFER_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13433','200','3'); -- CONJURERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13431','200','3'); -- SHINOBI_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13429','200','3'); -- TRACKERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13422','200','3'); -- SORCERERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13419','200','3'); -- SOLDIERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13427','200','3'); -- TAMERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13421','200','3'); -- MEDICINE_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13432','200','3'); -- DRAKE_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13423','200','3'); -- FENCERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13428','200','3'); -- MINSTRELS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13424','200','3'); -- ROGUES_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13430','200','3'); -- RONIN_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','13426','200','3'); -- SLAYERS_EARRING
-INSERT INTO `bcnm_loot` VALUES ('514','0','3600','4'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('514','645','400','4'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','737','400','4'); -- CHUNK_OF_GOLD_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','644','400','4'); -- CHUNK_OF_MYTHRIL_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','738','400','4'); -- CHUNK_OF_PLATINUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','702','400','4'); -- EBONY_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','700','400','4'); -- MAHOGANY_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','703','400','4'); -- PETRIFIED_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','942','400','4'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('514','823','400','4'); -- SPOOL_OF_GOLD_THREAD
-INSERT INTO `bcnm_loot` VALUES ('514','830','400','4'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('514','1132','400','4'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('514','887','400','4'); -- CORAL_FRAGMENT
-INSERT INTO `bcnm_loot` VALUES ('514','902','400','4'); -- DEMON_HORN
-INSERT INTO `bcnm_loot` VALUES ('514','866','400','4'); -- HANDFUL_OF_WYVERN_SCALES
-INSERT INTO `bcnm_loot` VALUES ('514','895','400','4'); -- RAM_HORN
-INSERT INTO `bcnm_loot` VALUES ('514','1465','400','4'); -- SLAB_OF_GRANITE
-INSERT INTO `bcnm_loot` VALUES ('514','0','5000','5'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('514','19027','1500','5'); -- CLAYMORE_GRIP
-INSERT INTO `bcnm_loot` VALUES ('514','19025','2000','5'); -- POLE_GRIP
-INSERT INTO `bcnm_loot` VALUES ('514','19024','1500','5'); -- SWORD_STRAP
-INSERT INTO `bcnm_loot` VALUES ('514','645','550','6'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','737','560','6'); -- CHUNK_OF_GOLD_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','644','560','6'); -- CHUNK_OF_MYTHRIL_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','738','550','6'); -- CHUNK_OF_PLATINUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('514','702','560','6'); -- EBONY_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','700','560','6'); -- MAHOGANY_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','703','550','6'); -- PETRIFIED_LOG
-INSERT INTO `bcnm_loot` VALUES ('514','942','550','6'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('514','823','560','6'); -- SPOOL_OF_GOLD_THREAD
-INSERT INTO `bcnm_loot` VALUES ('514','830','560','6'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('514','1132','550','6'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('514','887','550','6'); -- CORAL_FRAGMENT
-INSERT INTO `bcnm_loot` VALUES ('514','902','550','6'); -- DEMON_HORN
-INSERT INTO `bcnm_loot` VALUES ('514','866','550','6'); -- HANDFUL_OF_WYVERN_SCALES
-INSERT INTO `bcnm_loot` VALUES ('514','895','560','6'); -- RAM_HORN
-INSERT INTO `bcnm_loot` VALUES ('514','1465','560','6'); -- SLAB_OF_GRANITE
-INSERT INTO `bcnm_loot` VALUES ('514','4172','560','6'); -- RERAISER
-INSERT INTO `bcnm_loot` VALUES ('514','4173','560','6'); -- HI_RERAISER
-INSERT INTO `bcnm_loot` VALUES ('514','1110','625','7'); -- VIAL_OF_BLACK_BEETLE_BLOOD
-INSERT INTO `bcnm_loot` VALUES ('514','836','625','7'); -- SQUARE_OF_DAMASCENE_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('514','658','625','7'); -- DAMASCUS_INGOT
-INSERT INTO `bcnm_loot` VALUES ('514','837','625','7'); -- SPOOL_OF_MALBORO_FIBER
-INSERT INTO `bcnm_loot` VALUES ('514','942','2000','7'); -- PHILOSOPHERS_STONE
-INSERT INTO `bcnm_loot` VALUES ('514','844','3500','7'); -- PHOENIX_FEATHER
-INSERT INTO `bcnm_loot` VALUES ('514','1132','2000','7'); -- SQUARE_OF_RAXA
-
--- compliments_to_the_chef (bcnmId 1089, LootDropId 1089)
--- Source: LSB ee1f794 scripts/battlefields/Talacca_Cove/compliments_to_the_chef.lua content.loot
--- SKIPPED: gil_not_representable:50:12000
-INSERT INTO `bcnm_loot` VALUES ('1089','4211','50','0'); -- CHARISMA_POTION
-INSERT INTO `bcnm_loot` VALUES ('1089','4213','50','0'); -- ICARUS_WING
-INSERT INTO `bcnm_loot` VALUES ('1089','4207','50','0'); -- INTELLIGENCE_POTION
-INSERT INTO `bcnm_loot` VALUES ('1089','4209','50','0'); -- MIND_POTION
-INSERT INTO `bcnm_loot` VALUES ('1089','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
-INSERT INTO `bcnm_loot` VALUES ('1089','1656','50','1'); -- BRASS_TANK
-INSERT INTO `bcnm_loot` VALUES ('1089','2146','50','1'); -- MERROW_SCALE
-INSERT INTO `bcnm_loot` VALUES ('1089','935','50','1'); -- AHRIMAN_WING
-INSERT INTO `bcnm_loot` VALUES ('1089','4751','70','2'); -- SCROLL_OF_ERASE
-INSERT INTO `bcnm_loot` VALUES ('1089','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
-INSERT INTO `bcnm_loot` VALUES ('1089','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
-INSERT INTO `bcnm_loot` VALUES ('1089','4868','50','2'); -- SCROLL_OF_DISPEL
-INSERT INTO `bcnm_loot` VALUES ('1089','4654','50','2'); -- SCROLL_OF_PROTECT_IV
-INSERT INTO `bcnm_loot` VALUES ('1089','4818','50','2'); -- SCROLL_OF_QUAKE
-INSERT INTO `bcnm_loot` VALUES ('1089','4750','50','2'); -- SCROLL_OF_RERAISE_III
-INSERT INTO `bcnm_loot` VALUES ('1089','4780','50','2'); -- SCROLL_OF_WATER_IV
-INSERT INTO `bcnm_loot` VALUES ('1089','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
-INSERT INTO `bcnm_loot` VALUES ('1089','5563','50','4'); -- CHUNK_OF_OROBON_MEAT
-INSERT INTO `bcnm_loot` VALUES ('1089','0','140','5'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1089','1765','50','5'); -- PIECE_OF_HABU_SKIN
-INSERT INTO `bcnm_loot` VALUES ('1089','830','50','5'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1089','1615','30','5'); -- BUFFALO_HORN
-INSERT INTO `bcnm_loot` VALUES ('1089','2289','30','5'); -- SQUARE_OF_WAMOURA_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1089','1829','10','5'); -- SQUARE_OF_RED_GRASS_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1089','2288','10','5'); -- SQUARE_OF_KARAKUL_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1089','1132','10','5'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('1089','1415','10','5'); -- POT_OF_URUSHI
-INSERT INTO `bcnm_loot` VALUES ('1089','0','140','6'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1089','15894','10','6'); -- BITTER_CORSET
-INSERT INTO `bcnm_loot` VALUES ('1089','16071','10','6'); -- KAWAHORI_KABUTO
-INSERT INTO `bcnm_loot` VALUES ('1089','17852','10','6'); -- REQUIEM_FLUTE
-INSERT INTO `bcnm_loot` VALUES ('1089','2241','2','6'); -- TENSION_SPRING_II
-INSERT INTO `bcnm_loot` VALUES ('1089','2249','2','6'); -- ACCELERATOR_II
-INSERT INTO `bcnm_loot` VALUES ('1089','2253','2','6'); -- ARMOR_PLATE_II
-INSERT INTO `bcnm_loot` VALUES ('1089','2265','2','6'); -- AUTO_REPAIR_KIT_II
-INSERT INTO `bcnm_loot` VALUES ('1089','2269','2','6'); -- MANA_TANK_II
-INSERT INTO `bcnm_loot` VALUES ('1089','2257','2','6'); -- STABILIZER_II
-INSERT INTO `bcnm_loot` VALUES ('1089','883','50','7'); -- BEHEMOTH_HORN
-INSERT INTO `bcnm_loot` VALUES ('1089','903','50','7'); -- DRAGON_TALON
-INSERT INTO `bcnm_loot` VALUES ('1089','685','50','7'); -- CHUNK_OF_KHROMA_ORE
-INSERT INTO `bcnm_loot` VALUES ('1089','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
-
--- happy_caster (bcnmId 1121, LootDropId 1121)
--- Source: LSB ee1f794 scripts/battlefields/Navukgo_Execution_Chamber/happy_caster.lua content.loot
--- SKIPPED: gil_not_representable:50:12000
-INSERT INTO `bcnm_loot` VALUES ('1121','4211','50','0'); -- CHARISMA_POTION
-INSERT INTO `bcnm_loot` VALUES ('1121','4213','50','0'); -- ICARUS_WING
-INSERT INTO `bcnm_loot` VALUES ('1121','4207','50','0'); -- INTELLIGENCE_POTION
-INSERT INTO `bcnm_loot` VALUES ('1121','4209','50','0'); -- MIND_POTION
-INSERT INTO `bcnm_loot` VALUES ('1121','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
-INSERT INTO `bcnm_loot` VALUES ('1121','1656','50','1'); -- BRASS_TANK
-INSERT INTO `bcnm_loot` VALUES ('1121','2146','50','1'); -- MERROW_SCALE
-INSERT INTO `bcnm_loot` VALUES ('1121','935','50','1'); -- AHRIMAN_WING
-INSERT INTO `bcnm_loot` VALUES ('1121','4751','70','2'); -- SCROLL_OF_ERASE
-INSERT INTO `bcnm_loot` VALUES ('1121','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
-INSERT INTO `bcnm_loot` VALUES ('1121','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
-INSERT INTO `bcnm_loot` VALUES ('1121','4868','50','2'); -- SCROLL_OF_DISPEL
-INSERT INTO `bcnm_loot` VALUES ('1121','4654','50','2'); -- SCROLL_OF_PROTECT_IV
-INSERT INTO `bcnm_loot` VALUES ('1121','4818','50','2'); -- SCROLL_OF_QUAKE
-INSERT INTO `bcnm_loot` VALUES ('1121','4750','50','2'); -- SCROLL_OF_RERAISE_III
-INSERT INTO `bcnm_loot` VALUES ('1121','4780','50','2'); -- SCROLL_OF_WATER_IV
-INSERT INTO `bcnm_loot` VALUES ('1121','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
-INSERT INTO `bcnm_loot` VALUES ('1121','2175','50','4'); -- CHUNK_OF_FLAN_MEAT
-INSERT INTO `bcnm_loot` VALUES ('1121','0','140','5'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1121','14536','30','5'); -- ARAKAN_SAMUE
-INSERT INTO `bcnm_loot` VALUES ('1121','17719','30','5'); -- MENSUR_EPEE
-INSERT INTO `bcnm_loot` VALUES ('1121','18389','30','5'); -- CRUDE_SWORD
-INSERT INTO `bcnm_loot` VALUES ('1121','18486','30','5'); -- WARDANCER
-INSERT INTO `bcnm_loot` VALUES ('1121','0','140','6'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1121','1765','50','6'); -- PIECE_OF_HABU_SKIN
-INSERT INTO `bcnm_loot` VALUES ('1121','830','50','6'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1121','1615','30','6'); -- BUFFALO_HORN
-INSERT INTO `bcnm_loot` VALUES ('1121','2289','30','6'); -- SQUARE_OF_WAMOURA_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1121','1829','10','6'); -- SQUARE_OF_RED_GRASS_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1121','2288','10','6'); -- SQUARE_OF_KARAKUL_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1121','1132','10','6'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('1121','1415','10','6'); -- POT_OF_URUSHI
-INSERT INTO `bcnm_loot` VALUES ('1121','883','50','7'); -- BEHEMOTH_HORN
-INSERT INTO `bcnm_loot` VALUES ('1121','903','50','7'); -- DRAGON_TALON
-INSERT INTO `bcnm_loot` VALUES ('1121','685','50','7'); -- CHUNK_OF_KHROMA_ORE
-INSERT INTO `bcnm_loot` VALUES ('1121','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
-
--- making_a_mockery (bcnmId 1152, LootDropId 1152)
--- Source: LSB ee1f794 scripts/battlefields/Jade_Sepulcher/making_a_mockery.lua content.loot
--- SKIPPED: gil_not_representable:50:8000
-INSERT INTO `bcnm_loot` VALUES ('1152','4205','50','0'); -- AGILITY_POTION
-INSERT INTO `bcnm_loot` VALUES ('1152','4203','50','0'); -- VITALITY_POTION
-INSERT INTO `bcnm_loot` VALUES ('1152','4199','50','0'); -- STRENGTH_POTION
-INSERT INTO `bcnm_loot` VALUES ('1152','4201','50','0'); -- DEXTERITY_POTION
-INSERT INTO `bcnm_loot` VALUES ('1152','2301','70','1'); -- SQUARE_OF_POLYFLAN
-INSERT INTO `bcnm_loot` VALUES ('1152','2309','50','1'); -- BUNDLE_OF_HOMUNCULUS_NERVES
-INSERT INTO `bcnm_loot` VALUES ('1152','1887','30','1'); -- GLASS_SHEET
-INSERT INTO `bcnm_loot` VALUES ('1152','703','30','1'); -- PETRIFIED_LOG
-INSERT INTO `bcnm_loot` VALUES ('1152','4765','50','2'); -- SCROLL_OF_AERO_IV
-INSERT INTO `bcnm_loot` VALUES ('1152','5074','50','2'); -- SCROLL_OF_MAIDENS_VIRELAI
-INSERT INTO `bcnm_loot` VALUES ('1152','5030','50','2'); -- SCROLL_OF_CARNAGE_ELEGY
-INSERT INTO `bcnm_loot` VALUES ('1152','4812','50','2'); -- SCROLL_OF_FLARE
-INSERT INTO `bcnm_loot` VALUES ('1152','4822','50','2'); -- SCROLL_OF_FLOOD
-INSERT INTO `bcnm_loot` VALUES ('1152','4816','50','2'); -- SCROLL_OF_TORNADO
-INSERT INTO `bcnm_loot` VALUES ('1152','4903','50','2'); -- DARK_SPIRIT_PACT
-INSERT INTO `bcnm_loot` VALUES ('1152','4902','50','2'); -- LIGHT_SPIRIT_PACT
-INSERT INTO `bcnm_loot` VALUES ('1152','2245','10','2'); -- LOUDSPEAKER_II
-INSERT INTO `bcnm_loot` VALUES ('1152','2249','10','2'); -- ACCELERATOR_II
-INSERT INTO `bcnm_loot` VALUES ('1152','2257','10','2'); -- STABILIZER_II
-INSERT INTO `bcnm_loot` VALUES ('1152','2318','50','3'); -- CHOCOBO_EGG_A_LITTLE_WARM
-INSERT INTO `bcnm_loot` VALUES ('1152','2150','50','4'); -- COLIBRI_FEATHER
-INSERT INTO `bcnm_loot` VALUES ('1152','0','140','5'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1152','645','50','5'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('1152','902','50','5'); -- DEMON_HORN
-INSERT INTO `bcnm_loot` VALUES ('1152','2006','30','5'); -- IYO_SCALE
-INSERT INTO `bcnm_loot` VALUES ('1152','1636','30','5'); -- SQUARE_OF_MOBLINWEAVE
-INSERT INTO `bcnm_loot` VALUES ('1152','670','10','5'); -- ALUMINUM_SHEET
-INSERT INTO `bcnm_loot` VALUES ('1152','2308','10','5'); -- MYTHRIL_COIL
-INSERT INTO `bcnm_loot` VALUES ('1152','0','140','6'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1152','16217','30','6'); -- IMMORTALS_CAPE
-INSERT INTO `bcnm_loot` VALUES ('1152','14944','30','6'); -- DEADEYE_GLOVES
-INSERT INTO `bcnm_loot` VALUES ('1152','17718','30','6'); -- LEECH_SCIMITAR
-INSERT INTO `bcnm_loot` VALUES ('1152','15976','30','6'); -- PIRATES_EARRING
-INSERT INTO `bcnm_loot` VALUES ('1152','738','100','7'); -- CHUNK_OF_PLATINUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('1152','645','100','7'); -- CHUNK_OF_DARKSTEEL_ORE
-INSERT INTO `bcnm_loot` VALUES ('1152','646','50','7'); -- CHUNK_OF_ADAMAN_ORE
-INSERT INTO `bcnm_loot` VALUES ('1152','739','30','7'); -- CHUNK_OF_ORICHALCUM_ORE
-INSERT INTO `bcnm_loot` VALUES ('1152','902','30','7'); -- DEMON_HORN
-
--- shadows_of_the_mind (bcnmId 1153, LootDropId 1153)
--- Source: LSB ee1f794 scripts/battlefields/Jade_Sepulcher/Shadows_of_the_Mind.lua content.loot
--- SKIPPED: gil_not_representable:50:12000
-INSERT INTO `bcnm_loot` VALUES ('1153','4211','50','0'); -- CHARISMA_POTION
-INSERT INTO `bcnm_loot` VALUES ('1153','4213','50','0'); -- ICARUS_WING
-INSERT INTO `bcnm_loot` VALUES ('1153','4207','50','0'); -- INTELLIGENCE_POTION
-INSERT INTO `bcnm_loot` VALUES ('1153','4209','50','0'); -- MIND_POTION
-INSERT INTO `bcnm_loot` VALUES ('1153','1886','50','1'); -- BOTTLE_OF_SIEGLINDE_PUTTY
-INSERT INTO `bcnm_loot` VALUES ('1153','1656','50','1'); -- BRASS_TANK
-INSERT INTO `bcnm_loot` VALUES ('1153','2146','50','1'); -- MERROW_SCALE
-INSERT INTO `bcnm_loot` VALUES ('1153','935','50','1'); -- AHRIMAN_WING
-INSERT INTO `bcnm_loot` VALUES ('1153','4751','70','2'); -- SCROLL_OF_ERASE
-INSERT INTO `bcnm_loot` VALUES ('1153','4736','70','2'); -- SCROLL_OF_PROTECTRA_IV
-INSERT INTO `bcnm_loot` VALUES ('1153','4760','50','2'); -- SCROLL_OF_BLIZZARD_IV
-INSERT INTO `bcnm_loot` VALUES ('1153','4868','50','2'); -- SCROLL_OF_DISPEL
-INSERT INTO `bcnm_loot` VALUES ('1153','4654','50','2'); -- SCROLL_OF_PROTECT_IV
-INSERT INTO `bcnm_loot` VALUES ('1153','4818','50','2'); -- SCROLL_OF_QUAKE
-INSERT INTO `bcnm_loot` VALUES ('1153','4750','50','2'); -- SCROLL_OF_RERAISE_III
-INSERT INTO `bcnm_loot` VALUES ('1153','4780','50','2'); -- SCROLL_OF_WATER_IV
-INSERT INTO `bcnm_loot` VALUES ('1153','2319','50','3'); -- CHOCOBO_EGG_SOMEWHAT_WARM
-INSERT INTO `bcnm_loot` VALUES ('1153','2148','50','4'); -- PUK_WING
-INSERT INTO `bcnm_loot` VALUES ('1153','0','140','5'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1153','17720','30','5'); -- COMPANY_FLEURET
-INSERT INTO `bcnm_loot` VALUES ('1153','18026','30','5'); -- MAGNET_KNIFE
-INSERT INTO `bcnm_loot` VALUES ('1153','15528','30','5'); -- SACRIFICE_TORQUE
-INSERT INTO `bcnm_loot` VALUES ('1153','18114','30','5'); -- TOURNAMENT_LANCE
-INSERT INTO `bcnm_loot` VALUES ('1153','0','140','6'); -- NONE
-INSERT INTO `bcnm_loot` VALUES ('1153','1765','50','6'); -- PIECE_OF_HABU_SKIN
-INSERT INTO `bcnm_loot` VALUES ('1153','830','50','6'); -- SQUARE_OF_RAINBOW_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1153','1615','30','6'); -- BUFFALO_HORN
-INSERT INTO `bcnm_loot` VALUES ('1153','2289','30','6'); -- SQUARE_OF_WAMOURA_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1153','1829','10','6'); -- SQUARE_OF_RED_GRASS_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1153','2288','10','6'); -- SQUARE_OF_KARAKUL_CLOTH
-INSERT INTO `bcnm_loot` VALUES ('1153','1132','10','6'); -- SQUARE_OF_RAXA
-INSERT INTO `bcnm_loot` VALUES ('1153','1415','10','6'); -- POT_OF_URUSHI
-INSERT INTO `bcnm_loot` VALUES ('1153','883','50','7'); -- BEHEMOTH_HORN
-INSERT INTO `bcnm_loot` VALUES ('1153','903','50','7'); -- DRAGON_TALON
-INSERT INTO `bcnm_loot` VALUES ('1153','685','50','7'); -- CHUNK_OF_KHROMA_ORE
-INSERT INTO `bcnm_loot` VALUES ('1153','2228','50','7'); -- CHUNK_OF_LUMINIUM_ORE
