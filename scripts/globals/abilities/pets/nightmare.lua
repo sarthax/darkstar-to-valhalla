@@ -38,7 +38,7 @@ function onPetAbility(target, pet, skill)
         -- LSB: strip Dia/Bio then apply Bio alongside Sleep
         target:delStatusEffectSilent(EFFECT_DIA);
         target:delStatusEffectSilent(EFFECT_BIO);
-        target:addStatusEffect(EFFECT_BIO,2,3,duration,FLAG_ERASABLE,10);
+        target:addStatusEffect(EFFECT_BIO,2,3,duration,EFFECTFLAG_ERASABLE,10);
     end
 
     return EFFECT_SLEEP_I;
