@@ -22,6 +22,10 @@ end;
 
 function onMobSpawn(mob)
     JobSpecialMix.onSpawn(mob);
+    mob:setMod(MOD_UDMGMAGIC, -5000);
+    mob:setMod(MOD_UDMGBREATH, -5000);
+    mob:setMod(MOD_UDMGRANGE, -5000);
+    mob:setMod(MOD_UDMGPHYS, -5000);
 end;
 
 -----------------------------------

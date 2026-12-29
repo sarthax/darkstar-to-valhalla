@@ -40,6 +40,7 @@ UPDATE `mob_pools` SET cmbDmgMult = 150 WHERE `poolid` = 795;
 -- Ocean_Sahagin poolid 2938 (cmbDmgMult 100->150)
 UPDATE `mob_pools` SET cmbDmgMult = 150 WHERE `poolid` = 2938;
 
+-- Sea_Horror pool 3522 shared by Mhaura+Selbina ships (same NM; intentional)
 -- Sea_Horror poolid 3522 (immunity 0->1; cmbDmgMult 100->150)
 UPDATE `mob_pools` SET immunity = 1, cmbDmgMult = 150 WHERE `poolid` = 3522;
 
