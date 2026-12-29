@@ -78,9 +78,8 @@ function onRegionEnter(player,region)
     {
         [1] = function (x)  -- Windurst Mission 1-3, final cutscene with Leepe-Hoppe
             -- If we're on Windurst Mission 1-3
-            -- Status 2 = Valhalla both-offerings done; also accept 3 for anyone mid-LSB ladder
-            local ms = player:getVar("MissionStatus");
-            if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and (ms == 2 or ms == 3)) then
+            -- Valhalla: CS 146 only at MissionStatus 2 (both offerings done)
+            if (player:getCurrentMission(WINDURST) == THE_PRICE_OF_PEACE and player:getVar("MissionStatus") == 2) then
                 player:startEvent(0x0092);
             end
         end,
@@ -110,7 +109,6 @@ function onEventFinish(player,csid,option)
         player:setHomePoint();
         player:messageSpecial(HOMEPOINT_SET);
     elseif (csid == 146) then -- Returned from Giddeus, Windurst 1-3
-        -- Valhalla finish ladder: region CS advances to status 3 for guard turn-in
         player:setVar("MissionStatus", 3);
         player:setVar("ghoo_talk", 0);
         player:setVar("laa_talk", 0);
