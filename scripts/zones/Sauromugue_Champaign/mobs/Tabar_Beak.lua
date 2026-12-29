@@ -3,6 +3,9 @@
 --  MOB: Tabar Beak
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 require("scripts/globals/fieldsofvalor");
 require("scripts/zones/Sauromugue_Champaign/MobIDs");
 

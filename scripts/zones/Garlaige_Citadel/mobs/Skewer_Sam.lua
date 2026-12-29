@@ -3,6 +3,9 @@
 --   NM: Skewer_Sam
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 -----------------------------------
 -- onMobDeath
 -----------------------------------

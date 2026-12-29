@@ -3,6 +3,9 @@
 --  MOB: Cockatrice
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 require("scripts/globals/groundsofvalor");
 
 -----------------------------------

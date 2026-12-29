@@ -3,6 +3,9 @@
 --  MOB: Sand Cockatrice
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 require("scripts/globals/fieldsofvalor");
 
 -----------------------------------

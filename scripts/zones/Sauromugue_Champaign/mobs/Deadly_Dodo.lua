@@ -3,6 +3,9 @@
 --  NM:  Deadly_Dodo
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 -----------------------------------
 -- onMobDeath
 -----------------------------------

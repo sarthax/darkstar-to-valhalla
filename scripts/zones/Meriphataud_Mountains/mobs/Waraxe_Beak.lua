@@ -3,6 +3,9 @@
 --  NM:  Waraxe_Beak
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 -----------------------------------
 -- onMobDeath
 -----------------------------------

@@ -2,6 +2,9 @@
 -- Area: Nyzul Isle
 --   NM: Pelican
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/cockatrice") }
+
 -- 2026-09-03: real random floor NM (BG Wiki/FFXIclopedia: floor-section 5 pool, Notorious
 -- Monsters "summoned by the archaic ramparts"). Real, pre-existing mob_spawn_points row (zone 77)
 -- -- just never wired to anything before. Drops a real Armoury Crate 100% of the time and has a

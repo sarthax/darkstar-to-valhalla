@@ -3,6 +3,9 @@
 --   NM: Pelican
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 -----------------------------------
 -- onMobDeath
 -----------------------------------

@@ -4,6 +4,9 @@
 -- Note: Place Holder for Pelican
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/cockatrice") }
+
+
 require("scripts/globals/groundsofvalor");
 require("scripts/zones/Kuftal_Tunnel/MobIDs");
 
