@@ -7,6 +7,7 @@
 -----------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
+require("scripts/globals/magic");
 require("scripts/globals/msg");
 
 -- these are the quadavs that the thf af1 item can be stolen from
@@ -66,9 +67,28 @@ function onUseAbility(player,target,ability,action)
         player:addItem(stolen);
         target:itemStolen();
         ability:setMsg(125); -- Item stolen successfully
+        -- Aura Steal does not trigger on successful item steal
+        return stolen;
     else
         ability:setMsg(153); -- Failed to steal
         action:animation(target:getID(), 182);
+    end
+
+    -- Aura Steal (TRAIT_AURA_STEAL = 75): chance to steal a beneficial effect on item-steal miss.
+    if (player:hasTrait(75)) then
+        local resist = applyResistanceAbility(player, target, ELE_DARK, 0, player:getStat(MOD_INT) / 2);
+        if (resist >= 0.25) then
+            local auraStealChance = math.min(player:getMerit(MERIT_AURA_STEAL), 95);
+            if (math.random(100) <= auraStealChance) then
+                local effect = target:stealStatusEffect();
+                if (effect ~= nil) then
+                    player:addStatusEffect(effect:getType(), effect:getPower(), effect:getTickCount(), effect:getDuration());
+                    ability:setMsg(125);
+                    action:animation(target:getID(), 181);
+                    return effect:getType();
+                end
+            end
+        end
     end
 
     return stolen;
