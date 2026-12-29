@@ -784,6 +784,9 @@ local function resumeEscort(npc, fromEscape)
     npc:setLocalVar("tooFarTicks", 0)
 
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
     if fromEscape and npc:getLocalVar("preEscapeState") == STATE_BRANCHING and resumeBranch(npc, instance) then
         return
     end
@@ -799,6 +802,9 @@ end
 -- proximity logic needs its own poll loop rather than relying on that callback.
 local function tick(npc)
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         return
     end

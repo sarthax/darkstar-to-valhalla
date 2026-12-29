@@ -186,6 +186,9 @@ function onMobFight(mob, target)
     local step = mob:getLocalVar("HH_TransStep")
     if step > 0 and os.time() >= mob:getLocalVar("HH_TransAt") then
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
         if step == 1 then
             local uka = instance and not tpz.heroines.isSix(mob) and instance:getEntity(bit.band(UKA_TOTLIHN, 0xFFF), TYPE_NPC)
             if uka then
@@ -208,6 +211,9 @@ function onMobFight(mob, target)
         -- Eternal Heart follows ~5s later (chant), then resolves FEH_RESOLVE_DELAY after that.
         mob:setLocalVar("HH_Phase", 2)
         local instance = mob:getInstance()
+        if (instance == nil) then
+            return
+        end
         local uka = instance and not tpz.heroines.isSix(mob) and instance:getEntity(bit.band(UKA_TOTLIHN, 0xFFF), TYPE_NPC)
         if uka then
             for _, v in pairs(instance:getChars()) do

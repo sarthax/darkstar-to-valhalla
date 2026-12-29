@@ -671,7 +671,12 @@ function finishPickSetPoint(instance)
             local rune = instance:getEntity(bit.band(NyzulIsle.npcs.RUNE_OF_TRANSFER_ENTRANCE, 0xFFF), TYPE_NPC)
             if rune then
                 rune:timer(9000, function(m)
-                    m:getInstance():setProgress(15)
+                    do
+                        local _inst = m:getInstance()
+                        if (_inst ~= nil) then
+                            _inst:setProgress(15)
+                        end
+                    end
                 end)
             end
 
@@ -794,6 +799,9 @@ end
 
 function onEventFinish(player, csid, option)
     local instance = player:getInstance()
+    if (instance == nil) then
+        return
+    end
     dbgPrint(string.format("[NYZUL RUNE DEBUG] onEventFinish: player=%s csid=%s option=%s pos=(%.2f,%.2f,%.2f)",
         player:getName(), tostring(csid), tostring(option), player:getXPos(), player:getYPos(), player:getZPos()))
 

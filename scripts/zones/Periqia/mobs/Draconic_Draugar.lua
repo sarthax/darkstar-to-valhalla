@@ -4,6 +4,9 @@
 -----------------------------------
 function onMobEngaged(mob, target)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     local mobID = mob:getID()
 
     -- The Wyvern's DB spawn point is a (1,1,1) placeholder (instance_loader has no pet attach), so
@@ -24,6 +27,9 @@ end
 
 function onMobDespawn(mob)
     local instance = mob:getInstance()
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 1)
 end
 

@@ -133,6 +133,9 @@ function onMobDeath(mob, player, isKiller)
     -- Loss if Naja dies. Since player will be nil here, it'll only show once.
     mob:showText(mob,NyzulIsle.text.ABQUHBAH);
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     instance:fail();
 end;
 

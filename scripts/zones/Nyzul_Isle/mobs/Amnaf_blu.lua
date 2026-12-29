@@ -11,6 +11,9 @@ require("scripts/globals/status");
 
 function onMobSpawn(mob)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
 
     -- Stage 2 Adjustments
     if (instance:getProgress() >= 10) then
@@ -56,6 +59,9 @@ function onMobEngaged(mob,target)
     if (form1Gears == 0) then
         mob:showText(mob,NyzulIsle.text.FORMATION_GELINCIK);
         local instance = mob:getInstance();
+        if (instance == nil) then
+            return
+        end
         SpawnMob(NyzulIsle.mobs[58].IMPERIAL_GEAR1,instance):updateEnmity(target);
         SpawnMob(NyzulIsle.mobs[58].IMPERIAL_GEAR2,instance):updateEnmity(target);
         SpawnMob(NyzulIsle.mobs[58].IMPERIAL_GEAR3,instance):updateEnmity(target);
@@ -100,6 +106,9 @@ function onMobFight(mob,target)
         if (mob:getLocalVar("DespawnSignal") == 0) then
             mob:setLocalVar("DespawnSignal", 1);
             local instance = mob:getInstance();
+            if (instance == nil) then
+                return
+            end
             instance:setProgress(instance:getProgress() + 10);
         end
     end
@@ -132,5 +141,8 @@ end;
 
 function onMobDespawn(mob)
     local instance = mob:getInstance();
+    if (instance == nil) then
+        return
+    end
     instance:setProgress(instance:getProgress() + 10);
 end;

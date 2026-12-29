@@ -37,6 +37,9 @@ function onTrigger(player, npc)
         player:getName(), npc:getID(), tostring(npc:getStatus()), tostring(npc:AnimationSub())))
 
     local instance = npc:getInstance()
+    if (instance == nil) then
+        return
+    end
     if not instance then
         dbgPrint("[LAMP DEBUG] onTrigger: npc:getInstance() returned nil -- aborting")
         return
