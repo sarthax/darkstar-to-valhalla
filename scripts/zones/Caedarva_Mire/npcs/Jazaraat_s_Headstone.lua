@@ -68,5 +68,8 @@ function onEventFinish(player,csid,option)
         player:setVar("AhtUrganStatus", 1);
     elseif (csid == 9) then
         player:setVar("AhtUrganStatus", 3);
+        if (player:hasKeyItem(VIAL_OF_SPECTRAL_SCENT)) then
+            player:delKeyItem(VIAL_OF_SPECTRAL_SCENT);
+        end
     end
 end;

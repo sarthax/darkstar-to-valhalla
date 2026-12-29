@@ -6,6 +6,7 @@ package.loaded["scripts/zones/Jade_Sepulcher/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 require("scripts/zones/Jade_Sepulcher/TextIDs");
 
 ----------------------------------------

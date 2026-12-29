@@ -89,8 +89,8 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    printf("Update CSID: %u",csid);
-    printf("Update RESULT: %u",option);
+    -- printf("Update CSID: %u",csid);
+    -- printf("Update RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -98,8 +98,8 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    printf("Finish CSID: %u",csid);
-    printf("Finish RESULT: %u",option);
+    -- printf("Finish CSID: %u",csid);
+    -- printf("Finish RESULT: %u",option);
 
     if(csid == 203) then
         player:setPos(-444,-4,420,127);

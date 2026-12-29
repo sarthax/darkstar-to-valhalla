@@ -21,10 +21,7 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    if (player:getCurrentMission(TOAU) == PATH_OF_DARKNESS and player:getVar("AhtUrganStatus") > 0) then
-        return;
-    end
-
+    -- Allow re-entry during Path of Darkness (status > 0); do not softlock the door.
     npc:openDoor(npc:getID());
 end;
 
@@ -33,8 +30,8 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    printf("CSID: %u",csid);
-    printf("RESULT: %u",option);
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------

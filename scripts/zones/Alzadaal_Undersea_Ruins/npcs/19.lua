@@ -6,6 +6,7 @@ package.loaded["scripts/zones/Alzadaal_Undersea_Ruins/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Alzadaal_Undersea_Ruins/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

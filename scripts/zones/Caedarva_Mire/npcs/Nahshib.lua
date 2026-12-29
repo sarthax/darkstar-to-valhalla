@@ -80,6 +80,7 @@ function onEventFinish(player,csid,option)
     if (csid == 5 and option == 1) then
         player:delKeyItem(SUPPLIES_PACKAGE);
         player:setVar("AhtUrganStatus",1);
+        player:addCurrency("imperial_standing", 150);
 
     -- SHADES OF VENGEANCE
     elseif (csid == 22) then
