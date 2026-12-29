@@ -1227,7 +1227,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,788);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,920);
 INSERT INTO `mob_skill_lists` VALUES ('Grav_iton',282,921);
 -- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1724);
-INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723); -- ill_wind LSB ee1f794
+-- INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1723);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1722);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1721);
 INSERT INTO `mob_skill_lists` VALUES ('Vulpangue',286,1720);
@@ -1258,7 +1258,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,478);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,479);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,484);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
--- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
+INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156); -- marrow_drain LSB ee1f794
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
 -- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
