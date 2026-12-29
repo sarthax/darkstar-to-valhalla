@@ -27,6 +27,7 @@
 #include "../../common/cbasetypes.h"
 #include <string>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 class CCharEntity;
@@ -53,8 +54,18 @@ namespace gardenutils
     void                      GrowToNextStage(CItemFlowerpot* PItem, bool growFromFeed = false);
     uint8                     GetStageDuration(CItemFlowerpot* PItem, bool growFromFeed = false);
 
-    // GM debug helper behind the !garden command; returns text lines
-    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter);
+    // GM debug helper behind the !garden command; returns text lines.
+    // slotFilter < 0  => all slots; containerFilter < 0 => both Mog Safe containers.
+    // Mutating actions with a legacy slot-only filter fail closed when that slot
+    // matches pots in more than one Safe (see sarthax#60 / GARD-09).
+    std::string DebugCommand(CCharEntity* PChar, const std::string& action, int32 value, int32 slotFilter, int32 containerFilter = -1);
+
+    // Pure selection policy for offline tests (no CharEntity / DB).
+    // candidates are already known flowerpot (container,slot) locations.
+    // On success, outSelected receives the pots that may be mutated / listed.
+    // Returns empty string on success, or a stable error message on refusal.
+    std::string SelectDebugTargets(const std::vector<std::pair<uint8, uint8>>& candidates, const std::string& action, int32 slotFilter,
+                                   int32 containerFilter, std::vector<std::pair<uint8, uint8>>& outSelected);
 } // namespace gardenutils
 
 #endif // _GARDENUTILS_H
