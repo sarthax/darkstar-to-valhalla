@@ -1,3 +1,4 @@
+-- SHARED-POOL NOTE: Aquarius/Unut/Ellyllon pools also on Nyzul (zone 77) same names.
 -- nm-scripts-6: mob_pools fills ONLY when currently 0 / default
 -- immunity: fill only if immunity = 0
 -- cmbDmgMult: fill only if cmbDmgMult = 100 (schema default)

@@ -25,6 +25,8 @@ end;
 function onMobSpawn(mob)
     -- LSB BASE_DAMAGE_MULTIPLIER 150 -> cmbDmgMult SQL if default 100
     -- TODO(DSP): LSB *_RES_RANK mods — no MOD_*_RES_RANK in status.lua
+    mob:setMod(MOD_DEF, 1100);
+
 end;
 
 -- LSB also has spell/skill-choose or additional-effect tables — not ported (no DSP equivalents).
