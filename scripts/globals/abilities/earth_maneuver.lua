@@ -28,16 +28,20 @@ end;
 -----------------------------------
 
 function onUseAbility(player,target,ability)
+    local pet = target:getPet();
+    if (pet == nil) then
+        return 0;
+    end
 
     local burden = 15;
-    if (target:getStat(MOD_VIT) < target:getPet():getStat(MOD_VIT)) then
+    if (target:getStat(MOD_VIT) < pet:getStat(MOD_VIT)) then
         burden = 20;
     end
 
     local overload = target:addBurden(ELE_EARTH-1, burden);
 
     if (overload ~= 0 and
-        (player:getMod(MOD_PREVENT_OVERLOAD) > 0 or player:getPet():getMod(MOD_PREVENT_OVERLOAD) > 0) and
+        (player:getMod(MOD_PREVENT_OVERLOAD) > 0 or (player:getPet() ~= nil and player:getPet():getMod(MOD_PREVENT_OVERLOAD) or 0) > 0) and
         player:delStatusEffectSilent(EFFECT_WATER_MANEUVER)) then
         overload = 0;
     end
