@@ -4,6 +4,8 @@
 --
 -----------------------------------
 
+package.loaded["scripts/zones/Lufaise_Meadows/TextIDs"] = nil;
+require("scripts/zones/Lufaise_Meadows/TextIDs");
 require("scripts/globals/settings");
 require("scripts/globals/zone");
 require("scripts/globals/keyitems");
