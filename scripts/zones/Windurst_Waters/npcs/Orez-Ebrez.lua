@@ -14,7 +14,7 @@ require("scripts/zones/Windurst_Waters/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -41,8 +41,10 @@ function onTrigger(player,npc)
         0x30A8,   552,3,     --Hachimaki
         0x30D2,  1800,3,     --Cotton Headband
         0x30A0,   151,3,     --Bronze Cap
-        0x30A1,  1471,3      --Brass Cap
-    } 
+        0x30A1,  1471,3, --Brass Cap
+
+     0x30FF,750,3,        -- LSB ee1f794
+}
     showNationShop(player, NATION_WINDURST, stock);
 
 end;

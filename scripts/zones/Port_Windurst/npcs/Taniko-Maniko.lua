@@ -14,7 +14,7 @@ require("scripts/zones/Port_Windurst/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -41,11 +41,20 @@ function onTrigger(player,npc)
         0x4180,   309,3,     --Bronze Zaghnal
         0x41C0,    97,3,     --Harpoon
         0x4300,    39,3,     --Shortbow
-        0x43A7,     4,3      --Bone Arrow
-    }
+        0x43A7,     4,3, --Bone Arrow
+
+     0x4007,900,3,        -- LSB ee1f794
+     0x4017,1690,3,        -- LSB ee1f794
+     0x4040,156,3,        -- LSB ee1f794
+     0x4041,930,3,        -- LSB ee1f794
+     0x4042,2030,3,        -- LSB ee1f794
+     0x4080,3495,3,        -- LSB ee1f794
+     0x4092,672,3,        -- LSB ee1f794
+     0x40B5,1860,3,        -- LSB ee1f794
+}
     showNationShop(player, NATION_WINDURST, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate
