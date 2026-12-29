@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: La Vaule [S]
 --   NM: Shatterskull Mippdapp (spawn name ShatterskullMi)
--- Ported from LSB ee1f794 gnole transform via Valhalla Fusty_Gnole pattern
+-- Ported from LSB ee1f794 gnole mixin: roam 300s, fight 60s transform
 -----------------------------------
 
 -----------------------------------
@@ -18,27 +18,22 @@ end;
 
 function onMobRoam(mob)
     local transformTime = mob:getLocalVar("transformTime");
-    if (mob:AnimationSub() == 0 and os.time() - transformTime > 300) then
-        mob:AnimationSub(1);
-        mob:setLocalVar("transformTime", os.time());
-    elseif (mob:AnimationSub() == 1 and os.time() - transformTime > 300) then
-        mob:AnimationSub(0);
+    if (os.time() - transformTime >= 300) then
+        mob:AnimationSub((mob:AnimationSub() + 1) % 2);
         mob:setLocalVar("transformTime", os.time());
     end
 end;
 
 -----------------------------------
--- onMobEngaged
+-- onMobFight
 -----------------------------------
 
-function onMobEngaged(mob, target)
-    local changeTime = mob:getLocalVar("changeTime");
-    if (mob:AnimationSub() == 0 and mob:getBattleTime() - changeTime > 45) then
-        mob:AnimationSub(1);
-        mob:setLocalVar("changeTime", mob:getBattleTime());
-    elseif (mob:AnimationSub() == 1 and mob:getBattleTime() - changeTime > 45) then
-        mob:AnimationSub(0);
-        mob:setLocalVar("changeTime", mob:getBattleTime());
+function onMobFight(mob, target)
+    -- LSB gnole COMBAT_TICK: transform every 60s
+    local transformTime = mob:getLocalVar("transformTime");
+    if (os.time() - transformTime >= 60) then
+        mob:AnimationSub((mob:AnimationSub() + 1) % 2);
+        mob:setLocalVar("transformTime", os.time());
     end
 end;
 
