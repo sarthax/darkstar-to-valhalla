@@ -14,7 +14,7 @@ require("scripts/zones/Port_Windurst/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -39,11 +39,14 @@ function onTrigger(player,npc)
         0x3138,   216,3,     --Robe
         0x3118,   604,3,     --Leather Vest
         0x31B0,  1363,3,     --Gloves
-        0x31B8,   118,3      --Cuffs
-    } 
+        0x31B8,   118,3, --Cuffs
+
+     0x30A6,3912,2,        -- LSB ee1f794
+     0x30A7,7638,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_WINDURST, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

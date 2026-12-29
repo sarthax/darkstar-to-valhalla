@@ -1,6 +1,6 @@
 -----------------------------------
 -- Area: Lower Jeuno
--- NPC: 
+-- NPC:
 -- Standard Merchant NPC
 -----------------------------------
 
@@ -13,26 +13,28 @@ require("scripts/zones/Lower_Jeuno/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
 -----------------------------------
 
 function onTrigger(player,npc)
-    
+
 player:showText(npc,PAWKRIX_SHOP_DIALOG);
 
 stock = {0x0277,36,   -- Horo Flour
      0x116A,276,  -- Goblin Bread
      0x11BB,650,  -- Goblin Pie
      0x118F,35,   -- Goblin Chocolate
-     0x11BF,1140, -- Goblin Mushpot 
+     0x11BF,1140, -- Goblin Mushpot
      0x03B8,515,  -- Poison Flour
-     0x04D7,490}  -- Goblin Doll
- 
+     0x04D7,490,
+     0xFFE,150000,        -- LSB ee1f794
+}  -- Goblin Doll
+
 showShop(player, STATIC, stock);
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate

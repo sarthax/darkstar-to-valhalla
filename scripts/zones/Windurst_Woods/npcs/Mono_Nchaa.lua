@@ -14,7 +14,7 @@ require("scripts/zones/Windurst_Woods/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-end; 
+end;
 
 -----------------------------------
 -- onTrigger Action
@@ -30,11 +30,18 @@ function onTrigger(player,npc)
 
         0x43A7,     4,3,     --Bone Arrow
         0x43B8,     5,3,     --Crossbow Bolt
-        0x1391,  2649,3      --Scroll of Hunter's Prelude
-    }
+        0x1391,  2649,3, --Scroll of Hunter's Prelude
+
+     0x4300,43,2,        -- LSB ee1f794
+     0x4301,536,2,        -- LSB ee1f794
+     0x4302,7920,1,        -- LSB ee1f794
+     0x4380,1750,2,        -- LSB ee1f794
+     0x43AB,140,1,        -- LSB ee1f794
+     0x43AC,140,1,        -- LSB ee1f794
+}
     showNationShop(player, NATION_WINDURST, stock);
 
-end; 
+end;
 
 -----------------------------------
 -- onEventUpdate
