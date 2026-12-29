@@ -15,9 +15,10 @@ require("scripts/globals/status");
 
 function onMobFight(mob, target)
     local mobId = mob:getID();
+    local bf = mob:getBattlefield();
 
     -- ASA-4: Astral Flow Behavior - Guaranteed to Use At Least 5 times before killable, at specified intervals.
-    if (mob:getBattlefield():getBcnmID() == 420 and GetMobAction(mobId) == ACTION_ATTACK) then
+    if (bf ~= nil and bf:getBcnmID() == 420 and GetMobAction(mobId) == ACTION_ATTACK) then
         local astralFlows = mob:getLocalVar("astralflows");
         if ((astralFlows == 0 and mob:getHPP() <= 80)
         or (astralFlows == 1 and mob:getHPP() <= 60)
@@ -39,8 +40,9 @@ end;
 -----------------------------------
 
 function onMobSpawn(mob)
+    local bf = mob:getBattlefield();
     -- ASA-4: Avatar is Unkillable Until Its Used Astral Flow At Least 5 times At Specified Intervals
-    if (mob:getBattlefield():getBcnmID() == 420) then
+    if (bf ~= nil and bf:getBcnmID() == 420) then
         mob:setLocalVar("astralflows",0);
         mob:setUnkillable(true);
     end
@@ -52,6 +54,7 @@ end;
 
 function onMobDeath(mob, player, isKiller)
     local bf = mob:getBattlefield();
+    -- Waking the Beast (bcnm 419): kill elemental adds (#235 / #149)
     if (bf ~= nil and bf:getBcnmID() == 419) then
         if (isKiller) then
             for i = 1, 4 do
@@ -63,7 +66,7 @@ function onMobDeath(mob, player, isKiller)
         end
         return;
     end
-    if (mob:getBattlefield():getBcnmID() ~= 420) then
+    if (bf ~= nil and bf:getBcnmID() ~= 420) then
         player:setVar("BCNM_Killed",1);
         record = 300;
         partyMembers = 6;
