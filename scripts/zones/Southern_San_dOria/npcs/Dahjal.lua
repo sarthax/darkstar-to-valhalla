@@ -1,13 +1,13 @@
 -----------------------------------
 -- Area: Southern San d'Oria
 -- NPC:  Dahjal
--- first in conquest Npc
--- @zone 230
--- !pos
+-- Member of the traveling troupe. Only appears if Bastok is in 1st and there is NOT a tie
+-- !pos 177.985 -8.800 177.646 230
 -----------------------------------
 package.loaded["scripts/zones/Southern_San_dOria/TextIDs"] = nil;
 -----------------------------------
 
+require("scripts/globals/conquest");
 require("scripts/zones/Southern_San_dOria/TextIDs");
 
 -----------------------------------
@@ -15,14 +15,6 @@ require("scripts/zones/Southern_San_dOria/TextIDs");
 -----------------------------------
 
 function onTrade(player,npc,trade)
-    if (FlyerForRegine == 1) then
-        count = trade:getItemCount();
-        MagicFlyer = trade:hasItemQty(532,1);
-        if (MagicFlyer == true and count == 1) then
-            player:messageSpecial(FLYER_REFUSED);
-        end
-    end
-
 end;
 
 -----------------------------------
@@ -30,7 +22,13 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    local pNation = player:getNation();
 
+    if (pNation == NATION_BASTOK) then
+        player:showText(npc, DAHJAL_BASTOK_CIT);
+    else
+        player:showText(npc, DAHJAL_NOT_BASTOK_CIT);
+    end
 end;
 
 -----------------------------------
@@ -38,8 +36,6 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -47,6 +43,4 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
