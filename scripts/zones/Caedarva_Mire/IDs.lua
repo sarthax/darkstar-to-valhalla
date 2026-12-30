@@ -33,6 +33,9 @@ zones[CAEDARVA_MIRE] =
         MEMBER_NO_REQS           = 7469, -- Not all of your party members meet the requirements for this objective. Unable to enter area.
         MEMBER_TOO_FAR           = 7473, -- One or more party members are too far away from the entrance. Unable to enter area.
         JAZARAATS_HEADSTONE      = 7525, -- The name Sir Jazaraat is engraved on the headstone...
+        -- Wayward Automaton (LSB ee1f794 Caedarva_Mire/IDs.lua)
+        SOMEONE_SLIPPED          = 7600, -- It looks like someone slipped here...
+        HIDEOUS_BEAST_EMERGES    = 7601, -- A hideous beast emerges from the depths of the swamp!
         SEAPRINCES_TOMBSTONE     = 8049, -- It appears to be the grave of a great soul to an age long past.
         HOMEPOINT_SET            = 8975, -- Home point set!
         COMMON_SENSE_SURVIVAL    = 9055, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
