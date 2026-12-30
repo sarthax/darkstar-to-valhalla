@@ -819,7 +819,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Pixie',195,2197);
 INSERT INTO `mob_skill_lists` VALUES ('Pixie',195,2198);
 INSERT INTO `mob_skill_lists` VALUES ('Pixie',195,2199);
 INSERT INTO `mob_skill_lists` VALUES ('Pixie',195,2200);
--- INSERT INTO `mob_skill_lists` VALUES ('Poroggo',196,1957);
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',196,1957); -- frog song (LSB ee1f794 mob_skill_lists poroggo)
 INSERT INTO `mob_skill_lists` VALUES ('Poroggo',196,1958);
 INSERT INTO `mob_skill_lists` VALUES ('Poroggo',196,1959);
 INSERT INTO `mob_skill_lists` VALUES ('Poroggo',196,1960);
@@ -2889,7 +2889,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Pantagruel',825,2367); -- moribund hack
 
 INSERT INTO `mob_skill_lists` VALUES ('Piasa',826,1445); -- damnation dive
 
--- INSERT INTO `mob_skill_lists` VALUES ('Poroggo_Dom_Juan',827,1957); -- frog song
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo_Dom_Juan',827,1957); -- frog song (LSB ee1f794 abyssea_la_theine Poroggo_Dom_Juan)
 INSERT INTO `mob_skill_lists` VALUES ('Poroggo_Dom_Juan',827,1959); -- water bomb
 
 INSERT INTO `mob_skill_lists` VALUES ('Toppling_Tuber',828,308); -- frog kick
