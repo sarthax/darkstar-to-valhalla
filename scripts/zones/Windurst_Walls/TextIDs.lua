@@ -24,3 +24,4 @@ SCAVNIX_SHOP_DIALOG = 8670; -- I'm goood Goblin from underwooorld.I find lotshhh
 
 -- conquest Base
 CONQUEST_BASE = 0;
+RETRIBUTION_LEARNED = 9058; -- You have learned the weapon skill Retribution! -- from LSB ee1f794 IDs.lua, adjusted by DSP/LSB delta of nearby shared TextIDs
