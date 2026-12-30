@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Konschtat_Highlands/TextIDs"] = nil;
 
 require("scripts/globals/missions");
 require("scripts/zones/Konschtat_Highlands/TextIDs");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action

@@ -31,6 +31,9 @@ end;
 function onTrigger(player,npc)
     if (player:getCurrentMission(COP) == SLANDEROUS_UTTERINGS and player:getVar("PromathiaStatus") == 1) then
         player:startEvent(0x000D);
+    elseif (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus") == 2) then
+        -- LSB 6_4_One_to_be_Feared: Iron Gate CS 31 before BCNM
+        player:startEvent(0x001F);
     elseif (EventTriggerBCNM(player,npc)) then
         return;
     elseif (player:getCurrentMission(COP) > THE_WARRIOR_S_PATH) then
@@ -66,5 +69,7 @@ function onEventFinish(player,csid,option)
         player:completeMission(COP,SLANDEROUS_UTTERINGS);
         player:addMission(COP,THE_ENDURING_TUMULT_OF_WAR);
         player:addTitle(THE_LOST_ONE);
+    elseif (csid == 0x001F) then
+        player:setVar("PromathiaStatus",3);
     end
 end;

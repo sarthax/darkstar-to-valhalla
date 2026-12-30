@@ -11,6 +11,8 @@ require("scripts/globals/quests");
 require("scripts/globals/settings");
 require("scripts/globals/titles");
 require("scripts/zones/Windurst_Waters/TextIDs");
+require("scripts/globals/missions");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action

@@ -11,6 +11,7 @@ require("scripts/globals/icanheararainbow");
 require("scripts/globals/quests");
 require("scripts/globals/settings");
 require("scripts/globals/titles");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade

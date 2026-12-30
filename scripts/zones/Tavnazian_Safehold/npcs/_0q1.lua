@@ -21,7 +21,7 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    if (player:getCurrentMission(COP) == THE_LOST_CITY and player:getVar("PromathiaStatus") > 0) then
+    if (player:getCurrentMission(COP) == THE_LOST_CITY and player:getVar("PromathiaStatus") == 2) then
         player:startEvent(0x0067);
     elseif (player:getCurrentMission(COP) == CHAINS_AND_BONDS and player:getVar("PromathiaStatus") == 3) then
         player:startEvent(0x0074);

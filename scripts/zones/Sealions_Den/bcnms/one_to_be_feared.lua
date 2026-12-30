@@ -45,11 +45,10 @@ function onBcnmLeave(player,instance,leavecode)
 
 
     if (leavecode == 2) then -- play end CS. Need time and battle id for record keeping + storage
-        if (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus")==2) then
+        -- LSB: win at PromathiaStatus 3 → 4, complete on zone-in CS 33 (not here)
+        if (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus")==3) then
+            player:setVar("PromathiaStatus",4);
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,0);
-            player:setVar("PromathiaStatus",0);
-            player:completeMission(COP,ONE_TO_BE_FEARED);
-            player:addMission(COP,CHAINS_AND_BONDS);
         else
             player:startEvent(0x7d01,1,1,1,instance:getTimeInside(),1,0,1);
         end
@@ -67,6 +66,12 @@ function onEventFinish(player,csid,option)
 -- print("bc finish csid "..csid.." and option "..option);
     if (csid == 0x7d01) then
      player:addExp(1500);
-     player:setPos(438 ,0 ,-18 ,11 ,24);-- tp lufease
+     if (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus") == 4) then
+         -- Return to Sealion's Den for epilogue CS 33 (LSB coords)
+         player:setPos(612.057, 132.664, 776.920, 188, 32);
+     else
+         -- Prior DSP behavior for repeats / other winners
+         player:setPos(438, 0, -18, 11, 24); -- Lufaise Meadows
+     end
     end
 end;

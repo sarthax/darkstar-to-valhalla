@@ -2,6 +2,7 @@
 -- Area: Carpenters_Landing
 --  Mob: Overgrown_Ivy
 -----------------------------------
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onMobDeath

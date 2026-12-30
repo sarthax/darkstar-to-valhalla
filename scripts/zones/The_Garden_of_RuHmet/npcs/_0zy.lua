@@ -3,6 +3,8 @@
 --  NPC:  Cermet Portal
 -- !pos -419 0.1 356 35
 -----------------------------------
+require("scripts/globals/missions");
+require("scripts/zones/The_Garden_of_RuHmet/TextIDs");
 
 -----------------------------------
 -- onTrade Action

@@ -10,6 +10,7 @@ require("scripts/zones/Windurst_Waters/TextIDs");
 require("scripts/globals/settings");
 require("scripts/globals/keyitems");
 require("scripts/globals/quests");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

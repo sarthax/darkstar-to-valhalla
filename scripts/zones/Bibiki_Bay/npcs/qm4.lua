@@ -7,6 +7,7 @@ package.loaded["scripts/zones/Bibiki_Bay/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Bibiki_Bay/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

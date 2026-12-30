@@ -2,6 +2,7 @@
 -- Area: Carpenters' Landing
 --  MOB: Cryptonberry_Assassin
 -----------------------------------
+require("scripts/globals/missions");
 
 
 -----------------------------------

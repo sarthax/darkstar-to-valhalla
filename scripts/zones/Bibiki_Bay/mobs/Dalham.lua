@@ -2,6 +2,7 @@
 -- Area: Bibiki Bay
 --  MOB: Dalham
 -----------------------------------
+require("scripts/globals/missions");
 
 
 -----------------------------------

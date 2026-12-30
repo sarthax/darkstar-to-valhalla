@@ -2,6 +2,7 @@
 -- Area: Carpenters' Landing
 --  MOB: Cryptonberry_Executor
 -----------------------------------
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onMobSpawn Action

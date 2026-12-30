@@ -9,6 +9,7 @@ package.loaded["scripts/zones/Port_San_dOria/TextIDs"] = nil;
 require("scripts/globals/zone");
 require("scripts/globals/settings");
 require("scripts/zones/Port_San_dOria/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onInitialize
