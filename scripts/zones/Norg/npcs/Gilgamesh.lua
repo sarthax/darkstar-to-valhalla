@@ -77,6 +77,25 @@ function onEventFinish(player,csid,option)
     if (csid == 0x0063) then
         player:tradeComplete();
         player:setVar("MissionStatus",3);
+    -- ZM17 Awakening → ZM18 The Last Verse
+    -- LSB: scripts/missions/rotz/17_Awakening.lua completes on Norg CS 232/234
+    -- (Apocalypse Nigh reward) when missionStatus==3 and option 1-4.
+    -- DSP has no Apocalypse Nigh wiring yet; after optional Norg/Lower Jeuno
+    -- cutscenes ZilartStatus==3, finishing Gilgamesh CS 0xB1 (177) completes.
+    -- Also honor 0xE8/0xE9 (232/234) so Apocalypse Nigh can land later.
+    elseif (csid == 0x00b1
+        and player:getCurrentMission(ZILART) == AWAKENING
+        and player:getVar("ZilartStatus") == 3) then
+        player:completeMission(ZILART, AWAKENING);
+        player:addMission(ZILART, THE_LAST_VERSE);
+        player:setVar("ZilartStatus", 0);
+    elseif ((csid == 0x00e8 or csid == 0x00e9)
+        and option >= 1 and option <= 4
+        and player:getCurrentMission(ZILART) == AWAKENING
+        and player:getVar("ZilartStatus") == 3) then
+        player:completeMission(ZILART, AWAKENING);
+        player:addMission(ZILART, THE_LAST_VERSE);
+        player:setVar("ZilartStatus", 0);
     end
 
 end;
