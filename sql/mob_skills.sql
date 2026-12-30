@@ -1040,13 +1040,13 @@ INSERT INTO `mob_skills` VALUES (1217,834,'empty_cutter',0,7.0,2000,1500,4,0,0,0
 INSERT INTO `mob_skills` VALUES (1218,835,'vacuous_osculation',0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1219,836,'hexagon_belt',0,7.0,2000,1500,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1220,837,'auroral_drape',1,13.7,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1221,965,'memory_of_fire',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1222,966,'memory_of_ice',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1223,967,'memory_of_wind',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1224,968,'memory_of_light',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1225,969,'memory_of_earth',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1226,970,'memory_of_lightning',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1227,971,'memory_of_water',0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1221,838,'memory_of_fire',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 838, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1222,839,'memory_of_ice',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 839, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1223,840,'memory_of_wind',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 840, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1224,841,'memory_of_light',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 841, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1225,842,'memory_of_earth',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 842, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1226,843,'memory_of_lightning',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 843, caster sphere r10, ready 1000
+INSERT INTO `mob_skills` VALUES (1227,844,'memory_of_water',1,10.0,2000,1000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 844, caster sphere r10, ready 1000
 INSERT INTO `mob_skills` VALUES (1228,845,'memory_of_dark',1,10.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1229,920,'brain_spike',0,10.0,2000,1500,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1230,920,'empty_thrash',0,10.0,2000,1500,1,0,0,0,0,0,0);
