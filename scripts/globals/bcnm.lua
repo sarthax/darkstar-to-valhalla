@@ -505,6 +505,8 @@ function checkNonTradeBCNM(player, npc, mode)
                     [1092] = function() return (player:getCurrentMission(TOAU) ==  LEGACY_OF_THE_LOST)  end, -- TOAU-35 Legacy of the Lost
                },
         [64] =  {
+                    -- OMENS (BLU AF2) — unique key before 1124 (avoid adjacent-edit with mission PRs)
+                    [1122] = function() return (player:getQuestStatus(AHT_URHGAN,OMENS) == QUEST_ACCEPTED and player:getVar("Omens_Prog") == 0) end,
                     [1124] = function() return (player:getCurrentMission(TOAU) ==  SHIELD_OF_DIPLOMACY and player:getVar("AhtUrganStatus")==2)  end, -- TOAU-22 shield of diplomacy
                 },
         [67] =  {

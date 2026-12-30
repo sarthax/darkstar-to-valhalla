@@ -3,13 +3,14 @@
 -- NPC:  Waoud
 -- Standard Info NPC
 -- Involved in quests: An Empty Vessel (BLU flag), Beginnings (BLU AF1),
---                     Transformations (BLU AF3, LSB ee1f794)
+--                     Omens (BLU AF2), Transformations (BLU AF3) — LSB ee1f794
 -- !pos 65 -6 -78 50
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
 -----------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
+require("scripts/globals/keyitems");
 require("scripts/globals/missions");
 require("scripts/globals/quests");
 require("scripts/zones/Aht_Urhgan_Whitegate/TextIDs");
@@ -38,6 +39,9 @@ function onTrigger(player,npc)
     local anEmptyVesselProgress = player:getVar("AnEmptyVesselProgress");
     local divinationReady = vanaDay() > player:getVar("LastDivinationDay");
     local beginnings = player:getQuestStatus(AHT_URHGAN,BEGINNINGS);
+    local omens = player:getQuestStatus(AHT_URHGAN,OMENS);
+    local omensProg = player:getVar("Omens_Prog");
+    local omensTimer = player:getVar("Omens_Timer");
     local transformations = player:getQuestStatus(AHT_URHGAN,TRANSFORMATIONS);
     local transformationsProg = player:getVar("Transformations_Prog");
     local transformationsTimer = player:getVar("Transformations_Timer");
@@ -83,6 +87,25 @@ function onTrigger(player,npc)
             player:startEvent(707); -- reward immortal's scimitar
         else
             player:startEvent(706,player:getGil()); -- clue about the five staging points, costs you 1000 gil
+        end;
+
+    -- OMENS (BLU AF2) — LSB ee1f794 CSIDs 710-713 (unique block before Transformations)
+    elseif (beginnings == QUEST_COMPLETED and omens == QUEST_AVAILABLE
+            and player:getMainJob() == JOBS.BLU and player:getMainLvl() >= AF2_QUEST_LEVEL) then
+        if (player:needToZone() or (omensTimer > 0 and os.time() < omensTimer)) then
+            player:startEvent(61);
+        else
+            player:startEvent(710);
+        end;
+    elseif (omens == QUEST_ACCEPTED) then
+        if (omensProg == 1) then
+            player:startEvent(712);
+        elseif (omensProg == 0) then
+            player:startEvent(711,player:getGil());
+        elseif (omensProg == 2) then
+            player:startEvent(713,player:getGil());
+        else
+            player:startEvent(61);
         end;
 
     -- TRANSFORMATIONS (BLU AF3) — LSB ee1f794 CSIDs 720-723
@@ -197,8 +220,30 @@ function onEventFinish(player,csid,option)
             player:addItem(17717,1);
             player:messageSpecial(ITEM_OBTAINED,17717);
             player:completeQuest(AHT_URHGAN,BEGINNINGS);
+            -- LSB: Omens opens after zone + 60s
+            player:needToZone(true);
+            player:setVar("Omens_Timer",os.time() + 60);
         else
             player:messageSpecial(ITEM_CANNOT_BE_OBTAINED,17717);
+        end
+
+    -- OMENS
+    elseif (csid == 710) then
+        player:addQuest(AHT_URHGAN,OMENS);
+        player:setVar("Omens_Prog",0);
+    elseif (csid == 711 and option == 1) then
+        if (player:getGil() >= 1000) then
+            player:delGil(1000);
+            player:messageSpecial(PAY_DIVINATION);
+        end
+    elseif (csid == 712) then
+        player:addKeyItem(SEALED_IMMORTAL_ENVELOPE);
+        player:messageSpecial(KEYITEM_OBTAINED,SEALED_IMMORTAL_ENVELOPE);
+        player:setVar("Omens_Prog",2);
+    elseif (csid == 713 and option == 1) then
+        if (player:getGil() >= 1000) then
+            player:delGil(1000);
+            player:messageSpecial(PAY_DIVINATION);
         end
 
     -- TRANSFORMATIONS
