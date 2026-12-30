@@ -11,7 +11,8 @@ require("scripts/globals/status");
 ---------------------------------------------
 
 function onMobSkillCheck(target,mob,skill)
-    return 1;
+    -- Was stubbed to always fail; LIVE Balaur lists (790/791) need this enabled.
+    return 0;
 end;
 
 function onMobWeaponSkill(target, mob, skill)
