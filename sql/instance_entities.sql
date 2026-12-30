@@ -1482,17 +1482,6 @@ INSERT INTO `instance_entities` VALUES (50,17002651);
 INSERT INTO `instance_entities` VALUES (50,17002652);
 INSERT INTO `instance_entities` VALUES (50,17002654);
 INSERT INTO `instance_entities` VALUES (50,17002655);
--- instanceid 51
-INSERT INTO `instance_entities` VALUES (51,17093429);
-INSERT INTO `instance_entities` VALUES (51,17093430);
-INSERT INTO `instance_entities` VALUES (51,17093330);
-INSERT INTO `instance_entities` VALUES (51,17093331);
-INSERT INTO `instance_entities` VALUES (51,17093332);
-INSERT INTO `instance_entities` VALUES (51,17093333);
-INSERT INTO `instance_entities` VALUES (51,17093334);
-INSERT INTO `instance_entities` VALUES (51,17093335);
-INSERT INTO `instance_entities` VALUES (51,17093336);
-
 -- instanceid 51 (Nyzul Isle Investigation) -- corrected 2026-09-14: this package's OWN already-correct, already-annotated instance_entities.sql (363 rows) was never deployed to old-dsp-reference at all -- the 9-row Topaz-cross-referenced set briefly added here in error has been removed and replaced with the real package data.
 INSERT INTO `instance_entities` VALUES (51,17093429);
 INSERT INTO `instance_entities` VALUES (51,17093430);
