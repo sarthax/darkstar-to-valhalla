@@ -1642,7 +1642,7 @@ INSERT INTO `mob_skills` VALUES (1819,1294,'heat_barrier',0,7.0,2000,1000,1,0,0,
 -- INSERT INTO `mob_skills` VALUES (1820,1564,'vitriolic_shower',0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1821,1283,'amplification',0,7.0,2000,1500,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1822,1284,'boiling_point',4,16.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (1823,1567,'xenoglossia',0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1823,1285,'xenoglossia',0,7.0,2000,1500,1,0,0,0,0,0,0); -- LSB ee1f794: anim 1285, self target
 INSERT INTO `mob_skills` VALUES (1824,1286,'amorphic_spikes',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1825,1569,'amorphic_scythe',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1826,1570,'synergism',0,7.0,2000,1500,4,0,0,0,0,0,0);
