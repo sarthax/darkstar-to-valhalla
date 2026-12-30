@@ -6,6 +6,7 @@
 
 require("scripts/globals/instance")
 require("scripts/globals/keyitems");
+require("scripts/globals/missions");
 local TheAshuTalif = require("scripts/zones/The_Ashu_Talif/IDs");
 
 -----------------------------------
