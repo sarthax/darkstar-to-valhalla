@@ -1399,7 +1399,7 @@ INSERT INTO `mob_skills` VALUES (1575,865,'suctorial_tentacle',0,7.0,2000,1500,4
 -- INSERT INTO `mob_skills` VALUES (1577,1321,'wing_cutter',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1578,1322,'broadside_barrage',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1579,1323,'blind_side_barrage',0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1580,343,'damnation_dive',4,12.5,2000,2000,4,0,0,1,0,0,0); -- LSB ee1f794: anim 343, frontal cone 12.5, ready 2000
+INSERT INTO `mob_skills` VALUES (1580,343,'damnation_dive',4,12.5,2000,2000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 343, frontal cone 12.5, ready 2000, knockback 0
 -- INSERT INTO `mob_skills` VALUES (1581,1325,'sticky_thread',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1582,1326,'poison_breath',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1583,1327,'cocoon',0,7.0,2000,1500,4,0,0,0,0,0,0);
