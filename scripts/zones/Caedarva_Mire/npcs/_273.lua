@@ -115,6 +115,7 @@ end;
 -----------------------------------
 
 function onInstanceCreated(player,target,instance)
+    local party = player:getParty();
     if (instance and player:getVar("ShadesOfVengeance") == 1) then
         player:setInstance(instance);
         player:instanceEntry(target,4);
