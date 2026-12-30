@@ -38,6 +38,9 @@ function onZoneIn(player,prevZone)
 
     if (player:getCurrentMission(TOAU) == SHADES_OF_VENGEANCE and player:getVar("AhtUrganStatus") == 1) then
         cs = 21;
+    elseif (player:getVar("SuchSweet_Option") == 1) then
+        -- Such Sweet Sorrow warp CS (LSB ee1f794)
+        cs = 29;
     end
  
     return cs;
@@ -84,5 +87,9 @@ function onEventFinish(player,csid,option)
         player:setVar("TOAUM31_PERMITDAY", 0);
         player:setTitle(NASHMEIRAS_MERCENARY);
         player:addMission(TOAU,IN_THE_BLOOD);
+    elseif (csid == 29) then
+        -- Such Sweet Sorrow: return to Whitegate
+        player:setVar("SuchSweet_Option", 2);
+        player:setPos(100.023, 0, -91.762, 125, 50);
     end
 end;

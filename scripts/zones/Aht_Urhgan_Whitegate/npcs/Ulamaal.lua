@@ -3,6 +3,7 @@
 -- NPC:  Ulamaal
 -- Type: Standard NPC
 -- !pos 93.512 -7.5 -128.530 50
+-- Involved: Vanishing Act; A Taste of Honey (LSB ee1f794)
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
 -----------------------------------
@@ -25,6 +26,9 @@ end;
 
 function onTrigger(player,npc)
     local vanishProg = player:getVar("vanishingactCS");
+    local tasteStatus = player:getQuestStatus(AHT_URHGAN, A_TASTE_OF_HONEY);
+    local tasteStage = player:getVar("TasteOfHoney_Stage");
+
     if (player:getVar("deliveringTheGoodsCS") == 1) then
        player:startEvent(0x0028);
     elseif (player:getQuestStatus(AHT_URHGAN,VANISHING_ACT) == QUEST_AVAILABLE and player:getQuestStatus(AHT_URHGAN,DELIVERING_THE_GOODS) == QUEST_COMPLETED and player:getVar("VANISHING_ACT_waitJPMidnight") < os.time()) then
@@ -33,6 +37,14 @@ function onTrigger(player,npc)
        player:startEvent(0x002d);
     elseif (vanishProg >= 2) then
        player:startEvent(0x0036);
+    -- A Taste of Honey offer (after Vanishing Act); wait gate from LSB Vanishing_Act complete
+    elseif (player:getQuestStatus(AHT_URHGAN, VANISHING_ACT) == QUEST_COMPLETED
+        and tasteStatus == QUEST_AVAILABLE) then
+        if (player:needToZone() or tasteStage > os.time()) then
+            player:startEvent(56);
+        else
+            player:startEvent(579);
+        end
     else
        player:startEvent(0x0035);
     end
@@ -69,7 +81,12 @@ function onEventFinish(player,csid,option)
            player:addItem(2185,1);
            player:messageSpecial(ITEM_OBTAINED,2185);
            player:completeQuest(AHT_URHGAN,VANISHING_ACT);
+           player:needToZone(true);
+           -- LSB Vanishing_Act sets Taste Of Honey Stage = now+60
+           player:setVar("TasteOfHoney_Stage", os.time() + 60);
         end
+    elseif (csid == 579) then
+        player:setVar("TasteOfHoney_Stage", 0);
+        player:addQuest(AHT_URHGAN, A_TASTE_OF_HONEY);
     end
 end;
-

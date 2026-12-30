@@ -27,6 +27,8 @@ function onTrigger(player,npc)
     local vanishingact = player:getQuestStatus(AHT_URHGAN,VANISHING_ACT);
     local deliveryGoodsProg = player:getVar("deliveringTheGoodsCS");
     local vanishActProg = player:getVar("vanishingactCS");
+    local tasteStatus = player:getQuestStatus(AHT_URHGAN, A_TASTE_OF_HONEY);
+
     if (player:getQuestStatus(AHT_URHGAN,DELIVERING_THE_GOODS) == QUEST_AVAILABLE) then
         player:startEvent(0x0027);
     elseif (deliveryGoodsProg == 1) then
@@ -39,6 +41,9 @@ function onTrigger(player,npc)
         player:startEvent(0x0030);
     elseif (vanishActProg == 4) then
         player:startEvent(0x0031);
+    -- A Taste of Honey (LSB): Fochacha event 50 while Taste is available
+    elseif (vanishingact == QUEST_COMPLETED and tasteStatus == QUEST_AVAILABLE) then
+        player:startEvent(50);
     elseif (vanishingact == QUEST_COMPLETED) then
         player:startEvent(0x003b);
     else

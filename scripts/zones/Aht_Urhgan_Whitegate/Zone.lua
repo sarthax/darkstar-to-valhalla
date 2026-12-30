@@ -50,6 +50,9 @@ function onZoneIn(player,prevZone)
     if (player:getCurrentMission(TOAU) == STIRRINGS_OF_WAR and player:getVar("AhtUrganStatus") == 0 and
             player:getVar("TOAUM38_STARTDAY") ~= VanadielDayOfTheYear() and player:needToZone() == false) then
         cs = 3220;
+    elseif (player:getVar("SuchSweet_Option") == 2) then
+        -- Such Sweet Sorrow return CS (LSB ee1f794)
+        cs = 956;
     end
 
     -- 2026-09-14, backport gap found (Zone.lua wasn't actually ported with Naja_Salaheem.lua/the
@@ -273,5 +276,9 @@ function onEventFinish(player,csid,option)
         player:addQuest(AHT_URHGAN,AGAINST_ALL_ODDS); -- Start of af 3 not completed yet
         player:addKeyItem(LIFE_FLOAT); -- BCNM KEY ITEM TO ENTER BCNM
         player:messageSpecial(KEYITEM_OBTAINED, LIFE_FLOAT);
+    elseif (csid == 956) then
+        -- Such Sweet Sorrow: begin quest after return warp
+        player:addQuest(AHT_URHGAN, SUCH_SWEET_SORROW);
+        player:setVar("SuchSweet_Option", 0);
     end
 end;
