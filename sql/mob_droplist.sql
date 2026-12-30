@@ -33132,3 +33132,56 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2014-03-05 14:55:12
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 13 (leftover_nms) from LSB ee1f794
+-- Appended after dump footer for merge hygiene vs open droplist PRs
+-- ------------------------------------------------------------
+
+-- Bombast (Ordelles_Caves) dropId 4769 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/ordelles_caves/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4769,0,0,1000,16017,150);
+
+-- Agar_Agar (Ordelles_Caves) dropId 4770 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/ordelles_caves/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4770,0,0,1000,16030,100);
+
+-- Sluagh (FeiYin) dropId 4771 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/feiyin/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4771,0,0,1000,2856,150);
+
+-- Jenglot (FeiYin) dropId 4772 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/feiyin/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4772,0,0,1000,2821,100);
+INSERT INTO `mob_droplist` VALUES (4772,0,0,1000,2822,100);
+
+-- Ephramadian_Shade (Arrapago_Reef) dropId 4773 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/arrapago_reef/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4773,0,0,1000,2861,150);
+
+-- Flockbock (Lufaise_Meadows) dropId 4774 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/lufaise_meadows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4774,0,0,1000,2836,100);
+
+-- Southern_Piranu (Open_sea_route_to_Mhaura) dropId 4775 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/open_sea_route_to_mhaura/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4775,0,0,1000,18419,100);
+INSERT INTO `mob_droplist` VALUES (4775,0,0,1000,15702,100);
+
+-- Northern_Piranu (Open_sea_route_to_Al_Zahbi) dropId 4776 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/open_sea_route_to_al_zahbi/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4776,0,0,1000,18418,100);
+INSERT INTO `mob_droplist` VALUES (4776,0,0,1000,15702,100);
+
+-- Chary_Apkallu (Mount_Zhayolm) dropId 4777 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/mount_zhayolm/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4777,0,0,1000,2815,100);
+INSERT INTO `mob_droplist` VALUES (4777,0,0,1000,2818,100);
+
+-- Lizardtrap (Aydeewa_Subterrane) dropId 4778 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/aydeewa_subterrane/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4778,0,0,1000,11496,50);
+
+-- Queen_of_Batons (Balgas_Dais) dropId 4779 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/balgas_dais/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4779,0,0,1000,984,100);
