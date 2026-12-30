@@ -147,5 +147,7 @@ function onEffectLose(target,effect)
         toPortWindyGlyph(target);
     elseif (Teleport == TELEPORT_WINDY_WOODS_GLYPH) then
         toWindyWoodsGlyph(target);
+    elseif (Teleport == TELEPORT_RETRACE) then
+        toAlliedNation(target);
     end
 end;

@@ -60,6 +60,7 @@ TELEPORT_NORTH_SANDY_GLYPH     = 50;
 TELEPORT_WINDY_WATERS_GLYPH    = 51;
 TELEPORT_PORT_WINDY_GLYPH      = 52;
 TELEPORT_WINDY_WOODS_GLYPH     = 53;
+TELEPORT_RETRACE               = 54; -- Allied Nation (Campaign) — LSB ee1f794 xi.teleport.id.RETRACE
 -----------------------------------
 -- Teleports
 -----------------------------------
@@ -1036,4 +1037,20 @@ end;
 
 function toWindyWoodsGlyph(player)
     player:setPos(103.500, -5.000, -48.693, 5, 241); -- Windurst Woods Gate LSB
+end;
+
+-----------------------------------
+-- Retrace: transport to Campaign Allied Nation
+-- Destinations from LSB ee1f794 scripts/globals/teleports.lua
+-- (xi.teleport.destination SOUTHERN_SAN_DORIA_S / BASTOK_MARKETS_S / WINDURST_WATERS_S)
+-----------------------------------
+function toAlliedNation(player)
+    local allegiance = player:getCampaignAllegiance();
+    if (allegiance == 1) then -- San d'Oria
+        player:setPos(-98.000, 1.000, -41.000, 224, 80);
+    elseif (allegiance == 2) then -- Bastok
+        player:setPos(-292.921, -10.000, -105.802, 0, 87);
+    elseif (allegiance == 3) then -- Windurst
+        player:setPos(-31.442, -5.000, 129.202, 128, 94);
+    end
 end;
