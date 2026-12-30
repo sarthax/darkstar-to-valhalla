@@ -17,6 +17,8 @@ ITEM_CANNOT_BE_OBTAINEDX = 223; -- You cannot obtain the <item>. Try trading aga
            GIL_OBTAINED = 227; -- Obtained <number> gil.
        KEYITEM_OBTAINED = 228; -- Obtained key item: <keyitem>.
     NOT_HAVE_ENOUGH_GIL = 232; -- You do not have enough gil.
+-- LSB ee1f794 Whitegate IDs.lua BESIEGED_OFFSET=6841; KEYITEM_OBTAINED LSB=235→DSP=228 (Δ-7) → 6834
+       BESIEGED_OFFSET = 6834; -- Imperial standing / besieged message block
  FISHING_MESSAGE_OFFSET = 886; -- You can't fish here.
           HOMEPOINT_SET = 1366; -- Home point set!
           IMAGE_SUPPORT = 1407; -- Your [fishing/woodworking/smithing/goldsmithing/clothcraft/leatherworking/bonecraft/alchemy/cooking] skills went up [a little/ever so slightly/ever so slightly].

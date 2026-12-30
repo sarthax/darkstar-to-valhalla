@@ -2,12 +2,18 @@
 -- Area: Wajaom Woodlands
 -- NPC:  Leypoint
 -- Teleport point, Quest -- NAVIGATING THE UNFRIENDLY SEAS RELATED --
+-- Fist of the People (LSB ee1f794) — trade RUSTY_MEDAL
 -- !pos -200.027 -8.500 80.058 51
+-----------------------------------
+package.loaded["scripts/zones/Wajaom_Woodlands/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Wajaom_Woodlands/TextIDs");
 require("scripts/globals/settings");
 require("scripts/globals/quests");
+require("scripts/globals/titles");
+
+local RUSTY_MEDAL = 2461; -- sql/item_basic.sql / LSB item enum
 
 -----------------------------------
 -- onTrade Action
@@ -20,6 +26,7 @@ function onTrade(player,npc,trade)
             player:tradeComplete(); -- Trade Complete
             player:addItem(15769); -- Receive Olduum Ring
             player:messageSpecial(ITEM_OBTAINED,15769); -- Message for Receiving Ring
+            return;
         end
     end
 
@@ -31,7 +38,16 @@ function onTrade(player,npc,trade)
             player:setVar("Leypoint_waitJTime",getMidnight()); -- Time Set for 1 day real life time.
             printf("Midnight: %u",getMidnight());
             printf("Os: %u",os.time());
+            return;
         end
+    end
+
+    -- Fist of the People (active Prog==1); keep below Navigating/Olduum
+    if (player:getQuestStatus(AHT_URHGAN, FIST_OF_THE_PEOPLE) == QUEST_ACCEPTED
+        and player:getVar("FistOfThePeople_Prog") == 1
+        and trade:hasItemQty(RUSTY_MEDAL, 1)
+        and trade:getItemCount() == 1) then
+        player:startEvent(511);
     end
 end;
 
@@ -66,4 +82,12 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
+    if (csid == 511) then
+        player:tradeComplete();
+        player:addTitle(STONESERPENT_SHOCKTROOPER);
+        player:addCurrency("imperial_standing", 500);
+        player:messageSpecial(INCREASED_STANDING);
+        player:setVar("FistOfThePeople_Prog", 0);
+        player:completeQuest(AHT_URHGAN, FIST_OF_THE_PEOPLE);
+    end
 end;

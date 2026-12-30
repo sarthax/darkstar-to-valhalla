@@ -80,6 +80,8 @@ function onInstanceCreated(player,target,instance)
         player:setInstance(instance);
         player:instanceEntry(target,4);
 
+        -- Party was never defined here (nil); register nearby members like onEventUpdate
+        local party = player:getParty();
         if (party ~= nil) then
             for i,v in ipairs(party) do
                 if v:getID() ~= player:getID() and v:getZone() == player:getZone() then
