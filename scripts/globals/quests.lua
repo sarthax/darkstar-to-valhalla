@@ -646,6 +646,7 @@ ODE_TO_THE_SERPENTS             = 44; -- + --
 WHEN_THE_BOW_BREAKS             = 45; -- + --
 FIST_OF_THE_PEOPLE              = 46; -- + --
 SOOTHING_WATERS                 = 47; -- + --
+EMBERS_OF_HIS_PAST              = 48; -- + --
 
 DELIVERING_THE_GOODS            = 61; -- + --
 VANISHING_ACT                   = 62; -- + --

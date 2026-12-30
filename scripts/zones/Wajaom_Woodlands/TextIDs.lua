@@ -5,6 +5,8 @@ ITEM_CANNOT_BE_OBTAINED = 6382; -- You cannot obtain the item <item>. Come back 
           ITEM_OBTAINED = 6388; -- Obtained: <item>.
            GIL_OBTAINED = 6389; -- Obtained <number> gil.
        KEYITEM_OBTAINED = 6391; -- Obtained key item: <keyitem>.
+-- LSB ee1f794 Wajaom IDs.lua ITEM_RETURNED=6407; KEYITEM LSB=6398→DSP=6391 (Δ-7) → 6400
+        ITEM_RETURNED = 6400; -- The <item> is returned to you.
 -- LSB ee1f794 Wajaom IDs.lua INCREASED_STANDING=8010; KEYITEM_OBTAINED LSB=6398→DSP=6391 (Δ-7) → 8003
    INCREASED_STANDING = 8003; -- Your imperial standing increased!
  FISHING_MESSAGE_OFFSET = 7047; -- You can't fish here.

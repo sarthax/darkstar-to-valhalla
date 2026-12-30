@@ -75,10 +75,21 @@ end;
 
 function onZoneIn(player,prevZone)
     local cs = -1;
+    local embersStatus = player:getQuestStatus(AHT_URHGAN, EMBERS_OF_HIS_PAST);
+    local embersProg = player:getVar("EmbersPast_Prog");
     -- LSB Unraveling Reason: CS 11 at status 1 (Pherimociel warps to real coords, not 0,0,0)
     -- Keep upstream #223 handling; do not force setPos(-200,...) on 0,0,0 entry.
     if (player:getCurrentMission(TOAU) == UNRAVELING_REASON and player:getVar("AhtUrganStatus") == 1) then
         cs = 11;
+    -- Embers of His Past Wajaom CS chain (LSB ee1f794) — before 0,0,0 default
+    elseif (embersStatus == QUEST_ACCEPTED and embersProg == 1) then
+        cs = 16;
+    elseif (embersStatus == QUEST_ACCEPTED and embersProg == 2) then
+        cs = 17;
+    elseif (embersStatus == QUEST_ACCEPTED and embersProg == 6) then
+        cs = 18;
+    elseif (embersStatus == QUEST_ACCEPTED and embersProg == 7) then
+        cs = 19;
     -- Saga of the Skyserpent warp from Fari-Wari CS 953 (LSB ee1f794)
     elseif (player:getQuestStatus(AHT_URHGAN, SAGA_OF_THE_SKYSERPENT) == QUEST_ACCEPTED
         and player:getVar("SagaSkyserpent_Prog") == 1) then
@@ -134,5 +145,20 @@ function onEventFinish(player,csid,option)
         player:setVar("SagaSkyserpent_Stage", vanaDay());
         player:delKeyItem(LILAC_RIBBON);
         player:setPos(80, -6, -123, 65, 50); -- Aht Urhgan Whitegate
+    -- Embers of His Past (LSB ee1f794 Embers_of_His_Past.lua)
+    elseif (csid == 16) then
+        player:setVar("EmbersPast_Prog", 2);
+        player:setPos(0, 0, 0, 0, 51); -- re-enter for CS 17
+    elseif (csid == 17) then
+        player:setVar("EmbersPast_Prog", 3);
+        player:setPos(80, -6, -123, 55, 50); -- Whitegate
+    elseif (csid == 18) then
+        player:setVar("EmbersPast_Prog", 7);
+        player:setPos(0, 0, 0, 0, 51); -- re-enter for CS 19
+    elseif (csid == 19) then
+        local HYDRANGEA = 2729; -- sql/item_basic.sql
+        player:messageSpecial(ITEM_RETURNED, HYDRANGEA);
+        player:setVar("EmbersPast_Prog", 8);
+        player:setPos(80, -6, -123, 55, 50); -- Whitegate (no timer; AGENTS)
     end
 end;
