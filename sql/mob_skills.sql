@@ -1862,11 +1862,11 @@ INSERT INTO `mob_skills` VALUES (2031,433,'reactive_shield',0,7.0,2000,0,16,4,0,
 -- INSERT INTO `mob_skills` VALUES (2040,1784,'rail_cannon',0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2041,1376,'restoral',0,7.0,2000,1500,1,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2042,1786,'armature',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2043,1787,'artificial_gravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2043,1392,'artificial_gravity',1,15.0,2000,1500,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1392, caster sphere r15
 -- INSERT INTO `mob_skills` VALUES (2044,1788,'antigravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2045,1373,'pl_rail_cannon',1,15.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2046,1790,'artificial_gravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2047,1791,'antigravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2047,1394,'antigravity',1,15.0,2000,1500,4,0,0,5,0,0,0); -- LSB ee1f794: anim 1394, caster sphere r15, knockback 5
 -- INSERT INTO `mob_skills` VALUES (2048,1792,'rail_cannon',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2049,1793,'artificial_gravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2050,1794,'antigravity',0,7.0,2000,1500,4,0,0,0,0,0,0);
