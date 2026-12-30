@@ -1,7 +1,7 @@
 ---------------------------------------------
 --  Reprobation
 --
---  Family: Ashtaerh the Gallvexed / Kadraeth the Hatespawn (Abyssea NM lists 788 / 920)
+--  Family: Ashtaerh the Gallvexed (Abyssea NM list 788 only; Kadraeth LSB row is commented)
 --  Description: Dispels all buffs from targets in an area of effect, including food.
 --  Type: Enfeebling
 --  Utsusemi/Blink absorb: Dispels shadows

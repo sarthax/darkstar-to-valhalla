@@ -3288,7 +3288,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Iku-Turso',919,462); -- Maelstrom
 INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1963); -- Mind_Blast
 -- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1964); -- Immortal Shield
 -- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1965); -- Immortal_Mind
-INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1969); -- Reprobation
+-- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1969); -- Reprobation
 
 INSERT INTO `mob_skill_lists` VALUES ('Karkadann',921,2335); -- Lightning_spear
 INSERT INTO `mob_skill_lists` VALUES ('Karkadann',921,2337); -- Damsel_memento
