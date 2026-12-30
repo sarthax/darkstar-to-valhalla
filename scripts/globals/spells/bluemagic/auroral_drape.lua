@@ -11,7 +11,8 @@
 -- Recast Time: 60 seconds
 -- Duration: 40~60 seconds
 -- Combos: Fast Cast
--- Sources: BG-Wiki Auroral_Drape (Silence + Blind -60 accuracy, 40~60s)
+-- Sources: LSB ee1f794 scripts/actions/spells/blue/auroral_drape.lua
+--          (Silence + BIND power 25 additional effect)
 -----------------------------------------
 require("scripts/globals/status");
 require("scripts/globals/magic");
@@ -38,7 +39,7 @@ function onSpellCast(caster,target,spell)
         if (target:addStatusEffect(EFFECT_SILENCE, 1, 0, duration)) then
             applied = true;
         end
-        if (target:addStatusEffect(EFFECT_BLINDNESS, 60, 0, duration)) then
+        if (target:addStatusEffect(EFFECT_BIND, 25, 0, duration)) then
             applied = true;
         end
     end
