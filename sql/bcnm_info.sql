@@ -77,7 +77,7 @@ INSERT INTO `bcnm_info` VALUES (65,144,'worms_turn','Shitstain',1,18,1800,40,6,0
 INSERT INTO `bcnm_info` VALUES (66,144,'grimshell_shocktroopers','Shitstain',1,18,1800,60,6,0,15);
 INSERT INTO `bcnm_info` VALUES (67,144,'on_my_way','Shitstain',1,18,1800,99,6,0,5);
 INSERT INTO `bcnm_info` VALUES (68,144,'thief_in_norg','Shitstain',1,18,1800,99,6,0,6);
-INSERT INTO `bcnm_info` VALUES (69,144,'3_2_1','Shitstain',1,18,1800,50,6,0,15);
+INSERT INTO `bcnm_info` VALUES (69,144,'3_2_1','Shitstain',1,18,1800,50,6,69,15);
 INSERT INTO `bcnm_info` VALUES (70,144,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (71,144,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
 INSERT INTO `bcnm_info` VALUES (72,144,'shattering_stars','Shitstain',1,18,600,99,1,0,22);
@@ -173,7 +173,7 @@ INSERT INTO `bcnm_info` VALUES (482,203,'trial-size_trial_by_ice','Shitstain',1,
 INSERT INTO `bcnm_info` VALUES (483,203,'waking_the_beast','Shitstain',1,18,1800,0,18,0,5);
 INSERT INTO `bcnm_info` VALUES (484,203,'sugar-coated_directive','Shitstain',1,18,1800,80,6,0,5);
 INSERT INTO `bcnm_info` VALUES (512,206,'rank_5_mission','Shitstain',1,18,900,50,6,0,5);
-INSERT INTO `bcnm_info` VALUES (513,206,'come_into_my_parlor','Shitstain',1,18,1800,0,6,0,15);
+INSERT INTO `bcnm_info` VALUES (513,206,'come_into_my_parlor','Shitstain',1,18,1800,0,6,513,15);
 INSERT INTO `bcnm_info` VALUES (514,206,'e-vase-ive_action','Shitstain',1,18,1800,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (515,206,'infernal_swarm','Shitstain',1,18,1800,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (516,206,'heir_to_the_light','Shitstain',1,18,1800,99,6,0,5);
@@ -246,10 +246,10 @@ INSERT INTO `bcnm_info` VALUES (897,29,'wyrmking_descends','Shitstain',1,18,3600
 INSERT INTO `bcnm_info` VALUES (928,30,'ouryu_cometh','Shitstain',1,18,3600,0,18,0,15);
 INSERT INTO `bcnm_info` VALUES (960,31,'ancient_vows','Shitstain',1,18,1800,40,6,0,5);
 INSERT INTO `bcnm_info` VALUES (961,31,'savage','Shitstain',1,18,1800,50,6,0,5);
-INSERT INTO `bcnm_info` VALUES (962,31,'fire_in_the_sky','Shitstain',1,18,900,40,18,0,15);
+INSERT INTO `bcnm_info` VALUES (962,31,'fire_in_the_sky','Shitstain',1,18,900,40,18,962,15);
 INSERT INTO `bcnm_info` VALUES (963,31,'bad_seed','Shitstain',1,18,1800,40,18,0,15);
-INSERT INTO `bcnm_info` VALUES (964,31,'bugard_in_the_clouds','Shitstain',1,18,900,50,18,0,15);
-INSERT INTO `bcnm_info` VALUES (965,31,'beloved_of_the_atlantes','Shitstain',1,18,1800,50,18,0,15);
+INSERT INTO `bcnm_info` VALUES (964,31,'bugard_in_the_clouds','Shitstain',1,18,900,50,18,964,15);
+INSERT INTO `bcnm_info` VALUES (965,31,'beloved_of_the_atlantes','Shitstain',1,18,1800,50,18,965,15);
 INSERT INTO `bcnm_info` VALUES (966,31,'uninvited_guests','Shitstain',1,18,1800,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (967,31,'nest_of_nightmares','Shitstain',1,18,900,0,6,0,15);
 INSERT INTO `bcnm_info` VALUES (992,32,'one_to_be_feared','Shitstain',1,18,2700,60,6,0,5);
@@ -301,6 +301,7 @@ INSERT INTO `bcnm_info` VALUES (1304,37,'central_temenos_2nd_floor','Shitstain',
 INSERT INTO `bcnm_info` VALUES (1305,37,'central_temenos_3rd_floor','Shitstain',1,18,2700,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1306,37,'central_temenos_4th_floor','Shitstain',1,18,3600,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1307,37,'central_temenos_4th_floor_ii','Shitstain',1,18,3600,0,18,0,7);
+-- Batch 4 (Patch 34): Link dynamic BCNM lootDropIds
 /*!40000 ALTER TABLE `bcnm_info` ENABLE KEYS */;
 UNLOCK TABLES;
 commit;

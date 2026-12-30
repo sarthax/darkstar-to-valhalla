@@ -232,6 +232,62 @@ INSERT INTO `bcnm_battlefield` VALUES (99,3,17375253,3);
 INSERT INTO `bcnm_battlefield` VALUES (99,3,17375254,3);
 INSERT INTO `bcnm_battlefield` VALUES (99,3,17375255,3);
 INSERT INTO `bcnm_battlefield` VALUES (100,1,17375353,3);
+-- Batch 4 (Patch 34): 6 Dynamic/Multi-Wave BCNMs (verified against LSB ee1f794 & Valhalla mob_spawn_points)
+-- #69 Waughroon_Shrine: 3_2_1
+INSERT INTO `bcnm_battlefield` VALUES (69,1,17367203,3);
+INSERT INTO `bcnm_battlefield` VALUES (69,2,17367205,3);
+INSERT INTO `bcnm_battlefield` VALUES (69,3,17367207,3);
+-- #513 QuBia_Arena: come_into_my_parlor (Anansi cond=3, 8x Son_of_Anansi/arena cond=0 spawned onMobDeath)
+-- #928 Riverne_Site_A01: ouryu_cometh
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621197,1);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621199,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621200,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621201,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621202,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621203,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621204,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621205,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,1,17621206,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621207,1);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621209,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621210,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621211,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621212,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621213,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621214,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621215,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,2,17621216,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621217,1);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621219,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621220,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621221,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621222,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621223,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621224,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621225,2);
+INSERT INTO `bcnm_battlefield` VALUES (513,3,17621226,2);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900314,3);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900312,0);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900313,0);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900315,0);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900316,0);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900317,0);
+INSERT INTO `bcnm_battlefield` VALUES (928,1,16900318,0);
+-- #962 Monarch_Linn: fire_in_the_sky
+INSERT INTO `bcnm_battlefield` VALUES (962,1,16904211,3);
+INSERT INTO `bcnm_battlefield` VALUES (962,2,16904213,3);
+INSERT INTO `bcnm_battlefield` VALUES (962,3,16904215,3);
+-- #964 Monarch_Linn: bugard_in_the_clouds
+INSERT INTO `bcnm_battlefield` VALUES (964,1,16904226,3);
+INSERT INTO `bcnm_battlefield` VALUES (964,2,16904228,3);
+INSERT INTO `bcnm_battlefield` VALUES (964,3,16904230,3);
+-- #965 Monarch_Linn: beloved_of_the_atlantes
+INSERT INTO `bcnm_battlefield` VALUES (965,1,16904217,3);
+INSERT INTO `bcnm_battlefield` VALUES (965,1,16904218,0);
+INSERT INTO `bcnm_battlefield` VALUES (965,2,16904220,3);
+INSERT INTO `bcnm_battlefield` VALUES (965,2,16904221,0);
+INSERT INTO `bcnm_battlefield` VALUES (965,3,16904223,3);
+INSERT INTO `bcnm_battlefield` VALUES (965,3,16904224,0);
 INSERT INTO `bcnm_battlefield` VALUES (100,1,17375354,3);
 INSERT INTO `bcnm_battlefield` VALUES (100,1,17375355,3);
 INSERT INTO `bcnm_battlefield` VALUES (100,2,17375357,3);
