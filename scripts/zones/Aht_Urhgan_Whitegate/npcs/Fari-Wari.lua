@@ -2,7 +2,8 @@
 -- Area: Aht Urhgan Whitegate
 -- NPC: Fari-Wari
 -- !pos 80.453 -6.000 -137.707 50
--- Involved: Saga of the Skyserpent; Ode to the Serpents; Fist of the People
+-- Involved: Saga of the Skyserpent; Ode to the Serpents; Fist of the People;
+--          Soothing Waters
 -- Events/flow → LSB ee1f794 quest scripts
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
@@ -35,6 +36,8 @@ function onTrigger(player,npc)
     local fistStatus = player:getQuestStatus(AHT_URHGAN, FIST_OF_THE_PEOPLE);
     local fistProg = player:getVar("FistOfThePeople_Prog");
     local bowStatus = player:getQuestStatus(AHT_URHGAN, WHEN_THE_BOW_BREAKS);
+    local sootheStatus = player:getQuestStatus(AHT_URHGAN, SOOTHING_WATERS);
+    local sootheProg = player:getVar("SoothingWaters_Prog");
 
     -- Active Saga steps (above offers / completed defaults)
     if (sagaStatus == QUEST_ACCEPTED and sagaProg == 0) then
@@ -57,11 +60,18 @@ function onTrigger(player,npc)
         else
             player:startEvent(891);
         end
+    -- Soothing Waters (active; finish CS above mid reminders)
+    elseif (sootheStatus == QUEST_ACCEPTED and sootheProg == 4) then
+        player:startEvent(897);
+    elseif (sootheStatus == QUEST_ACCEPTED) then
+        player:startEvent(906);
     -- Offers
     elseif (sagaStatus == QUEST_AVAILABLE) then
         player:startEvent(823);
     elseif (sagaStatus == QUEST_COMPLETED and odeStatus == QUEST_AVAILABLE) then
         player:startEvent(882);
+    elseif (odeStatus == QUEST_COMPLETED and sootheStatus == QUEST_AVAILABLE) then
+        player:startEvent(894);
     else
         player:startEvent(0x033F); -- 831 default
     end
@@ -117,5 +127,23 @@ function onEventFinish(player,csid,option)
         end
     elseif (csid == 884) then
         player:setVar("FistOfThePeople_Prog", 1);
+    elseif (csid == 894) then
+        -- LSB: option == 0 accepts
+        if (option == 0) then
+            player:addQuest(AHT_URHGAN, SOOTHING_WATERS);
+            player:setVar("SoothingWaters_Prog", 0);
+        end
+    elseif (csid == 897) then
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, IMPERIAL_GOLD_PIECE);
+        else
+            player:addItem(IMPERIAL_GOLD_PIECE);
+            player:messageSpecial(ITEM_OBTAINED, IMPERIAL_GOLD_PIECE);
+            player:addTitle(SPRINGSERPENT_SENTRY);
+            player:addCurrency("imperial_standing", 500);
+            player:messageSpecial(BESIEGED_OFFSET);
+            player:setVar("SoothingWaters_Prog", 0);
+            player:completeQuest(AHT_URHGAN, SOOTHING_WATERS);
+        end
     end
 end;

@@ -1,14 +1,14 @@
 -----------------------------------
 -- Area: Aht Urhgan Whitegate
 -- NPC: Nadeey
--- Standard Info NPC
--- Involved in Mission: ToAU Confessions of Royalty / Easterly Winds flavor
+-- !pos 80 0 55 50 (approx; sql/npc_list)
+-- Involved: Soothing Waters (LSB ee1f794)
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Aht_Urhgan_Whitegate/TextIDs");
-require("scripts/globals/missions");
+require("scripts/globals/quests");
 
 -----------------------------------
 -- onTrade Action
@@ -22,12 +22,14 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    -- LSB 05_Confessions_of_Royalty / adjacent chain: CS 3025
-    if (player:getCurrentMission(TOAU) == CONFESSIONS_OF_ROYALTY
-        or player:getCurrentMission(TOAU) == EASTERLY_WINDS) then
-        player:startEvent(3025,0,0,0,0,0,0,0,0,0);
+    local sootheStatus = player:getQuestStatus(AHT_URHGAN, SOOTHING_WATERS);
+    local sootheProg = player:getVar("SoothingWaters_Prog");
+
+    -- Soothing Waters step (LSB event 896) above default
+    if (sootheStatus == QUEST_ACCEPTED and sootheProg == 1) then
+        player:startEvent(896);
     else
-        player:startEvent(0x00FB);
+        player:startEvent(0x00FB); -- existing DSP default
     end
 end;
 
@@ -47,4 +49,7 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
+    if (csid == 896) then
+        player:setVar("SoothingWaters_Prog", 2);
+    end
 end;
