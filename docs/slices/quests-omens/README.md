@@ -10,7 +10,10 @@ Port from LSB `ee1f794`. Pre-Adoulin / ≤Lv90.
 5. Lathuya CS 716 → Magus Charuqs (15684) + title IMMORTAL_LION; sets `Transformations_Timer`
 
 ## Notes
-- Immortal Flan ids/coords from LSB `navukgo_execution_chamber/mobs.yaml` (primary flan per area only).
+- Immortal Flan ids/coords from LSB `navukgo_execution_chamber/mobs.yaml` (all 18 Omens flans; 6 per area).
+- Party-scale spawn matches LSB: primary at start; extras via `onBcnmEnter` (`1 + floor((n-1)/3)`, max 6).
+- Extras use bcnm condition `0` (not auto-spawn / not win-req). Valhalla DSP softlocks if unspawned mobs carry `CONDITION_WIN_REQUIREMENT` (`allEnemiesDefeated` never clears). Win therefore keys off the primary; extras still spawn/despawn with the BCNM.
+- `Immortal_Flan.lua` matches LSB SIGHT_RANGE / magic-cast gate / REGAIN (no `MOBMOD_BASE_DAMAGE_MULTIPLIER` in Valhalla).
 - Aydeewa blank is Valhalla npc_list name `15` at LSB blank_omens coords (do not rename row).
 - Stacked on Transformations (`cursor/quests-transformations-c11b` / #258).
 - Import `sql/slices/quests-omens/01_immortal_flan_bcnm.sql` then restart map.
