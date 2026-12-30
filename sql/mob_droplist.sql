@@ -33254,3 +33254,25 @@ INSERT INTO `mob_droplist` VALUES (4793,0,0,1000,3373,100);
 -- Source: /tmp/lsb-server/data/zones/hazhalm_testing_grounds/mobs.yaml
 -- Groups: 2687, 2690, 2692, 2693, 2694, 2695, 2697, 2698, 2699, 2700, 2701, 2702, 2704, 2705, 2706, 2707, 2710, 2716, 2718, 2719, 2720, 2723, 2726, 2728, 2731, 2732, 2733, 2734, 2735, 2736, 2737, 2738, 2743, 2748, 2752, 2754, 2758, 2759, 2762, 2763, 2764, 2765, 2766, 2768, 2771, 2772, 2774, 2775
 INSERT INTO `mob_droplist` VALUES (4794,0,0,1000,5415,50);
+-- ------------------------------------------------------------
+-- Fill empty droplist tables (dropid already wired; 0 rows on main) batch 16
+-- LSB ee1f794 YAML loot. Additive INSERTs only; no mob_groups changes.
+-- ------------------------------------------------------------
+
+-- Fire_Elemental (Valley_of_Sorrows) dropId 6860 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/valley_of_sorrows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,1000);
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,150);
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,150);
+
+-- Cwn_Cyrff (The_Eldieme_Necropolis) dropId 17709 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/the_eldieme_necropolis/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (17709,0,0,1000,17709,240);
+
+-- Land_Pugil (Jugner_Forest_[S]) dropId 2020 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/jugner_forest_s/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (2020,0,0,1000,868,100);
+INSERT INTO `mob_droplist` VALUES (2020,0,0,1000,1888,150);
+INSERT INTO `mob_droplist` VALUES (2020,2,0,1000,864,0);
+INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,868,0);
+INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,864,0);
