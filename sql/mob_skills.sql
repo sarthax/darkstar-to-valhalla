@@ -1567,7 +1567,7 @@ INSERT INTO `mob_skills` VALUES (1744,1233,'diamondhide',1,16.0,2000,1500,1,0,0,
 INSERT INTO `mob_skills` VALUES (1745,1234,'enervation',1,18.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1746,1235,'quake_stomp',0,7.0,2000,1500,1,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1747,1491,'zarraqa',0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1748,1237,'zarbzan',2,8.0,2000,1500,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1237, target sphere r8 (DSP aoe=2), cast range 25
+INSERT INTO `mob_skills` VALUES (1748,1237,'zarbzan',2,25.0,2000,1500,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1237, range 25, target sphere r8 (DSP aoe=2)
 -- INSERT INTO `mob_skills` VALUES (1749,1493,'healing_stomp',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1750,1494,'.',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1751,1495,'.',0,7.0,2000,1500,4,0,0,0,0,0,0);
