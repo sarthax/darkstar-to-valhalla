@@ -446,6 +446,11 @@ public:
     int32 getTrickAttackChar(lua_State*); //true if TA target is available
     int32 getStealItem(lua_State*);           // gets ItemID of droplist steal item from mob
     int32 itemStolen(lua_State*);             // sets mob's ItemStolen var = true
+    int32 getTHlevel(lua_State*);             // gets mob Treasure Hunter level (m_THLvl)
+    int32 setTHlevel(lua_State*);             // sets mob Treasure Hunter level (m_THLvl)
+    int32 getDespoilItem(lua_State*);         // gets ItemID of droplist despoil item (falls back to steal)
+    int32 itemDespoiled(lua_State*);          // sets mob's ItemDespoiled var
+    int32 getDespoilDebuff(lua_State*);       // status effect id from despoil_effects for itemId
 
     int32 openDoor(lua_State*);             // открываем дверь
     int32 closeDoor(lua_State*);            // npc.closeDoor(timeToStayClosed)
