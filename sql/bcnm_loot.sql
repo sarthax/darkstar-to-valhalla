@@ -254,6 +254,55 @@ INSERT INTO `bcnm_loot` VALUES ('81', '942', '157', '5');
 INSERT INTO `bcnm_loot` VALUES ('81', '844', '276', '5');
 INSERT INTO `bcnm_loot` VALUES ('81', '1132', '209', '5');
 INSERT INTO `bcnm_loot` VALUES ('82', '843', '1000', '0');
+-- Batch 5 (Patch 40): BCNM loot tables from LSB
+-- bcnmId 1088: Talacca_Cove/call_to_arms.lua
+INSERT INTO `bcnm_loot` VALUES (1088,4205,2500,2);
+INSERT INTO `bcnm_loot` VALUES (1088,4203,2500,2);
+INSERT INTO `bcnm_loot` VALUES (1088,4199,2500,2);
+INSERT INTO `bcnm_loot` VALUES (1088,4201,2500,2);
+INSERT INTO `bcnm_loot` VALUES (1088,1887,2500,3);
+INSERT INTO `bcnm_loot` VALUES (1088,2309,2500,3);
+INSERT INTO `bcnm_loot` VALUES (1088,2301,2500,3);
+INSERT INTO `bcnm_loot` VALUES (1088,703,2500,3);
+INSERT INTO `bcnm_loot` VALUES (1088,5074,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,5030,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4765,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4812,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4822,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4816,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4903,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,4902,1250,4);
+INSERT INTO `bcnm_loot` VALUES (1088,2318,10000,5);
+INSERT INTO `bcnm_loot` VALUES (1088,2163,10000,6);
+INSERT INTO `bcnm_loot` VALUES (1088,0,5000,7);
+INSERT INTO `bcnm_loot` VALUES (1088,15699,1250,7);
+INSERT INTO `bcnm_loot` VALUES (1088,16219,1250,7);
+INSERT INTO `bcnm_loot` VALUES (1088,15784,1250,7);
+INSERT INTO `bcnm_loot` VALUES (1088,15975,1250,7);
+INSERT INTO `bcnm_loot` VALUES (1088,0,4000,8);
+INSERT INTO `bcnm_loot` VALUES (1088,738,1500,8);
+INSERT INTO `bcnm_loot` VALUES (1088,645,1500,8);
+INSERT INTO `bcnm_loot` VALUES (1088,646,1500,8);
+INSERT INTO `bcnm_loot` VALUES (1088,739,1500,8);
+-- bcnmId 801: Spire_of_Dem/you_are_what_you_eat.lua
+-- bcnmId 865: Spire_of_Vahzl/pulling_the_plug.lua
+INSERT INTO `bcnm_loot` VALUES (865,5287,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5286,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5288,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5293,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5289,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5292,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5291,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,5290,1250,1);
+INSERT INTO `bcnm_loot` VALUES (865,1794,3334,2);
+INSERT INTO `bcnm_loot` VALUES (865,1793,3333,2);
+INSERT INTO `bcnm_loot` VALUES (865,1795,3333,2);
+INSERT INTO `bcnm_loot` VALUES (865,1796,5000,3);
+INSERT INTO `bcnm_loot` VALUES (865,1797,5000,3);
+INSERT INTO `bcnm_loot` VALUES (865,0,7000,4);
+INSERT INTO `bcnm_loot` VALUES (865,1790,1500,4);
+INSERT INTO `bcnm_loot` VALUES (865,1792,1000,4);
+INSERT INTO `bcnm_loot` VALUES (865,1791,500,4);
 INSERT INTO `bcnm_loot` VALUES ('82', '17827', '217', '1');
 INSERT INTO `bcnm_loot` VALUES ('82', '17699', '174', '1');
 INSERT INTO `bcnm_loot` VALUES ('82', '17275', '333', '1');
@@ -774,6 +823,42 @@ INSERT INTO `bcnm_loot` VALUES ('79', '772', '11', '5');
 INSERT INTO `bcnm_loot` VALUES ('79', '776', '9', '5');
 INSERT INTO `bcnm_loot` VALUES ('79', '15185', '55', '6');
 INSERT INTO `bcnm_loot` VALUES ('79', '17440', '13', '5');
+
+-- fix/bcnm-five-custom-and-loot box 801
+INSERT INTO `bcnm_loot` VALUES (801,0,200,1);
+INSERT INTO `bcnm_loot` VALUES (801,5286,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5287,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5288,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5289,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5290,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5291,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5292,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,5293,100,1);
+INSERT INTO `bcnm_loot` VALUES (801,0,200,2);
+INSERT INTO `bcnm_loot` VALUES (801,5286,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5287,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5288,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5289,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5290,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5291,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5292,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,5293,100,2);
+INSERT INTO `bcnm_loot` VALUES (801,0,200,3);
+INSERT INTO `bcnm_loot` VALUES (801,5286,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5287,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5288,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5289,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5290,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5291,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5292,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,5293,100,3);
+INSERT INTO `bcnm_loot` VALUES (801,0,500,4);
+INSERT INTO `bcnm_loot` VALUES (801,1800,100,4);
+INSERT INTO `bcnm_loot` VALUES (801,1803,100,4);
+INSERT INTO `bcnm_loot` VALUES (801,1805,100,4);
+INSERT INTO `bcnm_loot` VALUES (801,1808,100,4);
+INSERT INTO `bcnm_loot` VALUES (801,1811,100,4);
+
 INSERT INTO `bcnm_loot` VALUES ('35', '852', '1000', '0');
 INSERT INTO `bcnm_loot` VALUES ('35', '13014', '79', '1');
 INSERT INTO `bcnm_loot` VALUES ('35', '0', '950', '1');
@@ -856,6 +941,7 @@ INSERT INTO `bcnm_loot` VALUES ('110', '1951', '49', '5');  --  RNG,
 INSERT INTO `bcnm_loot` VALUES ('110', '1955', '200', '5');  --  NIN,
 INSERT INTO `bcnm_loot` VALUES ('110', '2659', '62', '5');  --  COR,
 INSERT INTO `bcnm_loot` VALUES ('110', '2715', '407', '5');  --  DNC
+
 -- -------------------------------------
 -- SE Appollyon Second floor
 -- -------------------------------------

@@ -233,13 +233,13 @@ INSERT INTO `bcnm_info` VALUES (768,17,'ancient_flames_beckon','Shitstain',1,18,
 INSERT INTO `bcnm_info` VALUES (769,17,'simulant','Shitstain',1,18,1800,30,18,0,15);
 INSERT INTO `bcnm_info` VALUES (770,17,'empty_hopes','Shitstain',1,18,900,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (800,19,'ancient_flames_beckon','Shitstain',1,18,1800,30,6,0,5);
-INSERT INTO `bcnm_info` VALUES (801,19,'you_are_what_you_eat','Shitstain',1,18,1800,30,18,0,15);
+INSERT INTO `bcnm_info` VALUES (801,19,'you_are_what_you_eat','Shitstain',1,18,1800,30,18,801,15);
 INSERT INTO `bcnm_info` VALUES (802,19,'empty_dreams','Shitstain',1,18,900,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (832,21,'ancient_flames_backon','Shitstain',1,18,1800,30,6,0,5);
 INSERT INTO `bcnm_info` VALUES (833,21,'playing_host','Shitstain',1,18,1800,30,18,0,15);
 INSERT INTO `bcnm_info` VALUES (834,21,'empty_desires','Shitstain',1,18,900,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (864,23,'desires_of_emptiness','Shitstain',1,18,1800,50,6,0,5);
-INSERT INTO `bcnm_info` VALUES (865,23,'pulling_the_plug','Shitstain',1,18,1800,50,18,0,15);
+INSERT INTO `bcnm_info` VALUES (865,23,'pulling_the_plug','Shitstain',1,18,1800,50,18,865,15);
 INSERT INTO `bcnm_info` VALUES (866,23,'empty_aspirations','Shitstain',1,18,900,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (896,29,'storms_of_fate','Shitstain',1,18,1800,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (897,29,'wyrmking_descends','Shitstain',1,18,3600,0,18,0,15);
@@ -257,7 +257,7 @@ INSERT INTO `bcnm_info` VALUES (993,32,'warriors_path','Shitstain',1,18,1800,99,
 INSERT INTO `bcnm_info` VALUES (1024,35,'when_angels_fall','Shitstain',1,18,1800,0,6,0,5);
 INSERT INTO `bcnm_info` VALUES (1056,36,'dawn','Shitstain',1,18,1800,85,6,0,5);
 INSERT INTO `bcnm_info` VALUES (1057,36,'apocalypse_nigh','Shitstain',1,18,1800,75,6,0,7);
-INSERT INTO `bcnm_info` VALUES (1088,57,'call_to_arms','Shitstain',1,18,1800,60,6,0,15);
+INSERT INTO `bcnm_info` VALUES (1088,57,'call_to_arms','Shitstain',1,18,1800,60,6,1088,15);
 INSERT INTO `bcnm_info` VALUES (1089,57,'compliments_to_the_chef','Shitstain',1,18,1800,75,6,0,15);
 INSERT INTO `bcnm_info` VALUES (1090,57,'puppetmaster_blues','Shitstain',1,18,1800,75,6,0,7);
 INSERT INTO `bcnm_info` VALUES (1091,57,'breaking_the_bonds_of_fate','Shitstain',1,18,600,75,1,0,6);
@@ -288,6 +288,7 @@ INSERT INTO `bcnm_info` VALUES (1291,38,'sw_apollyon','Shitstain',1,18,1800,0,18
 INSERT INTO `bcnm_info` VALUES (1292,38,'ne_apollyon','Shitstain',1,18,1800,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1293,38,'se_apollyon','Shitstain',1,18,1800,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1294,38,'cs_apollyon','Shitstain',1,18,1200,0,18,0,7);
+-- Batch 5 (Patch 40): Link lootDropIds
 INSERT INTO `bcnm_info` VALUES (1295,38,'cs_apollyon_ii','Shitstain',1,18,1200,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1296,38,'central_apollyon','Shitstain',1,18,1800,0,18,0,7);
 INSERT INTO `bcnm_info` VALUES (1297,38,'central_apollyon_ii','Shitstain',1,18,1800,0,18,0,7);
