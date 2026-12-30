@@ -673,8 +673,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Ladybug',170,2178);
 INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1752);
 INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1753);
 INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1762); -- belly_dance (2026-09-19)
--- INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1929);
--- INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1761);
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1929);
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1761);
 -- INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1930);
 -- INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1754);
 -- INSERT INTO `mob_skill_lists` VALUES ('Lamiae',171,1755,?);
@@ -882,7 +882,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2163); -- Seedspray
 INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2164); -- Viscid Emission
 INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2165); -- Rotten Stench
 INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2166); -- Floral Bouquet
--- INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2167); -- Bloody Caress
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',207,2167); -- Bloody Caress
 
 INSERT INTO `mob_skill_lists` VALUES ('Ram',208,265);
 INSERT INTO `mob_skill_lists` VALUES ('Ram',208,266);
@@ -1041,13 +1041,14 @@ INSERT INTO `mob_skill_lists` VALUES ('Treant',245,328);
 INSERT INTO `mob_skill_lists` VALUES ('Treant',245,329);
 INSERT INTO `mob_skill_lists` VALUES ('Treant',245,331);
 INSERT INTO `mob_skill_lists` VALUES ('Treant',245,332);
--- INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1741);
--- INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1742);
+INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1741);
+INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1742);
 INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1743);
 INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1744);
 INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1745);
 INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1746);
--- INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1748);
+INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1747);
+INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1748);
 -- INSERT INTO `mob_skill_lists` VALUES ('Troll',246,1749);
 INSERT INTO `mob_skill_lists` VALUES ('Uragnite',251,1571);
 INSERT INTO `mob_skill_lists` VALUES ('Uragnite',251,1572);
@@ -1258,7 +1259,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,478);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,479);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,484);
 INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
--- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
+INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
 -- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
@@ -1318,7 +1319,7 @@ INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1921);
 INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1922);
 INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1923);
 INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1924);
--- INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1925);
+INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1925);
 -- INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1926);
 INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1743);
 INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1744);
@@ -3549,8 +3550,8 @@ INSERT INTO `mob_skill_lists` VALUES ('Alfard',976,1830); -- Polar_Blast
 INSERT INTO `mob_skill_lists` VALUES ('Alfard',976,1835); -- Serpentine_Tail
 INSERT INTO `mob_skill_lists` VALUES ('Alfard',976,1836); -- Nerve_Gas
 
--- INSERT INTO `mob_skill_lists` VALUES ('Amphitrite',977,506); -- Palsynyxis
--- INSERT INTO `mob_skill_lists` VALUES ('Amphitrite',977,507); -- Painful_Whip
+INSERT INTO `mob_skill_lists` VALUES ('Amphitrite',977,506); -- Palsynyxis
+INSERT INTO `mob_skill_lists` VALUES ('Amphitrite',977,507); -- Painful_Whip
 -- INSERT INTO `mob_skill_lists` VALUES ('Amphitrite',977,2693); -- Virulent_Haze
 
 INSERT INTO `mob_skill_lists` VALUES ('Assailer_Chariot',978,2055); -- Intertia_stream
