@@ -2,7 +2,9 @@
 -- Area: Metalworks
 -- NPC:  Iron Eater
 -- Involved in Missions
+-- Starts and Finishes: The Weight of Your Limits (Steel Cyclone)
 -- !pos 92.936 -19.532 1.814 237
+-- WS events 790-794 from LSB ee1f794 The_Weight_of_Your_Limits.lua
 -----------------------------------
 package.loaded["scripts/zones/Metalworks/TextIDs"] = nil;
 -----------------------------------
@@ -11,12 +13,20 @@ require("scripts/globals/missions");
 require("scripts/zones/Metalworks/TextIDs");
 require("scripts/globals/titles");
 require("scripts/globals/settings");
+require("scripts/globals/keyitems");
+require("scripts/globals/quests");
+require("scripts/globals/status");
+require("scripts/globals/ws_quest");
 
 -----------------------------------
 -- onTrade Action
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(BASTOK,THE_WEIGHT_OF_YOUR_LIMITS) == QUEST_ACCEPTED
+        and player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH) == false) then
+        wsQuest.onTrialWeaponTrade(player, trade, wsQuest.ITEM_AXE_OF_TRIALS, 792, 793);
+    end
 end;
 
 -----------------------------------
@@ -25,6 +35,7 @@ end;
 
 function onTrigger(player,npc)
 
+    local weightStatus = player:getQuestStatus(BASTOK, THE_WEIGHT_OF_YOUR_LIMITS);
     local currentMission = player:getCurrentMission(BASTOK);
     local missionStatus = player:getVar("MissionStatus");
 
@@ -56,6 +67,19 @@ function onTrigger(player,npc)
         else
             player:startEvent(0x03BD);
         end
+    elseif (weightStatus == QUEST_ACCEPTED) then
+        if (player:hasKeyItem(ANNALS_OF_TRUTH)) then
+            player:startEvent(794);
+        else
+            local hide = 0;
+            if (player:hasItem(wsQuest.ITEM_AXE_OF_TRIALS) or player:hasKeyItem(MAP_TO_THE_ANNALS_OF_TRUTH)) then
+                hide = 1;
+            end
+            player:startEvent(791, hide);
+        end
+    elseif (weightStatus == QUEST_AVAILABLE
+        and wsQuest.canStart(player, SKILL_GAX, wsQuest.ITEM_AXE_OF_TRIALS)) then
+        player:startEvent(790);
     else
         player:startEvent(0x025c);
     end
@@ -78,7 +102,15 @@ end;
 function onEventFinish(player,csid,option)
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
-    if (csid == 0x02cb and option == 0) then
+    if (csid == 790) then
+        wsQuest.begin(player, BASTOK, THE_WEIGHT_OF_YOUR_LIMITS, wsQuest.ITEM_AXE_OF_TRIALS, option, false);
+    elseif (csid == 791) then
+        wsQuest.onContEvent(player, BASTOK, THE_WEIGHT_OF_YOUR_LIMITS, wsQuest.ITEM_AXE_OF_TRIALS, option);
+    elseif (csid == 793) then
+        wsQuest.onFinishedWeapon(player);
+    elseif (csid == 794) then
+        wsQuest.complete(player, BASTOK, THE_WEIGHT_OF_YOUR_LIMITS, wsQuest.UNLOCK_STEEL_CYCLONE, BASTOK, 20, STEEL_CYCLONE_LEARNED);
+    elseif (csid == 0x02cb and option == 0) then
         player:setVar("MissionStatus",1);
     elseif (csid == 0x030c) then
         player:setVar("BASTOK92", 1);

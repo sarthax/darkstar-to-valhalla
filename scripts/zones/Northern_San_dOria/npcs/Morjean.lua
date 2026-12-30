@@ -30,8 +30,9 @@ function onTrigger(player,npc)
         player:startEvent(0x0041);
     elseif ((TheHolyCrest == 3 and player:hasItem(1159)) or TheHolyCrest == 4) then -- Wyvern Egg
         player:startEvent(0x003e);
-    elseif (player:getQuestStatus(SANDORIA,A_SQUIRE_S_TEST_II) == QUEST_ACCEPTED) then
-        player:startEvent(0x25a);
+    elseif (player:getQuestStatus(SANDORIA,A_SQUIRE_S_TEST_II) == QUEST_ACCEPTED
+        and player:getVar("SquiresTestII_Option") == 1) then
+        player:startEvent(0x25a); -- LSB event 602 after Chanpau
     else
         player:startEvent(0x259);
     end

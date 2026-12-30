@@ -68,6 +68,9 @@ function onEventFinish(player,csid,option)
     -- printf("RESULT: %u",option);
     if (csid == 0x01f9) then
         player:setVar("Fired", 1)
+    elseif (csid == 0x275) then
+        -- LSB A_Squires_Test_II: Chanpau event 629 sets Option for Morjean
+        player:setVar("SquiresTestII_Option", 1);
     end
 end;
 
