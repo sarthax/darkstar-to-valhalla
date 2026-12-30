@@ -1290,7 +1290,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1821);
 INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1822);
 -- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1824);
 -- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1826);
--- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1823);
+INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1823); -- xenoglossia (LSB ee1f794 mob_skill_lists dextrose)
 INSERT INTO `mob_skill_lists` VALUES ('Reacton',300,511);
 INSERT INTO `mob_skill_lists` VALUES ('Reacton',300,510);
 INSERT INTO `mob_skill_lists` VALUES ('Verdelet',301,1711);
