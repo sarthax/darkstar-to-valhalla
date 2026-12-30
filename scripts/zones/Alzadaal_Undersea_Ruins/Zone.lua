@@ -10,6 +10,7 @@ require("scripts/globals/missions");
 require("scripts/globals/besieged");
 require("scripts/globals/settings");
 require("scripts/globals/titles");
+require("scripts/globals/quests"); -- Transformations (BLU AF3) region handlers
 
 -----------------------------------
 -- onInitialize
@@ -39,6 +40,9 @@ function onInitialize(zone)
     zone:registerRegion(21,-556, -2,-489,-550, 0,-483);  -- map 12 east porter (white)
     zone:registerRegion(22,-610, -2,-489,-603, 0,-483);  -- map 12 west porter (blue)
     zone:registerRegion(23,382, -1,-582,399, 1,-572);    -- mission 9 TOAU
+    -- TRANSFORMATIONS (BLU AF3) — cuboids from LSB ee1f794 Alzadaal Zone.lua
+    zone:registerRegion(24,  52, -1, 774, 67, 1, 778);   -- transformations (quest)
+    zone:registerRegion(25, 134, -1,-584,146, 1,-577);   -- transformations (quest)
 end;
 
 -----------------------------------
@@ -148,6 +152,19 @@ function onRegionEnter(player,region)
                 player:startEvent(1, getMercenaryRank(player));
             end
         end,
+        -- TRANSFORMATIONS — unique region [24]/[25] anchors (LSB ee1f794 CSIDs 2/3)
+        [24] = function (x)
+            if (player:getQuestStatus(AHT_URHGAN,TRANSFORMATIONS) == QUEST_ACCEPTED
+                    and player:getVar("Transformations_Prog") == 1) then
+                player:startEvent(2);
+            end
+        end,
+        [25] = function (x)
+            if (player:getQuestStatus(AHT_URHGAN,TRANSFORMATIONS) == QUEST_ACCEPTED
+                    and player:getVar("Transformations_Prog") == 2) then
+                player:startEvent(3);
+            end
+        end,
     }
 end;
 
@@ -201,5 +218,9 @@ function onEventFinish(player,csid,option)
         player:setTitle(PREVENTER_OF_RAGNAROK);
         player:setVar("AhtUrganStatus",0);
         player:addMission(TOAU,RAGNAROK);
+    elseif (csid == 2) then
+        player:setVar("Transformations_Prog",2);
+    elseif (csid == 3) then
+        player:setVar("Transformations_Prog",3);
     end
 end;

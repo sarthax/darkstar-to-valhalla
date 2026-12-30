@@ -2,11 +2,14 @@
 -- Area: Aht Urhgan Whitegate
 -- NPC: Imperial Whitegate
 -- pos: 152, -2, 0, 50
+-- Also: Transformations (BLU AF3) CS 722 — LSB ee1f794
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/missions");
+require("scripts/globals/quests");
+require("scripts/globals/settings");
 require("scripts/globals/status");
 require("scripts/globals/titles");
 require("scripts/globals/besieged");
@@ -25,7 +28,14 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    if (player:getEquipID(SLOT_MAIN) == 0 and player:getEquipID(SLOT_SUB) == 0 and
+    -- TRANSFORMATIONS (BLU AF3) CS 722 — checked before palace unequip gate (LSB ee1f794)
+    if (player:getQuestStatus(AHT_URHGAN,TRANSFORMATIONS) == QUEST_AVAILABLE
+            and player:hasCompletedQuest(AHT_URHGAN,OMENS)
+            and player:getMainJob() == JOBS.BLU
+            and player:getMainLvl() >= AF3_QUEST_LEVEL
+            and player:getVar("Transformations_Prog") == 1) then
+        player:startEvent(722);
+    elseif (player:getEquipID(SLOT_MAIN) == 0 and player:getEquipID(SLOT_SUB) == 0 and
             player:getEquipID(SLOT_RANGE) == 0 and player:getEquipID(SLOT_AMMO) == 0) then
         if (player:getCurrentMission(TOAU) == GUESTS_OF_THE_EMPIRE and player:getVar("AhtUrganStatus") == 1 and
                 doRoyalPalaceArmorCheck(player) == true) then
@@ -109,6 +119,10 @@ function onEventFinish(player,csid,option)
         player:addMission(TOAU,THE_EMPRESS_CROWNED);
     elseif (csid == 3155 and option == 6) then
         player:addItem(129);
+    elseif (csid == 722) then
+        player:addQuest(AHT_URHGAN,TRANSFORMATIONS);
+        player:setVar("BluAF_Remaining",7); -- LSB [BLUAF]Remaining — craft window
+        player:setVar("Transformations_Prog",1); -- keep Prog for Alzadaal regions (LSB Prog stays through begin)
     end
 end;
 
