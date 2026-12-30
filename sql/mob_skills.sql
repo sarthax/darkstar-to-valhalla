@@ -1455,7 +1455,7 @@ INSERT INTO `mob_skills` VALUES (1626,1370,'4000_needles',1,10.0,2000,1500,4,0,0
 -- INSERT INTO `mob_skills` VALUES (1633,1377,'sheep_bleat',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1634,1378,'sheep_song',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1635,1379,'sheep_charge',0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1636,1132,'trebuchet',2,10.0,2000,0,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1132, target sphere r10, ready 0
+INSERT INTO `mob_skills` VALUES (1636,1132,'trebuchet',2,30.0,2000,0,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1132, range 30, target sphere r10, ready 0
 -- INSERT INTO `mob_skills` VALUES (1637,1381,'power_attack',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1638,1382,'lightning_roar',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1639,1383,'impact_roar',0,7.0,2000,1500,4,0,0,0,0,0,0);
@@ -2407,7 +2407,7 @@ INSERT INTO `mob_skills` VALUES (2573,1793,'shadow_wreck',1,18.0,2000,1000,4,0,0
 -- INSERT INTO `mob_skills` VALUES (2583,2327,'.',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2584,2328,'.',0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2585,1658,'testudo_tremor',1,12.0,2000,2000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2586,1684,'ecliptic_meteor',2,10.0,2000,3000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1684, target sphere r10, ready 3000
+INSERT INTO `mob_skills` VALUES (2586,1684,'ecliptic_meteor',2,9.0,2000,3000,4,0,0,0,0,0,0); -- LSB ee1f794: anim 1684, range 9, target sphere r10, ready 3000
 -- INSERT INTO `mob_skills` VALUES (2587,2331,'inspirit',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2588,2332,'debonair_rush',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2589,2333,'iridal_pierce',0,7.0,2000,1500,4,0,0,0,0,0,0);
