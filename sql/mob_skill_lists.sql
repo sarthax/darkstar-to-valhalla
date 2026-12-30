@@ -718,7 +718,7 @@ INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1732);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1733);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1734);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1735); -- javelin_throw LSB ee1f794
--- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1736);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1736); -- axe_throw: LSB mamool_ja list 176 @ ee1f794; skill live via INSERT IGNORE anim 1154
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737); -- vorpal_blade: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1738);
