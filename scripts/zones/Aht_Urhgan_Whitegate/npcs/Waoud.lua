@@ -87,7 +87,7 @@ function onTrigger(player,npc)
 
     -- TRANSFORMATIONS (BLU AF3) — LSB ee1f794 CSIDs 720-723
     -- Requires Omens complete. Timer/must-zone are set when Omens completes (or GM).
-    elseif (player:hasCompletedQuest(AHT_URHGAN,OMENS)
+    elseif (player:getQuestStatus(AHT_URHGAN, OMENS) == QUEST_COMPLETED
             and player:getMainJob() == JOBS.BLU and player:getMainLvl() >= AF3_QUEST_LEVEL
             and transformations == QUEST_AVAILABLE) then
         if (player:needToZone() or (transformationsTimer > 0 and os.time() < transformationsTimer)) then
