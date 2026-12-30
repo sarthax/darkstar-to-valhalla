@@ -981,7 +981,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Snoll',232,1646);
 INSERT INTO `mob_skill_lists` VALUES ('Snoll',232,1644);
 INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1963);
 -- INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1964);
--- INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1965);
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1965); -- immortal shield (LSB ee1f794 mob_skill_lists soulflayer)
 INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1966);
 INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1967);
 INSERT INTO `mob_skill_lists` VALUES ('Soulflayer',233,1968);
@@ -1335,7 +1335,7 @@ INSERT INTO `mob_skill_lists` VALUES ('ExperimentalLa',310,1753);
 INSERT INTO `mob_skill_lists` VALUES ('ExperimentalLa',310,1758);
 INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1963);
 -- INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1964);
--- INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1965);
+INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1965); -- immortal shield (LSB ee1f794 soulflayer_nm via Mahjlaef/Taelmoth)
 INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1966);
 INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1967);
 INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1968);
@@ -2705,7 +2705,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Alkonost',786,2828); -- jettatura
 
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1963); -- mind blast
 -- INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1964); -- immortal mind
--- INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1965); -- immortal shield
+INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1965); -- immortal shield (LSB ee1f794 soulflayer_nm)
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1966); -- mind purge
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1967); -- tribulation
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1968); -- immortal anathema
