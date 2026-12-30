@@ -33245,3 +33245,12 @@ INSERT INTO `mob_droplist` VALUES (4792,0,0,1000,3375,100);
 -- Satellite_Tachi (Dynamis-Xarcabard) dropId 4793 from LSB ee1f794 YAML loot
 -- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
 INSERT INTO `mob_droplist` VALUES (4793,0,0,1000,3373,100);
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 15 (einherjar_pages) from LSB ee1f794
+-- Shared dropId 4794: page_from_balrahns_reflections for 48 Hazhalm groups
+-- Stacked after batch 14 footer append for merge hygiene
+-- ------------------------------------------------------------
+-- Hazhalm_Testing_Grounds Einherjar trash (e.g. Angantyr) dropId 4794 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/hazhalm_testing_grounds/mobs.yaml
+-- Groups: 2687, 2690, 2692, 2693, 2694, 2695, 2697, 2698, 2699, 2700, 2701, 2702, 2704, 2705, 2706, 2707, 2710, 2716, 2718, 2719, 2720, 2723, 2726, 2728, 2731, 2732, 2733, 2734, 2735, 2736, 2737, 2738, 2743, 2748, 2752, 2754, 2758, 2759, 2762, 2763, 2764, 2765, 2766, 2768, 2771, 2772, 2774, 2775
+INSERT INTO `mob_droplist` VALUES (4794,0,0,1000,5415,50);
