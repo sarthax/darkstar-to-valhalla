@@ -11,6 +11,6 @@ function onMobSkillCheck(target, mob, skill)
 end;
 
 function onMobWeaponSkill(target, mob, skill)
-    skill:setMsg(MSG_NONE);
+    skill:setMsg(msgBasic.NONE);
     return 0;
 end;

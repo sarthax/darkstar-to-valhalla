@@ -3,6 +3,7 @@
 -- Description: Spawns 4 clones of Phantom Puk that despawn after 30s
 -- Mirrors LandSandBoat scripts/actions/mobskills/boreas_mantle.lua
 -----------------------------------
+require("scripts/globals/status");
 require("scripts/globals/msg");
 -----------------------------------
 
@@ -24,7 +25,9 @@ function onMobWeaponSkill(target, mob, skill)
         for cloneId = mobId + 1, mobId + 4 do
             local clone = SpawnMob(cloneId);
             if (clone ~= nil) then
-                clone:setMaxHP(maxhp);
+                -- DSP has no setMaxHP(); MOD_HP is flat HP added in UpdateHealth().
+                clone:addMod(MOD_HP, maxhp - clone:getMaxHP());
+                clone:updateHealth();
                 clone:setHP(clonehp);
                 clone:setPos(mob:getXPos(), mob:getYPos(), mob:getZPos());
                 if (player ~= nil) then
@@ -43,6 +46,6 @@ function onMobWeaponSkill(target, mob, skill)
         end);
     end
 
-    skill:setMsg(MSG_NONE);
+    skill:setMsg(msgBasic.NONE);
     return 0;
 end;
