@@ -18,8 +18,8 @@ LSB `ee1f794` ports. Exact `mob_spawn_points` names. Open **vonmichaeljohnson** 
 | Quicksand Caves | Sabotender Bailarin | GIL 9000; no cmb |
 | Riverne A01 | Aiatar | ALWAYS_AGGRO; no cmb |
 | Newton Movalpolos | Sword Sorcerer Solisoq | Chainspell @ 75/50/25 (ability 692) |
-| Ro'Maeve | Fired Urn | slash-only resists |
-| Zi'Tah | Holey Horror | pierce-only resists |
+| Ro'Maeve | Fired Urn | slash-only resists (*RES 0 / UDMG -100) |
+| Zi'Tah | Holey Horror | pierce-only resists (*RES 0 / UDMG -100) |
 | Ordelle's Caves | Aroma Leech | IDLE_DESPAWN 300 |
 | Alzadaal / Arrapago / Aydeewa / Caedarva / Zhayolm | Cheese Hoarder, Lil Apkallu, Wulgaru, Nosferatu, Mahjlaef, Anantaboga, Khromasoul | IDLE_DESPAWN; rage mixin skipped |
 | Jugner [S] | Cobraclaw Buchzvotch | IDLE_DESPAWN 300 |
