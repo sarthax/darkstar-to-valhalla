@@ -9608,6 +9608,25 @@ inline int32 CLuaBaseEntity::itemStolen(lua_State *L)
     return 1;
 }
 
+inline int32 CLuaBaseEntity::getTHlevel(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_MOB);
+
+    lua_pushinteger(L, ((CMobEntity*)m_PBaseEntity)->m_THLvl);
+    return 1;
+}
+
+inline int32 CLuaBaseEntity::setTHlevel(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_MOB);
+    DSP_DEBUG_BREAK_IF(lua_isnil(L, 1) || !lua_isnumber(L, 1));
+
+    ((CMobEntity*)m_PBaseEntity)->m_THLvl = (uint8)lua_tointeger(L, 1);
+    return 0;
+}
+
 //==========================================================//
 
 inline int32 CLuaBaseEntity::checkDistance(lua_State *L)
@@ -12599,6 +12618,8 @@ Lunar<CLuaBaseEntity>::Register_t CLuaBaseEntity::methods[] =
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,updateNPCHideTime),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getStealItem),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,itemStolen),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getTHlevel),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,setTHlevel),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getBCNMloot),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getDynamisUniqueID),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,addPlayerToDynamis),
