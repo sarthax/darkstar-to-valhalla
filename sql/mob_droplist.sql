@@ -33276,3 +33276,37 @@ INSERT INTO `mob_droplist` VALUES (2020,0,0,1000,1888,150);
 INSERT INTO `mob_droplist` VALUES (2020,2,0,1000,864,0);
 INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,868,0);
 INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,864,0);
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 17 (remaining gaps) from LSB ee1f794
+-- New dropIds 4795-4798; Hazhalm leftovers wired to shared 4794 (no new table)
+-- Stacked after batch 16 footer append for merge hygiene
+-- ------------------------------------------------------------
+
+-- Chasm_Gnat (Abyssea-Attohwa) dropId 4795 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/abyssea_attohwa/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4795,0,0,1000,2522,150);
+INSERT INTO `mob_droplist` VALUES (4795,4,0,1000,2522,0);
+
+-- Brine_Crab (Abyssea-Misareaux) dropId 4796 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/abyssea_misareaux/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4796,0,0,1000,2954,100);
+
+-- Poroggo_Madame (Zhayolm_Remnants) dropId 4797 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/zhayolm_remnants/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4797,0,1,150,14962,1);
+INSERT INTO `mob_droplist` VALUES (4797,0,1,150,14978,1);
+INSERT INTO `mob_droplist` VALUES (4797,0,1,150,15638,1);
+INSERT INTO `mob_droplist` VALUES (4797,0,1,150,15720,1);
+INSERT INTO `mob_droplist` VALUES (4797,0,1,150,16089,1);
+
+-- Troll_Engraver (Bhaflau_Remnants) dropId 4798 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/bhaflau_remnants/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4798,0,1,1,14970,1);
+INSERT INTO `mob_droplist` VALUES (4798,0,1,1,15712,1);
+INSERT INTO `mob_droplist` VALUES (4798,0,1,1,15728,1);
+INSERT INTO `mob_droplist` VALUES (4798,0,1,1,15630,1);
+INSERT INTO `mob_droplist` VALUES (4798,0,1,1,16097,1);
+
+-- Hazhalm leftovers (Flames_of_Muspelheim 2708, Hadding_the_Elder 2714, Hadding_the_Younger 2715)
+-- wired in mob_groups.sql to shared dropId 4794 (same LSB page loot as batch 15)
