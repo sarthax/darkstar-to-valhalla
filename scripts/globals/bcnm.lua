@@ -92,6 +92,7 @@ battlefield_bitmask_map =
     [180] = {288,289,290,291,292,293},
     [181] = {320},
     [182] = {385},
+    [85] = {2721}, -- Purple, The New Black (WotG07; LSB bcnm_records / battlefield_ids)
     [201] = {416,417,418,419,420},
     [202] = {448,449,450,451,452},
     [203] = {480,481,482,483,484},
@@ -592,6 +593,10 @@ function checkNonTradeBCNM(player, npc, mode)
         [211] = {
                     [608] = function() return (player:hasKeyItem(TUNING_FORK_OF_WATER))  end, -- Trial by Water
                     [611] = function() return (player:getCurrentMission(ASA) == SUGAR_COATED_DIRECTIVE and player:hasKeyItem(DOMINAS_CERULEAN_SEAL))  end,
+                },
+        [85] = {
+                    -- WotG07 Purple, The New Black: status 1 after Reinforced Gateway CS 2 (LSB 07_Purple_The_New_Black)
+                    [2721] = function() return (player:getCurrentMission(WOTG) == PURPLE_THE_NEW_BLACK and player:getVar("PurpleTheNewBlack") == 1) end,
                 },
     }
     

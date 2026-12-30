@@ -11,6 +11,8 @@ require("scripts/globals/zone");
 require("scripts/globals/settings");
 require("scripts/zones/Southern_San_dOria/TextIDs");
 
+require("scripts/globals/missions");
+
 -----------------------------------
 -- onInitialize
 -----------------------------------
@@ -42,6 +44,11 @@ function onZoneIn(player,prevZone)
         end
         player:setVar("PlayerMainJob",0);
     end
+    -- WotG mission 28
+    if (cs == -1 and player:getCurrentMission(WOTG) == ANOTHER_WORLD and prevZone == 101) then
+        cs = 945;
+    end
+
     return cs;
 end;
 
@@ -87,6 +94,11 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 28
+    if (csid == 945 and player:getCurrentMission(WOTG) == ANOTHER_WORLD) then
+        player:setVar("Wotg28Prog", 1);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x1f7) then

@@ -1,11 +1,15 @@
 -----------------------------------
 -- Area: Southern SandOria [S]
 -- NPC: Daigraffeaux
--- @zone 80
--- !pos -7 2 -89
+-- Involved in WotG M21 Proof of Valor (LSB 21_Proof_of_Valor @ ee1f794)
 -----------------------------------
 package.loaded["scripts/zones/Southern_San_dOria_[S]/TextIDs"] = nil;
+-----------------------------------
 require("scripts/zones/Southern_San_dOria_[S]/TextIDs");
+require("scripts/globals/missions");
+require("scripts/globals/quests");
+require("scripts/globals/wotg_proof_of_valor");
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -18,7 +22,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-player:startEvent(0x026C);
+    if (player:getCurrentMission(WOTG) == PROOF_OF_VALOR and wotg_proof_of_valor.hasBit(player, 3) == false) then
+        wotg_proof_of_valor.ensurePetition(player);
+        player:startEvent(118, player:getCampaignAllegiance(), 19, 6, 0, 0, 0, 8, 0);
+    else
+        player:startEvent(0x026C);
+    end
 end;
 
 -----------------------------------
@@ -26,8 +35,6 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
 end;
 
 -----------------------------------
@@ -35,6 +42,7 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
+    if (csid == 118) then
+        wotg_proof_of_valor.completePetition(player, 3, 1);
+    end
 end;

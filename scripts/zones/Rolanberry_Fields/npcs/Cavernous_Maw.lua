@@ -27,6 +27,17 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 40
+    if (player:getCurrentMission(WOTG) == EDGE_OF_EXISTENCE) then
+        player:startEvent(502, 1, 26, 83764, 22093, 466180, 1822, 648024, 0);
+        return;
+    end
+    -- WotG mission 42
+    if (player:getCurrentMission(WOTG) == FORGET_ME_NOT and player:getVar("Wotg42Status") == 0) then
+        player:startEvent(503, 1, 26, 0, 6912, 235686, 1205, 183377, 1);
+        return;
+    end
+
     if (ENABLE_WOTG == 1 and player:hasKeyItem(PURE_WHITE_FEATHER) == false) then
         player:startEvent(500,1);
     elseif (ENABLE_WOTG == 1 and hasMawActivated(player,1)) then
@@ -57,6 +68,19 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 40
+    if (csid == 502 and player:getCurrentMission(WOTG) == EDGE_OF_EXISTENCE) then
+        player:completeMission(WOTG, EDGE_OF_EXISTENCE);
+        player:addMission(WOTG, HER_MEMORIES);
+        toMaw(player, 3);
+    end
+    -- WotG mission 42
+    if (csid == 503 and player:getCurrentMission(WOTG) == FORGET_ME_NOT) then
+        player:setVar("Wotg42Status", 1);
+        player:setVar("Wotg42Maw", 3);
+        player:setPos(800, 71.839, 770, 63, 89);
+    end
+
     -- printf("CSID:",csid);
     -- printf("RESULT:",option);
     if (csid == 500) then

@@ -2070,7 +2070,6 @@ INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945617,3); -- statue
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945625,3); -- statue
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945626,3); -- statue
 
-
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945480,3); -- statue  timer +10
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945509,3); -- statue  timer +10
 INSERT INTO `bcnm_battlefield` VALUES (1288,1,16945530,3); -- statue  timer +20
@@ -2436,7 +2435,6 @@ INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932900,1);-- 'Armoury_Crate'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932901,1);-- 'Armoury_Crate'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932902,1);-- 'Armoury_Crate'
 
-
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932910,1);-- 'Air_Elemental'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932911,1);-- 'Dark_Elemental'
 INSERT INTO `bcnm_battlefield` VALUES (1291,2,16932912,1);-- 'Earth_Elemental'
@@ -2725,5 +2723,9 @@ INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929084,1);-- Temenos Aern
 INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929085,1);-- Temenos Aern
 INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929086,1);-- Temenos Aern
 INSERT INTO `bcnm_battlefield` VALUES (1301,4,16929087,1);-- Temenos Aern
+
+INSERT INTO `bcnm_battlefield` VALUES (2721,1,17125681,3); -- Galarhigg (Purple, The New Black)
+INSERT INTO `bcnm_battlefield` VALUES (2721,2,17125682,3); -- Galarhigg
+INSERT INTO `bcnm_battlefield` VALUES (2721,3,17125683,3); -- Galarhigg
 
 -- Dump completed on 2017-01-31 10:38:38
