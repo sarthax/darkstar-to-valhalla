@@ -25,7 +25,9 @@
 #include "../../common/timer.h"
 #include "../../common/utils.h"
 #include "../../common/kernel.h"
+#include "../../common/dsprand.h"
 #include <math.h>
+#include <vector>
 
 #include "lua_baseentity.h"
 #include "lua_instance.h"
@@ -9627,6 +9629,83 @@ inline int32 CLuaBaseEntity::setTHlevel(lua_State *L)
     return 0;
 }
 
+/************************************************************************
+*  Function: getDespoilItem()
+*  Purpose : Return ID of one random DROP_DESPOIL item, else getStealItem()
+*  Notes   : Matches LSB getDespoilItem fallback behavior
+************************************************************************/
+inline int32 CLuaBaseEntity::getDespoilItem(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_MOB);
+
+    CMobEntity* PMob = (CMobEntity*)m_PBaseEntity;
+    DropList_t* DropList = itemutils::GetDropList(PMob->m_DropID);
+
+    if (!PMob->m_ItemDespoiled && DropList != nullptr && !DropList->empty())
+    {
+        std::vector<uint16> despoilItems;
+        for (uint8 i = 0; i < DropList->size(); ++i)
+        {
+            if (DropList->at(i).DropType == DROP_DESPOIL)
+            {
+                despoilItems.push_back(DropList->at(i).ItemID);
+            }
+        }
+
+        if (!despoilItems.empty())
+        {
+            uint16 idx = dsprand::GetRandomNumber((uint16)despoilItems.size());
+            lua_pushinteger(L, despoilItems[idx]);
+            return 1;
+        }
+    }
+
+    // Fallback: steal list (LSB getDespoilItem → getStealItem)
+    return getStealItem(L);
+}
+
+/************************************************************************
+*  Function: itemDespoiled()
+*  Purpose : Flags a mob as despoiled
+************************************************************************/
+inline int32 CLuaBaseEntity::itemDespoiled(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_MOB);
+
+    bool flag = true;
+    if (!lua_isnil(L, 1) && lua_isboolean(L, 1))
+    {
+        flag = lua_toboolean(L, 1);
+    }
+    ((CMobEntity*)m_PBaseEntity)->m_ItemDespoiled = flag;
+    return 0;
+}
+
+/************************************************************************
+*  Function: getDespoilDebuff()
+*  Purpose : Look up despoil_effects.effectId for an itemId (0 if none)
+************************************************************************/
+inline int32 CLuaBaseEntity::getDespoilDebuff(lua_State *L)
+{
+    DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
+    DSP_DEBUG_BREAK_IF(lua_isnil(L, 1) || !lua_isnumber(L, 1));
+
+    uint16 itemId = (uint16)lua_tointeger(L, 1);
+    uint16 effectId = 0;
+
+    const char* Query = "SELECT effectId FROM despoil_effects WHERE itemId = %u LIMIT 1;";
+    int32 ret = Sql_Query(SqlHandle, Query, itemId);
+    if (ret != SQL_ERROR && Sql_NumRows(SqlHandle) != 0 && Sql_NextRow(SqlHandle) == SQL_SUCCESS)
+    {
+        effectId = (uint16)Sql_GetUIntData(SqlHandle, 0);
+    }
+
+    lua_pushinteger(L, effectId);
+    return 1;
+}
+
 //==========================================================//
 
 inline int32 CLuaBaseEntity::checkDistance(lua_State *L)
@@ -12620,6 +12699,9 @@ Lunar<CLuaBaseEntity>::Register_t CLuaBaseEntity::methods[] =
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,itemStolen),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getTHlevel),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,setTHlevel),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getDespoilItem),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,itemDespoiled),
+    LUNAR_DECLARE_METHOD(CLuaBaseEntity,getDespoilDebuff),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getBCNMloot),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,getDynamisUniqueID),
     LUNAR_DECLARE_METHOD(CLuaBaseEntity,addPlayerToDynamis),

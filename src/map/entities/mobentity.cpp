@@ -87,6 +87,7 @@ CMobEntity::CMobEntity()
     m_HiPCLvl = 0;
     m_THLvl = 0;
     m_ItemStolen = false;
+    m_ItemDespoiled = false;
     m_RageMode = 0;
 
     strRank = 3;
@@ -573,6 +574,7 @@ void CMobEntity::Spawn()
     m_HiPCLvl = 0;
     m_THLvl = 0;
     m_ItemStolen = false;
+    m_ItemDespoiled = false;
     m_DropItemTime = 1000;
     animationsub = getMobMod(MOBMOD_SPAWN_ANIMATIONSUB);
     CallForHelp(false);
