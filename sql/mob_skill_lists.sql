@@ -478,10 +478,10 @@ INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',118,2422);
 INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',118,2423);
 INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',118,2424);
 INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',118,2425);
--- INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2047);
--- INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2043);
--- INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2045);
--- INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2041);
+INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2047);
+INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2043);
+INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2045);
+INSERT INTO `mob_skill_lists` VALUES ('Gears',120,2041);
 INSERT INTO `mob_skill_lists` VALUES ('Ghost',121,476);
 INSERT INTO `mob_skill_lists` VALUES ('Ghost',121,474);
 INSERT INTO `mob_skill_lists` VALUES ('Ghost',121,475);
@@ -593,6 +593,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',140,2828);
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,578);
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,576);
 -- INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,1330);
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,1330); -- hoof_volley: LSB hippogryph_nm
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,2828);
 INSERT INTO `mob_skill_lists` VALUES ('Hound',142,465);
 INSERT INTO `mob_skill_lists` VALUES ('Hound',142,466);
@@ -660,7 +661,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2028);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2027);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2022);
 INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2023);
--- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2024);
+-- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2024); -- tourbillion: unfair until wing mechanic (animationsub==0)
 -- INSERT INTO `mob_skill_lists` VALUES ('Khimaira',168,2698,?);
 INSERT INTO `mob_skill_lists` VALUES ('Kindred',169,559);
 INSERT INTO `mob_skill_lists` VALUES ('Kindred',169,560);
@@ -720,9 +721,12 @@ INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1734);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1735);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1736);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737); -- vorpal_blade: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1738);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839); -- rushing_slash: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840); -- rushing_stab: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJaKnight',433,?);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,300);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,301);
@@ -1261,7 +1265,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
--- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
+-- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle: not in LSB lil_apkallu
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1713);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1714);
@@ -1280,6 +1284,7 @@ INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,320);
 INSERT INTO `mob_skill_lists` VALUES ('IririSamariri',297,1959);
 INSERT INTO `mob_skill_lists` VALUES ('IririSamariri',297,1958);
 -- INSERT INTO `mob_skill_lists` VALUES ('IririSamariri',297,1960);
+INSERT INTO `mob_skill_lists` VALUES ('IririSamariri',297,1960); -- frog_cheer: LSB ariri_samariri / poroggo family
 -- INSERT INTO `mob_skill_lists` VALUES ('IririSamariri',297,1962);
 INSERT INTO `mob_skill_lists` VALUES ('Anantaboga',298,644);
 INSERT INTO `mob_skill_lists` VALUES ('Anantaboga',298,645);
@@ -1289,6 +1294,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Anantaboga',298,646);
 INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1821);
 INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1822);
 -- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1824);
+INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1824); -- amorphic_spikes: LSB dextrose
 -- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1826);
 -- INSERT INTO `mob_skill_lists` VALUES ('Dextrose',299,1823);
 INSERT INTO `mob_skill_lists` VALUES ('Reacton',300,511);
@@ -1308,10 +1314,10 @@ INSERT INTO `mob_skill_lists` VALUES ('ZareehklTheJu',303,1781);
 INSERT INTO `mob_skill_lists` VALUES ('ZareehklTheJu',303,1782);
 INSERT INTO `mob_skill_lists` VALUES ('ZareehklTheJu',303,1783);
 INSERT INTO `mob_skill_lists` VALUES ('ZareehklTheJu',303,1784);
--- INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2047);
--- INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2043);
--- INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2045);
--- INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2041);
+INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2047);
+INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2043);
+INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2045);
+INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2041);
 -- INSERT INTO `mob_skill_lists` VALUES ('ArmedGears',304,2064);
 -- INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1920);
 INSERT INTO `mob_skill_lists` VALUES ('GotohZhaTheRe',305,1921);
@@ -1330,6 +1336,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2106);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2109);
 INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2110);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2111);
+INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2111); -- eternal_damnation: LSB nosferatu
 -- INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2112);
 INSERT INTO `mob_skill_lists` VALUES ('ExperimentalLa',310,1753);
 INSERT INTO `mob_skill_lists` VALUES ('ExperimentalLa',310,1758);
@@ -1446,6 +1453,7 @@ INSERT INTO `mob_skill_lists` VALUES ('TrollGurfurlur',326,1806);
 INSERT INTO `mob_skill_lists` VALUES ('TrollGurfurlur',326,1807);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,590);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,591);
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,1081); -- frypan: LSB goblin_nm / dynamis_goblin (list 327 matches that kit minus frypan)
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,1082);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,1084);
 INSERT INTO `mob_skill_lists` VALUES ('Goblin',327,1086);
