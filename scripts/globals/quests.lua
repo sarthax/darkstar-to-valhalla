@@ -104,7 +104,7 @@ FIT_FOR_A_PRINCE                = 106;
 TRIAL_SIZE_TRIAL_BY_ICE         = 107; -- + --
 SIGNED_IN_BLOOD                 = 108; -- + --
 TEA_WITH_A_TONBERRY             = 109;
-SPICE_GALS                      = 110;
+SPICE_GALS                      = 110; -- + --
 
 OVER_THE_HILLS_AND_FAR_AWAY     = 112;
 LURE_OF_THE_WILDCAT_SAN_D_ORIA  = 113; -- ± --
@@ -196,7 +196,7 @@ OUT_OF_THE_DEPTHS               = 75;
 ALL_BY_MYSELF                   = 76;
 A_QUESTION_OF_FAITH             = 77;
 RETURN_OF_THE_DEPTHS            = 78;
-TEAK_ME_TO_THE_STARS            = 79;
+TEAK_ME_TO_THE_STARS            = 79; -- + --
 HYPER_ACTIVE                    = 80;
 THE_NAMING_GAME                 = 81;
 CHIPS                           = 82;
