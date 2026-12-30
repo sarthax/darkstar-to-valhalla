@@ -33132,3 +33132,147 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2014-03-05 14:55:12
+
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 13 (leftover_nms) from LSB ee1f794
+-- Appended after dump footer for merge hygiene vs open droplist PRs
+-- ------------------------------------------------------------
+
+-- Bombast (Ordelles_Caves) dropId 4769 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/ordelles_caves/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4769,0,0,1000,16017,150);
+
+-- Agar_Agar (Ordelles_Caves) dropId 4770 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/ordelles_caves/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4770,0,0,1000,16030,100);
+
+-- Sluagh (FeiYin) dropId 4771 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/feiyin/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4771,0,0,1000,2856,150);
+
+-- Jenglot (FeiYin) dropId 4772 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/feiyin/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4772,0,0,1000,2821,100);
+INSERT INTO `mob_droplist` VALUES (4772,0,0,1000,2822,100);
+
+-- Ephramadian_Shade (Arrapago_Reef) dropId 4773 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/arrapago_reef/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4773,0,0,1000,2861,150);
+
+-- Flockbock (Lufaise_Meadows) dropId 4774 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/lufaise_meadows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4774,0,0,1000,2836,100);
+
+-- Southern_Piranu (Open_sea_route_to_Mhaura) dropId 4775 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/open_sea_route_to_mhaura/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4775,0,0,1000,18419,100);
+INSERT INTO `mob_droplist` VALUES (4775,0,0,1000,15702,100);
+
+-- Northern_Piranu (Open_sea_route_to_Al_Zahbi) dropId 4776 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/open_sea_route_to_al_zahbi/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4776,0,0,1000,18418,100);
+INSERT INTO `mob_droplist` VALUES (4776,0,0,1000,15702,100);
+
+-- Chary_Apkallu (Mount_Zhayolm) dropId 4777 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/mount_zhayolm/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4777,0,0,1000,2815,100);
+INSERT INTO `mob_droplist` VALUES (4777,0,0,1000,2818,100);
+
+-- Lizardtrap (Aydeewa_Subterrane) dropId 4778 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/aydeewa_subterrane/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4778,0,0,1000,11496,50);
+
+-- Queen_of_Batons (Balgas_Dais) dropId 4779 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/balgas_dais/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4779,0,0,1000,984,100);
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 14 (dynamis_satellites) from LSB ee1f794
+-- Stacked after batch 13 footer append for merge hygiene
+-- ------------------------------------------------------------
+
+-- Satellite_Claymores (Dynamis-Xarcabard) dropId 4780 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4780,0,0,1000,3367,100);
+
+-- Satellite_Daggers (Dynamis-Xarcabard) dropId 4781 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4781,0,0,1000,3365,100);
+
+-- Satellite_Guns (Dynamis-Xarcabard) dropId 4782 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4782,0,0,1000,3377,100);
+
+-- Satellite_Hammers (Dynamis-Xarcabard) dropId 4783 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4783,0,0,1000,3374,100);
+
+-- Satellite_Horns (Dynamis-Xarcabard) dropId 4784 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4784,0,0,1000,3378,100);
+
+-- Satellite_Knuckles (Dynamis-Xarcabard) dropId 4785 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4785,0,0,1000,3364,100);
+
+-- Satellite_Kunai (Dynamis-Xarcabard) dropId 4786 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4786,0,0,1000,3372,100);
+
+-- Satellite_Longbows (Dynamis-Xarcabard) dropId 4787 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4787,0,0,1000,3376,100);
+
+-- Satellite_Longswords (Dynamis-Xarcabard) dropId 4788 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4788,0,0,1000,3366,100);
+
+-- Satellite_Scythes (Dynamis-Xarcabard) dropId 4789 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4789,0,0,1000,3370,100);
+
+-- Satellite_Shield (Dynamis-Xarcabard) dropId 4790 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4790,0,0,1000,3379,100);
+
+-- Satellite_Spears (Dynamis-Xarcabard) dropId 4791 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4791,0,0,1000,3371,100);
+
+-- Satellite_Staves (Dynamis-Xarcabard) dropId 4792 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4792,0,0,1000,3375,100);
+
+-- Satellite_Tachi (Dynamis-Xarcabard) dropId 4793 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4793,0,0,1000,3373,100);
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 15 (einherjar_pages) from LSB ee1f794
+-- Shared dropId 4794: page_from_balrahns_reflections for 48 Hazhalm groups
+-- Stacked after batch 14 footer append for merge hygiene
+-- ------------------------------------------------------------
+-- Hazhalm_Testing_Grounds Einherjar trash (e.g. Angantyr) dropId 4794 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/hazhalm_testing_grounds/mobs.yaml
+-- Groups: 2687, 2690, 2692, 2693, 2694, 2695, 2697, 2698, 2699, 2700, 2701, 2702, 2704, 2705, 2706, 2707, 2710, 2716, 2718, 2719, 2720, 2723, 2726, 2728, 2731, 2732, 2733, 2734, 2735, 2736, 2737, 2738, 2743, 2748, 2752, 2754, 2758, 2759, 2762, 2763, 2764, 2765, 2766, 2768, 2771, 2772, 2774, 2775
+INSERT INTO `mob_droplist` VALUES (4794,0,0,1000,5415,50);
+-- ------------------------------------------------------------
+-- Fill empty droplist tables (dropid already wired; 0 rows on main) batch 16
+-- LSB ee1f794 YAML loot. Additive INSERTs only; no mob_groups changes.
+-- ------------------------------------------------------------
+
+-- Fire_Elemental (Valley_of_Sorrows) dropId 6860 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/valley_of_sorrows/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,1000);
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,150);
+INSERT INTO `mob_droplist` VALUES (6860,0,0,1000,4104,150);
+
+-- Cwn_Cyrff (The_Eldieme_Necropolis) dropId 17709 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/the_eldieme_necropolis/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (17709,0,0,1000,17709,240);
+
+-- Land_Pugil (Jugner_Forest_[S]) dropId 2020 from LSB ee1f794 YAML loot (was empty table)
+-- Source: /tmp/lsb-server/data/zones/jugner_forest_s/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (2020,0,0,1000,868,100);
+INSERT INTO `mob_droplist` VALUES (2020,0,0,1000,1888,150);
+INSERT INTO `mob_droplist` VALUES (2020,2,0,1000,864,0);
+INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,868,0);
+INSERT INTO `mob_droplist` VALUES (2020,4,0,1000,864,0);
