@@ -315,3 +315,13 @@ commit;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2017-09-28  7:44:05
+
+-- Batch 4 (Patch 35): Link newly wired BCNM lootDropIds
+UPDATE `bcnm_info` SET `lootDropId` = 66 WHERE `bcnmId` = 66;
+UPDATE `bcnm_info` SET `lootDropId` = 106 WHERE `bcnmId` = 106;
+UPDATE `bcnm_info` SET `lootDropId` = 522 WHERE `bcnmId` = 522;
+UPDATE `bcnm_info` SET `lootDropId` = 523 WHERE `bcnmId` = 523;
+UPDATE `bcnm_info` SET `lootDropId` = 524 WHERE `bcnmId` = 524;
+UPDATE `bcnm_info` SET `lootDropId` = 527 WHERE `bcnmId` = 527;
+UPDATE `bcnm_info` SET `lootDropId` = 642 WHERE `bcnmId` = 642;
+UPDATE `bcnm_info` SET `lootDropId` = 1120 WHERE `bcnmId` = 1120;

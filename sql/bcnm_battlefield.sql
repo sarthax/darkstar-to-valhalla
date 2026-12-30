@@ -373,6 +373,206 @@ INSERT INTO `bcnm_battlefield` VALUES (225,3,17473555,1);
 INSERT INTO `bcnm_battlefield` VALUES (225,3,17473556,2);
 INSERT INTO `bcnm_battlefield` VALUES (225,3,17473557,2);
 INSERT INTO `bcnm_battlefield` VALUES (256,1,17510401,3);
+-- Batch 4 (Patch 35): Wired battlefields with LSB ee1f794 ported mobs
+-- #66 Waughroon_Shrine: grimshell_shocktroopers
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367209,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367210,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367211,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367212,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367213,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,1,17367214,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367216,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367217,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367218,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367219,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367220,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,2,17367221,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367223,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367224,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367225,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367226,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367227,3);
+INSERT INTO `bcnm_battlefield` VALUES (66,3,17367228,3);
+-- #106 Balgas_Dais: harem_scarem
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375287,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375288,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375289,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375290,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375291,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,1,17375292,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375294,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375295,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375296,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375297,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375298,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,2,17375299,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375301,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375302,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375303,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375304,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375305,3);
+INSERT INTO `bcnm_battlefield` VALUES (106,3,17375306,3);
+-- #131 Sacrificial_Chamber: project_shantottofication
+INSERT INTO `bcnm_battlefield` VALUES (131,1,17444919,3);
+INSERT INTO `bcnm_battlefield` VALUES (131,1,17444920,3);
+INSERT INTO `bcnm_battlefield` VALUES (131,2,17444921,3);
+INSERT INTO `bcnm_battlefield` VALUES (131,2,17444922,3);
+INSERT INTO `bcnm_battlefield` VALUES (131,3,17444923,3);
+INSERT INTO `bcnm_battlefield` VALUES (131,3,17444924,3);
+-- #227 Full_Moon_Fountain: battaru_royale
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473591,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473593,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473595,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473597,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473599,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473601,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473603,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,1,17473605,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473607,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473609,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473611,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473613,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473615,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473617,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473619,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,2,17473621,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473623,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473625,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473627,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473629,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473631,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473633,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473635,3);
+INSERT INTO `bcnm_battlefield` VALUES (227,3,17473637,3);
+-- #522 QuBia_Arena: let_sleeping_dogs_die
+INSERT INTO `bcnm_battlefield` VALUES (522,1,17621077,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,1,17621078,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,1,17621079,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,1,17621080,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,2,17621082,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,2,17621083,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,2,17621084,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,2,17621085,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,3,17621087,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,3,17621088,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,3,17621089,3);
+INSERT INTO `bcnm_battlefield` VALUES (522,3,17621090,3);
+-- #523 QuBia_Arena: brothers_d_aurphe
+INSERT INTO `bcnm_battlefield` VALUES (523,1,17621152,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,1,17621153,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,1,17621154,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,1,17621155,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,2,17621157,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,2,17621158,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,2,17621159,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,2,17621160,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,3,17621162,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,3,17621163,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,3,17621164,3);
+INSERT INTO `bcnm_battlefield` VALUES (523,3,17621165,3);
+-- #524 QuBia_Arena: undying_promise
+INSERT INTO `bcnm_battlefield` VALUES (524,1,17621113,3);
+INSERT INTO `bcnm_battlefield` VALUES (524,1,17621114,3);
+INSERT INTO `bcnm_battlefield` VALUES (524,2,17621116,3);
+INSERT INTO `bcnm_battlefield` VALUES (524,2,17621117,3);
+INSERT INTO `bcnm_battlefield` VALUES (524,3,17621119,3);
+INSERT INTO `bcnm_battlefield` VALUES (524,3,17621120,3);
+-- #527 QuBia_Arena: awful_autopsy
+INSERT INTO `bcnm_battlefield` VALUES (527,1,17621167,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,1,17621168,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,1,17621169,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,1,17621170,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,2,17621172,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,2,17621173,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,2,17621174,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,2,17621175,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,3,17621177,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,3,17621178,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,3,17621179,3);
+INSERT INTO `bcnm_battlefield` VALUES (527,3,17621180,3);
+-- #533 QuBia_Arena: beyond_infinity
+INSERT INTO `bcnm_battlefield` VALUES (533,1,17621302,3);
+INSERT INTO `bcnm_battlefield` VALUES (533,2,17621303,3);
+INSERT INTO `bcnm_battlefield` VALUES (533,3,17621304,3);
+-- #642 Bearclaw_Pinnacle: when_hell_freezes_over
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801818,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801819,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801820,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801821,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801822,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,1,16801823,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801826,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801827,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801828,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801829,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801830,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,2,16801831,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801834,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801835,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801836,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801837,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801838,3);
+INSERT INTO `bcnm_battlefield` VALUES (642,3,16801839,3);
+-- #740 Mine_Shaft_2716: automaton_assault
+INSERT INTO `bcnm_battlefield` VALUES (740,1,16830529,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,1,16830530,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,1,16830531,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,2,16830535,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,2,16830536,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,2,16830537,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,3,16830541,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,3,16830542,3);
+INSERT INTO `bcnm_battlefield` VALUES (740,3,16830543,3);
+-- #1089 Talacca_Cove: compliments_to_the_chef
+INSERT INTO `bcnm_battlefield` VALUES (1089,1,17010713,3);
+INSERT INTO `bcnm_battlefield` VALUES (1089,2,17010715,3);
+INSERT INTO `bcnm_battlefield` VALUES (1089,3,17010717,3);
+-- #1090 Talacca_Cove: puppetmaster_blues
+INSERT INTO `bcnm_battlefield` VALUES (1090,1,17010719,3);
+INSERT INTO `bcnm_battlefield` VALUES (1090,2,17010720,3);
+INSERT INTO `bcnm_battlefield` VALUES (1090,3,17010721,3);
+-- #1091 Talacca_Cove: breaking_the_bonds_of_fate
+INSERT INTO `bcnm_battlefield` VALUES (1091,1,17010722,3);
+INSERT INTO `bcnm_battlefield` VALUES (1091,2,17010723,3);
+INSERT INTO `bcnm_battlefield` VALUES (1091,3,17010724,3);
+-- #1120 Navukgo_Execution_Chamber: tough_nut_to_crack
+INSERT INTO `bcnm_battlefield` VALUES (1120,1,17039361,3);
+INSERT INTO `bcnm_battlefield` VALUES (1120,2,17039363,3);
+INSERT INTO `bcnm_battlefield` VALUES (1120,3,17039365,3);
+-- #1121 Navukgo_Execution_Chamber: happy_caster
+INSERT INTO `bcnm_battlefield` VALUES (1121,1,17039367,3);
+INSERT INTO `bcnm_battlefield` VALUES (1121,2,17039369,3);
+INSERT INTO `bcnm_battlefield` VALUES (1121,3,17039371,3);
+-- #1122 Navukgo_Execution_Chamber: omens
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039453,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039454,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039455,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039456,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039457,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,1,17039458,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039459,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039460,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039461,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039462,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039463,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,2,17039464,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039465,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039466,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039467,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039468,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039469,3);
+INSERT INTO `bcnm_battlefield` VALUES (1122,3,17039470,3);
+-- #1123 Navukgo_Execution_Chamber: achieving_true_power
+INSERT INTO `bcnm_battlefield` VALUES (1123,1,17039394,3);
+INSERT INTO `bcnm_battlefield` VALUES (1123,1,17039395,3);
+INSERT INTO `bcnm_battlefield` VALUES (1123,2,17039396,3);
+INSERT INTO `bcnm_battlefield` VALUES (1123,2,17039397,3);
+INSERT INTO `bcnm_battlefield` VALUES (1123,3,17039398,3);
+INSERT INTO `bcnm_battlefield` VALUES (1123,3,17039399,3);
+-- #1152 Jade_Sepulcher: making_a_mockery
+INSERT INTO `bcnm_battlefield` VALUES (1152,1,17051649,3);
+INSERT INTO `bcnm_battlefield` VALUES (1152,2,17051651,3);
+INSERT INTO `bcnm_battlefield` VALUES (1152,3,17051653,3);
 INSERT INTO `bcnm_battlefield` VALUES (256,2,17510402,3);
 INSERT INTO `bcnm_battlefield` VALUES (256,3,17510403,3);
 INSERT INTO `bcnm_battlefield` VALUES (320,1,17518595,1);
