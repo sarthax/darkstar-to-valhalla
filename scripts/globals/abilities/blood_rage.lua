@@ -19,7 +19,7 @@ function onUseAbility(player, target, ability)
     local duration = 30;
     target:addStatusEffect(EFFECT_BLOOD_RAGE, power, 0, duration);
     if (player:getID() ~= target:getID()) then
-        ability:setMsg(MSG_JA_GAIN_EFFECT);
+        ability:setMsg(msgBasic.BUFF);
     end
     return EFFECT_BLOOD_RAGE;
 end;
