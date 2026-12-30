@@ -23,6 +23,9 @@ NOTHING_OUT_OF_ORDINARY = 7379; --There is nothing out of the ordinary here.
         NOTHING_HAPPENS = 7447; -- Nothing happens...
 
  JAZARAATS_HEADSTONE = 7522; -- The name Sir Jazaraat is engraved on the headstone...
+-- Wayward Automaton (LSB ee1f794 Caedarva_Mire/IDs.lua text indices)
+        SOMEONE_SLIPPED = 7600; -- It looks like someone slipped here...
+  HIDEOUS_BEAST_EMERGES = 7601; -- A hideous beast emerges from the depths of the swamp!
 SEAPRINCES_TOMBSTONE = 8046; -- It appears to be the grave of a great soul to an age long past.
 
 -- Mercenary rank promotions / Assault backport additions (2026-09-13) -- confirmed absent from
