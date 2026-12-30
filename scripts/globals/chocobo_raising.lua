@@ -561,7 +561,7 @@ local function handleMenuVM(player, option)
     elseif (command == VM_PLAYOUT) then
         CHOCOBO_RAISING.handlePlayout(player, saved, math.floor(option / 256));
     elseif (option == VM_INTRO_PT_2) then
-        player:updateEvent(0, 0, 0, 0, 0, 0, 0, 0);
+        CHOCOBO_RAISING.handlePreMenu(player, saved);
     elseif (option == VM_INTRO_PT_3) then
         player:updateEvent(introMenuFlags(saved), 0, 0, 0, 0, 0, 0, 0);
     elseif (option == VM_CARE_MENU) then

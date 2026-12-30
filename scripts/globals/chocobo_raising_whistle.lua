@@ -12,7 +12,7 @@
 -- mission_toolkit pull 2026-10-25). Everything else (command 88, option 222, reply shapes) follows LSB's client decoding;
 -- no capture of this quest is on file. Key items HANDKERCHIEF 809 / DIRTY_HANDKERCHIEF 810 are the DSP keyitems.lua
 -- names (id_bridge confirms the name; LSB's own id for it is 590, so never copy ids across).
--- NOT PORTED: the crying-handkerchief mechanic (so the plain HANDKERCHIEF is always the one found), the whistle
+-- The crying handkerchief (chocobo_raising_day.lua) makes the find DIRTY_HANDKERCHIEF. NOT PORTED: the whistle
 -- registration / recharge NPC events (844/845, 525/533, 752/760) which need the mount, and LSB's "whistle pending when the
 -- bag is full" flag (here the whistle is simply not handed over until there is a free slot, quest stays FOUND).
 -----------------------------------
@@ -90,10 +90,12 @@ function CR.handleWhistleSearch(player, saved, arg)
         return;
     end
 
-    player:updateEvent(HANDKERCHIEF, 0, 0, 0, 0, 1, 0, 0);
+    -- a chick cured with the white handkerchief finds it again, dirty
+    local keyItem = player:getVar("ChocoboHandkerchief") == CR.handkerchief.DONE and DIRTY_HANDKERCHIEF or HANDKERCHIEF;
+    player:updateEvent(keyItem, 0, 0, 0, 0, 1, 0, 0);
     CR.setWhistleProg(player, PROG.FOUND);
     player:setVar(HIDING_VAR, 0);
-    player:addKeyItem(HANDKERCHIEF);
+    player:addKeyItem(keyItem);
 end
 
 -- Hantileon (San d'Oria). Returns true when a quest scene was started.

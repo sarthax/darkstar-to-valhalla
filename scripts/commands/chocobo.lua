@@ -133,6 +133,7 @@ function onTrigger(player, sub, a, b)
     end
 
     if (sub == "delete") then
+        CHOCOBO_RAISING.cancelHandkerchief(player);
         player:deleteRaisedChocobo();
         player:PrintToPlayer("Chocobo deleted.");
         return;

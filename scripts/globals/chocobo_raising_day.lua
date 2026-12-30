@@ -4,7 +4,7 @@
 -- event_playout.lua and event_vm.lua (handleReport/handlePlayout).
 -- Scene ids (location * 256 + offset) were checked against every 246 reply in the Chocobo Raising captures:
 -- offsets 0,2,3,8,33-38,53,59,62,64-66,69-71,74,77,79,80,84-86 all match the table below.
--- Not ported yet: handkerchief (crying), whistle recharge (quest: chocobo_raising_whistle.lua, card menu: chocobo_raising_whistle_trade.lua), random name at adult 3, retirement. Odds marked "guess" are
+-- Not ported yet: whistle recharge (quest: chocobo_raising_whistle.lua, card menu: chocobo_raising_whistle_trade.lua), random name at adult 3, retirement. Odds marked "guess" are
 -- LSB guesses with no capture behind them.
 -----------------------------------
 
@@ -23,6 +23,7 @@ CR.cutscenes =
 {
     EGG_HATCHING = 33, CHICK_TO_ADOLESCENT = 34, ADOLESCENT_TO_ADULT_1 = 35, ADULT_1_TO_ADULT_2 = 36,
     ADULT_2_TO_ADULT_3 = 37, ADULT_3_TO_ADULT_4 = 38,
+    HAVENT_SEEN_YOU = 53, THAT_SHOULD_BE_ENOUGH = 54, CRYING_AT_NIGHT = 69, WHITE_HANDKERCHIEF_END = 84,
     IS_INJURED = 58,           -- + condition bit
     INJURY_HAS_HEALED = 73,    -- + condition bit
 };
@@ -60,8 +61,17 @@ local CARE_PLANS =
 };
 local PLAN_RESTING = 1;
 
+-- The crying handkerchief (LSB model.lua): given on day 7, handed back after a report day and a zone, taken back on
+-- day 15 if not. Key item id is DSP's WHITE_HANDKERCHIEF (806; LSB numbers it 589, never copy ids across).
+CR.handkerchief = { NONE = 0, GIVEN = 1, RETURNED = 2, DONE = 3, CANCELLED = 4, DAY_PASSED = 5 };
+local HK = CR.handkerchief;
+local HK_VAR, HK_ZONE_VAR = "ChocoboHandkerchief", "ChocoboHandkerchiefSameZone";
+local HK_START_DAY, HK_CANCEL_DAY = 7, 15;
+local WHITE_HANDKERCHIEF_KI = 806;
+
 local ODDS =
 {
+    crying = 15, -- per day 8 to 14 while the handkerchief is out
     happyHatch = 90, happyChick = 20, happyAdolescent = 10, sickChick = 5, sick = 10, sickWorsens = 21,
     injuredPaidPlan = 6, stomachacheForced = 10, lonely = 25, runAway = 4, boredAdolescent = 10, boredAdult = 21,
     lovesick = 8, spoiled = 1, afterHappy = 3,
@@ -327,10 +337,15 @@ local function endConditions(state, held, scenes)
     return shown;
 end
 
--- Each returns the onset chance in percent. Crying at night needs the handkerchief (not ported): never starts.
+-- Each returns the onset chance in percent.
 local ONSET =
 {
-    [cond.CRYING_AT_NIGHT] = function(state, today) return 0; end,
+    [cond.CRYING_AT_NIGHT] = function(state, today)
+        if (state.stage ~= STAGE.CHICK or (today.handkerchief ~= HK.GIVEN and today.handkerchief ~= HK.DAY_PASSED)) then
+            return 0;
+        end
+        return today.day == HK_START_DAY and 100 or ODDS.crying;
+    end,
 
     [cond.RUN_AWAY] = function(state, today)
         return rank(state.affection) == 0 and ODDS.runAway or 0;
@@ -410,8 +425,33 @@ local function startConditions(state, today, scenes)
     end
 end
 
+local function advanceHandkerchief(character, day, cutscenes, effects)
+    local now = character.handkerchief;
+    local out = now == HK.GIVEN or now == HK.DAY_PASSED;
+    local to;
+    if (now == HK.RETURNED) then
+        to = HK.DONE;
+        table.insert(cutscenes, cs.WHITE_HANDKERCHIEF_END);
+    elseif (day == HK_START_DAY and now ~= HK.DONE and not character.hasWhistle) then
+        to = HK.GIVEN;
+        table.insert(cutscenes, cs.CRYING_AT_NIGHT);
+        table.insert(effects, { "addKeyItem" });
+    elseif (day == HK_CANCEL_DAY and out) then
+        to = HK.CANCELLED;
+        table.insert(cutscenes, cs.HAVENT_SEEN_YOU);
+        table.insert(effects, { "delKeyItem" });
+    elseif (now == HK.GIVEN) then
+        to = HK.DAY_PASSED;
+        table.insert(effects, { "sameZone" });
+    end
+    if (to ~= nil) then
+        character.handkerchief = to;
+        table.insert(effects, { "handkerchief", to });
+    end
+end
+
 -- The plan locked yesterday runs today, so a plan set on day N first runs on day N + 2.
-local function advanceDay(state, day, events, effects)
+local function advanceDay(state, day, events, effects, character)
     local plan = state.locked_plan;
     local away = getCondition(state, cond.RUN_AWAY);
 
@@ -479,9 +519,12 @@ local function advanceDay(state, day, events, effects)
         end
     end
 
+    advanceHandkerchief(character, day, cutscenes, effects);
+
     local today =
     {
         day = day, plan = (not away) and plan or nil, held = held, forcedFed = forcedFed,
+        handkerchief = character.handkerchief,
     };
     startConditions(state, today, scenes);
 
@@ -538,11 +581,13 @@ local function condenseEvents(events)
 end
 
 -- Day 1 ends one day after the egg trade.
-function CR.advance(state, now)
+-- character = { handkerchief = CR.handkerchief value, hasWhistle = bool }; optional, updated in place.
+function CR.advance(state, now, character)
+    character = character or { handkerchief = HK.NONE };
     local lastDay = clamp(math.floor((now - state.created) / CR.dayLength), 0, CR.daysToAdult4);
     local events, effects = {}, {};
     for day = state.last_update_age, lastDay do
-        advanceDay(state, day, events, effects);
+        advanceDay(state, day, events, effects, character);
     end
     state.last_update_age = math.max(state.last_update_age, lastDay + 1);
     return condenseEvents(events), effects;
@@ -579,7 +624,8 @@ function CR.initState(player, saved)
     end
 
     local nextDay = saved.last_update_age;
-    local records, effects = CR.advance(saved, os.time());
+    local records, effects = CR.advance(saved, os.time(),
+        { handkerchief = player:getVar(HK_VAR), hasWhistle = player:hasItem(15533) });
 
     if (saved.stage == STAGE.ADULT_4 and not hasRetirement(records)) then
         local last = CR.daysToAdult4;
@@ -600,6 +646,14 @@ function CR.initState(player, saved)
         for _, effect in ipairs(effects) do
             if (effect[1] == "addGil") then
                 player:addGil(effect[2]);
+            elseif (effect[1] == "addKeyItem") then
+                player:addKeyItem(WHITE_HANDKERCHIEF_KI);
+            elseif (effect[1] == "delKeyItem") then
+                player:delKeyItem(WHITE_HANDKERCHIEF_KI);
+            elseif (effect[1] == "sameZone") then
+                player:setLocalVar(HK_ZONE_VAR, 1);
+            elseif (effect[1] == "handkerchief") then
+                player:setVar(HK_VAR, effect[2]);
             elseif (effect[1] == "whistleQuest") then
                 CR.startWhistleQuest(player, effect[2]);
             end
@@ -619,6 +673,29 @@ local function shownStage(saved, session)
         return saved.stage;
     end
     return session.reportStage or saved.stage;
+end
+
+-- 214, sent before the menu: the trainer takes the handkerchief back once a report day and a zone have passed.
+function CR.handlePreMenu(player, saved)
+    if (player:getVar(HK_VAR) == HK.DAY_PASSED and player:hasKeyItem(WHITE_HANDKERCHIEF_KI) and
+        player:getLocalVar(HK_ZONE_VAR) == 0) then
+        player:updateEvent(0, saved.location * 256 + cs.THAT_SHOULD_BE_ENOUGH, 0, 0, 0, 0, 0, 0);
+        player:delKeyItem(WHITE_HANDKERCHIEF_KI);
+        player:setVar(HK_VAR, HK.RETURNED);
+        return;
+    end
+    player:updateEvent(0, 0, 0, 0, 0, 0, 0, 0);
+end
+
+-- The chocobo leaves: a handkerchief still out is a miss; a cure not yet reported is spent with this chocobo.
+function CR.cancelHandkerchief(player)
+    local now = player:getVar(HK_VAR);
+    if (now == HK.GIVEN or now == HK.DAY_PASSED) then
+        player:delKeyItem(WHITE_HANDKERCHIEF_KI);
+        player:setVar(HK_VAR, HK.CANCELLED);
+    elseif (now == HK.RETURNED) then
+        player:setVar(HK_VAR, HK.DONE);
+    end
 end
 
 -- 208: is there a report to show?
@@ -847,6 +924,7 @@ function CR.handOver(player)
     end
 
     player:setVar(OWED_VAR, 0);
+    CR.cancelHandkerchief(player);
     player:deleteRaisedChocobo();
     CR.session[player:getID()] = nil;
 end
