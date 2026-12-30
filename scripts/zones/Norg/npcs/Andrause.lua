@@ -5,9 +5,8 @@
 -- !pos 22.729 -5.135 18.513 252
 --
 -- LSB ee1f794: missions/asa/05_Enemy_Of_The_Empire_I.lua
--- Soultrapper capture / plate signatures are not implemented in DSP
--- (Sanraku notes the same). Accept any soul_plate (2477) for the three
--- required trades until capture wiring lands; then match signatures.
+-- Trades require soul_plate exData signature == assigned mobList[*][2].
+-- Unmatched plates get CS 242 and never award BLACK_BOOK.
 -----------------------------------
 package.loaded["scripts/zones/Norg/TextIDs"] = nil;
 -----------------------------------
@@ -21,7 +20,7 @@ local SOUL_PLATE       = 2477;
 local SOULTRAPPER      = 18721;
 local BLANK_SOUL_PLATE = 18722;
 
--- Display name, soultrapper signature (retail). Signature unused until capture exists.
+-- Display name, soultrapper signature (LSB mobList).
 local mobList =
 {
     { "Bigclaw",          "Bigclaw"         },
@@ -103,6 +102,49 @@ local function uniquePicks(count, maxN)
     return picks;
 end
 
+-- LSB UnpackSoultrapperName (utils.cpp): 7-bit packed name in first 14 exData bytes.
+local function unpackSoultrapperName(exdata)
+    if (exdata == nil) then
+        return "";
+    end
+
+    local bufSize = 14;
+    local output = "";
+    local bitsLeft = 0;
+    local byte = 0;
+    local pos = 0;
+
+    while true do
+        local c = 0;
+        local bitNum;
+        for bitNum = 6, 0, -1 do
+            if (bitsLeft == 0) then
+                if (pos >= bufSize) then
+                    return output;
+                end
+                pos = pos + 1;
+                byte = exdata[pos] or 0;
+                bitsLeft = 8;
+            end
+
+            if (bit.band(byte, 0x80) ~= 0) then
+                c = bit.bor(c, bit.lshift(1, bitNum));
+            end
+
+            byte = bit.band(bit.lshift(byte, 1), 0xFF);
+            bitsLeft = bitsLeft - 1;
+        end
+
+        if (c < 48 or c > 122) then -- '0' .. 'z'
+            break;
+        end
+
+        output = output .. string.char(c);
+    end
+
+    return output;
+end
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -116,29 +158,46 @@ function onTrade(player,npc,trade)
         return;
     end
 
+    player:setLocalVar("AsaSoulPlatePending", 0);
+
     if (trade:getItemCount() ~= 1 or not trade:hasItemQty(SOUL_PLATE, 1)) then
         return;
     end
 
-    -- TODO(soultrapper): match trade:getItem(0):getExData() signature to mobList[*][2]
-    -- once DSP writes soul-plate capture data. Interim: first unfinished slot.
+    local item = trade:getItem(0);
+    if (item == nil) then
+        return;
+    end
+
+    local signature = unpackSoultrapperName(item:getExData());
     local pending = 0;
+    local matchedIndex = 0;
     local i;
     for i = 1, 3 do
         local index = player:getVar(mobVars[i]);
-        if (index ~= 0 and index ~= 99) then
+        if (index ~= 0 and index ~= 99 and mobList[index][2] == signature) then
             pending = i;
+            matchedIndex = index;
             break;
         end
     end
 
     if (pending == 0) then
+        -- LSB: unmatched plate → CS 242, no progress / no BLACK_BOOK
+        player:startEvent(242);
         return;
     end
 
     player:setLocalVar("AsaSoulPlatePending", pending);
-    local names = padNames(remainingNames(player, pending));
-    -- LSB: startEventString(241, names..., completedFlag)
+
+    local nameList = { mobList[matchedIndex][1] };
+    local remaining = remainingNames(player, pending);
+    local r;
+    for r = 1, #remaining do
+        table.insert(nameList, remaining[r]);
+    end
+
+    local names = padNames(nameList);
     player:startEventString(241, names[1], names[2], names[3], "",
         player:hasCompletedMission(ASA, ENEMY_OF_THE_EMPIRE_I) and 1 or 0);
 end;
