@@ -1,7 +1,7 @@
 ---------------------------------------------
 --  Disorienting Waul
 --
---  Family: Tiger (Tiger / Megantereon / Rakshas / Yaguarogui)
+--  Family: Tiger NMs (Megantereon / Rakshas / Yaguarogui) — not generic list 242
 --  Description: Inflicts Amnesia on targets in an area of effect.
 --  Type: Enfeebling
 --  Utsusemi/Blink absorb: Ignores shadows
