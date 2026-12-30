@@ -15,6 +15,7 @@ require("scripts/globals/settings");
 require("scripts/globals/weather");
 require("scripts/globals/chocobo_digging");
 require("scripts/globals/voidwalker");
+require("scripts/globals/missions");
 
 fallenEggPositions = {
         [1] = {211.000, 24.000, 257.000},

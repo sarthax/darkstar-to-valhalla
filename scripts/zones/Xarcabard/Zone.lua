@@ -30,6 +30,7 @@ end;
 
 function onZoneIn( player, prevZone)
     require("scripts/globals/mog_tablets");
+require("scripts/globals/missions");
     MOG_TABLET.onZoneIn(player);
     local cs = -1;
 

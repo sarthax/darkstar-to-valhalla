@@ -15,6 +15,7 @@ require("scripts/globals/keyitems");
 require("scripts/globals/shop");
 require("scripts/globals/quests");
 require("scripts/zones/Windurst_Woods/TextIDs");
+require("scripts/globals/missions");
 
 -----------------------------------
 -- onTrade Action

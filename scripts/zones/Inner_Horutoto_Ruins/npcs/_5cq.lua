@@ -8,6 +8,7 @@ package.loaded["scripts/zones/Inner_Horutoto_Ruins/TextIDs"] = nil;
 
 require("scripts/globals/missions");
 require("scripts/zones/Inner_Horutoto_Ruins/TextIDs");
+require("scripts/globals/keyitems");
 
 -----------------------------------
 -- onTrade Action
