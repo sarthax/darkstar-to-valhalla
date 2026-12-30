@@ -2869,7 +2869,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Mangy-tailed_Marvin',820,323); -- wild ca
 INSERT INTO `mob_skill_lists` VALUES ('Megamaw_Mikey',821,424); -- full-force blow
 
 INSERT INTO `mob_skill_lists` VALUES ('Megantereon',822,270); -- roar
--- INSERT INTO `mob_skill_lists` VALUES ('Megantereon',822,2207); -- Disorienting_Waul
+INSERT INTO `mob_skill_lists` VALUES ('Megantereon',822,2207); -- Disorienting_Waul
 
 INSERT INTO `mob_skill_lists` VALUES ('Nguruvilu',823,1720); -- Wind_Shear
 INSERT INTO `mob_skill_lists` VALUES ('Nguruvilu',823,1721); -- Obfuscate
@@ -3312,7 +3312,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,271); -- Razor Fang
 INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,273); -- Claw Cyclone
 -- INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,1340); -- Crossthrash
 -- INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,1680); -- Predatory_Glare
--- INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,2207); -- Disorienting_Waul
+INSERT INTO `mob_skill_lists` VALUES ('Rakshas',926,2207); -- Disorienting_Waul
 
 INSERT INTO `mob_skill_lists` VALUES ('Sedna',927,2437); -- Aqua_Blast
 INSERT INTO `mob_skill_lists` VALUES ('Sedna',927,2439); -- Hydro Wave
@@ -3539,7 +3539,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Veri_Selen',973,817); -- Dread_Shriek
 -- INSERT INTO `mob_skill_lists` VALUES ('Veri_Selen',973,2222); -- Hurricane_Breath
 
 INSERT INTO `mob_skill_lists` VALUES ('Yaguarogui_group_1',974,270); -- Roar
--- INSERT INTO `mob_skill_lists` VALUES ('Yaguarogui_group_1',974,2207); -- Disorienting_Waul
+INSERT INTO `mob_skill_lists` VALUES ('Yaguarogui_group_1',974,2207); -- Disorienting_Waul
 
 INSERT INTO `mob_skill_lists` VALUES ('Yaguarogui_group_2',975,273); -- Claw_Cyclone
 -- INSERT INTO `mob_skill_lists` VALUES ('Yaguarogui_group_2',975,1340); -- Crossthrash
