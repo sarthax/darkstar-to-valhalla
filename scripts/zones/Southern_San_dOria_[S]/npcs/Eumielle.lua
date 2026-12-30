@@ -1,6 +1,8 @@
 -----------------------------------
 -- Area: Southern SandOria [S]
 -- NPC: Eumielle
+-- @zone 80
+-- !pos 15 2 2
 -- Involved in WotG M21 Proof of Valor (LSB 21_Proof_of_Valor @ ee1f794)
 -----------------------------------
 package.loaded["scripts/zones/Southern_San_dOria_[S]/TextIDs"] = nil;
@@ -36,6 +38,8 @@ function onTrigger(player,npc)
         else
             player:startEvent(141);
         end
+    else
+        player:startEvent(0x26E); -- Default Dialogue
     end
 end;
 

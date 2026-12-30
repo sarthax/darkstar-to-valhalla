@@ -1,6 +1,9 @@
 -----------------------------------
 -- Area: Southern SandOria [S]
 -- NPC: Loillie
+-- @zone 80
+-- !pos 78 -8 -23
+-- Quest: Gifts of the Griffon (plume trade)
 -- Involved in WotG M21 Proof of Valor (LSB 21_Proof_of_Valor @ ee1f794)
 -----------------------------------
 package.loaded["scripts/zones/Southern_San_dOria_[S]/TextIDs"] = nil;
@@ -15,6 +18,12 @@ require("scripts/globals/wotg_proof_of_valor");
 -----------------------------------
 
 function onTrade(player,npc,trade)
+    if (player:getQuestStatus(CRYSTAL_WAR,GIFTS_OF_THE_GRIFFON) == QUEST_ACCEPTED and player:getVar("GiftsOfGriffonProg") == 2) then
+        local mask = player:getVar("GiftsOfGriffonPlumes");
+        if (trade:hasItemQty(2528,1) and trade:getItemCount() == 1 and not player:getMaskBit(mask,6)) then
+            player:startEvent(0x01D); -- Gifts of Griffon Trade
+        end
+    end
 end;
 
 -----------------------------------
@@ -26,7 +35,7 @@ function onTrigger(player,npc)
         wotg_proof_of_valor.ensurePetition(player);
         player:startEvent(117);
     else
-        player:startEvent(0x0265);
+        player:startEvent(0x0265); -- Default Dialogue
     end
 end;
 
@@ -42,7 +51,11 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    if (csid == 117) then
+    if (csid == 0x01D) then -- Gifts Of Griffon Trade
+        player:tradeComplete();
+        local mask = player:getVar("GiftsOfGriffonPlumes");
+        player:setMaskBit(mask,"GiftsOfGriffonPlumes",6,true);
+    elseif (csid == 117) then
         wotg_proof_of_valor.completePetition(player, 7, 1);
     end
 end;
