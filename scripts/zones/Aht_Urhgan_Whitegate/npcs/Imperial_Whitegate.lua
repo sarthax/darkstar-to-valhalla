@@ -30,7 +30,7 @@ end;
 function onTrigger(player,npc)
     -- TRANSFORMATIONS (BLU AF3) CS 722 — checked before palace unequip gate (LSB ee1f794)
     if (player:getQuestStatus(AHT_URHGAN,TRANSFORMATIONS) == QUEST_AVAILABLE
-            and player:hasCompletedQuest(AHT_URHGAN,OMENS)
+            and player:getQuestStatus(AHT_URHGAN, OMENS) == QUEST_COMPLETED
             and player:getMainJob() == JOBS.BLU
             and player:getMainLvl() >= AF3_QUEST_LEVEL
             and player:getVar("Transformations_Prog") == 1) then
