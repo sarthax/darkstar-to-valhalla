@@ -33185,3 +33185,63 @@ INSERT INTO `mob_droplist` VALUES (4778,0,0,1000,11496,50);
 -- Queen_of_Batons (Balgas_Dais) dropId 4779 from LSB ee1f794 YAML loot
 -- Source: /tmp/lsb-server/data/zones/balgas_dais/mobs.yaml
 INSERT INTO `mob_droplist` VALUES (4779,0,0,1000,984,100);
+-- ------------------------------------------------------------
+-- Missing pre-Adoulin ≤90 droplists batch 14 (dynamis_satellites) from LSB ee1f794
+-- Stacked after batch 13 footer append for merge hygiene
+-- ------------------------------------------------------------
+
+-- Satellite_Claymores (Dynamis-Xarcabard) dropId 4780 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4780,0,0,1000,3367,100);
+
+-- Satellite_Daggers (Dynamis-Xarcabard) dropId 4781 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4781,0,0,1000,3365,100);
+
+-- Satellite_Guns (Dynamis-Xarcabard) dropId 4782 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4782,0,0,1000,3377,100);
+
+-- Satellite_Hammers (Dynamis-Xarcabard) dropId 4783 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4783,0,0,1000,3374,100);
+
+-- Satellite_Horns (Dynamis-Xarcabard) dropId 4784 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4784,0,0,1000,3378,100);
+
+-- Satellite_Knuckles (Dynamis-Xarcabard) dropId 4785 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4785,0,0,1000,3364,100);
+
+-- Satellite_Kunai (Dynamis-Xarcabard) dropId 4786 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4786,0,0,1000,3372,100);
+
+-- Satellite_Longbows (Dynamis-Xarcabard) dropId 4787 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4787,0,0,1000,3376,100);
+
+-- Satellite_Longswords (Dynamis-Xarcabard) dropId 4788 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4788,0,0,1000,3366,100);
+
+-- Satellite_Scythes (Dynamis-Xarcabard) dropId 4789 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4789,0,0,1000,3370,100);
+
+-- Satellite_Shield (Dynamis-Xarcabard) dropId 4790 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4790,0,0,1000,3379,100);
+
+-- Satellite_Spears (Dynamis-Xarcabard) dropId 4791 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4791,0,0,1000,3371,100);
+
+-- Satellite_Staves (Dynamis-Xarcabard) dropId 4792 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4792,0,0,1000,3375,100);
+
+-- Satellite_Tachi (Dynamis-Xarcabard) dropId 4793 from LSB ee1f794 YAML loot
+-- Source: /tmp/lsb-server/data/zones/dynamis_xarcabard/mobs.yaml
+INSERT INTO `mob_droplist` VALUES (4793,0,0,1000,3373,100);
