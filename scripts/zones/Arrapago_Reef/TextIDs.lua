@@ -5,6 +5,8 @@ ITEM_CANNOT_BE_OBTAINED = 6382; -- You cannot obtain the item <item> come back a
           ITEM_OBTAINED = 6388; -- Obtained: <item>
            GIL_OBTAINED = 6389; -- Obtained <number> gil
        KEYITEM_OBTAINED = 6391; -- Obtained key item: <keyitem>
+-- LSB ee1f794 Arrapago IDs.lua SPINE_CHILL=8404; KEYITEM LSB=6398→DSP=6391 (Δ-7) → 8397
+        SPINE_CHILL = 8397; -- You feel a chill run down your spine!
  FISHING_MESSAGE_OFFSET = 7047; -- You can't fish here
 
 -- Assault

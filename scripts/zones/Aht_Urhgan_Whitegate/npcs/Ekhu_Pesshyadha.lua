@@ -40,6 +40,9 @@ function onTrigger(player,npc)
        player:startEvent(0x020c);
     elseif (artsAccepted) then
        player:startEvent(513);
+    elseif (player:getQuestStatus(AHT_URHGAN, THE_DIE_IS_CAST) == QUEST_ACCEPTED
+        and player:getVar("DieIsCast_Prog") == 0) then
+       player:startEvent(592);
     elseif (player:getQuestStatus(AHT_URHGAN,GOT_IT_ALL) == QUEST_COMPLETED) then
        player:startEvent(0x0213);
     else
@@ -71,6 +74,8 @@ function onEventFinish(player,csid,option)
        player:setVar("gotitallCS",4);
     elseif (csid == 513) then
        player:setVar("ArtsAndCrafts_Prog", bit.bor(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 3)));
+    elseif (csid == 592) then
+       player:setVar("DieIsCast_Prog", 1);
     end
 end;
 
