@@ -1,14 +1,17 @@
 # Valhalla DSP backport
 
-Slice status for this repository. The source of truth is [`docs/slices/STATUS.json`](docs/slices/STATUS.json); update `status` there when a slice is finished, then regenerate this table. Workflow and branch rules are in `Topaz-Assault-Backport/BRANCH_PLAN.md`.
+This repository backports gameplay and compatibility features to DSP for Valhalla. `main` is the integrated development line; `master` is historical upstream DSP, and `master-dsp` is the historical packaging base. Retained feature branches and immutable `slice/<name>-vN` tags are intentional distribution records; do not delete or rewrite them merely because their commits are integrated.
 
-- **final**: finished and merged to `main`; the branch is kept as the slice's record.
-- **active**: still being worked.
-- **review**: not merged to `main`.
+- [Restart roadmap and board reconciliation](docs/ROADMAP.md) — current priorities, untagged work, and outstanding qualification.
+- [Valhalla Roadmap (Project #1)](https://github.com/users/sarthax/projects/1) — owner planning board; separate from the [Unified Agent Work Board (Project #2)](https://github.com/users/sarthax/projects/2).
+- [Slice manifest](docs/slices/STATUS.json) — tagged slice catalog; regenerate the table when it changes.
+- [Contributor/worker rules](AGENTS.md) — branch, review, ID and testing requirements.
 
-`main` is the integration line. `master` is the upstream default HEAD. Each slice also has `slice/<name>-vN` tags; the newest is listed as the final tag.
+### Reading the slice table
 
-| Slice | Status | Branch | Final tag | In main |
+**Status** describes work disposition: `active` = ongoing; `review` = requires reconciliation or qualification, whether integrated or not; `final` = historically closed, not proof of full testing or deployment. **In main** describes integration of slice functionality, not necessarily exact retained-head ancestry. **Latest tag** is a frozen historical snapshot, not a guarantee of standalone portability or current acceptance. See the roadmap for exceptions and current evidence. Last remote audit: 2026-12-11, main `f1b568a`.
+
+| Slice | Status | Retained branch | Latest tag | In main |
 |---|---|---|---|---|
 | abyssea-lights-pyxis | active | `feature/abyssea-lights-pyxis` | `slice/abyssea-lights-pyxis-v2` | yes |
 | ah-charges-fix | final | `feature/ah-charges-fix` | `slice/ah-charges-fix-v3` | yes |
@@ -49,16 +52,17 @@ Slice status for this repository. The source of truth is [`docs/slices/STATUS.js
 | salvage-silversea | review | `feature/salvage-silversea-v4` | `slice/salvage-silversea-v4` | yes |
 | salvage-zhayolm | review | `feature/salvage-zhayolm-v4` | `slice/salvage-zhayolm-v4` | yes |
 | sunbreeze-event | review | `feature/sunbreeze-event-v2`, `feature/mumor-sunbreeze-festival` | `slice/sunbreeze-event-v1` | yes |
-| survival-guides | final | `feature/survival-guides-v3` | `slice/survival-guides-v4` | yes |
+| survival-guides | review | `feature/survival-guides-v5` | `slice/survival-guides-v5` | yes (core; see roadmap) |
 | symphonic-curator | final | `feature/mog-house-symphonic-curator`, `feature/symphonic-curator` | `slice/symphonic-curator-v1` | yes |
 | textids-256plus-survival-guides | final | `feature/textids-256plus-survival-guides` | `slice/textids-256plus-survival-guides-v1` | yes |
 | textids-sweep | final | `feature/textids-sweep` | `slice/textids-sweep-v1` | yes |
 | treasure-caskets | final | `feature/treasure-caskets-v3` | `slice/treasure-caskets-v14` | yes |
 | voidwalker | active | `feature/voidwalker` | `slice/voidwalker-v1` | yes |
 | voidwatch-officers | review | `feature/voidwatch-officers-v2` | `slice/voidwatch-officers-v6` | yes |
-| voidwatch-vwnm | review | `feature/voidwatch-vwnm-v3` | `slice/voidwatch-vwnm-v4` | yes |
+| voidwatch-vwnm | review | `feature/voidwatch-vwnm-v5` | `slice/voidwatch-vwnm-v5` | yes |
 | vs2019-toolset | final | `feature/vs2019-toolset` | `slice/vs2019-toolset-v1` | yes |
 | weapon-additional-effect-fixes | final | `feature/weapon-additional-effect-fixes` | `slice/weapon-additional-effect-fixes-v1` | yes |
 | whitegate-set-fix | final | `feature/whitegate-set-fix` | `slice/whitegate-set-fix-v1` | yes |
+| chocobo-raising-core | review | `feature/chocobo-raising-core` | `slice/chocobo-raising-core-v1` | yes |
 
-The previous README (upstream Darkstar Project text) is in the git history before the commit that replaced it.
+The catalog covers tagged slices; untagged branches such as Chocobo Mounts, Furnishing Acquisition and Wardrobes 5–8 are tracked in the roadmap. The previous upstream Darkstar README remains in Git history.

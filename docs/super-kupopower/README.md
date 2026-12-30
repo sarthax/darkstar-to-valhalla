@@ -1,3 +1,9 @@
+# Mog Tablets + Super Kupowers — historical reference
+
+The canonical feature documentation is now [the slice README](../slices/mog-tablets-super-kupowers/README.md) and [power status](../slices/mog-tablets-super-kupowers/KUPOPOWER_STATUS.md). See the [repository roadmap](../ROADMAP.md) for current priorities. The original 2026-10-12 snapshot is preserved below for historical evidence; do not treat it as current qualification.
+
+---
+
 # Mog Tablets + Super Kupowers (framework slice)
 
 Branch `feature/mog-tablets-super-kupowers`, cut from `master-dsp`. No SQL import needed: the 29 `Mog-Tablet` npc_list rows and the Ru'Lude Explorer Moogle row (17772773) already exist in `sql/npc_list.sql`.

@@ -1,4 +1,6 @@
-# Slice: mog-tablets-super-kupowers (v2)
+# Slice: mog-tablets-super-kupowers (v2; historical packaging notes)
+
+> **Current integration (2026-12-11):** Retained v3 branch `11a2764` and Jugner fix `73e794d` are ancestors of main `f1b568a`. Keep the dependency and ID-realignment notes below for portability, not as evidence of a missing main merge. Current main has the Survival Guide free-travel hook and corrected Jugner ID. See [power status](KUPOPOWER_STATUS.md) and [repository roadmap](../../ROADMAP.md) for qualification gaps.
 
 Mog Tablets (29 zones) and the Super Kupower effects. Power status table: `KUPOPOWER_STATUS.md`.
 
