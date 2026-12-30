@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Serveur: localhost
--- Généré le : Jeu 16 Juin 2011 à 20:20
+-- GÃ©nÃ©rÃ© le : Jeu 16 Juin 2011 Ã  20:20
 -- Version du serveur: 6.0.0
 -- Version de PHP: 5.2.9-2
 
@@ -16,7 +16,7 @@ SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
 /*!40101 SET NAMES utf8 */;
 
 --
--- Base de données: `dspdb`
+-- Base de donnÃ©es: `dspdb`
 --
 
 -- --------------------------------------------------------
@@ -57,7 +57,8 @@ INSERT INTO `item_puppet` VALUES (8454, 'reactive_shield', 3, 1);
 INSERT INTO `item_puppet` VALUES (8455, 'flame_holder', 3, 1);
 INSERT INTO `item_puppet` VALUES (8456, 'heat_capacitor', 3, 1);
 INSERT INTO `item_puppet` VALUES (8457, 'strobe_ii', 3, 2);
-INSERT INTO `item_puppet` VALUES (8458, 'tension_spring_iii', 3, 4);
+INSERT INTO `item_puppet` VALUES (8458, 'tension_spring_iii', 3, 3);
+INSERT INTO `item_puppet` VALUES (8460, 'tension_spring_iv', 3, 4);
 INSERT INTO `item_puppet` VALUES (8481, 'mana_booster', 3, 32);
 INSERT INTO `item_puppet` VALUES (8482, 'loudspeaker', 3, 32);
 INSERT INTO `item_puppet` VALUES (8483, 'scanner', 3, 16);
@@ -66,7 +67,8 @@ INSERT INTO `item_puppet` VALUES (8485, 'tactical_processor', 3, 16);
 INSERT INTO `item_puppet` VALUES (8486, 'tranquilizer', 3, 32);
 INSERT INTO `item_puppet` VALUES (8487, 'ice_maker', 3, 16);
 INSERT INTO `item_puppet` VALUES (8488, 'power_cooler', 3, 32);
-INSERT INTO `item_puppet` VALUES (8489, 'loudspeaker_iii', 3, 64);
+INSERT INTO `item_puppet` VALUES (8489, 'loudspeaker_iii', 3, 48);
+INSERT INTO `item_puppet` VALUES (8492, 'loudspeaker_iv', 3, 64);
 INSERT INTO `item_puppet` VALUES (8490, 'tranquilizer_ii', 3, 48);
 INSERT INTO `item_puppet` VALUES (8513, 'accelerator', 3, 512);
 INSERT INTO `item_puppet` VALUES (8514, 'scope', 3, 256);
@@ -78,6 +80,7 @@ INSERT INTO `item_puppet` VALUES (8519, 'replicator', 3, 256);
 INSERT INTO `item_puppet` VALUES (8520, 'barrage_turbine', 3, 512);
 INSERT INTO `item_puppet` VALUES (8521, 'turbo_charger_ii', 3, 768);
 INSERT INTO `item_puppet` VALUES (8522, 'accelerator_iii', 3, 1024);
+INSERT INTO `item_puppet` VALUES (8525, 'accelerator_iv', 3, 1280);
 INSERT INTO `item_puppet` VALUES (8523, 'scope_ii', 3, 512);
 INSERT INTO `item_puppet` VALUES (8545, 'shock_absorber', 3, 4096);
 INSERT INTO `item_puppet` VALUES (8546, 'armor_plate', 3, 8192);
@@ -89,6 +92,7 @@ INSERT INTO `item_puppet` VALUES (8551, 'hammermill', 3, 4096);
 INSERT INTO `item_puppet` VALUES (8552, 'barrier_module_ii', 3, 8192);
 INSERT INTO `item_puppet` VALUES (8553, 'shock_absorber_ii', 3, 8192);
 INSERT INTO `item_puppet` VALUES (8554, 'armor_plate_iii', 3, 16384);
+INSERT INTO `item_puppet` VALUES (8556, 'armor_plate_iv', 3, 20480);
 INSERT INTO `item_puppet` VALUES (8577, 'stabilizer', 3, 131072);
 INSERT INTO `item_puppet` VALUES (8578, 'volt_gun', 3, 65536);
 INSERT INTO `item_puppet` VALUES (8579, 'heat_seeker', 3, 65536);
@@ -97,7 +101,8 @@ INSERT INTO `item_puppet` VALUES (8581, 'target_marker', 3, 131072);
 INSERT INTO `item_puppet` VALUES (8582, 'dynamo', 3, 131072);
 INSERT INTO `item_puppet` VALUES (8583, 'coiler', 3, 131072);
 INSERT INTO `item_puppet` VALUES (8584, 'galvanizer', 3, 131072);
-INSERT INTO `item_puppet` VALUES (8585, 'stabilizer_iii', 3, 262144);
+INSERT INTO `item_puppet` VALUES (8585, 'stabilizer_iii', 3, 196608);
+INSERT INTO `item_puppet` VALUES (8588, 'stabilizer_iv', 3, 262144);
 INSERT INTO `item_puppet` VALUES (8586, 'coiler_ii', 3, 196608);
 INSERT INTO `item_puppet` VALUES (8609, 'mana_jammer', 3, 2097152);
 INSERT INTO `item_puppet` VALUES (8610, 'heatsink', 3, 1048576);
@@ -108,6 +113,7 @@ INSERT INTO `item_puppet` VALUES (8614, 'condenser', 3, 1048576);
 INSERT INTO `item_puppet` VALUES (8615, 'steam_jacket', 3, 1048576);
 INSERT INTO `item_puppet` VALUES (8616, 'percolator', 3, 1048576);
 INSERT INTO `item_puppet` VALUES (8617, 'mana_jammer_iii', 3, 4194304);
+INSERT INTO `item_puppet` VALUES (8621, 'mana_jammer_iv', 3, 5242880);
 INSERT INTO `item_puppet` VALUES (8618, 'stealth_screen_ii', 3, 2097152);
 INSERT INTO `item_puppet` VALUES (8641, 'auto-repair_kit', 3, 33554432);
 INSERT INTO `item_puppet` VALUES (8642, 'flashbulb', 3, 33554432);
@@ -118,6 +124,7 @@ INSERT INTO `item_puppet` VALUES (8646, 'optic_fiber', 3, 16777216);
 INSERT INTO `item_puppet` VALUES (8648, 'vivi-valve', 3, 33554432);
 INSERT INTO `item_puppet` VALUES (8649, 'vivi-valve_ii', 3, 50331648);
 INSERT INTO `item_puppet` VALUES (8650, 'auto-repair_kit_iii', 3, 67108864);
+INSERT INTO `item_puppet` VALUES (8653, 'auto-repair_kit_iv', 3, 83886080);
 INSERT INTO `item_puppet` VALUES (8673, 'mana_tank', 3, 536870912);
 INSERT INTO `item_puppet` VALUES (8674, 'mana_converter', 3, 536870912);
 INSERT INTO `item_puppet` VALUES (8675, 'mana_conserver', 3, 268435456);
@@ -126,3 +133,4 @@ INSERT INTO `item_puppet` VALUES (8677, 'smoke_screen', 3, 536870912);
 INSERT INTO `item_puppet` VALUES (8678, 'economizer', 3, 268435456);
 INSERT INTO `item_puppet` VALUES (8680, 'disruptor', 3, 536870912);
 INSERT INTO `item_puppet` VALUES (8681, 'mana_tank_iii', 3, 1073741824);
+INSERT INTO `item_puppet` VALUES (8683, 'mana_tank_iv', 3, 1342177280);
