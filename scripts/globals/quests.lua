@@ -640,6 +640,14 @@ MOMENT_OF_TRUTH                 = 30;
 THREE_MEN_AND_A_CLOSET          = 31; -- + --
 FIVE_SECONDS_OF_FAME            = 32;
 
+-- Quest IDs 43-47 from LSB ee1f794 ahtUrhgan table (gaps 33-42 unused here)
+SAGA_OF_THE_SKYSERPENT          = 43; -- + --
+ODE_TO_THE_SERPENTS             = 44; -- + --
+WHEN_THE_BOW_BREAKS             = 45; -- + --
+FIST_OF_THE_PEOPLE              = 46; -- + --
+SOOTHING_WATERS                 = 47; -- + --
+EMBERS_OF_HIS_PAST              = 48; -- + --
+
 DELIVERING_THE_GOODS            = 61; -- + --
 VANISHING_ACT                   = 62; -- + --
 STRIKING_A_BALANCE              = 63;
