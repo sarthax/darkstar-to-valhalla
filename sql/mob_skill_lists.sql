@@ -2709,7 +2709,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1963); -- min
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1966); -- mind purge
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1967); -- tribulation
 INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1968); -- immortal anathema
--- INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1969); -- reprobation
+INSERT INTO `mob_skill_lists` VALUES ('Ashtaerh_the_Gallvexed',788,1969); -- reprobation
 
 INSERT INTO `mob_skill_lists` VALUES ('Bakka',789,1711); -- frentic rip
 INSERT INTO `mob_skill_lists` VALUES ('Bakka',789,2003); -- grating tantra
@@ -3288,7 +3288,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Iku-Turso',919,462); -- Maelstrom
 INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1963); -- Mind_Blast
 -- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1964); -- Immortal Shield
 -- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1965); -- Immortal_Mind
--- INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1969); -- Reprobation
+INSERT INTO `mob_skill_lists` VALUES ('Kadraeth_the_Hatespawn',920,1969); -- Reprobation
 
 INSERT INTO `mob_skill_lists` VALUES ('Karkadann',921,2335); -- Lightning_spear
 INSERT INTO `mob_skill_lists` VALUES ('Karkadann',921,2337); -- Damsel_memento
