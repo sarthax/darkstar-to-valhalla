@@ -648,6 +648,7 @@ FIST_OF_THE_PEOPLE              = 46; -- + --
 SOOTHING_WATERS                 = 47; -- + --
 EMBERS_OF_HIS_PAST              = 48; -- + --
 
+THE_PRANKSTER                   = 60; -- + -- LSB ee1f794
 DELIVERING_THE_GOODS            = 61; -- + --
 VANISHING_ACT                   = 62; -- + --
 STRIKING_A_BALANCE              = 63;
