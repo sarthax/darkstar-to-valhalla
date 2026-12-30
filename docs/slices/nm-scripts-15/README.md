@@ -2,7 +2,7 @@
 
 LSB `ee1f794` ports. Exact `mob_spawn_points` names. Open vonmichaeljohnson PR file lists + branch tips grepped before writing (414 owned mob scripts skipped).
 
-## New missing scripts (19)
+## New missing scripts (17)
 
 | Zone | Mob | Notes |
 |------|-----|-------|
@@ -15,7 +15,7 @@ LSB `ee1f794` ports. Exact `mob_spawn_points` names. Open vonmichaeljohnson PR f
 | Toraimarai Canal | Canal Moocher / Konjac | Plague / HP drain |
 | Gusgen Mines | Aroma Fly | Poison AE + IDLE_DESPAWN |
 | Maze of Shakhrami | Aroma Crawler | Slow AE + IDLE_DESPAWN |
-| Qu'Bia Arena | Anansi / Son of Anansi | Poison AE; Anansi cmb 150 |
+| Qu'Bia Arena | Son of Anansi | Poison AE (Anansi deferred — upstream #148) |
 | Ordelle's Caves | Donggu | DA + Blind AE |
 | Rolanberry Fields [S] | Erle | TA + MDEF + wind AE |
 | Fort Karugo-Narugo [S] | Demoiselle Desolee | Paralysis AE |
@@ -24,9 +24,7 @@ LSB `ee1f794` ports. Exact `mob_spawn_points` names. Open vonmichaeljohnson PR f
 
 ## SQL
 
-| poolid | name | cmbDmgMult |
-|--------|------|------------|
-| 117 | Anansi | 150 (exclusive) |
+n/a — no pool/group/spawn edits. Anansi.lua and pool 117 cmb fill dropped (existing Valhalla data; upstream #148 owns Anansi).
 
 Shared pools left alone: Legalox (69), Canal_Moocher (2491), Konjac (619).
 

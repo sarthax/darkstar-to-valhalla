@@ -4,6 +4,7 @@
 |------------|-----|
 | xi.hunts / xi.magian on all hunt NMs | Skip hunts rule |
 | Centipedal `MOVE_SPEED_STACKABLE` | Mapped to `MOD_MOVE` |
+| **Anansi.lua** | Dropped — add/add with upstream #148; do not change existing pool 117 |
 | Anansi son spawn timers / spell-choose / immunities | Unsupported / skip |
 | Armed Gears random elemental absorb todo | LSB TODO; not inventing |
 | Qu'Bia elemental pots | Engage-despawn + spell-choose pack deferred |
@@ -16,4 +17,4 @@
 
 ## ID notes
 
-No new pool/group/spawn IDs. Only cmb fill on exclusive Anansi **117**.
+No new pool/group/spawn IDs. No SQL row edits in this batch.
