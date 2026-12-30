@@ -33,6 +33,8 @@ function onTrigger(player,npc)
        player:startEvent(0x0036);
     elseif (vanishProg == 4 and player:hasKeyItem(RAINBOW_BERRY)) then
        player:startEvent(0x002d);
+    elseif (player:getQuestStatus(AHT_URHGAN, ARTS_AND_CRAFTS) == QUEST_ACCEPTED and bit.band(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 4)) == 0) then
+       player:startEvent(514);
     else
        player:startEvent(0x0033);
     end
@@ -69,6 +71,8 @@ function onEventFinish(player,csid,option)
             player:messageSpecial(ITEM_OBTAINED,2185);
             player:completeQuest(AHT_URHGAN,VANISHING_ACT);
         end
+    elseif (csid == 514) then
+       player:setVar("ArtsAndCrafts_Prog", bit.bor(player:getVar("ArtsAndCrafts_Prog"), bit.lshift(1, 4)));
     end
 end;
 

@@ -1,7 +1,8 @@
 -----------------------------------
 -- Area: Aht Urhgan Whitegate
 -- NPC: Ratihb
--- Standard Info NPC
+-- Involved: Luck of the Draw; Equipped for All Occasions; Against All Odds;
+--          The Die is Cast (LSB ee1f794)
 -- !pos 75.225 -6.000 -137.203 50
 -----------------------------------
 package.loaded["scripts/zones/Aht_Urhgan_Whitegate/TextIDs"] = nil;
@@ -29,7 +30,9 @@ function onTrigger(player,npc)
 
     local LuckOfTheDraw = player:getQuestStatus(AHT_URHGAN,LUCK_OF_THE_DRAW);
     local EquipedforAllOccasions = player:getQuestStatus(AHT_URHGAN,EQUIPED_FOR_ALL_OCCASIONS);
-
+    local dieStatus = player:getQuestStatus(AHT_URHGAN, THE_DIE_IS_CAST);
+    local dieProg = player:getVar("DieIsCast_Prog");
+    -- Existing COR / AF paths keep priority above Die is Cast
     if (LuckOfTheDraw == QUEST_AVAILABLE and player:getMainLvl() >= ADVANCED_JOB_LEVEL) then        -- corsair job quest
         player:startEvent(0x0223);
         player:setVar("LuckOfTheDraw",1);
@@ -45,6 +48,11 @@ function onTrigger(player,npc)
         player:setVar("EquipedforAllOccasions",0);
     elseif (player:getQuestStatus(AHT_URHGAN,AGAINST_ALL_ODDS) == QUEST_ACCEPTED and not player:hasKeyItem(LIFE_FLOAT)) then
         player:startEvent(0x025C); -- reacquire life float
+    -- The Die is Cast (LSB events 591 / 593)
+    elseif (dieStatus == QUEST_AVAILABLE) then
+        player:startEvent(591);
+    elseif (dieStatus == QUEST_ACCEPTED and dieProg == 5) then
+        player:startEvent(593);
     else
         player:startEvent(0x025B);    -- standard dialog
     end
@@ -82,6 +90,20 @@ function onEventFinish(player,csid,option)
     elseif (csid == 0x025C) then
         player:addKeyItem(LIFE_FLOAT); -- BCNM KEY ITEM TO ENTER BCNM
         player:messageSpecial(KEYITEM_OBTAINED, LIFE_FLOAT);
+    elseif (csid == 591) then
+        player:addQuest(AHT_URHGAN, THE_DIE_IS_CAST);
+        player:setVar("DieIsCast_Prog", 0);
+    elseif (csid == 593) then
+        local RANDOM_RING = 15770; -- sql/item_basic.sql
+        if (player:getFreeSlotsCount() == 0) then
+            player:messageSpecial(ITEM_CANNOT_BE_OBTAINED, RANDOM_RING);
+        else
+            player:addItem(RANDOM_RING);
+            player:messageSpecial(ITEM_OBTAINED, RANDOM_RING);
+            player:delKeyItem(BAG_OF_GOLD_PIECES);
+            player:setVar("DieIsCast_Prog", 0);
+            player:completeQuest(AHT_URHGAN, THE_DIE_IS_CAST);
+        end
     end
 end;
 
