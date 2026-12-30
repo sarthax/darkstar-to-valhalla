@@ -2834,7 +2834,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Carabosse_Post_Benediction',813,2197); --
 INSERT INTO `mob_skill_lists` VALUES ('Carabosse_Post_Benediction',813,2198); -- winter breeze
 
 INSERT INTO `mob_skill_lists` VALUES ('Chasmic_Hornet',814,335); -- pollen
--- INSERT INTO `mob_skill_lists` VALUES ('Chasmic_Hornet',814,1847); -- frenzy pollen
+INSERT INTO `mob_skill_lists` VALUES ('Chasmic_Hornet',814,1847); -- frenzy pollen
 -- INSERT INTO `mob_skill_lists` VALUES ('Chasmic_Hornet',814,2608); -- terminal sting
 
 INSERT INTO `mob_skill_lists` VALUES ('Dozing_Dorian',815,262); -- sheep charge
