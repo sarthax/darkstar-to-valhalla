@@ -33,6 +33,7 @@ end;
 
 function onTrigger(player,npc)
     -- printf("Prog = %u",player:getVar("ratraceCS"));
+    -- Existing Rat Race / TOAU above Led Astray
     if (player:getVar("ratraceCS") == 2) then
        player:startEvent(853);
     elseif (player:getVar("ratraceCS") >= 3) then
@@ -41,6 +42,11 @@ function onTrigger(player,npc)
         player:startEvent(3035,0,0,0,0,0,0,0,0,0);
     elseif (player:getVar("AhtUrganStatus") == 1) then
         player:startEvent(3036,0,0,0,0,0,0,0,0,0);
+    -- Led Astray bit 2 of Stage (LSB isVarBitsSet Stage, 2)
+    elseif (player:getQuestStatus(AHT_URHGAN, LED_ASTRAY) == QUEST_ACCEPTED
+        and player:getVar("LedAstray_Prog") == 2
+        and bit.band(player:getVar("LedAstray_Stage"), bit.lshift(1, 1)) == 0) then
+        player:startEvent(812);
     else
         player:startEvent(248);
     end
@@ -70,5 +76,14 @@ function onEventFinish(player,csid,option)
     elseif (csid == 850) then
         player:tradeComplete();
         player:setVar("ratraceCS", 3);
+    elseif (csid == 812) then
+        local stage = player:getVar("LedAstray_Stage");
+        if (bit.band(stage, bit.lshift(1, 0)) ~= 0) then
+            -- Rubahah already done
+            player:setVar("LedAstray_Prog", 3);
+            player:setVar("LedAstray_Stage", 0);
+        else
+            player:setVar("LedAstray_Stage", bit.bor(stage, bit.lshift(1, 1)));
+        end
     end
 end;

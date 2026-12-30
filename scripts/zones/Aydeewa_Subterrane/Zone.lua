@@ -20,6 +20,8 @@ require("scripts/zones/Aydeewa_Subterrane/TextIDs");
 
 function onInitialize(zone)
     zone:registerRegion(1,378,-3,338,382,3,342);
+    -- What Friends Are For (LSB quest comment !pos -389 13 -445 68); ±2 box like region 1
+    zone:registerRegion(2,-391,11,-447,-387,15,-443);
 end;
 
 -----------------------------------
@@ -50,6 +52,12 @@ function onRegionEnter(player,region)
         if (player:getQuestStatus(AHT_URHGAN,AN_EMPTY_VESSEL) == 1 and player:getVar("AnEmptyVesselProgress") == 4 and player:hasItem(StoneID) == true) then
             player:startEvent(0x0003,StoneID);
         end;
+    elseif (region:GetRegionID() == 2) then
+        -- What Friends Are For intro (LSB ee1f794)
+        if (player:getQuestStatus(AHT_URHGAN, WHAT_FRIENDS_ARE_FOR) == QUEST_AVAILABLE
+            and player:getVar("WhatFriends_Prog") == 0) then
+            player:startEvent(7);
+        end
     end;
 end;
 
@@ -91,5 +99,7 @@ function onEventFinish(player,csid,option)
         player:setPos(148,-2,0,130,50);
     elseif (csid == 10) then
         player:setVar("AhtUrganStatus", 1);
+    elseif (csid == 7) then
+        player:setVar("WhatFriends_Prog", 1);
     end;
 end;

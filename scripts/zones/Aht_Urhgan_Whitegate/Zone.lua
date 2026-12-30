@@ -24,6 +24,9 @@ function onInitialize(zone)
     zone:registerRegion(3,14,-7,-65,37,-2,-41); -- TOAU Mission 1 CS area
     zone:registerRegion(4,75,-3,25,90,1,59);
     zone:registerRegion(5,73,-7,-137,95,-3,-115); -- entering Shaharat Teahouse
+    -- Led Astray regions → LSB ee1f794 Aht_Urhgan_Whitegate/Zone.lua cuboids 7–8
+    zone:registerRegion(7,69,0,7,73,0,11); -- Led Astray CS 809
+    zone:registerRegion(8,10,2,-96,14,2,-92); -- Led Astray CS 813
 end;
 
 -----------------------------------
@@ -50,6 +53,9 @@ function onZoneIn(player,prevZone)
     if (player:getCurrentMission(TOAU) == STIRRINGS_OF_WAR and player:getVar("AhtUrganStatus") == 0 and
             player:getVar("TOAUM38_STARTDAY") ~= VanadielDayOfTheYear() and player:needToZone() == false) then
         cs = 3220;
+    elseif (player:getVar("SuchSweet_Option") == 2) then
+        -- Such Sweet Sorrow return CS (LSB ee1f794)
+        cs = 956;
     end
 
     -- 2026-09-14, backport gap found (Zone.lua wasn't actually ported with Naja_Salaheem.lua/the
@@ -130,6 +136,18 @@ function onRegionEnter(player,region)
                 player:startEvent(3136,0,0,0,0,0,0,0,0,0);
             elseif (player:getQuestStatus(AHT_URHGAN,NAVIGATING_THE_UNFRIENDLY_SEAS) == QUEST_COMPLETED and player:getQuestStatus(AHT_URHGAN,AGAINST_ALL_ODDS) == QUEST_AVAILABLE and player:getMainJob() == JOBS.COR and player:getMainLvl() >= AF3_QUEST_LEVEL) then
                 player:startEvent(797);
+            end
+        end,
+        [7] = function (x) -- Led Astray (LSB ee1f794)
+            if (player:getQuestStatus(AHT_URHGAN, LED_ASTRAY) == QUEST_ACCEPTED
+                and player:getVar("LedAstray_Prog") == 0) then
+                player:startEvent(809);
+            end
+        end,
+        [8] = function (x) -- Led Astray letter KI
+            if (player:getQuestStatus(AHT_URHGAN, LED_ASTRAY) == QUEST_ACCEPTED
+                and player:getVar("LedAstray_Prog") == 3) then
+                player:startEvent(813);
             end
         end,
     }
@@ -273,5 +291,15 @@ function onEventFinish(player,csid,option)
         player:addQuest(AHT_URHGAN,AGAINST_ALL_ODDS); -- Start of af 3 not completed yet
         player:addKeyItem(LIFE_FLOAT); -- BCNM KEY ITEM TO ENTER BCNM
         player:messageSpecial(KEYITEM_OBTAINED, LIFE_FLOAT);
+    elseif (csid == 809) then
+        player:setVar("LedAstray_Prog", 1);
+    elseif (csid == 813) then
+        player:addKeyItem(LETTER_FROM_BERNAHN);
+        player:messageSpecial(KEYITEM_OBTAINED, LETTER_FROM_BERNAHN);
+        player:setVar("LedAstray_Prog", 4);
+    elseif (csid == 956) then
+        -- Such Sweet Sorrow: begin quest after return warp
+        player:addQuest(AHT_URHGAN, SUCH_SWEET_SORROW);
+        player:setVar("SuchSweet_Option", 0);
     end
 end;
