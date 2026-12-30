@@ -34,6 +34,33 @@ TELEPORT_EXITPROMMEA   = 26;
 TELEPORT_EXITPROMHOLLA = 27;
 TELEPORT_EXITPROMDEM   = 28;
 TELEPORT_LUFAISE       = 29;
+-- Item teleports (LSB ee1f794 scripts/globals/teleports.lua destinations;
+-- numeric ids are DSP-local sequential after TELEPORT_LUFAISE, not LSB's 30-90)
+TELEPORT_CHOCO_WINDURST        = 30;
+TELEPORT_CHOCO_SANDORIA        = 31;
+TELEPORT_CHOCO_BASTOK          = 32;
+TELEPORT_REPUBLIC_EARRING      = 33;
+TELEPORT_FEDERATION_EARRING    = 34;
+TELEPORT_KINGDOM_EARRING       = 35;
+TELEPORT_MHAURA_EARRING        = 36;
+TELEPORT_SELBINA_EARRING       = 37;
+TELEPORT_KAZHAM_EARRING        = 38;
+TELEPORT_RABAO_EARRING         = 39;
+TELEPORT_DUCHY_EARRING         = 40;
+TELEPORT_EMPIRE_EARRING        = 41;
+TELEPORT_SAFEHOLD_EARRING      = 42;
+TELEPORT_NORG_EARRING          = 43;
+TELEPORT_NASHMAU_EARRING       = 44;
+TELEPORT_BASTOK_MINES_GLYPH    = 45;
+TELEPORT_BASTOK_MARKETS_GLYPH  = 46;
+TELEPORT_PORT_BASTOK_GLYPH     = 47;
+TELEPORT_EAST_SANDY_GLYPH      = 48;
+TELEPORT_WEST_SANDY_GLYPH      = 49;
+TELEPORT_NORTH_SANDY_GLYPH     = 50;
+TELEPORT_WINDY_WATERS_GLYPH    = 51;
+TELEPORT_PORT_WINDY_GLYPH      = 52;
+TELEPORT_WINDY_WOODS_GLYPH     = 53;
+TELEPORT_RETRACE               = 54; -- Allied Nation (Campaign) — LSB ee1f794 xi.teleport.id.RETRACE
 -----------------------------------
 -- Teleports
 -----------------------------------
@@ -909,4 +936,121 @@ end;
 
 function toLufaise(player)
     player:setPos(438 ,0 ,-18 ,11 ,24);
+end;
+
+-----------------------------------
+-- Gate glyphs / nation earrings / chocobo stables
+-- Coords from LSB ee1f794 scripts/globals/teleports.lua
+-----------------------------------
+
+function toChocoSandoria(player)
+    player:setPos(-8.557, 1.999, -80.093, 64, 230); -- Southern San d'Oria stables {R} LSB
+end;
+
+function toChocoBastok(player)
+    player:setPos(40.164, 0.000, -83.578, 64, 234); -- Bastok Mines stables {R} LSB
+end;
+
+function toChocoWindurst(player)
+    player:setPos(113.355, -5.000, -133.118, 0, 241); -- Windurst Woods stables {R} LSB
+end;
+
+function toRepublicEarring(player)
+    player:setPos(-283.069, -10.000, -114.626, 193, 235); -- Bastok Markets LSB
+end;
+
+function toFederationEarring(player)
+    player:setPos(-31.574, -5.000, 128.133, 128, 238); -- Windurst Waters LSB
+end;
+
+function toKingdomEarring(player)
+    player:setPos(-83.203, 1.000, -63.128, 193, 230); -- Southern San d'Oria LSB
+end;
+
+function toMhauraEarring(player)
+    player:setPos(-12.668, -15.804, 82.383, 183, 249); -- Mhaura LSB
+end;
+
+function toSelbinaEarring(player)
+    player:setPos(36.000, -10.579, 32.000, 59, 248); -- Selbina LSB
+end;
+
+function toKazhamEarring(player)
+    player:setPos(73.932, -13.000, -95.506, 254, 250); -- Kazham LSB
+end;
+
+function toRabaoEarring(player)
+    player:setPos(-21.341, 0.000, -77.773, 187, 247); -- Rabao LSB
+end;
+
+function toDuchyEarring(player)
+    player:setPos(-95.200, 0.000, 156.054, 244, 244); -- Upper Jeuno LSB
+end;
+
+function toEmpireEarring(player)
+    player:setPos(-13.905, 0.000, -20.873, 193, 50); -- Aht Urhgan Whitegate LSB
+end;
+
+function toSafeholdEarring(player)
+    player:setPos(-7.737, -28.012, 111.883, 128, 26); -- Tavnazian Safehold LSB
+end;
+
+function toNorgEarring(player)
+    player:setPos(-24.375, 0.389, -48.209, 207, 252); -- Norg LSB
+end;
+
+function toNashmauEarring(player)
+    player:setPos(-7.710, 0.000, -43.301, 193, 53); -- Nashmau LSB
+end;
+
+function toBastokMinesGlyph(player)
+    player:setPos(-2.658, -1.001, -120.508, 70, 234); -- Bastok Mines Gate LSB
+end;
+
+function toBastokMarketsGlyph(player)
+    player:setPos(-344.331, -10.001, -181.252, 88, 235); -- Bastok Markets South Gate LSB
+end;
+
+function toPortBastokGlyph(player)
+    player:setPos(127.048, 8.500, -0.777, 223, 236); -- Port Bastok Gate LSB
+end;
+
+function toEastSandyGlyph(player)
+    player:setPos(102.877, 0.000, -50.330, 35, 230); -- Southern San d'Oria East Gate LSB
+end;
+
+function toWestSandyGlyph(player)
+    player:setPos(-102.522, 0.000, -50.585, 95, 230); -- Southern San d'Oria West Gate LSB
+end;
+
+function toNorthSandyGlyph(player)
+    player:setPos(-243.710, 6.999, 41.196, 125, 231); -- Northern San d'Oria West Gate LSB
+end;
+
+function toWindyWatersGlyph(player)
+    player:setPos(-30.192, -4.920, 223.038, 186, 238); -- Windurst Waters Gate LSB
+end;
+
+function toPortWindyGlyph(player)
+    player:setPos(-223.678, -7.999, 209.021, 131, 240); -- Port Windurst Gate LSB
+end;
+
+function toWindyWoodsGlyph(player)
+    player:setPos(103.500, -5.000, -48.693, 5, 241); -- Windurst Woods Gate LSB
+end;
+
+-----------------------------------
+-- Retrace: transport to Campaign Allied Nation
+-- Destinations from LSB ee1f794 scripts/globals/teleports.lua
+-- (xi.teleport.destination SOUTHERN_SAN_DORIA_S / BASTOK_MARKETS_S / WINDURST_WATERS_S)
+-----------------------------------
+function toAlliedNation(player)
+    local allegiance = player:getCampaignAllegiance();
+    if (allegiance == 1) then -- San d'Oria
+        player:setPos(-98.000, 1.000, -41.000, 224, 80);
+    elseif (allegiance == 2) then -- Bastok
+        player:setPos(-292.921, -10.000, -105.802, 0, 87);
+    elseif (allegiance == 3) then -- Windurst
+        player:setPos(-31.442, -5.000, 129.202, 128, 94);
+    end
 end;

@@ -98,5 +98,56 @@ function onEffectLose(target,effect)
         toExitPromDem(target);
     elseif (Teleport == TELEPORT_LUFAISE) then
         toLufaise(target);
+    -- Item teleports (LSB ee1f794 destinations; see teleports.lua)
+    elseif (Teleport == TELEPORT_CHOCO_SANDORIA) then
+        toChocoSandoria(target);
+    elseif (Teleport == TELEPORT_CHOCO_BASTOK) then
+        toChocoBastok(target);
+    elseif (Teleport == TELEPORT_CHOCO_WINDURST) then
+        toChocoWindurst(target);
+    elseif (Teleport == TELEPORT_REPUBLIC_EARRING) then
+        toRepublicEarring(target);
+    elseif (Teleport == TELEPORT_FEDERATION_EARRING) then
+        toFederationEarring(target);
+    elseif (Teleport == TELEPORT_KINGDOM_EARRING) then
+        toKingdomEarring(target);
+    elseif (Teleport == TELEPORT_MHAURA_EARRING) then
+        toMhauraEarring(target);
+    elseif (Teleport == TELEPORT_SELBINA_EARRING) then
+        toSelbinaEarring(target);
+    elseif (Teleport == TELEPORT_KAZHAM_EARRING) then
+        toKazhamEarring(target);
+    elseif (Teleport == TELEPORT_RABAO_EARRING) then
+        toRabaoEarring(target);
+    elseif (Teleport == TELEPORT_DUCHY_EARRING) then
+        toDuchyEarring(target);
+    elseif (Teleport == TELEPORT_EMPIRE_EARRING) then
+        toEmpireEarring(target);
+    elseif (Teleport == TELEPORT_SAFEHOLD_EARRING) then
+        toSafeholdEarring(target);
+    elseif (Teleport == TELEPORT_NORG_EARRING) then
+        toNorgEarring(target);
+    elseif (Teleport == TELEPORT_NASHMAU_EARRING) then
+        toNashmauEarring(target);
+    elseif (Teleport == TELEPORT_BASTOK_MINES_GLYPH) then
+        toBastokMinesGlyph(target);
+    elseif (Teleport == TELEPORT_BASTOK_MARKETS_GLYPH) then
+        toBastokMarketsGlyph(target);
+    elseif (Teleport == TELEPORT_PORT_BASTOK_GLYPH) then
+        toPortBastokGlyph(target);
+    elseif (Teleport == TELEPORT_EAST_SANDY_GLYPH) then
+        toEastSandyGlyph(target);
+    elseif (Teleport == TELEPORT_WEST_SANDY_GLYPH) then
+        toWestSandyGlyph(target);
+    elseif (Teleport == TELEPORT_NORTH_SANDY_GLYPH) then
+        toNorthSandyGlyph(target);
+    elseif (Teleport == TELEPORT_WINDY_WATERS_GLYPH) then
+        toWindyWatersGlyph(target);
+    elseif (Teleport == TELEPORT_PORT_WINDY_GLYPH) then
+        toPortWindyGlyph(target);
+    elseif (Teleport == TELEPORT_WINDY_WOODS_GLYPH) then
+        toWindyWoodsGlyph(target);
+    elseif (Teleport == TELEPORT_RETRACE) then
+        toAlliedNation(target);
     end
 end;
