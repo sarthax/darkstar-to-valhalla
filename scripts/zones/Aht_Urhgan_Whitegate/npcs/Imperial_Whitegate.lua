@@ -103,6 +103,15 @@ function onEventFinish(player,csid,option)
     printf("Finish CSID: %u",csid);
     printf("Finish RESULT: %u",option);
 
+    -- TRANSFORMATIONS CS 722 — anchored above the mission finish chain so this hunk
+    -- does not touch the csid==3155 arm (upstream sarthax #191 @ 8e77fed9b3).
+    if (csid == 722) then
+        player:addQuest(AHT_URHGAN,TRANSFORMATIONS);
+        player:setVar("BluAF_Remaining",7); -- LSB [BLUAF]Remaining — craft window
+        player:setVar("Transformations_Prog",1); -- keep Prog for Alzadaal regions (LSB Prog stays through begin)
+        return;
+    end
+
     if (csid == 3078) then
         player:completeMission(TOAU,GUESTS_OF_THE_EMPIRE);
         player:setVar("AhtUrganStatus",0);
@@ -119,10 +128,6 @@ function onEventFinish(player,csid,option)
         player:addMission(TOAU,THE_EMPRESS_CROWNED);
     elseif (csid == 3155 and option == 6) then
         player:addItem(129);
-    elseif (csid == 722) then
-        player:addQuest(AHT_URHGAN,TRANSFORMATIONS);
-        player:setVar("BluAF_Remaining",7); -- LSB [BLUAF]Remaining — craft window
-        player:setVar("Transformations_Prog",1); -- keep Prog for Alzadaal regions (LSB Prog stays through begin)
     end
 end;
 
