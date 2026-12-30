@@ -5,6 +5,7 @@
 -- Mirrors LandSandBoat scripts/zones/QuBia_Arena/mobs/Anansi.lua
 -----------------------------------
 require("scripts/globals/status");
+require("scripts/globals/msg");
 -----------------------------------
 
 function onMobInitialize(mob)
@@ -25,7 +26,7 @@ function onAdditionalEffect(mob, target, damage)
         if (not target:hasStatusEffect(EFFECT_POISON)) then
             target:addStatusEffect(EFFECT_POISON, 50, 3, 40);
         end
-        return SUBEFFECT_POISON, MSGBASIC_ADD_EFFECT_STATUS, EFFECT_POISON;
+        return SUBEFFECT_POISON, msgBasic.ADD_EFFECT_STATUS, EFFECT_POISON;
     end
     return 0, 0, 0;
 end;
