@@ -3,6 +3,9 @@
 --  NPC: Rararoon
 -- Type: Standard Merchant NPC (High-Tier Automaton Attachments)
 -- !pos -13.985 -6.000 72.034 53
+-- TODO(client-id): Rararoon has no live npc_list row in DSP (sql/npc_list.sql has only the
+-- commented 'NC' placeholder 16994374 'NOT_CAPTURED', position 0,0,0). This script is kept
+-- but never runs until the NPC's real ID and position are confirmed from the client/server.
 -----------------------------------
 package.loaded["scripts/zones/Nashmau/TextIDs"] = nil;
 -----------------------------------
@@ -23,7 +26,14 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    local pupLvl = player:getJobLevel(JOBS.PUP);
+    -- DSP has no getJobLevel(); only the current main/sub job levels are readable.
+    -- PUP level counts only while PUP is the player's main or sub job.
+    local pupLvl = 0;
+    if (player:getMainJob() == JOBS.PUP) then
+        pupLvl = player:getMainLvl();
+    elseif (player:getSubJob() == JOBS.PUP) then
+        pupLvl = player:getSubLvl();
+    end
     if (pupLvl < 30) then
         player:showText(npc,YOYOROON_SHOP_DIALOG);
         return;
