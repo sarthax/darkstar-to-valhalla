@@ -3,6 +3,8 @@
 --
 
 require("scripts/globals/status")
+require("scripts/globals/settings")
+require("scripts/globals/missions")
 ------------------------------------
 -- Mog Locker constants
 ------------------------------------
@@ -14,9 +16,45 @@ MOGLOCKER_ACCESS_TYPE_ALLAREAS = 1
 MOGLOCKER_PLAYERVAR_ACCESS_TYPE = "mog-locker-access-type"
 MOGLOCKER_PLAYERVAR_EXPIRY_TIMESTAMP = "mog-locker-expiry-timestamp"
 
+-- AMK CSIDs (LSB scripts/missions/amk/01_*.lua / 02_*.lua @ ee1f794)
+local AMK_CS_START  = 30023; -- M1 A Moogle Kupo d'Etat
+local AMK_CS_DRENCH = 30024; -- M2 Drenched! It Began with a Raindrop
+-- AMK M2 trade items (item_basic.sql 2757–2759)
+local AMK_ITEM_ORCISH_PLATE = 2757;
+local AMK_ITEM_QUADAV_SCALE = 2758;
+local AMK_ITEM_YAGUDO_CAULK = 2759;
+
+-- LSB xi.moghouse.inMogHouseInHomeNation — zone still city id while in MH.
+function inMogHouseInHomeNation(player)
+    if (player:isInMogHouse() == false) then
+        return false;
+    end
+    local zoneId = player:getZoneID();
+    local nation = player:getNation();
+    if (nation == NATION_BASTOK) then
+        return (zoneId >= 234 and zoneId <= 236);
+    elseif (nation == NATION_SANDORIA) then
+        return (zoneId >= 230 and zoneId <= 232);
+    elseif (nation == NATION_WINDURST) then
+        return (zoneId >= 238 and zoneId <= 241);
+    end
+    return false;
+end
 
 function moogleTrade(player,npc,trade)
     if (player:isInMogHouse()) then
+        -- AMK M2: Drenched! trade three beastmen materials (LSB 02_Drenched_*.lua)
+        if (ENABLE_AMK == 1
+            and player:getCurrentMission(AMK) == DRENCHED_IT_BEGAN_WITH_A_RAINDROP
+            and inMogHouseInHomeNation(player)
+            and trade:hasItemQty(AMK_ITEM_ORCISH_PLATE, 1)
+            and trade:hasItemQty(AMK_ITEM_QUADAV_SCALE, 1)
+            and trade:hasItemQty(AMK_ITEM_YAGUDO_CAULK, 1)
+            and trade:getItemCount() == 3) then
+            player:startEvent(AMK_CS_DRENCH);
+            return true;
+        end
+
         local numBronze = trade:getItemQty(2184);
         if (numBronze > 0) then
             if (addMogLockerExpiryTime(player, numBronze)) then
@@ -45,9 +83,37 @@ function moogleTrigger(player,npc)
         local loadintro = player:getVar("MoghouseExplication");
         if (loadintro == 1) then
             player:startEvent(0x7530);
+        -- AMK M1: A Moogle Kupo d'Etat (LSB 01_A_Moogle_Kupo_dEtat.lua)
+        -- DSP MoghouseExplication==0 ≈ LSB HQuest[moghouseExpo]notSeen==0
+        elseif (ENABLE_AMK == 1
+            and player:getCurrentMission(AMK) == A_MOOGLE_KUPO_DETAT
+            and player:hasCompletedMission(AMK, A_MOOGLE_KUPO_DETAT) == false
+            and inMogHouseInHomeNation(player)
+            and player:getMainLvl() >= 10) then
+            player:startEvent(AMK_CS_START);
         else
             player:sendMenu(1);
         end
+        return true;
+    end
+    return false;
+end;
+
+-- Shared finish for city Moogle.lua scripts (AMK + moghouse intro).
+function moogleEventFinish(player,csid,option)
+    if (csid == 0x7530) then
+        player:setVar("MoghouseExplication",0);
+        return true;
+    elseif (csid == AMK_CS_START
+        and player:getCurrentMission(AMK) == A_MOOGLE_KUPO_DETAT) then
+        player:completeMission(AMK, A_MOOGLE_KUPO_DETAT);
+        player:addMission(AMK, DRENCHED_IT_BEGAN_WITH_A_RAINDROP);
+        return true;
+    elseif (csid == AMK_CS_DRENCH
+        and player:getCurrentMission(AMK) == DRENCHED_IT_BEGAN_WITH_A_RAINDROP) then
+        player:completeMission(AMK, DRENCHED_IT_BEGAN_WITH_A_RAINDROP);
+        player:addMission(AMK, HASTEN_IN_A_JAM_IN_JEUNO);
+        player:tradeComplete();
         return true;
     end
     return false;
