@@ -593,7 +593,6 @@ INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,579);
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,578);
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,576);
 -- INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,1330);
-INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,1330); -- hoof_volley: LSB hippogryph_nm
 INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',141,2828);
 INSERT INTO `mob_skill_lists` VALUES ('Hound',142,465);
 INSERT INTO `mob_skill_lists` VALUES ('Hound',142,466);
