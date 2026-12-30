@@ -1264,7 +1264,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,485);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1795);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,1156);
 -- INSERT INTO `mob_skill_lists` VALUES ('Velionis',292,256);
--- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716); -- frigid_shuffle: not in LSB lil_apkallu
+-- INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1716);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1715);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1713);
 INSERT INTO `mob_skill_lists` VALUES ('LilApkallu',294,1714);
@@ -1276,7 +1276,7 @@ INSERT INTO `mob_skill_lists` VALUES ('IrizIma',295,1704);
 -- INSERT INTO `mob_skill_lists` VALUES ('IrizIma',295,1708);
 INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,316);
 INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,317);
--- INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,318); -- somersault: LSB lividroot_amoeban commented
+-- INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,318);
 INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,319);
 INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,320);
 -- INSERT INTO `mob_skill_lists` VALUES ('LividrootAmoo',296,1332);
@@ -3017,7 +3017,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,277); -- venom spr
 INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,279); -- mandibular bite
 -- INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,2517); -- quake blast
 
--- INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze: LSB amun commented
+-- INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze
 INSERT INTO `mob_skill_lists` VALUES ('Amun',856,440); -- Catharsis
 
 -- Berstuk
