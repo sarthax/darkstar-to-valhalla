@@ -1,0 +1,10 @@
+Build started 12/14/2026 6:53:44 PM.
+Build succeeded.
+    1062 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:48.23
+ee83312b654ae59fa56c331daf9622c58969e2a8
+b1d34dd9ea02a09856d722ee3bcc6b5d9d7ea8c7b206a8f066b521d69fb3cdee *DSConnect-server_64.exe
+0dcb54e2e5d2e9ce9f73cd821c811a0ec9ebc9b7a1787d58522ccd9697b91a0f *DSGame-server_64.exe
+998e88455fa222175054378166b0d15a6cb039c86b6150ed1a913030a53517e8 *DSSearch-server_64.exe
+ec59d8ebda7ea1d37eec522e68cae7cca44183c219aa9e0d2289a8c161394d56 *libmariadb64.dll

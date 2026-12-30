@@ -1,0 +1,2105 @@
+{
+ "summary": {
+  "passed": 129,
+  "failed": 0,
+  "total": 129
+ },
+ "results": [
+  {
+   "scenario": "s01",
+   "check": "fact:connect",
+   "pass": true,
+   "detail": "got=ok want=ok"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:acquire",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:begin",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:rows_seed",
+   "pass": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:autocommit_in_txn",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:rollback",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s01",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s01",
+   "check": "db_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s01",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s02",
+   "check": "observer_no_uncommitted_rows",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s02",
+   "check": "observer_sees_all_after_commit",
+   "pass": true,
+   "detail": "{'t_main': [[1, 101, 'seed'], [2, 200, 'seed'], [3, 300, 's02']], 't_op': [['op-s02', 'x']]}"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:ins_main",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:ins_affected",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:upd_main",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:ins_op",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:own_view_rows",
+   "pass": true,
+   "detail": "got=3 want=3"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:commit",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:autocommit_second_txn",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:second_txn_sees_commit",
+   "pass": true,
+   "detail": "got=101 want=101"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:rollback2",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s02",
+   "check": "fact:stale_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s02",
+   "check": "one_commit_statement",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "scenario": "s02",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s03",
+   "check": "observer_clean_before_rollback",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s03",
+   "check": "observer_clean_after_rollback",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s03",
+   "check": "fact:rollback",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s03",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s03",
+   "check": "fact:usable_after_refused_free",
+   "pass": true,
+   "detail": "got=3 want=3"
+  },
+  {
+   "scenario": "s03",
+   "check": "no_commit_sent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s03",
+   "check": "db_identical_to_before",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s03",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:second_acquire_while_owned",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:quarantined_after_refusals",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:owner_still_works",
+   "pass": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:multi_stmt_ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:quarantined_after_multi",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:ddl_ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:set_ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who0_query",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who0_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who0_rollback",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who0_discard",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who1_query",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who1_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who1_rollback",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who1_discard",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who2_query",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who2_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who2_rollback",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "fact:who2_discard",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s05",
+   "check": "db_unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s05",
+   "check": "no_delete_or_ddl_reached_server",
+   "pass": true,
+   "detail": "['1797313502.452 conn 4 q: SELECT @@autocommit;', '1797313502.452 conn 4 q: START TRANSACTION;', '1797313502.452 conn 4 q: SELECT COUNT(*) FROM t_main', '1797313502.452 conn 4 q: SELECT 1; DELETE FROM t_main', '1797313502.454 conn 5 q: SELECT @@autocommit;', '1797313502.454 conn 5 q: START TRANSACTION;']"
+  },
+  {
+   "scenario": "s05",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s14",
+   "check": "observer_no_uncommitted_row",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s14",
+   "check": "row_not_durable_after_discard",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s14",
+   "check": "server_lock_released_after_discard",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s14",
+   "check": "fact:ins",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s14",
+   "check": "fact:discard_active_owner",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s14",
+   "check": "no_commit_sent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s14",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s06",
+   "check": "observer_no_uncommitted_row",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:first_ok",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:dup_ok",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:query_after",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:commit_after",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:rollback_after",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s06",
+   "check": "fact:acquire_after",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s06",
+   "check": "no_commit_sent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s06",
+   "check": "row_not_durable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s06",
+   "check": "server_txn_gone_after_discard",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s06",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s07",
+   "check": "fact:ins",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s07",
+   "check": "fact:query_after_cut",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s07",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s07",
+   "check": "fact:query_again",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s07",
+   "check": "fact:fresh_row7",
+   "pass": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "scenario": "s07",
+   "check": "commit_not_reported_committed",
+   "pass": true,
+   "detail": "NotAttempted"
+  },
+  {
+   "scenario": "s07",
+   "check": "no_insert_or_commit_after_cut",
+   "pass": true,
+   "detail": "['1797313505.278 conn 9 q: SELECT @@autocommit;', '1797313505.278 conn 9 q: START TRANSACTION;', '1797313505.278 conn 9 q: SELECT COUNT(*) FROM t_main WHERE id IN (7,8)', '1797313505.278 conn 9 q: ROLLBACK\\x00']"
+  },
+  {
+   "scenario": "s07",
+   "check": "only_new_connection_is_post_discard_reconcile",
+   "pass": true,
+   "detail": "['1797313505.276 conn 9 open']"
+  },
+  {
+   "scenario": "s07",
+   "check": "row_not_durable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s07",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:commit",
+   "pass": true,
+   "detail": "got=Unknown want=Unknown"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:query_after",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:commit_again",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:reconcile_op_rows",
+   "pass": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "scenario": "s09",
+   "check": "fact:reconcile_main_rows",
+   "pass": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "scenario": "s09",
+   "check": "observer_confirms_not_durable",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': []}"
+  },
+  {
+   "scenario": "s09",
+   "check": "commit_seen_once_never_replayed",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "scenario": "s09",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:commit",
+   "pass": true,
+   "detail": "got=Unknown want=Unknown"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:quarantined",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:query_after",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:commit_again",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:reconcile_op_rows",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s10",
+   "check": "fact:reconcile_main_rows",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s10",
+   "check": "observer_confirms_durable",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed'], [10, 1000, 'op-s10']], 't_op': [['op-s10', 'x']]}"
+  },
+  {
+   "scenario": "s10",
+   "check": "commit_forwarded_once_never_replayed",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "scenario": "s10",
+   "check": "ack_was_suppressed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "scenario": "s10",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:acquire_a",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:release_a",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:acquire",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:begin",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:a_begin",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:a_query",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:a_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:a_rollback",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:b_query",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:b_commit",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:acquire#1",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:begin#1",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:b_stale_query",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:b_stale_commit",
+   "pass": true,
+   "detail": "got=NotAttempted want=NotAttempted"
+  },
+  {
+   "scenario": "s12",
+   "check": "fact:c_rollback",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s12",
+   "check": "only_b_change_durable",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed'], [12, 1200, 's12']], 't_op': []}"
+  },
+  {
+   "scenario": "s12",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "scenario": "s13",
+   "check": "legacy_autocommit_visible_immediately",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': [['op-s13', 'legacy']]}"
+  },
+  {
+   "scenario": "s13",
+   "check": "managed_commit_and_legacy_autocommit_visible",
+   "pass": true,
+   "detail": "{'t_main': [[1, 100, 'seed'], [2, 200, 'seed']], 't_op': [['op-s13', 'legacy'], ['op-s13b', 'legacy'], ['op-s13m', 'm']]}"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:legacy_insert",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:legacy_select",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:legacy_autocommit",
+   "pass": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:legacy_on_managed",
+   "pass": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:managed_ins",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:commit",
+   "pass": true,
+   "detail": "got=Committed want=Committed"
+  },
+  {
+   "scenario": "s13",
+   "check": "fact:legacy_insert_after",
+   "pass": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "scenario": "s13",
+   "check": "exit_code_0",
+   "pass": true,
+   "detail": "0"
+  }
+ ],
+ "evidence": {
+  "s01": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "connect",
+     "ok"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "rows_seed",
+     "2"
+    ],
+    [
+     "autocommit_in_txn",
+     "1"
+    ],
+    [
+     "rollback",
+     "true"
+    ],
+    [
+     "quarantined",
+     "false"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313502.379 conn 1 open",
+    "1797313502.380 conn 1 q: SELECT @@autocommit;",
+    "1797313502.380 conn 1 q: START TRANSACTION;",
+    "1797313502.381 conn 1 q: SELECT COUNT(*) FROM t_main",
+    "1797313502.381 conn 1 q: SELECT @@autocommit",
+    "1797313502.381 conn 1 q: ROLLBACK\u0000",
+    "1797313502.381 conn 1 quit",
+    "1797313502.381 conn 1 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s02": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      101,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ],
+     [
+      3,
+      300,
+      "s02"
+     ]
+    ],
+    "t_op": [
+     [
+      "op-s02",
+      "x"
+     ]
+    ]
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ins_main",
+     "true"
+    ],
+    [
+     "ins_affected",
+     "1"
+    ],
+    [
+     "upd_main",
+     "true"
+    ],
+    [
+     "ins_op",
+     "true"
+    ],
+    [
+     "own_view_rows",
+     "3"
+    ],
+    [
+     "commit",
+     "Committed"
+    ],
+    [
+     "quarantined",
+     "false"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "autocommit_second_txn",
+     "1"
+    ],
+    [
+     "second_txn_sees_commit",
+     "101"
+    ],
+    [
+     "rollback2",
+     "true"
+    ],
+    [
+     "stale_commit",
+     "NotAttempted"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313502.399 conn 2 open",
+    "1797313502.400 conn 2 q: SELECT @@autocommit;",
+    "1797313502.400 conn 2 q: START TRANSACTION;",
+    "1797313502.400 conn 2 q: INSERT INTO t_main VALUES (3,300,'s02')",
+    "1797313502.400 conn 2 q: UPDATE t_main SET v=v+1 WHERE id=1",
+    "1797313502.400 conn 2 q: INSERT INTO t_op VALUES ('op-s02','x')",
+    "1797313502.401 conn 2 q: SELECT COUNT(*) FROM t_main",
+    "1797313502.402 conn 2 q: COMMIT\u0000",
+    "1797313502.405 conn 2 q: SELECT @@autocommit;",
+    "1797313502.406 conn 2 q: START TRANSACTION;",
+    "1797313502.406 conn 2 q: SELECT @@autocommit",
+    "1797313502.406 conn 2 q: SELECT v FROM t_main WHERE id=1",
+    "1797313502.406 conn 2 q: ROLLBACK\u0000",
+    "1797313502.406 conn 2 quit",
+    "1797313502.406 conn 2 closed (client eof)"
+   ],
+   "extra": {
+    "pre": {
+     "t_main": [
+      [
+       1,
+       100,
+       "seed"
+      ],
+      [
+       2,
+       200,
+       "seed"
+      ]
+     ],
+     "t_op": []
+    },
+    "post": {
+     "t_main": [
+      [
+       1,
+       101,
+       "seed"
+      ],
+      [
+       2,
+       200,
+       "seed"
+      ],
+      [
+       3,
+       300,
+       "s02"
+      ]
+     ],
+     "t_op": [
+      [
+       "op-s02",
+       "x"
+      ]
+     ]
+    }
+   }
+  },
+  "s03": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "usable_after_refused_free",
+     "3"
+    ],
+    [
+     "rollback",
+     "true"
+    ],
+    [
+     "quarantined",
+     "false"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313502.429 conn 3 open",
+    "1797313502.430 conn 3 q: SELECT @@autocommit;",
+    "1797313502.430 conn 3 q: START TRANSACTION;",
+    "1797313502.430 conn 3 q: INSERT INTO t_main VALUES (4,400,'s03')",
+    "1797313502.430 conn 3 q: UPDATE t_main SET v=999 WHERE id=2",
+    "1797313502.430 conn 3 q: INSERT INTO t_op VALUES ('op-s03','x')",
+    "1797313502.431 conn 3 q: SELECT COUNT(*) FROM t_main",
+    "1797313502.432 conn 3 q: ROLLBACK\u0000",
+    "1797313502.434 conn 3 quit",
+    "1797313502.434 conn 3 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s05": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "second_acquire_while_owned",
+     "false"
+    ],
+    [
+     "who0_query",
+     "false"
+    ],
+    [
+     "who0_commit",
+     "NotAttempted"
+    ],
+    [
+     "who0_rollback",
+     "false"
+    ],
+    [
+     "who0_discard",
+     "false"
+    ],
+    [
+     "who1_query",
+     "false"
+    ],
+    [
+     "who1_commit",
+     "NotAttempted"
+    ],
+    [
+     "who1_rollback",
+     "false"
+    ],
+    [
+     "who1_discard",
+     "false"
+    ],
+    [
+     "who2_query",
+     "false"
+    ],
+    [
+     "who2_commit",
+     "NotAttempted"
+    ],
+    [
+     "who2_rollback",
+     "false"
+    ],
+    [
+     "who2_discard",
+     "false"
+    ],
+    [
+     "quarantined_after_refusals",
+     "false"
+    ],
+    [
+     "owner_still_works",
+     "2"
+    ],
+    [
+     "multi_stmt_ok",
+     "false"
+    ],
+    [
+     "quarantined_after_multi",
+     "true"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ddl_ok",
+     "false"
+    ],
+    [
+     "set_ok",
+     "false"
+    ],
+    [
+     "quarantined_after_ddl",
+     "false"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313502.451 conn 4 open",
+    "1797313502.452 conn 4 q: SELECT @@autocommit;",
+    "1797313502.452 conn 4 q: START TRANSACTION;",
+    "1797313502.452 conn 4 q: SELECT COUNT(*) FROM t_main",
+    "1797313502.452 conn 4 q: SELECT 1; DELETE FROM t_main",
+    "1797313502.453 conn 4 quit",
+    "1797313502.453 conn 4 closed (client eof)",
+    "1797313502.454 conn 5 open",
+    "1797313502.454 conn 5 q: SELECT @@autocommit;",
+    "1797313502.454 conn 5 q: START TRANSACTION;",
+    "1797313502.457 conn 5 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s14": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ins",
+     "true"
+    ],
+    [
+     "discard_active_owner",
+     "true"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313502.471 conn 6 open",
+    "1797313502.472 conn 6 q: SELECT @@autocommit;",
+    "1797313502.472 conn 6 q: START TRANSACTION;",
+    "1797313502.472 conn 6 q: INSERT INTO t_main VALUES (14,1400,'s14')",
+    "1797313503.517 conn 6 quit",
+    "1797313503.517 conn 6 closed (server eof)"
+   ],
+   "extra": {
+    "row_locked_before_discard": true
+   }
+  },
+  "s06": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "first_ok",
+     "true"
+    ],
+    [
+     "dup_ok",
+     "false"
+    ],
+    [
+     "quarantined",
+     "true"
+    ],
+    [
+     "query_after",
+     "false"
+    ],
+    [
+     "commit_after",
+     "NotAttempted"
+    ],
+    [
+     "rollback_after",
+     "false"
+    ],
+    [
+     "acquire_after",
+     "false"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313503.870 conn 7 open",
+    "1797313503.871 conn 7 q: SELECT @@autocommit;",
+    "1797313503.871 conn 7 q: START TRANSACTION;",
+    "1797313503.871 conn 7 q: INSERT INTO t_main VALUES (6,600,'s06')",
+    "1797313503.871 conn 7 q: INSERT INTO t_main VALUES (1,1,'dup')",
+    "1797313504.918 conn 7 quit",
+    "1797313504.919 conn 7 closed (client eof)"
+   ],
+   "extra": {
+    "server_txn_still_open_before_discard": true
+   }
+  },
+  "s07": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ins",
+     "true"
+    ],
+    [
+     "query_after_cut",
+     "false"
+    ],
+    [
+     "quarantined",
+     "true"
+    ],
+    [
+     "query_again",
+     "false"
+    ],
+    [
+     "commit_after_cut",
+     "NotAttempted"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "fresh_row7",
+     "0"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313505.274 conn 8 open",
+    "1797313505.275 conn 8 q: SELECT @@autocommit;",
+    "1797313505.275 conn 8 q: START TRANSACTION;",
+    "1797313505.275 conn 8 q: INSERT INTO t_main VALUES (7,700,'s07')",
+    "1797313505.275 CUT all connections",
+    "1797313505.275 conn 8 closed (cut)",
+    "1797313505.276 conn 9 open",
+    "1797313505.278 conn 9 q: SELECT @@autocommit;",
+    "1797313505.278 conn 9 q: START TRANSACTION;",
+    "1797313505.278 conn 9 q: SELECT COUNT(*) FROM t_main WHERE id IN (7,8)",
+    "1797313505.278 conn 9 q: ROLLBACK\u0000",
+    "1797313505.279 conn 9 quit",
+    "1797313505.279 conn 9 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s09": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ins_main",
+     "true"
+    ],
+    [
+     "ins_op",
+     "true"
+    ],
+    [
+     "commit",
+     "Unknown"
+    ],
+    [
+     "quarantined",
+     "true"
+    ],
+    [
+     "query_after",
+     "false"
+    ],
+    [
+     "commit_again",
+     "NotAttempted"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "reconcile_op_rows",
+     "0"
+    ],
+    [
+     "reconcile_main_rows",
+     "0"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313505.297 conn 10 open",
+    "1797313505.298 conn 10 q: SELECT @@autocommit;",
+    "1797313505.298 conn 10 q: START TRANSACTION;",
+    "1797313505.299 conn 10 q: INSERT INTO t_main VALUES (9,900,'op-s09')",
+    "1797313505.299 conn 10 q: INSERT INTO t_op VALUES ('op-s09','x')",
+    "1797313505.299 conn 10 q: COMMIT\u0000",
+    "1797313505.299 conn 10 COMMIT dropped before forwarding",
+    "1797313505.299 conn 10 closed (fault drop_before)",
+    "1797313505.300 conn 11 open",
+    "1797313505.325 conn 11 q: SELECT @@autocommit;",
+    "1797313505.325 conn 11 q: START TRANSACTION;",
+    "1797313505.326 conn 11 q: SELECT COUNT(*) FROM t_op WHERE op_id='op-s09'",
+    "1797313505.326 conn 11 q: ROLLBACK\u0000",
+    "1797313505.326 conn 11 quit",
+    "1797313505.331 conn 11 closed (client eof)",
+    "1797313505.332 conn 12 open",
+    "1797313505.333 conn 12 q: SELECT @@autocommit;",
+    "1797313505.333 conn 12 q: START TRANSACTION;",
+    "1797313505.333 conn 12 q: SELECT COUNT(*) FROM t_main WHERE tag='op-s09'",
+    "1797313505.333 conn 12 q: ROLLBACK\u0000",
+    "1797313505.334 conn 12 quit",
+    "1797313505.334 conn 12 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s10": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ],
+     [
+      10,
+      1000,
+      "op-s10"
+     ]
+    ],
+    "t_op": [
+     [
+      "op-s10",
+      "x"
+     ]
+    ]
+   },
+   "facts": [
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "ins_main",
+     "true"
+    ],
+    [
+     "ins_op",
+     "true"
+    ],
+    [
+     "commit",
+     "Unknown"
+    ],
+    [
+     "quarantined",
+     "true"
+    ],
+    [
+     "query_after",
+     "false"
+    ],
+    [
+     "commit_again",
+     "NotAttempted"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "reconcile_op_rows",
+     "1"
+    ],
+    [
+     "reconcile_main_rows",
+     "1"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313505.353 conn 13 open",
+    "1797313505.354 conn 13 q: SELECT @@autocommit;",
+    "1797313505.354 conn 13 q: START TRANSACTION;",
+    "1797313505.354 conn 13 q: INSERT INTO t_main VALUES (10,1000,'op-s10')",
+    "1797313505.354 conn 13 q: INSERT INTO t_op VALUES ('op-s10','x')",
+    "1797313505.355 conn 13 q: COMMIT\u0000",
+    "1797313505.355 conn 13 COMMIT forwarded, ack will be suppressed",
+    "1797313505.356 conn 13 server reply suppressed (11 bytes)",
+    "1797313505.356 conn 13 closed (fault lost_ack)",
+    "1797313505.357 conn 14 open",
+    "1797313505.358 conn 14 q: SELECT @@autocommit;",
+    "1797313505.358 conn 14 q: START TRANSACTION;",
+    "1797313505.358 conn 14 q: SELECT COUNT(*) FROM t_op WHERE op_id='op-s10'",
+    "1797313505.358 conn 14 q: ROLLBACK\u0000",
+    "1797313505.359 conn 14 quit",
+    "1797313505.359 conn 14 closed (client eof)",
+    "1797313505.360 conn 15 open",
+    "1797313505.360 conn 15 q: SELECT @@autocommit;",
+    "1797313505.361 conn 15 q: START TRANSACTION;",
+    "1797313505.361 conn 15 q: SELECT COUNT(*) FROM t_main WHERE tag='op-s10'",
+    "1797313505.361 conn 15 q: ROLLBACK\u0000",
+    "1797313505.361 conn 15 quit",
+    "1797313505.361 conn 15 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s12": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ],
+     [
+      12,
+      1200,
+      "s12"
+     ]
+    ],
+    "t_op": []
+   },
+   "facts": [
+    [
+     "acquire_a",
+     "true"
+    ],
+    [
+     "release_a",
+     "true"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "a_begin",
+     "false"
+    ],
+    [
+     "a_query",
+     "false"
+    ],
+    [
+     "a_commit",
+     "NotAttempted"
+    ],
+    [
+     "a_rollback",
+     "false"
+    ],
+    [
+     "b_query",
+     "true"
+    ],
+    [
+     "b_commit",
+     "Committed"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "b_stale_query",
+     "false"
+    ],
+    [
+     "b_stale_commit",
+     "NotAttempted"
+    ],
+    [
+     "c_rollback",
+     "true"
+    ],
+    [
+     "free",
+     "called"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313505.384 conn 16 open",
+    "1797313505.385 conn 16 q: SELECT @@autocommit;",
+    "1797313505.385 conn 16 q: START TRANSACTION;",
+    "1797313505.386 conn 16 q: INSERT INTO t_main VALUES (12,1200,'s12')",
+    "1797313505.386 conn 16 q: COMMIT\u0000",
+    "1797313505.389 conn 16 q: SELECT @@autocommit;",
+    "1797313505.389 conn 16 q: START TRANSACTION;",
+    "1797313505.389 conn 16 q: ROLLBACK\u0000",
+    "1797313505.389 conn 16 quit",
+    "1797313505.389 conn 16 closed (client eof)"
+   ],
+   "extra": {}
+  },
+  "s13": {
+   "before": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": []
+   },
+   "after": {
+    "t_main": [
+     [
+      1,
+      100,
+      "seed"
+     ],
+     [
+      2,
+      200,
+      "seed"
+     ]
+    ],
+    "t_op": [
+     [
+      "op-s13",
+      "legacy"
+     ],
+     [
+      "op-s13b",
+      "legacy"
+     ],
+     [
+      "op-s13m",
+      "m"
+     ]
+    ]
+   },
+   "facts": [
+    [
+     "legacy_insert",
+     "true"
+    ],
+    [
+     "legacy_select",
+     "true"
+    ],
+    [
+     "legacy_autocommit",
+     "1"
+    ],
+    [
+     "legacy_on_managed",
+     "false"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "managed_ins",
+     "true"
+    ],
+    [
+     "commit",
+     "Committed"
+    ],
+    [
+     "legacy_insert_after",
+     "true"
+    ],
+    [
+     "acquire",
+     "true"
+    ],
+    [
+     "begin",
+     "true"
+    ],
+    [
+     "done",
+     "1"
+    ]
+   ],
+   "proxy_log": [
+    "1797313505.411 conn 17 open",
+    "1797313505.411 conn 17 q: INSERT INTO t_op VALUES ('op-s13','legacy')",
+    "1797313505.414 conn 17 q: SELECT @@autocommit",
+    "1797313505.415 conn 18 open",
+    "1797313505.416 conn 18 q: SELECT @@autocommit;",
+    "1797313505.416 conn 18 q: START TRANSACTION;",
+    "1797313505.416 conn 18 q: INSERT INTO t_op VALUES ('op-s13m','m')",
+    "1797313505.417 conn 18 q: COMMIT\u0000",
+    "1797313505.418 conn 17 q: INSERT INTO t_op VALUES ('op-s13b','legacy')",
+    "1797313505.421 conn 17 quit",
+    "1797313505.421 conn 18 q: SELECT @@autocommit;",
+    "1797313505.421 conn 17 closed (client eof)",
+    "1797313505.421 conn 18 q: START TRANSACTION;",
+    "1797313505.421 conn 18 quit",
+    "1797313505.422 conn 18 closed (client eof)"
+   ],
+   "extra": {}
+  }
+ },
+ "proxy_full_log": [
+  "1797313502.379 conn 1 open",
+  "1797313502.380 conn 1 q: SELECT @@autocommit;",
+  "1797313502.380 conn 1 q: START TRANSACTION;",
+  "1797313502.381 conn 1 q: SELECT COUNT(*) FROM t_main",
+  "1797313502.381 conn 1 q: SELECT @@autocommit",
+  "1797313502.381 conn 1 q: ROLLBACK\u0000",
+  "1797313502.381 conn 1 quit",
+  "1797313502.381 conn 1 closed (client eof)",
+  "1797313502.399 conn 2 open",
+  "1797313502.400 conn 2 q: SELECT @@autocommit;",
+  "1797313502.400 conn 2 q: START TRANSACTION;",
+  "1797313502.400 conn 2 q: INSERT INTO t_main VALUES (3,300,'s02')",
+  "1797313502.400 conn 2 q: UPDATE t_main SET v=v+1 WHERE id=1",
+  "1797313502.400 conn 2 q: INSERT INTO t_op VALUES ('op-s02','x')",
+  "1797313502.401 conn 2 q: SELECT COUNT(*) FROM t_main",
+  "1797313502.402 conn 2 q: COMMIT\u0000",
+  "1797313502.405 conn 2 q: SELECT @@autocommit;",
+  "1797313502.406 conn 2 q: START TRANSACTION;",
+  "1797313502.406 conn 2 q: SELECT @@autocommit",
+  "1797313502.406 conn 2 q: SELECT v FROM t_main WHERE id=1",
+  "1797313502.406 conn 2 q: ROLLBACK\u0000",
+  "1797313502.406 conn 2 quit",
+  "1797313502.406 conn 2 closed (client eof)",
+  "1797313502.429 conn 3 open",
+  "1797313502.430 conn 3 q: SELECT @@autocommit;",
+  "1797313502.430 conn 3 q: START TRANSACTION;",
+  "1797313502.430 conn 3 q: INSERT INTO t_main VALUES (4,400,'s03')",
+  "1797313502.430 conn 3 q: UPDATE t_main SET v=999 WHERE id=2",
+  "1797313502.430 conn 3 q: INSERT INTO t_op VALUES ('op-s03','x')",
+  "1797313502.431 conn 3 q: SELECT COUNT(*) FROM t_main",
+  "1797313502.432 conn 3 q: ROLLBACK\u0000",
+  "1797313502.434 conn 3 quit",
+  "1797313502.434 conn 3 closed (client eof)",
+  "1797313502.451 conn 4 open",
+  "1797313502.452 conn 4 q: SELECT @@autocommit;",
+  "1797313502.452 conn 4 q: START TRANSACTION;",
+  "1797313502.452 conn 4 q: SELECT COUNT(*) FROM t_main",
+  "1797313502.452 conn 4 q: SELECT 1; DELETE FROM t_main",
+  "1797313502.453 conn 4 quit",
+  "1797313502.453 conn 4 closed (client eof)",
+  "1797313502.454 conn 5 open",
+  "1797313502.454 conn 5 q: SELECT @@autocommit;",
+  "1797313502.454 conn 5 q: START TRANSACTION;",
+  "1797313502.457 conn 5 closed (client eof)",
+  "1797313502.471 conn 6 open",
+  "1797313502.472 conn 6 q: SELECT @@autocommit;",
+  "1797313502.472 conn 6 q: START TRANSACTION;",
+  "1797313502.472 conn 6 q: INSERT INTO t_main VALUES (14,1400,'s14')",
+  "1797313503.517 conn 6 quit",
+  "1797313503.517 conn 6 closed (server eof)",
+  "1797313503.870 conn 7 open",
+  "1797313503.871 conn 7 q: SELECT @@autocommit;",
+  "1797313503.871 conn 7 q: START TRANSACTION;",
+  "1797313503.871 conn 7 q: INSERT INTO t_main VALUES (6,600,'s06')",
+  "1797313503.871 conn 7 q: INSERT INTO t_main VALUES (1,1,'dup')",
+  "1797313504.918 conn 7 quit",
+  "1797313504.919 conn 7 closed (client eof)",
+  "1797313505.274 conn 8 open",
+  "1797313505.275 conn 8 q: SELECT @@autocommit;",
+  "1797313505.275 conn 8 q: START TRANSACTION;",
+  "1797313505.275 conn 8 q: INSERT INTO t_main VALUES (7,700,'s07')",
+  "1797313505.275 CUT all connections",
+  "1797313505.275 conn 8 closed (cut)",
+  "1797313505.276 conn 9 open",
+  "1797313505.278 conn 9 q: SELECT @@autocommit;",
+  "1797313505.278 conn 9 q: START TRANSACTION;",
+  "1797313505.278 conn 9 q: SELECT COUNT(*) FROM t_main WHERE id IN (7,8)",
+  "1797313505.278 conn 9 q: ROLLBACK\u0000",
+  "1797313505.279 conn 9 quit",
+  "1797313505.279 conn 9 closed (client eof)",
+  "1797313505.297 conn 10 open",
+  "1797313505.298 conn 10 q: SELECT @@autocommit;",
+  "1797313505.298 conn 10 q: START TRANSACTION;",
+  "1797313505.299 conn 10 q: INSERT INTO t_main VALUES (9,900,'op-s09')",
+  "1797313505.299 conn 10 q: INSERT INTO t_op VALUES ('op-s09','x')",
+  "1797313505.299 conn 10 q: COMMIT\u0000",
+  "1797313505.299 conn 10 COMMIT dropped before forwarding",
+  "1797313505.299 conn 10 closed (fault drop_before)",
+  "1797313505.300 conn 11 open",
+  "1797313505.325 conn 11 q: SELECT @@autocommit;",
+  "1797313505.325 conn 11 q: START TRANSACTION;",
+  "1797313505.326 conn 11 q: SELECT COUNT(*) FROM t_op WHERE op_id='op-s09'",
+  "1797313505.326 conn 11 q: ROLLBACK\u0000",
+  "1797313505.326 conn 11 quit",
+  "1797313505.331 conn 11 closed (client eof)",
+  "1797313505.332 conn 12 open",
+  "1797313505.333 conn 12 q: SELECT @@autocommit;",
+  "1797313505.333 conn 12 q: START TRANSACTION;",
+  "1797313505.333 conn 12 q: SELECT COUNT(*) FROM t_main WHERE tag='op-s09'",
+  "1797313505.333 conn 12 q: ROLLBACK\u0000",
+  "1797313505.334 conn 12 quit",
+  "1797313505.334 conn 12 closed (client eof)",
+  "1797313505.353 conn 13 open",
+  "1797313505.354 conn 13 q: SELECT @@autocommit;",
+  "1797313505.354 conn 13 q: START TRANSACTION;",
+  "1797313505.354 conn 13 q: INSERT INTO t_main VALUES (10,1000,'op-s10')",
+  "1797313505.354 conn 13 q: INSERT INTO t_op VALUES ('op-s10','x')",
+  "1797313505.355 conn 13 q: COMMIT\u0000",
+  "1797313505.355 conn 13 COMMIT forwarded, ack will be suppressed",
+  "1797313505.356 conn 13 server reply suppressed (11 bytes)",
+  "1797313505.356 conn 13 closed (fault lost_ack)",
+  "1797313505.357 conn 14 open",
+  "1797313505.358 conn 14 q: SELECT @@autocommit;",
+  "1797313505.358 conn 14 q: START TRANSACTION;",
+  "1797313505.358 conn 14 q: SELECT COUNT(*) FROM t_op WHERE op_id='op-s10'",
+  "1797313505.358 conn 14 q: ROLLBACK\u0000",
+  "1797313505.359 conn 14 quit",
+  "1797313505.359 conn 14 closed (client eof)",
+  "1797313505.360 conn 15 open",
+  "1797313505.360 conn 15 q: SELECT @@autocommit;",
+  "1797313505.361 conn 15 q: START TRANSACTION;",
+  "1797313505.361 conn 15 q: SELECT COUNT(*) FROM t_main WHERE tag='op-s10'",
+  "1797313505.361 conn 15 q: ROLLBACK\u0000",
+  "1797313505.361 conn 15 quit",
+  "1797313505.361 conn 15 closed (client eof)",
+  "1797313505.384 conn 16 open",
+  "1797313505.385 conn 16 q: SELECT @@autocommit;",
+  "1797313505.385 conn 16 q: START TRANSACTION;",
+  "1797313505.386 conn 16 q: INSERT INTO t_main VALUES (12,1200,'s12')",
+  "1797313505.386 conn 16 q: COMMIT\u0000",
+  "1797313505.389 conn 16 q: SELECT @@autocommit;",
+  "1797313505.389 conn 16 q: START TRANSACTION;",
+  "1797313505.389 conn 16 q: ROLLBACK\u0000",
+  "1797313505.389 conn 16 quit",
+  "1797313505.389 conn 16 closed (client eof)",
+  "1797313505.411 conn 17 open",
+  "1797313505.411 conn 17 q: INSERT INTO t_op VALUES ('op-s13','legacy')",
+  "1797313505.414 conn 17 q: SELECT @@autocommit",
+  "1797313505.415 conn 18 open",
+  "1797313505.416 conn 18 q: SELECT @@autocommit;",
+  "1797313505.416 conn 18 q: START TRANSACTION;",
+  "1797313505.416 conn 18 q: INSERT INTO t_op VALUES ('op-s13m','m')",
+  "1797313505.417 conn 18 q: COMMIT\u0000",
+  "1797313505.418 conn 17 q: INSERT INTO t_op VALUES ('op-s13b','legacy')",
+  "1797313505.421 conn 17 quit",
+  "1797313505.421 conn 18 q: SELECT @@autocommit;",
+  "1797313505.421 conn 17 closed (client eof)",
+  "1797313505.421 conn 18 q: START TRANSACTION;",
+  "1797313505.421 conn 18 quit",
+  "1797313505.422 conn 18 closed (client eof)"
+ ]
+}

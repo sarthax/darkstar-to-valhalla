@@ -1,0 +1,1810 @@
+diff --git a/src/common/sql.cpp b/src/common/sql.cpp
+index edbc671..d496da5 100644
+--- a/src/common/sql.cpp
++++ b/src/common/sql.cpp
+@@ -26,10 +26,39 @@
+ #include "../common/taskmgr.h"
+ 
+ #include "sql.h"
+-
+ #include <string.h>
+ #include <stdlib.h>
+ #include <cstdio>
++#include <cctype>
++#include <atomic>
++
++static std::atomic<uint64_t> g_sqlConnectionGeneration{ 0 };
++
++static uint64_t Sql_NextConnectionGeneration()
++{
++    uint64_t generation = ++g_sqlConnectionGeneration;
++    if (generation == 0)
++        generation = ++g_sqlConnectionGeneration;
++    return generation;
++}
++
++// Frees the stored result without an ownership check. Internal use only.
++static void Sql_ReleaseResult(Sql_t* self)
++{
++    if (self->result)
++    {
++        mysql_free_result(self->result);
++        self->result  = NULL;
++        self->row     = NULL;
++        self->lengths = NULL;
++    }
++}
++
++static void Sql_Quarantine(Sql_t* self)
++{
++    Sql_ReleaseResult(self);
++    self->transaction.quarantine();
++}
+ 
+ /************************************************************************
+ *																		*
+@@ -57,12 +86,33 @@ Sql_t* Sql_Malloc(void)
+ 
+     self = new Sql_t{};
+ 	mysql_init(&self->handle);
++	self->conn = &self->handle;
+ 	self->lengths = NULL;
+ 	self->result  = NULL;
+ 	self->keepalive = CTaskMgr::TASK_INVALID;
++	self->managed = false;
++	self->connectionGeneration = 0;
++	self->managedThreadId = 0;
+ 	return self;
+ }
+ 
++Sql_t* Sql_MallocManaged(void)
++{
++    // The connector allocates and sizes its own MYSQL object; the vendored
++    // header does not describe the DLL's layout. mysql_close frees it.
++    MYSQL* conn = mysql_init(nullptr);
++    if (!conn)
++    {
++        ShowSQL("mysql_init failed for a managed handle\n");
++        return nullptr;
++    }
++    Sql_t* self = new Sql_t{};
++    self->conn = conn;
++    self->keepalive = CTaskMgr::TASK_INVALID;
++    self->managed = true;
++    return self;
++}
++
+ /************************************************************************
+ *																		*
+ *  Establishes a connection.											*
+@@ -74,13 +124,39 @@ int32 Sql_Connect(Sql_t* self, const char* user, const char* passwd, const char*
+ 	if( self == NULL )
+ 		return SQL_ERROR;
+ 
++	if (self->managed)
++	{
++		// A managed handle is connected once. Never re-run connect on a live,
++		// owned or quarantined handle.
++		if (self->transaction.phase() != SqlManagedTransactionState::Phase::Disconnected)
++			return SQL_ERROR;
++
++		// Verified against the shipped libmariadb64.dll by
++		// tools/tests/sql_connector_probe.py. Do not write MYSQL::reconnect: the
++		// vendored header's struct layout does not match the DLL.
++		my_bool reconnect = 0;
++		if (mysql_options(self->conn, MYSQL_OPT_RECONNECT, &reconnect) != 0)
++			return SQL_ERROR;
++	}
++
+     self->buf.clear();
+-	if( !mysql_real_connect(&self->handle, host, user, passwd, db, (uint32)port, NULL/*unix_socket*/, 0/*clientflag*/) )
++	if( !mysql_real_connect(self->conn, host, user, passwd, db, (uint32)port, NULL/*unix_socket*/, 0/*clientflag*/) )
+ 	{
+-		ShowSQL("%s\n", mysql_error(&self->handle));
++		ShowSQL("%s\n", mysql_error(self->conn));
+ 		return SQL_ERROR;
+ 	}
+-	
++
++	if (self->managed)
++	{
++		self->connectionGeneration = Sql_NextConnectionGeneration();
++		self->managedThreadId = mysql_thread_id(self->conn);
++		if (self->managedThreadId == 0 || !self->transaction.connected(self->connectionGeneration))
++		{
++			Sql_Quarantine(self);
++			return SQL_ERROR;
++		}
++	}
++
+ 	return SQL_SUCCESS;
+ }
+ 
+@@ -151,7 +227,9 @@ int32 Sql_GetColumnNames(Sql_t* self, const char* table, char* out_buf, size_t b
+ 
+ int32 Sql_SetEncoding(Sql_t* self, const char* encoding)
+ {
+-	if( self && mysql_set_character_set(&self->handle, encoding) == 0 )
++	if (self && self->managed)
++		return SQL_ERROR;
++	if( self && mysql_set_character_set(self->conn, encoding) == 0 )
+ 	{
+ 		return SQL_SUCCESS;
+ 	}
+@@ -166,7 +244,9 @@ int32 Sql_SetEncoding(Sql_t* self, const char* encoding)
+ 
+ int32 Sql_Ping(Sql_t* self)
+ {
+-	if( self && mysql_ping(&self->handle) == 0 )
++	if (self && self->managed)
++		return SQL_ERROR;
++	if( self && mysql_ping(self->conn) == 0 )
+ 	{
+ 		return SQL_SUCCESS;
+ 	}
+@@ -199,6 +279,8 @@ static int32 Sql_P_KeepaliveTimer(time_point tick,CTaskMgr::CTask* PTask)
+ 
+ int32 Sql_Keepalive(Sql_t* self)
+ {
++	if (self && self->managed)
++		return SQL_ERROR;
+ 	uint32 timeout, ping_interval;
+ 
+ 	// set a default value first
+@@ -225,8 +307,14 @@ int32 Sql_Keepalive(Sql_t* self)
+ 
+ size_t Sql_EscapeStringLen(Sql_t* self, char *out_to, const char *from, size_t from_len)
+ {
++	if (self && self->managed)
++	{
++		// Managed handles escape through Sql_ManagedEscapeStringLen.
++		out_to[0] = '\0';
++		return 0;
++	}
+ 	if( self )
+-		return (size_t)mysql_real_escape_string(&self->handle, out_to, from, (uint32)from_len);
++		return (size_t)mysql_real_escape_string(self->conn, out_to, from, (uint32)from_len);
+ 	else
+ 		return (size_t)mysql_escape_string(out_to, from, (uint32)from_len);
+ }
+@@ -248,33 +336,37 @@ size_t Sql_EscapeString(Sql_t* self, char *out_to, const char *from)
+ *																		*
+ ************************************************************************/
+ 
+-int32 Sql_QueryStr(Sql_t* self, const char* query)
++static int32 Sql_ExecStr(Sql_t* self, const char* query)
+ {
+-	if( self == NULL )
+-		return SQL_ERROR;
+-
+-	Sql_FreeResult(self);
++	Sql_ReleaseResult(self);
+     self->buf.clear();
+ 	self->buf += query;
+-	if( mysql_real_query(&self->handle, self->buf.c_str(), self->buf.length()) )
++	if( mysql_real_query(self->conn, self->buf.c_str(), self->buf.length()) )
+ 	{
+ 		// 2026-09-14, temporary diagnostic: print the actual failing query text alongside
+ 		// MariaDB's own truncated "near '...'" fragment, to pin down which query is malformed
+ 		// instead of guessing from the fragment alone. Safe to remove once root-caused.
+-		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
++		ShowSQL("DB error - %s\n", mysql_error(self->conn));
+ 		ShowSQL("DB error query text - %s\n", self->buf.c_str());
+ 		return SQL_ERROR;
+ 	}
+-	self->result = mysql_store_result(&self->handle);
+-	if( mysql_errno(&self->handle) != 0 )
++	self->result = mysql_store_result(self->conn);
++	if( mysql_errno(self->conn) != 0 )
+ 	{
+-		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
++		ShowSQL("DB error - %s\n", mysql_error(self->conn));
+ 		ShowSQL("DB error query text - %s\n", self->buf.c_str());
+ 		return SQL_ERROR;
+ 	}
+ 	return SQL_SUCCESS;
+ }
+ 
++int32 Sql_QueryStr(Sql_t* self, const char* query)
++{
++	if( self == NULL || self->managed )
++		return SQL_ERROR;
++	return Sql_ExecStr(self, query);
++}
++
+ /************************************************************************
+ *																		*
+ *				  														*
+@@ -283,9 +375,10 @@ int32 Sql_QueryStr(Sql_t* self, const char* query)
+ 
+ uint64 Sql_AffectedRows(Sql_t* self)
+ {
++	if (self && self->managed) return 0;
+ 	if( self )
+ 	{
+-		return (uint64)mysql_affected_rows(&self->handle);
++		return (uint64)mysql_affected_rows(self->conn);
+ 	}
+ 	return 0;
+ }
+@@ -299,9 +392,10 @@ uint64 Sql_AffectedRows(Sql_t* self)
+ 
+ uint64 Sql_LastInsertId(Sql_t* self)
+ {
++	if (self && self->managed) return 0;
+ 	if( self )
+ 	{
+-		return (uint64)mysql_insert_id(&self->handle);
++		return (uint64)mysql_insert_id(self->conn);
+ 	}
+ 	return 0;
+ }
+@@ -314,6 +408,7 @@ uint64 Sql_LastInsertId(Sql_t* self)
+ 
+ uint32 Sql_NumColumns(Sql_t* self)
+ {
++	if (self && self->managed) return 0;
+ 	if( self && self->result )
+ 	{
+ 		return (uint32)mysql_num_fields(self->result);
+@@ -329,6 +424,7 @@ uint32 Sql_NumColumns(Sql_t* self)
+ 
+ uint64 Sql_NumRows(Sql_t* self)
+ {
++	if (self && self->managed) return 0;
+ 	if( self && self->result )
+ 	{
+ 		return (uint64)mysql_num_rows(self->result);
+@@ -344,6 +440,7 @@ uint64 Sql_NumRows(Sql_t* self)
+ 
+ int32 Sql_NextRow(Sql_t* self)
+ {
++	if (self && self->managed) return SQL_ERROR;
+ 	if( self && self->result )
+ 	{
+ 		self->row = mysql_fetch_row(self->result);
+@@ -353,7 +450,7 @@ int32 Sql_NextRow(Sql_t* self)
+ 			return SQL_SUCCESS;
+ 		}
+ 		self->lengths = NULL;
+-		if( mysql_errno(&self->handle) == 0 )
++		if( mysql_errno(self->conn) == 0 )
+ 		{
+ 			return SQL_NO_DATA;
+ 		}
+@@ -370,6 +467,7 @@ int32 Sql_NextRow(Sql_t* self)
+ 
+ int32 Sql_GetData(Sql_t* self, size_t col, char** out_buf, size_t* out_len)
+ {
++	if (self && self->managed) return SQL_ERROR;
+ 	if( self && self->row )
+ 	{
+ 		if( col < Sql_NumColumns(self) )
+@@ -396,6 +494,7 @@ int32 Sql_GetData(Sql_t* self, size_t col, char** out_buf, size_t* out_len)
+ 
+ int8* Sql_GetData(Sql_t* self, size_t col)
+ {
++	if (self && self->managed) return NULL;
+ 	if( self && self->row )
+ 	{
+ 		if( col < Sql_NumColumns(self) )
+@@ -415,6 +514,7 @@ int8* Sql_GetData(Sql_t* self, size_t col)
+ 
+ int32 Sql_GetIntData(Sql_t *self, size_t col)
+ {
++	if (self && self->managed) return 0;
+ 	if( self && self->row )
+ 	{
+ 		if( col < Sql_NumColumns(self) )
+@@ -434,6 +534,7 @@ int32 Sql_GetIntData(Sql_t *self, size_t col)
+ 
+ uint32 Sql_GetUIntData(Sql_t *self, size_t col)
+ {
++	if (self && self->managed) return 0;
+ 	if( self && self->row )
+ 	{
+ 		if( col < Sql_NumColumns(self) )
+@@ -453,6 +554,7 @@ uint32 Sql_GetUIntData(Sql_t *self, size_t col)
+ 
+ float Sql_GetFloatData(Sql_t *self, size_t col)
+ {
++	if (self && self->managed) return 0;
+ 	if( self && self->row )
+ 	{
+ 		if( col < Sql_NumColumns(self) )
+@@ -472,12 +574,9 @@ float Sql_GetFloatData(Sql_t *self, size_t col)
+ 
+ void Sql_FreeResult(Sql_t* self)
+ {
+-	if( self && self->result )
++	if( self && !self->managed )
+ 	{
+-		mysql_free_result(self->result);
+-		self->result  = NULL;
+-		self->row     = NULL;
+-		self->lengths = NULL;
++		Sql_ReleaseResult(self);
+ 	}
+ }
+ 
+@@ -509,7 +608,16 @@ void Sql_Free(Sql_t* self)
+ {
+ 	if( self )
+ 	{
+-        mysql_close(&self->handle);
++		if (self->managed)
++		{
++			if (self->transaction.owned())
++			{
++				ShowSQL("Sql_Free refused: managed handle is owned (use Sql_ManagedDiscard)\n");
++				return;
++			}
++			Sql_ReleaseResult(self);
++		}
++        mysql_close(self->conn);
+ 		Sql_FreeResult(self);
+ 		if( self->keepalive != CTaskMgr::TASK_INVALID ) CTaskMgr::getInstance()->RemoveTask("Sql_P_KeepAliveTimer");
+ 		delete self;
+@@ -518,9 +626,10 @@ void Sql_Free(Sql_t* self)
+ 
+ bool Sql_SetAutoCommit(Sql_t* self, bool value)
+ {
++    if (self && self->managed) return false;
+     uint8 val = (value) ? 1 : 0;
+ 
+-    //if( self && mysql_autocommit(&self->handle, val) == 0)
++    //if( self && mysql_autocommit(self->conn, val) == 0)
+     if( self && Sql_Query(self, "SET @@autocommit = %u", val) != SQL_ERROR)
+     {
+         return true;
+@@ -532,6 +641,7 @@ bool Sql_SetAutoCommit(Sql_t* self, bool value)
+ 
+ bool Sql_TryGetAutoCommit(Sql_t* self, bool* enabled)
+ {
++    if (self && self->managed) return false;
+     if (!self || !enabled || Sql_Query(self, "SELECT @@autocommit;") == SQL_ERROR ||
+         Sql_NumRows(self) != 1 || Sql_NextRow(self) != SQL_SUCCESS)
+     {
+@@ -563,6 +673,7 @@ bool Sql_GetAutoCommit(Sql_t* self)
+ 
+ bool Sql_TransactionStart(Sql_t* self)
+ {
++    if (self && self->managed) return false;
+     if( self && Sql_Query(self, "START TRANSACTION;") != SQL_ERROR)
+     {
+         return true;
+@@ -574,7 +685,8 @@ bool Sql_TransactionStart(Sql_t* self)
+ 
+ bool Sql_TransactionCommit(Sql_t* self)
+ {
+-    if( self && mysql_commit(&self->handle) == 0)
++    if (self && self->managed) return false;
++    if( self && mysql_commit(self->conn) == 0)
+     {
+         return true;
+     }
+@@ -585,7 +697,8 @@ bool Sql_TransactionCommit(Sql_t* self)
+ 
+ bool Sql_TransactionRollback(Sql_t* self)
+ {
+-    //if( self && mysql_rollback(&self->handle) == 0)
++    if (self && self->managed) return false;
++    //if( self && mysql_rollback(self->conn) == 0)
+     if( self && Sql_Query(self, "ROLLBACK;") != SQL_ERROR)
+     {
+         return true;
+@@ -594,3 +707,209 @@ bool Sql_TransactionRollback(Sql_t* self)
+     ShowFatalError("Sql_TransactionRollback: SQL_ERROR\n");
+     return false;
+ }
++
++/************************************************************************
++*																		*
++*  Managed (opt-in) transactions. Every operation after connect needs	*
++*  the owner capability; a refused call reaches no native driver entry.	*
++*																		*
++************************************************************************/
++
++static bool Sql_Owns(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    return self && self->managed &&
++        (self->transaction.validate(owner) || self->transaction.validateAcquired(owner));
++}
++
++static bool Sql_IsActiveOwner(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    return self && self->managed && self->transaction.validate(owner);
++}
++
++static bool Sql_SameConnection(Sql_t* self)
++{
++    return mysql_thread_id(self->conn) == self->managedThreadId;
++}
++
++bool Sql_ManagedAcquire(Sql_t* self, SqlManagedTransactionState::Owner* owner)
++{
++    return self && self->managed && owner && self->transaction.acquire(*owner);
++}
++
++bool Sql_ManagedIsQuarantined(const Sql_t* self)
++{
++    return self && self->managed && self->transaction.phase() == SqlManagedTransactionState::Phase::Quarantined;
++}
++
++bool Sql_ManagedBegin(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!self || !self->managed || !self->transaction.validateAcquired(owner))
++        return false;
++
++    // Admission requires the original connection with autocommit known to be on.
++    // Anything else is an unexplained session state: quarantine it.
++    bool autoCommit = false;
++    if (Sql_SameConnection(self) && Sql_ExecStr(self, "SELECT @@autocommit;") != SQL_ERROR &&
++        self->result && mysql_num_rows(self->result) == 1)
++    {
++        MYSQL_ROW row = mysql_fetch_row(self->result);
++        unsigned long* lengths = row ? mysql_fetch_lengths(self->result) : NULL;
++        autoCommit = row && lengths && row[0] && lengths[0] == 1 && row[0][0] == '1';
++    }
++    Sql_ReleaseResult(self);
++    // Revalidate identity immediately before START TRANSACTION.
++    if (!autoCommit || !Sql_SameConnection(self) ||
++        Sql_ExecStr(self, "START TRANSACTION;") == SQL_ERROR || !Sql_SameConnection(self))
++    {
++        Sql_Quarantine(self);
++        return false;
++    }
++    Sql_ReleaseResult(self);
++    return self->transaction.begin(owner);
++}
++
++// Allow-list of the leading keyword. This is not a SQL parser; see the slice README.
++static bool Sql_ManagedStatementAllowed(const char* query)
++{
++    while (*query == ' ' || *query == '\t' || *query == '\r' || *query == '\n')
++        ++query;
++    std::string word;
++    while (isalpha((unsigned char)*query))
++        word += (char)toupper((unsigned char)*query++);
++    return word == "SELECT" || word == "INSERT" || word == "UPDATE" || word == "DELETE" || word == "REPLACE";
++}
++
++int32 Sql_ManagedQueryStr(Sql_t* self, const SqlManagedTransactionState::Owner& owner, const char* query)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !query || !Sql_ManagedStatementAllowed(query))
++        return SQL_ERROR;
++
++    if (!Sql_SameConnection(self) || Sql_ExecStr(self, query) == SQL_ERROR || !Sql_SameConnection(self))
++    {
++        Sql_Quarantine(self);
++        return SQL_ERROR;
++    }
++    return SQL_SUCCESS;
++}
++
++bool Sql_ManagedEscapeStringLen(Sql_t* self, const SqlManagedTransactionState::Owner& owner,
++    char* out_to, const char* from, size_t from_len, size_t* out_len)
++{
++    if (!Sql_Owns(self, owner) || !out_to || !from)
++        return false;
++    const size_t length = (size_t)mysql_real_escape_string(self->conn, out_to, from, (uint32)from_len);
++    if (out_len)
++        *out_len = length;
++    return true;
++}
++
++bool Sql_ManagedAffectedRows(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_rows)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !out_rows)
++        return false;
++    *out_rows = (uint64)mysql_affected_rows(self->conn);
++    return true;
++}
++
++bool Sql_ManagedLastInsertId(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_id)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !out_id)
++        return false;
++    *out_id = (uint64)mysql_insert_id(self->conn);
++    return true;
++}
++
++bool Sql_ManagedNumRows(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint64* out_rows)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !self->result || !out_rows)
++        return false;
++    *out_rows = (uint64)mysql_num_rows(self->result);
++    return true;
++}
++
++bool Sql_ManagedNumColumns(Sql_t* self, const SqlManagedTransactionState::Owner& owner, uint32* out_columns)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !self->result || !out_columns)
++        return false;
++    *out_columns = (uint32)mysql_num_fields(self->result);
++    return true;
++}
++
++int32 Sql_ManagedNextRow(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !self->result)
++        return SQL_ERROR;
++    self->row = mysql_fetch_row(self->result);
++    if (self->row)
++    {
++        self->lengths = mysql_fetch_lengths(self->result);
++        return SQL_SUCCESS;
++    }
++    self->lengths = NULL;
++    // A stored (fully buffered) result: a null row is the end of the set.
++    return SQL_NO_DATA;
++}
++
++bool Sql_ManagedGetData(Sql_t* self, const SqlManagedTransactionState::Owner& owner,
++    size_t col, char** out_buf, size_t* out_len)
++{
++    if (!Sql_IsActiveOwner(self, owner) || !self->result || !self->row || !out_buf ||
++        col >= (size_t)mysql_num_fields(self->result))
++        return false;
++    *out_buf = self->row[col];
++    if (out_len)
++        *out_len = (size_t)self->lengths[col];
++    return true;
++}
++
++bool Sql_ManagedFreeResult(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!Sql_IsActiveOwner(self, owner))
++        return false;
++    Sql_ReleaseResult(self);
++    return true;
++}
++
++SqlCommitResult Sql_ManagedCommit(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!Sql_IsActiveOwner(self, owner))
++        return SqlCommitResult::NotAttempted;
++    Sql_ReleaseResult(self);
++    // Once the owner asks to commit, any failure leaves the outcome unknown to
++    // this layer. It is never retried or replayed here.
++    if (!Sql_SameConnection(self) || mysql_commit(self->conn) != 0 || !Sql_SameConnection(self))
++    {
++        Sql_Quarantine(self);
++        return SqlCommitResult::Unknown;
++    }
++    self->transaction.release(owner);
++    return SqlCommitResult::Committed;
++}
++
++bool Sql_ManagedRollback(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!Sql_IsActiveOwner(self, owner))
++        return false;
++    Sql_ReleaseResult(self);
++    if (!Sql_SameConnection(self) || mysql_rollback(self->conn) != 0 || !Sql_SameConnection(self))
++    {
++        Sql_Quarantine(self);
++        return false;
++    }
++    return self->transaction.release(owner);
++}
++
++bool Sql_ManagedRelease(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    return self && self->managed && self->transaction.releaseBeforeBegin(owner);
++}
++
++bool Sql_ManagedDiscard(Sql_t* self, const SqlManagedTransactionState::Owner& owner)
++{
++    if (!Sql_Owns(self, owner))
++        return false;
++    // Closing the connection makes the server roll back anything uncommitted.
++    Sql_Quarantine(self);
++    Sql_Free(self);
++    return true;
++}
+diff --git a/src/common/sql.h b/src/common/sql.h
+index 34a1158..05bce07 100644
+--- a/src/common/sql.h
++++ b/src/common/sql.h
+@@ -18,6 +18,7 @@
+ //#endif
+ 
+ #include "fmt/printf.h"
++#include "sql_transaction.h"
+ 
+ // Return codes
+ #define SQL_ERROR -1
+@@ -70,11 +71,16 @@ enum SqlDataType
+ struct Sql_t
+ {
+ 	std::string buf;
+-	MYSQL handle;
++	MYSQL handle;      ///< Unmanaged connections only.
++	MYSQL* conn;       ///< &handle, or a connector-allocated object when managed.
+ 	MYSQL_RES* result;
+ 	MYSQL_ROW row;
+ 	unsigned long* lengths;
+ 	int keepalive;
++	bool managed;
++	uint64_t connectionGeneration;
++	unsigned long managedThreadId;
++	SqlManagedTransactionState transaction;
+ };
+ 
+ /// Allocates and initializes a new Sql handle.
+@@ -85,6 +91,45 @@ struct Sql_t* Sql_Malloc(void);
+ /// @return SQL_SUCCESS or SQL_ERROR
+ int32 Sql_Connect(Sql_t* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db);
+ 
++/// Managed handles: opt-in, dedicated, single-thread connections for one
++/// transaction owner at a time. Every legacy Sql_* call on a managed handle is
++/// refused without reaching the driver, except Sql_Connect (once) and Sql_Free
++/// (only while unowned). The public MYSQL member stays visible for legacy code;
++/// direct native calls are outside the enforcement boundary (trusted callers).
++/// A quarantined handle never becomes usable again: discard it and create a new
++/// one. Nothing is ever replayed automatically.
++enum class SqlCommitResult
++{
++    Committed,
++    NotAttempted, ///< Caller does not own an active transaction.
++    Unknown       ///< May or may not be durable; the consumer must reconcile.
++};
++
++using SqlOwner = SqlManagedTransactionState::Owner;
++
++Sql_t* Sql_MallocManaged(void);
++bool Sql_ManagedAcquire(Sql_t* self, SqlOwner* owner);
++bool Sql_ManagedBegin(Sql_t* self, const SqlOwner& owner);
++/// One SELECT/INSERT/UPDATE/DELETE/REPLACE statement against transactional
++/// tables. Any driver failure quarantines the handle.
++int32 Sql_ManagedQueryStr(Sql_t* self, const SqlOwner& owner, const char* query);
++bool Sql_ManagedEscapeStringLen(Sql_t* self, const SqlOwner& owner, char* out_to, const char* from, size_t from_len, size_t* out_len);
++bool Sql_ManagedAffectedRows(Sql_t* self, const SqlOwner& owner, uint64* out_rows);
++bool Sql_ManagedLastInsertId(Sql_t* self, const SqlOwner& owner, uint64* out_id);
++bool Sql_ManagedNumRows(Sql_t* self, const SqlOwner& owner, uint64* out_rows);
++bool Sql_ManagedNumColumns(Sql_t* self, const SqlOwner& owner, uint32* out_columns);
++int32 Sql_ManagedNextRow(Sql_t* self, const SqlOwner& owner);
++/// out_buf may be set to NULL for an SQL NULL. Valid until the next result call.
++bool Sql_ManagedGetData(Sql_t* self, const SqlOwner& owner, size_t col, char** out_buf, size_t* out_len);
++bool Sql_ManagedFreeResult(Sql_t* self, const SqlOwner& owner);
++SqlCommitResult Sql_ManagedCommit(Sql_t* self, const SqlOwner& owner);
++bool Sql_ManagedRollback(Sql_t* self, const SqlOwner& owner);
++/// Releases an acquired capability before Begin.
++bool Sql_ManagedRelease(Sql_t* self, const SqlOwner& owner);
++/// Owner closes and deletes the handle; self is invalid on success.
++bool Sql_ManagedDiscard(Sql_t* self, const SqlOwner& owner);
++bool Sql_ManagedIsQuarantined(const Sql_t* self);
++
+ /// Retrieves the timeout of the connection.
+ ///
+ /// @return SQL_SUCCESS or SQL_ERROR
+@@ -202,4 +247,4 @@ bool Sql_TransactionRollback(Sql_t* self);
+ #endif
+ 
+ //											End level									//
+-//////////////////////////////////////////////////////////////////////////////////////////
+\ No newline at end of file
++//////////////////////////////////////////////////////////////////////////////////////////
+diff --git a/src/common/sql_transaction.h b/src/common/sql_transaction.h
+new file mode 100644
+index 0000000..8f90753
+--- /dev/null
++++ b/src/common/sql_transaction.h
+@@ -0,0 +1,138 @@
++#ifndef _COMMON_SQL_TRANSACTION_H
++#define _COMMON_SQL_TRANSACTION_H
++
++#include <atomic>
++#include <cstdint>
++
++// State of one managed SQL handle. Tokens are capabilities: zero is never
++// issued, and each is bound to one handle and one connection generation.
++// There is deliberately no transition out of Quarantined.
++class SqlManagedTransactionState
++{
++public:
++    enum class Phase
++    {
++        Disconnected,
++        Ready,
++        Active,
++        Quarantined
++    };
++
++    struct Owner
++    {
++        uint64_t token = 0;
++        uint64_t generation = 0;
++        const void* handle = nullptr;
++
++        bool valid() const
++        {
++            return token != 0 && generation != 0;
++        }
++    };
++
++    Phase phase() const
++    {
++        return m_phase;
++    }
++
++    uint64_t generation() const
++    {
++        return m_generation;
++    }
++
++    bool connected(uint64_t generation)
++    {
++        // Only a never-connected object is admitted.
++        if (m_phase != Phase::Disconnected || generation == 0)
++            return false;
++        m_generation = generation;
++        m_phase = Phase::Ready;
++        return true;
++    }
++
++    bool acquire(Owner& owner)
++    {
++        if (m_phase != Phase::Ready || m_owner.token != 0)
++            return false;
++        m_owner.token = nextToken();
++        m_owner.generation = m_generation;
++        m_owner.handle = this;
++        owner = m_owner;
++        return true;
++    }
++
++    bool validate(const Owner& owner) const
++    {
++        return m_phase == Phase::Active && matches(owner);
++    }
++
++    bool validateAcquired(const Owner& owner) const
++    {
++        return m_phase == Phase::Ready && matches(owner);
++    }
++
++    bool begin(const Owner& owner)
++    {
++        if (!validateAcquired(owner))
++            return false;
++        m_phase = Phase::Active;
++        return true;
++    }
++
++    bool release(const Owner& owner)
++    {
++        if (!validate(owner))
++            return false;
++        invalidateOwner();
++        m_phase = Phase::Ready;
++        return true;
++    }
++
++    bool releaseBeforeBegin(const Owner& owner)
++    {
++        if (!validateAcquired(owner))
++            return false;
++        invalidateOwner();
++        return true;
++    }
++
++    void quarantine()
++    {
++        invalidateOwner();
++        m_phase = Phase::Quarantined;
++    }
++
++    bool owned() const
++    {
++        return m_owner.token != 0;
++    }
++
++private:
++    bool matches(const Owner& owner) const
++    {
++        return owner.valid() && owner.handle == this &&
++            owner.token == m_owner.token &&
++            owner.generation == m_owner.generation &&
++            owner.generation == m_generation;
++    }
++
++    static uint64_t nextToken()
++    {
++        static std::atomic<uint64_t> token{ 0 };
++        uint64_t next = ++token;
++        if (next == 0)
++            next = ++token;
++        return next;
++    }
++
++    void invalidateOwner()
++    {
++        m_owner = Owner{};
++    }
++
++    Phase m_phase = Phase::Disconnected;
++    uint64_t m_generation = 0;
++    Owner m_owner{};
++};
++
++#endif
+diff --git a/tools/tests/run_sql_tests.bat b/tools/tests/run_sql_tests.bat
+new file mode 100644
+index 0000000..282ba84
+--- /dev/null
++++ b/tools/tests/run_sql_tests.bat
+@@ -0,0 +1,17 @@
++@echo off
++rem Builds and runs the managed-SQL tests (x64). No database or server needed.
++setlocal
++cd /d "%~dp0..\.."
++call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat" >nul
++if not exist tmp\ah-txn-1a mkdir tmp\ah-txn-1a
++set OUT=tmp\ah-txn-1a\
++set FLAGS=/nologo /std:c++17 /EHsc /MD /W3 /DWIN32 /DNOMINMAX /DFMT_HEADER_ONLY /DFMT_USE_WINDOWS_H=0 /D_CRT_SECURE_NO_WARNINGS /Isrc\common /Iwin32\external /Iwin32\external\mysql
++
++cl %FLAGS% tools\tests\sql_transaction_test.cpp /Fo%OUT% /Fe%OUT%state_test.exe >%OUT%state_build.log || (type %OUT%state_build.log & exit /b 1)
++cl %FLAGS% tools\tests\sql_managed_wrapper_test.cpp src\common\sql.cpp src\common\taskmgr.cpp /Fo%OUT% /Fe%OUT%wrapper_test.exe >%OUT%wrapper_build.log || (type %OUT%wrapper_build.log & exit /b 1)
++%OUT%state_test.exe || exit /b 1
++%OUT%wrapper_test.exe || exit /b 1
++cl %FLAGS% tools\tests\sql_connector_probe.cpp /Fo%OUT% /Fe%OUT%probe.exe lib64\libmariadb64.lib ws2_32.lib >%OUT%probe_build.log || (type %OUT%probe_build.log & exit /b 1)
++set PATH=%CD%;%PATH%
++py -3 tools\tests\sql_connector_probe.py %OUT%probe.exe >%OUT%probe.log || (type %OUT%probe.log & exit /b 1)
++findstr /b "PROBE ==" %OUT%probe.log
+diff --git a/tools/tests/sql_connector_probe.cpp b/tools/tests/sql_connector_probe.cpp
+new file mode 100644
+index 0000000..e9b6b2c
+--- /dev/null
++++ b/tools/tests/sql_connector_probe.cpp
+@@ -0,0 +1,43 @@
++// Runtime probe of the linked MariaDB client's reconnect behaviour.
++// Talks only to the loopback fake server in sql_connector_probe.py.
++#include <winsock2.h>
++#include <mysql/mysql.h>
++
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++int main(int argc, char** argv)
++{
++    if (argc != 5) return 2;
++    const unsigned int port = (unsigned int)atoi(argv[1]);
++    const my_bool wanted = (my_bool)atoi(argv[2]);
++    const bool usePing = strcmp(argv[3], "ping") == 0;
++    const unsigned long clientFlags = strtoul(argv[4], NULL, 10);
++
++    // Connector-owned allocation, as managed handles use.
++    MYSQL* db = mysql_init(NULL);
++    if (!db) return 5;
++    if (mysql_options(db, MYSQL_OPT_RECONNECT, &wanted) != 0) return 3;
++    printf("client_version=%lu\n", mysql_get_client_version());
++    if (!mysql_real_connect(db, "127.0.0.1", "probe", "", "probe", port, NULL, clientFlags))
++    {
++        printf("connect_error=%s\n", mysql_error(db));
++        return 4;
++    }
++    printf("thread_id_first=%lu\n", mysql_thread_id(db));
++
++    // The server answers this query, then drops the socket.
++    const char* drop = "DROP_AFTER_REPLY";
++    printf("first_query=%s\n", mysql_real_query(db, drop, (unsigned long)strlen(drop)) == 0 ? "ok" : "failed");
++    Sleep(200);
++
++    for (int i = 0; i < 2; ++i)
++    {
++        const int rc = usePing ? mysql_ping(db) : mysql_real_query(db, "DO 1", 4);
++        printf("after_drop_%d=%s\n", i, rc == 0 ? "ok" : "failed");
++    }
++    printf("thread_id_last=%lu\n", mysql_thread_id(db));
++    mysql_close(db);
++    return 0;
++}
+diff --git a/tools/tests/sql_connector_probe.py b/tools/tests/sql_connector_probe.py
+new file mode 100644
+index 0000000..e45ce41
+--- /dev/null
++++ b/tools/tests/sql_connector_probe.py
+@@ -0,0 +1,106 @@
++"""Loopback fake MariaDB server that drives sql_connector_probe.exe.
++
++No database is involved. Usage: py -3 sql_connector_probe.py <probe.exe>
++The probe needs libmariadb64.dll on PATH.
++"""
++import socket
++import struct
++import subprocess
++import sys
++import threading
++
++
++def packet(seq, body):
++    return struct.pack("<I", len(body))[:3] + bytes([seq]) + body
++
++
++def read_packet(conn):
++    head = b""
++    while len(head) < 4:
++        chunk = conn.recv(4 - len(head))
++        if not chunk:
++            return None
++        head += chunk
++    size = int.from_bytes(head[:3], "little")
++    body = b""
++    while len(body) < size:
++        chunk = conn.recv(size - len(body))
++        if not chunk:
++            return None
++        body += chunk
++    return body
++
++
++OK = b"\x00\x00\x00\x02\x00\x00\x00"
++
++
++def serve(listener, log):
++    while True:
++        try:
++            conn, _ = listener.accept()
++        except OSError:
++            return
++        log.append({"thread_id": 100 + len(log), "client_flags": None})
++        entry = log[-1]
++        with conn:
++            conn.settimeout(5)
++            # capabilities: long password, connect-with-db, protocol 41,
++            # transactions, secure connection; upper word: multi-statements
++            greeting = (b"\x0a" + b"5.5.5-fake\x00" + struct.pack("<I", entry["thread_id"]) +
++                        b"abcdefgh\x00" + struct.pack("<H", 0xA209) + b"\x08" +
++                        struct.pack("<H", 0x0002) + struct.pack("<H", 0x0001) +  # CLIENT_MULTI_STATEMENTS
++                         b"\x00" + b"\x00" * 10 +
++                        b"ijklmnopqrst\x00")
++            try:
++                conn.sendall(packet(0, greeting))
++                login = read_packet(conn)
++                if login is None:
++                    continue
++                entry["client_flags"] = int.from_bytes(login[:4], "little")
++                conn.sendall(packet(2, OK))
++                while True:
++                    command = read_packet(conn)
++                    if command is None or command[0] == 0x01:
++                        break
++                    conn.sendall(packet(1, OK))
++                    if b"DROP_AFTER_REPLY" in command:
++                        break
++            except OSError:
++                pass
++
++
++def main():
++    probe = sys.argv[1]
++    failures = []
++    # The last case is a positive control: it asks for multi-statements, proving
++    # the server's advertisement is negotiable and the check can see it.
++    cases = [(r, m, 0) for r in (1, 0) for m in ("query", "ping")] + [(0, "query", 0x10000)]
++    for reconnect, mode, requested in cases:
++        listener = socket.socket()
++        listener.bind(("127.0.0.1", 0))
++        listener.listen(4)
++        log = []
++        threading.Thread(target=serve, args=(listener, log), daemon=True).start()
++        run = subprocess.run([probe, str(listener.getsockname()[1]), str(reconnect), mode, str(requested)],
++                             capture_output=True, text=True, timeout=30)
++        listener.close()
++        out = dict(line.split("=", 1) for line in run.stdout.split() if "=" in line)
++        flags = [entry["client_flags"] for entry in log]
++        multi = [None if f is None else bool(f & 0x10000) for f in flags]
++        print(f"== reconnect={reconnect} mode={mode} requested_flags={requested} exit={run.returncode} "
++              f"server_connections={len(log)} multi_statements={multi}")
++        print(run.stdout.strip())
++        after = "ok" if reconnect else "failed"
++        expected = {"first_query": "ok", "after_drop_0": after, "after_drop_1": after,
++                    "thread_id_first": "100", "thread_id_last": "101" if reconnect else "100"}
++        connections = 2 if reconnect else 1
++        wrong = {k: out.get(k) for k, v in expected.items() if out.get(k) != v}
++        if (run.returncode or len(log) != connections or wrong or
++                multi != [bool(requested)] * connections):
++            failures.append((reconnect, mode, requested, run.returncode, len(log), multi, wrong))
++    print("PROBE", "FAIL " + repr(failures) if failures else "PASS")
++    return 1 if failures else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/tests/sql_managed_wrapper_test.cpp b/tools/tests/sql_managed_wrapper_test.cpp
+new file mode 100644
+index 0000000..dce5718
+--- /dev/null
++++ b/tools/tests/sql_managed_wrapper_test.cpp
+@@ -0,0 +1,726 @@
++// Wrapper-level tests: the real src/common/sql.cpp linked against a fake MySQL
++// client (link-time seam, no production hooks). No server, no database.
++#include "../../src/common/showmsg.h"
++#include "../../src/common/sql.h"
++#include "../../src/common/taskmgr.h"
++
++#include <cstdio>
++#include <cstring>
++#include <string>
++#include <vector>
++
++// ---------------------------------------------------------------- fake driver
++namespace fake
++{
++    std::vector<std::string> calls;
++    std::string failQuery;            // a query containing this text fails
++    std::string failStore;            // store_result fails for this text
++    std::string changeIdOnQuery;      // thread id changes while running it
++    std::string autocommit = "1";
++    int autocommitRows = 1;
++    bool failConnect = false, failOptions = false, failPing = false;
++    bool failCommit = false, failRollback = false, changeIdOnCommit = false, changeIdOnRollback = false;
++    unsigned long nextThreadId = 100;
++    unsigned long threadId = 0;
++    unsigned int lastErrno = 0;
++    int liveResults = 0;
++    std::string lastQuery;
++    bool failInit = false;
++    std::vector<MYSQL*> owned;        // connector-allocated objects still open
++    int ownedCloses = 0, embeddedCloses = 0;
++    MYSQL* lastConn = nullptr;
++    // Commit model: statements become durable only if the server commits.
++    enum class Commit { Success, FailBeforeDurable, DurableThenLostAck };
++    Commit commitMode = Commit::Success;
++    std::vector<std::string> pending, durable;
++
++    struct Result
++    {
++        std::string value;
++        char* row[1];
++        unsigned long lengths[1];
++        int rows;
++        int fetched;
++    };
++
++    void reset()
++    {
++        calls.clear();
++        failQuery.clear();
++        failStore.clear();
++        changeIdOnQuery.clear();
++        autocommit = "1";
++        autocommitRows = 1;
++        failConnect = failOptions = failPing = false;
++        failCommit = failRollback = changeIdOnCommit = changeIdOnRollback = false;
++        lastErrno = 0;
++        failInit = false;
++        commitMode = Commit::Success;
++        pending.clear();
++        durable.clear();
++    }
++
++    std::string joined()
++    {
++        std::string out;
++        for (const auto& c : calls) out += (out.empty() ? "" : "|") + c;
++        return out;
++    }
++
++    int count(const std::string& text)
++    {
++        int n = 0;
++        for (const auto& c : calls) n += c.find(text) != std::string::npos;
++        return n;
++    }
++
++    bool matches(const std::string& needle, const std::string& query)
++    {
++        return !needle.empty() && query.find(needle) != std::string::npos;
++    }
++}
++
++#define LOG(x) fake::calls.push_back(x)
++
++extern "C"
++{
++    MYSQL* STDCALL mysql_init(MYSQL* m)
++    {
++        LOG(m ? "init:embedded" : "init:null");
++        if (fake::failInit) return NULL;
++        if (m) return m;
++        m = new MYSQL();
++        fake::owned.push_back(m);
++        return m;
++    }
++    int STDCALL mysql_options(MYSQL*, enum mysql_option o, const char* arg)
++    {
++        LOG("options:" + std::to_string((int)o) + "=" + std::to_string((int)*(const my_bool*)arg));
++        return fake::failOptions ? 1 : 0;
++    }
++    MYSQL* STDCALL mysql_real_connect(MYSQL* m, const char*, const char*, const char*, const char*,
++        unsigned int, const char*, unsigned long flags)
++    {
++        LOG("connect:flags=" + std::to_string(flags));
++        fake::lastConn = m;
++        if (fake::failConnect) return NULL;
++        fake::threadId = ++fake::nextThreadId;
++        return m;
++    }
++    unsigned long STDCALL mysql_thread_id(MYSQL*) { LOG("thread_id"); return fake::threadId; }
++    int STDCALL mysql_real_query(MYSQL*, const char* q, unsigned int len)
++    {
++        fake::lastQuery.assign(q, len);
++        LOG("query:" + fake::lastQuery);
++        if (fake::matches(fake::changeIdOnQuery, fake::lastQuery)) fake::threadId = ++fake::nextThreadId;
++        const bool fail = fake::matches(fake::failQuery, fake::lastQuery);
++        fake::lastErrno = fail ? 2013 : 0;
++        if (!fail && fake::lastQuery.compare(0, 6, "UPDATE") == 0) fake::pending.push_back(fake::lastQuery);
++        return fail ? 1 : 0;
++    }
++    MYSQL_RES* STDCALL mysql_store_result(MYSQL*)
++    {
++        LOG("store_result");
++        if (fake::matches(fake::failStore, fake::lastQuery)) { fake::lastErrno = 2013; return NULL; }
++        if (fake::lastQuery.compare(0, 6, "SELECT") != 0) return NULL;
++        auto* r = new fake::Result();
++        const bool isAuto = fake::lastQuery.find("@@autocommit") != std::string::npos;
++        r->value = isAuto ? fake::autocommit : "42";
++        r->row[0] = &r->value[0];
++        r->lengths[0] = (unsigned long)r->value.size();
++        r->rows = isAuto ? fake::autocommitRows : 1;
++        r->fetched = 0;
++        ++fake::liveResults;
++        return (MYSQL_RES*)r;
++    }
++    unsigned int STDCALL mysql_errno(MYSQL*) { return fake::lastErrno; }
++    char* STDCALL mysql_error(MYSQL*) { static char text[] = "fake error"; return text; }
++    void STDCALL mysql_free_result(MYSQL_RES* r) { LOG("free_result"); --fake::liveResults; delete (fake::Result*)r; }
++    MYSQL_ROW STDCALL mysql_fetch_row(MYSQL_RES* r)
++    {
++        LOG("fetch_row");
++        auto* f = (fake::Result*)r;
++        return f->fetched++ < f->rows ? f->row : NULL;
++    }
++    unsigned long* STDCALL mysql_fetch_lengths(MYSQL_RES* r) { LOG("fetch_lengths"); return ((fake::Result*)r)->lengths; }
++    my_ulonglong STDCALL mysql_num_rows(MYSQL_RES* r) { LOG("num_rows"); return ((fake::Result*)r)->rows; }
++    unsigned int STDCALL mysql_num_fields(MYSQL_RES*) { LOG("num_fields"); return 1; }
++    my_ulonglong STDCALL mysql_affected_rows(MYSQL*) { LOG("affected_rows"); return 3; }
++    my_ulonglong STDCALL mysql_insert_id(MYSQL*) { LOG("insert_id"); return 9; }
++    int STDCALL mysql_ping(MYSQL*) { LOG("ping"); return fake::failPing ? 1 : 0; }
++    int STDCALL mysql_set_character_set(MYSQL*, const char*) { LOG("set_charset"); return 0; }
++    my_bool STDCALL mysql_commit(MYSQL*)
++    {
++        LOG("commit");
++        if (fake::changeIdOnCommit) fake::threadId = ++fake::nextThreadId;
++        if (fake::failCommit) return 1;
++        if (fake::commitMode != fake::Commit::FailBeforeDurable)
++            fake::durable.insert(fake::durable.end(), fake::pending.begin(), fake::pending.end());
++        fake::pending.clear();
++        return fake::commitMode == fake::Commit::Success ? 0 : 1;
++    }
++    my_bool STDCALL mysql_rollback(MYSQL*)
++    {
++        LOG("rollback");
++        if (fake::changeIdOnRollback) fake::threadId = ++fake::nextThreadId;
++        return fake::failRollback ? 1 : 0;
++    }
++    my_bool STDCALL mysql_autocommit(MYSQL*, my_bool) { LOG("autocommit"); return 0; }
++    unsigned long STDCALL mysql_real_escape_string(MYSQL*, char* to, const char* from, unsigned long len)
++    {
++        LOG("real_escape");
++        memcpy(to, from, len);
++        to[len] = '\0';
++        return len;
++    }
++    unsigned long STDCALL mysql_escape_string(char* to, const char* from, unsigned long len)
++    {
++        LOG("escape");
++        memcpy(to, from, len);
++        to[len] = '\0';
++        return len;
++    }
++    void STDCALL mysql_close(MYSQL* m)
++    {
++        LOG("close");
++        fake::pending.clear();
++        for (size_t i = 0; i < fake::owned.size(); ++i)
++            if (fake::owned[i] == m)
++            {
++                fake::owned.erase(fake::owned.begin() + i);
++                ++fake::ownedCloses;
++                delete m;
++                return;
++            }
++        ++fake::embeddedCloses;
++    }
++}
++
++int32 _vShowMessage(MSGTYPE, const std::string&) { return 0; }
++
++// ------------------------------------------------------------------- harness
++static int g_checks = 0, g_failures = 0;
++#define CHECK(c) do { ++g_checks; if (!(c)) { ++g_failures; \
++    std::printf("FAIL line %d: %s\n    calls: %s\n", __LINE__, #c, fake::joined().c_str()); } } while (0)
++
++static Sql_t* connected()
++{
++    Sql_t* sql = Sql_MallocManaged();
++    Sql_Connect(sql, "u", "p", "h", 1, "d");
++    fake::calls.clear();
++    return sql;
++}
++
++static Sql_t* active(SqlOwner& owner)
++{
++    Sql_t* sql = connected();
++    Sql_ManagedAcquire(sql, &owner);
++    Sql_ManagedBegin(sql, owner);
++    fake::calls.clear();
++    return sql;
++}
++
++// Every legacy entry point, none of which may reach the driver.
++static void legacyCallsAreInert(Sql_t* sql)
++{
++    char buf[64] = "x";
++    char* data = nullptr;
++    size_t len = 0;
++    bool flag = true;
++    fake::calls.clear();
++    CHECK(Sql_QueryStr(sql, "DELETE FROM t") == SQL_ERROR);
++    CHECK(Sql_Query(sql, "UPDATE t SET a=%u", 1) == SQL_ERROR);
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_ERROR);
++    CHECK(Sql_Ping(sql) == SQL_ERROR);
++    CHECK(Sql_Keepalive(sql) == SQL_ERROR);
++    CHECK(Sql_SetEncoding(sql, "utf8") == SQL_ERROR);
++    CHECK(Sql_EscapeString(sql, buf, "a'b") == 0 && buf[0] == '\0');
++    CHECK(Sql_AffectedRows(sql) == 0);
++    CHECK(Sql_LastInsertId(sql) == 0);
++    CHECK(Sql_NumColumns(sql) == 0);
++    CHECK(Sql_NumRows(sql) == 0);
++    CHECK(Sql_NextRow(sql) == SQL_ERROR);
++    CHECK(Sql_GetData(sql, 0, &data, &len) == SQL_ERROR);
++    CHECK(Sql_GetData(sql, 0) == NULL);
++    CHECK(Sql_GetIntData(sql, 0) == 0);
++    CHECK(Sql_GetUIntData(sql, 0) == 0);
++    CHECK(Sql_GetFloatData(sql, 0) == 0);
++    Sql_FreeResult(sql);
++    uint32 timeout = 0;
++    CHECK(Sql_GetTimeout(sql, &timeout) == SQL_ERROR);
++    CHECK(Sql_GetColumnNames(sql, "t", buf, sizeof(buf), ',') == SQL_ERROR);
++    CHECK(!Sql_SetAutoCommit(sql, false));
++    CHECK(!Sql_TryGetAutoCommit(sql, &flag) && flag);
++    CHECK(!Sql_GetAutoCommit(sql));
++    CHECK(!Sql_TransactionStart(sql));
++    CHECK(!Sql_TransactionCommit(sql));
++    CHECK(!Sql_TransactionRollback(sql));
++    CHECK(fake::calls.empty());
++}
++
++// Every managed operation with a capability that must be refused.
++static void capabilityRefused(Sql_t* sql, const SqlOwner& bad)
++{
++    char buf[64] = "x";
++    char* data = nullptr;
++    size_t len = 0;
++    uint64 big = 0;
++    uint32 columnCount = 0;
++    fake::calls.clear();
++    CHECK(!Sql_ManagedBegin(sql, bad));
++    CHECK(Sql_ManagedQueryStr(sql, bad, "DELETE FROM t") == SQL_ERROR);
++    CHECK(!Sql_ManagedEscapeStringLen(sql, bad, buf, "a", 1, &len));
++    CHECK(!Sql_ManagedAffectedRows(sql, bad, &big));
++    CHECK(!Sql_ManagedLastInsertId(sql, bad, &big));
++    CHECK(!Sql_ManagedNumRows(sql, bad, &big));
++    CHECK(!Sql_ManagedNumColumns(sql, bad, &columnCount));
++    CHECK(Sql_ManagedNextRow(sql, bad) == SQL_ERROR);
++    CHECK(!Sql_ManagedGetData(sql, bad, 0, &data, &len));
++    CHECK(!Sql_ManagedFreeResult(sql, bad));
++    CHECK(Sql_ManagedCommit(sql, bad) == SqlCommitResult::NotAttempted);
++    CHECK(!Sql_ManagedRollback(sql, bad));
++    CHECK(!Sql_ManagedRelease(sql, bad));
++    CHECK(!Sql_ManagedDiscard(sql, bad));
++    CHECK(fake::calls.empty());
++}
++
++// --------------------------------------------------------------------- tests
++static void testConnect()
++{
++    fake::reset();
++    Sql_t* sql = Sql_MallocManaged();
++    fake::calls.clear();
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_SUCCESS);
++    // reconnect disabled before connect; no multi-statement client flag
++    CHECK(fake::joined() == "options:" + std::to_string((int)MYSQL_OPT_RECONNECT) + "=0|connect:flags=0|thread_id");
++    fake::calls.clear();
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_ERROR && fake::calls.empty());
++    Sql_Free(sql);
++
++    fake::reset();
++    fake::failOptions = true;
++    sql = Sql_MallocManaged();
++    fake::calls.clear();
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_ERROR && fake::count("connect") == 0);
++    SqlOwner owner;
++    CHECK(!Sql_ManagedAcquire(sql, &owner));
++    Sql_Free(sql);
++
++    fake::reset();
++    fake::failConnect = true;
++    sql = Sql_MallocManaged();
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_ERROR);
++    CHECK(!Sql_ManagedAcquire(sql, &owner));
++    Sql_Free(sql);
++}
++
++static void testAllocationOwnership()
++{
++    fake::reset();
++    fake::failInit = true;
++    fake::calls.clear();
++    CHECK(Sql_MallocManaged() == NULL);
++    CHECK(fake::joined() == "init:null" && fake::owned.empty());
++
++    fake::reset();
++    Sql_t* managed = Sql_MallocManaged();
++    CHECK(fake::joined() == "init:null" && fake::owned.size() == 1);
++    CHECK(managed->conn == fake::owned[0] && managed->conn != &managed->handle);
++    CHECK(Sql_Connect(managed, "u", "p", "h", 1, "d") == SQL_SUCCESS && fake::lastConn == managed->conn);
++    int owned = fake::ownedCloses, embedded = fake::embeddedCloses;
++    Sql_Free(managed);
++    CHECK(fake::ownedCloses == owned + 1 && fake::embeddedCloses == embedded && fake::owned.empty());
++
++    // never connected: still closed exactly once
++    managed = Sql_MallocManaged();
++    Sql_Free(managed);
++    CHECK(fake::ownedCloses == owned + 2 && fake::owned.empty());
++
++    fake::reset();
++    Sql_t* plain = Sql_Malloc();
++    CHECK(fake::joined() == "init:embedded" && plain->conn == &plain->handle && fake::owned.empty());
++    CHECK(Sql_Connect(plain, "u", "p", "h", 1, "d") == SQL_SUCCESS && fake::lastConn == &plain->handle);
++    Sql_Free(plain);
++    CHECK(fake::embeddedCloses == embedded + 1 && fake::ownedCloses == owned + 2);
++}
++
++static void testCommitOutcomes()
++{
++    using Mode = fake::Commit;
++    for (Mode mode : { Mode::Success, Mode::FailBeforeDurable, Mode::DurableThenLostAck })
++    {
++        fake::reset();
++        SqlOwner owner;
++        Sql_t* sql = active(owner);
++        CHECK(Sql_ManagedQueryStr(sql, owner, "UPDATE t SET a=1") == SQL_SUCCESS);
++        CHECK(fake::durable.empty());
++        fake::commitMode = mode;
++        const SqlCommitResult result = Sql_ManagedCommit(sql, owner);
++        const size_t disposition = mode == Mode::FailBeforeDurable ? 0 : 1;
++        CHECK(result == (mode == Mode::Success ? SqlCommitResult::Committed : SqlCommitResult::Unknown));
++        CHECK(fake::durable.size() == disposition);
++        CHECK(Sql_ManagedIsQuarantined(sql) == (mode != Mode::Success));
++        capabilityRefused(sql, owner);
++        CHECK(fake::count("commit") == 0);        // log was cleared: nothing retried
++        Sql_Free(sql);
++
++        fake::calls.clear();
++        Sql_t* replacement = connected();
++        SqlOwner next;
++        CHECK(Sql_ManagedAcquire(replacement, &next) && Sql_ManagedBegin(replacement, next));
++        capabilityRefused(replacement, owner);
++        CHECK(Sql_ManagedRollback(replacement, next));
++        CHECK(fake::count("UPDATE") == 0 && fake::count("commit") == 0);
++        CHECK(fake::durable.size() == disposition);  // original disposition preserved
++        Sql_Free(replacement);
++    }
++}
++
++static void testHappyPathAndCallOrder()
++{
++    fake::reset();
++    Sql_t* sql = connected();
++    SqlOwner owner;
++    CHECK(Sql_ManagedAcquire(sql, &owner) && fake::calls.empty());
++    CHECK(Sql_ManagedBegin(sql, owner));
++    CHECK(fake::joined() == "thread_id|query:SELECT @@autocommit;|store_result|num_rows|fetch_row|fetch_lengths|"
++        "free_result|thread_id|query:START TRANSACTION;|store_result|thread_id");
++
++    fake::calls.clear();
++    CHECK(Sql_ManagedQueryStr(sql, owner, "SELECT a FROM t;") == SQL_SUCCESS);
++    CHECK(fake::joined() == "thread_id|query:SELECT a FROM t;|store_result|thread_id");
++    uint64 rows = 0;
++    uint32 columns = 0;
++    char* data = nullptr;
++    size_t len = 0;
++    CHECK(Sql_ManagedNumRows(sql, owner, &rows) && rows == 1);
++    CHECK(Sql_ManagedNumColumns(sql, owner, &columns) && columns == 1);
++    CHECK(Sql_ManagedNextRow(sql, owner) == SQL_SUCCESS);
++    CHECK(Sql_ManagedGetData(sql, owner, 0, &data, &len) && std::string(data, len) == "42");
++    CHECK(!Sql_ManagedGetData(sql, owner, 1, &data, &len));
++    CHECK(Sql_ManagedNextRow(sql, owner) == SQL_NO_DATA);
++    // Legacy calls cannot touch the owner's live result.
++    legacyCallsAreInert(sql);
++    CHECK(Sql_ManagedNumRows(sql, owner, &rows) && rows == 1);
++
++    CHECK(Sql_ManagedQueryStr(sql, owner, "  update t SET a=1 WHERE b='COMMIT; DROP'") == SQL_SUCCESS);
++    CHECK(Sql_ManagedAffectedRows(sql, owner, &rows) && rows == 3);
++    CHECK(Sql_ManagedLastInsertId(sql, owner, &rows) && rows == 9);
++    char buf[16];
++    CHECK(Sql_ManagedEscapeStringLen(sql, owner, buf, "ab", 2, &len) && len == 2);
++    CHECK(Sql_ManagedQueryStr(sql, owner, "SELECT a FROM t") == SQL_SUCCESS);
++    fake::calls.clear();
++    CHECK(Sql_ManagedCommit(sql, owner) == SqlCommitResult::Committed);
++    CHECK(fake::joined() == "free_result|thread_id|commit|thread_id");
++    capabilityRefused(sql, owner);            // spent capability
++
++    SqlOwner next;
++    CHECK(Sql_ManagedAcquire(sql, &next) && next.token != owner.token);
++    CHECK(Sql_ManagedBegin(sql, next));
++    fake::calls.clear();
++    CHECK(Sql_ManagedRollback(sql, next));
++    CHECK(fake::joined() == "thread_id|rollback|thread_id");
++    CHECK(!Sql_ManagedIsQuarantined(sql));
++    Sql_Free(sql);
++}
++
++static void testDisallowedStatements()
++{
++    fake::reset();
++    SqlOwner owner;
++    Sql_t* sql = active(owner);
++    for (const char* q : { "COMMIT", "ROLLBACK", "BEGIN", "START TRANSACTION", "SET autocommit=1",
++             "CREATE TABLE x(a int)", "ALTER TABLE t ADD b int", "DROP TABLE t", "TRUNCATE t",
++             "RENAME TABLE t TO u", "LOCK TABLES t WRITE", "CALL p()", "SAVEPOINT s", "GRANT ALL ON x TO y",
++             "/*x*/ COMMIT", "" })
++        CHECK(Sql_ManagedQueryStr(sql, owner, q) == SQL_ERROR);
++    CHECK(Sql_ManagedQueryStr(sql, owner, NULL) == SQL_ERROR);
++    CHECK(fake::calls.empty());
++    CHECK(!Sql_ManagedIsQuarantined(sql));
++    CHECK(Sql_ManagedRollback(sql, owner));
++    Sql_Free(sql);
++}
++
++static void testIndependentCallersAndBadCapabilities()
++{
++    fake::reset();
++    SqlOwner otherOwner;
++    Sql_t* other = active(otherOwner);
++    Sql_t* sql = connected();
++
++    SqlOwner missing;
++    capabilityRefused(sql, missing);
++
++    SqlOwner a, b;
++    CHECK(Sql_ManagedAcquire(sql, &a));
++    fake::calls.clear();
++    CHECK(!Sql_ManagedAcquire(sql, &b) && !b.valid() && fake::calls.empty());
++    // acquired but not begun
++    CHECK(Sql_ManagedQueryStr(sql, a, "SELECT 1") == SQL_ERROR && fake::calls.empty());
++    legacyCallsAreInert(sql);
++    capabilityRefused(sql, b);
++    CHECK(Sql_ManagedBegin(sql, a));
++    fake::calls.clear();
++    CHECK(!Sql_ManagedBegin(sql, a) && fake::calls.empty());
++    CHECK(!Sql_ManagedRelease(sql, a) && fake::calls.empty());   // release is pre-begin only
++    legacyCallsAreInert(sql);
++    capabilityRefused(sql, missing);
++    capabilityRefused(sql, otherOwner);        // capability for another handle
++    SqlOwner forged = a;
++    ++forged.token;
++    capabilityRefused(sql, forged);
++    forged = a;
++    ++forged.generation;
++    capabilityRefused(sql, forged);
++    forged = a;
++    forged.handle = &other->transaction;
++    capabilityRefused(sql, forged);
++    capabilityRefused(other, a);
++
++    fake::calls.clear();
++    Sql_Free(sql);                             // unrelated release of an owned handle
++    CHECK(fake::calls.empty());
++    CHECK(Sql_ManagedDiscard(sql, a) && fake::joined() == "close");
++    CHECK(Sql_ManagedDiscard(other, otherOwner));
++}
++
++static void testReleaseBeforeBegin()
++{
++    fake::reset();
++    Sql_t* sql = connected();
++    SqlOwner a, b;
++    CHECK(Sql_ManagedAcquire(sql, &a));
++    CHECK(Sql_ManagedRelease(sql, a) && fake::calls.empty());
++    capabilityRefused(sql, a);
++    CHECK(Sql_ManagedAcquire(sql, &b) && Sql_ManagedBegin(sql, b));
++    capabilityRefused(sql, a);
++    CHECK(Sql_ManagedRollback(sql, b));
++    Sql_Free(sql);
++}
++
++// After a failure: quarantined, inert, never healed, stale capability useless.
++static void expectQuarantined(Sql_t* sql, const SqlOwner& old)
++{
++    CHECK(Sql_ManagedIsQuarantined(sql));
++    CHECK(fake::liveResults == 0);
++    SqlOwner fresh;
++    fake::calls.clear();
++    CHECK(!Sql_ManagedAcquire(sql, &fresh));
++    CHECK(fake::calls.empty());
++    legacyCallsAreInert(sql);
++    capabilityRefused(sql, old);
++    fake::calls.clear();
++    Sql_Free(sql);
++    CHECK(fake::joined() == "close");
++}
++
++static void testBeginFailures()
++{
++    struct Case { const char* autocommit; int rows; const char* failQuery; const char* failStore; const char* changeId; };
++    const Case cases[] = {
++        { "0", 1, "", "", "" },                  // unsuitable
++        { "2", 1, "", "", "" },                  // unknown
++        { "11", 1, "", "", "" },
++        { "1", 0, "", "", "" },
++        { "1", 1, "@@autocommit", "", "" },
++        { "1", 1, "", "@@autocommit", "" },
++        { "1", 1, "", "", "@@autocommit" },
++        { "1", 1, "START TRANSACTION", "", "" },
++        { "1", 1, "", "START TRANSACTION", "" },
++        { "1", 1, "", "", "START TRANSACTION" },
++    };
++    for (const Case& c : cases)
++    {
++        fake::reset();
++        Sql_t* sql = connected();
++        SqlOwner owner;
++        Sql_ManagedAcquire(sql, &owner);
++        fake::autocommit = c.autocommit;
++        fake::autocommitRows = c.rows;
++        fake::failQuery = c.failQuery;
++        fake::failStore = c.failStore;
++        fake::changeIdOnQuery = c.changeId;
++        CHECK(!Sql_ManagedBegin(sql, owner));
++        CHECK(fake::count("START TRANSACTION") <= 1);
++        if (std::string(c.changeId) == "@@autocommit")
++            CHECK(fake::count("START TRANSACTION") == 0);
++        CHECK(fake::count("autocommit=") == 0);  // session state is never changed
++        expectQuarantined(sql, owner);
++    }
++}
++
++static void testIdentityChangeBeforeUse()
++{
++    fake::reset();
++    Sql_t* sql = connected();
++    SqlOwner owner;
++    Sql_ManagedAcquire(sql, &owner);
++    fake::threadId = ++fake::nextThreadId;
++    CHECK(!Sql_ManagedBegin(sql, owner) && fake::count("query:") == 0);
++    expectQuarantined(sql, owner);
++
++    fake::reset();
++    sql = active(owner);
++    fake::threadId = ++fake::nextThreadId;
++    CHECK(Sql_ManagedQueryStr(sql, owner, "UPDATE t SET a=1") == SQL_ERROR && fake::count("query:") == 0);
++    expectQuarantined(sql, owner);
++
++    fake::reset();
++    sql = active(owner);
++    fake::threadId = ++fake::nextThreadId;
++    CHECK(Sql_ManagedCommit(sql, owner) == SqlCommitResult::Unknown && fake::count("commit") == 0);
++    expectQuarantined(sql, owner);
++
++    fake::reset();
++    sql = active(owner);
++    fake::threadId = ++fake::nextThreadId;
++    CHECK(!Sql_ManagedRollback(sql, owner) && fake::count("rollback") == 0);
++    expectQuarantined(sql, owner);
++}
++
++static void testStatementFailuresNoReplay()
++{
++    for (int mode = 0; mode < 3; ++mode)
++    {
++        fake::reset();
++        SqlOwner owner;
++        Sql_t* sql = active(owner);
++        CHECK(Sql_ManagedQueryStr(sql, owner, "SELECT a FROM t") == SQL_SUCCESS);
++        (mode == 0 ? fake::failQuery : mode == 1 ? fake::failStore : fake::changeIdOnQuery) = "UPDATE";
++        fake::calls.clear();
++        CHECK(Sql_ManagedQueryStr(sql, owner, "UPDATE t SET a=1") == SQL_ERROR);
++        CHECK(fake::count("query:UPDATE") == 1 && fake::count("commit") == 0 && fake::count("rollback") == 0);
++        expectQuarantined(sql, owner);
++    }
++}
++
++static void testCommitAndRollbackFailures()
++{
++    for (int mode = 0; mode < 2; ++mode)
++    {
++        fake::reset();
++        SqlOwner owner;
++        Sql_t* sql = active(owner);
++        CHECK(Sql_ManagedQueryStr(sql, owner, "UPDATE t SET a=1") == SQL_SUCCESS);
++        (mode == 0 ? fake::failCommit : fake::changeIdOnCommit) = true;
++        fake::calls.clear();
++        CHECK(Sql_ManagedCommit(sql, owner) == SqlCommitResult::Unknown);
++        CHECK(fake::count("commit") == 1 && fake::count("query:") == 0 && fake::count("rollback") == 0);
++        fake::calls.clear();
++        CHECK(Sql_ManagedCommit(sql, owner) == SqlCommitResult::NotAttempted && fake::calls.empty());
++        expectQuarantined(sql, owner);
++
++        fake::reset();
++        sql = active(owner);
++        (mode == 0 ? fake::failRollback : fake::changeIdOnRollback) = true;
++        CHECK(!Sql_ManagedRollback(sql, owner) && fake::count("rollback") == 1);
++        expectQuarantined(sql, owner);
++    }
++}
++
++static void testDiscardAndRecreate()
++{
++    fake::reset();
++    SqlOwner stale;
++    Sql_t* sql = active(stale);
++    fake::failCommit = true;
++    Sql_ManagedQueryStr(sql, stale, "UPDATE t SET a=1");
++    CHECK(Sql_ManagedCommit(sql, stale) == SqlCommitResult::Unknown);
++    Sql_Free(sql);
++
++    fake::reset();
++    Sql_t* replacement = connected();          // may reuse the same address
++    CHECK(fake::count("query:") == 0);
++    capabilityRefused(replacement, stale);
++    SqlOwner owner;
++    CHECK(Sql_ManagedAcquire(replacement, &owner) && owner.generation != stale.generation);
++    capabilityRefused(replacement, stale);
++    CHECK(Sql_ManagedBegin(replacement, owner));
++    CHECK(fake::count("UPDATE") == 0);         // nothing replayed
++    CHECK(Sql_ManagedCommit(replacement, owner) == SqlCommitResult::Committed);
++    Sql_Free(replacement);
++    CHECK(fake::liveResults == 0);
++}
++
++static void testUnmanagedUnchanged()
++{
++    fake::reset();
++    Sql_t* sql = Sql_Malloc();
++    fake::calls.clear();
++    CHECK(Sql_Connect(sql, "u", "p", "h", 1, "d") == SQL_SUCCESS);
++    CHECK(fake::joined() == "connect:flags=0");  // reconnect setting untouched
++    fake::calls.clear();
++    CHECK(Sql_Ping(sql) == SQL_SUCCESS);
++    CHECK(Sql_SetEncoding(sql, "utf8") == SQL_SUCCESS);
++    char buf[64];
++    CHECK(Sql_EscapeString(sql, buf, "ab") == 2);
++    CHECK(Sql_Query(sql, "SELECT %u", 7) == SQL_SUCCESS);
++    CHECK(Sql_NumRows(sql) == 1 && Sql_NumColumns(sql) == 1);
++    CHECK(Sql_NextRow(sql) == SQL_SUCCESS && Sql_GetUIntData(sql, 0) == 42 && Sql_GetIntData(sql, 0) == 42);
++    CHECK(Sql_AffectedRows(sql) == 3 && Sql_LastInsertId(sql) == 9);
++    CHECK(Sql_QueryStr(sql, "COMMIT") == SQL_SUCCESS);      // no statement filter
++    CHECK(fake::liveResults == 0);
++    CHECK(Sql_TransactionStart(sql) && Sql_TransactionCommit(sql) && Sql_TransactionRollback(sql));
++    fake::calls.clear();
++    CHECK(Sql_SetAutoCommit(sql, false) && fake::count("query:SET @@autocommit = 0") == 1);
++    CHECK(Sql_Keepalive(sql) == 0);
++    fake::failQuery = "SELECT";
++    CHECK(Sql_QueryStr(sql, "SELECT 1") == SQL_ERROR);
++    CHECK(Sql_QueryStr(sql, "DO 1") == SQL_SUCCESS);        // a failure does not quarantine
++    CHECK(!Sql_ManagedIsQuarantined(sql));
++    SqlOwner owner;
++    fake::calls.clear();
++    CHECK(!Sql_ManagedAcquire(sql, &owner));
++    CHECK(!Sql_ManagedBegin(sql, owner) && !Sql_ManagedDiscard(sql, owner) && fake::calls.empty());
++    fake::reset();
++    CHECK(Sql_QueryStr(sql, "SELECT 1") == SQL_SUCCESS);
++    fake::calls.clear();
++    Sql_Free(sql);
++    CHECK(fake::joined() == "close|free_result");           // original order
++}
++
++static void testTryGetAutoCommit()
++{
++    fake::reset();
++    Sql_t* sql = Sql_Malloc();
++    Sql_Connect(sql, "u", "p", "h", 1, "d");
++    bool enabled = false;
++    CHECK(Sql_TryGetAutoCommit(sql, &enabled) && enabled);
++    CHECK(Sql_GetAutoCommit(sql));
++    fake::autocommit = "0";
++    CHECK(Sql_TryGetAutoCommit(sql, &enabled) && !enabled);
++    CHECK(!Sql_GetAutoCommit(sql));
++    enabled = true;
++    fake::failQuery = "@@autocommit";
++    CHECK(!Sql_TryGetAutoCommit(sql, &enabled) && enabled);  // error leaves it untouched
++    fake::failQuery.clear();
++    fake::autocommit = "7";
++    CHECK(!Sql_TryGetAutoCommit(sql, &enabled) && enabled);
++    fake::autocommit = "1";
++    fake::autocommitRows = 0;
++    CHECK(!Sql_TryGetAutoCommit(sql, &enabled) && enabled);
++    CHECK(!Sql_TryGetAutoCommit(sql, NULL));
++    CHECK(!Sql_TryGetAutoCommit(NULL, &enabled));
++    Sql_Free(sql);
++}
++
++int main()
++{
++    testConnect();
++    testAllocationOwnership();
++    testCommitOutcomes();
++    testHappyPathAndCallOrder();
++    testDisallowedStatements();
++    testIndependentCallersAndBadCapabilities();
++    testReleaseBeforeBegin();
++    testBeginFailures();
++    testIdentityChangeBeforeUse();
++    testStatementFailuresNoReplay();
++    testCommitAndRollbackFailures();
++    testDiscardAndRecreate();
++    testUnmanagedUnchanged();
++    testTryGetAutoCommit();
++    CHECK(fake::owned.empty());
++    std::printf("%s: %d checks, %d failures\n", g_failures ? "FAIL" : "PASS", g_checks, g_failures);
++    return g_failures ? 1 : 0;
++}
+diff --git a/tools/tests/sql_transaction_test.cpp b/tools/tests/sql_transaction_test.cpp
+new file mode 100644
+index 0000000..6b7d9f0
+--- /dev/null
++++ b/tools/tests/sql_transaction_test.cpp
+@@ -0,0 +1,56 @@
++#include "../../src/common/sql_transaction.h"
++
++#include <cassert>
++#include <cstdio>
++
++int main()
++{
++    using State = SqlManagedTransactionState;
++    using Phase = State::Phase;
++
++    State handle;
++    assert(handle.connected(1));
++    State::Owner missing;
++    assert(!handle.validate(missing));
++
++    State::Owner owner;
++    assert(handle.acquire(owner));
++    assert(owner.valid() && owner.token != 0);
++    assert(!handle.acquire(missing)); // Nested acquire is refused.
++    assert(!handle.validate(owner));  // Acquired capability is not active yet.
++    assert(handle.begin(owner));
++    assert(handle.validate(owner));
++
++    State::Owner wrong = owner;
++    ++wrong.token;
++    assert(!handle.validate(wrong));
++    assert(!handle.release(wrong));
++    assert(handle.validate(owner)); // Failed foreign release does not steal ownership.
++
++    assert(handle.release(owner));
++    assert(!handle.validate(owner)); // Release invalidates the capability.
++    assert(handle.phase() == Phase::Ready);
++
++    State::Owner stale;
++    assert(handle.acquire(stale));
++    assert(handle.begin(stale));
++    handle.quarantine();
++    assert(!handle.validate(stale));
++    assert(!handle.connected(2)); // Ordinary connect notification cannot heal quarantine.
++    assert(!handle.validateAcquired(stale));
++    State::Owner none;
++    assert(!handle.acquire(none)); // No transition leaves quarantine.
++
++    // A new connection object never honours a capability from a discarded one.
++    State replacement;
++    assert(replacement.connected(2));
++    assert(!replacement.validateAcquired(stale));
++    State::Owner fresh;
++    assert(replacement.acquire(fresh));
++    assert(fresh.valid() && fresh.generation == 2);
++    assert(!replacement.validateAcquired(stale));
++    assert(replacement.releaseBeforeBegin(fresh));
++    assert(!replacement.validateAcquired(fresh));
++    std::puts("PASS: capability acquisition, validation, release, quarantine and discard/recreate");
++    return 0;
++}
