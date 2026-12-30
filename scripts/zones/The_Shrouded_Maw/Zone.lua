@@ -7,6 +7,7 @@ package.loaded["scripts/zones/The_Shrouded_Maw/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/settings");
+require("scripts/globals/missions");
 require("scripts/zones/The_Shrouded_Maw/TextIDs");
 
 -----------------------------------

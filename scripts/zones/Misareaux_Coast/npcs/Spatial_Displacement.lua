@@ -50,7 +50,7 @@ function onEventFinish(player,csid,option)
     -- printf("RESULT: %u",option);
     
     if (csid == 0x0008) then
-        player:setVar("PromathiaStatus",2);
+        -- Leave PromathiaStatus at 1 so Riverne zone-in CS 100 can play (LSB Ancient Vows)
         player:setPos(732.55,-32.5,-506.544,90,30); -- Go to Riverne #A01 {R}
     elseif ((csid == 0x0227 or csid == 0x0226) and option == 1) then
         player:setPos(732.55,-32.5,-506.544,90,30); -- Go to Riverne #A01 {R}

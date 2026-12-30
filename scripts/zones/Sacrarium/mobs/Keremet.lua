@@ -36,7 +36,9 @@ end;
 -----------------------------------
 
 function onMobDeath(mob, player, isKiller)
-    if (player:getCurrentMission(COP) == THE_SECRETS_OF_WORSHIP and player:getVar("PromathiaStatus") == 3 and  player:hasKeyItem(RELIQUIARIUM_KEY)==false) then
+    -- Valhalla: Keremet (16892049) advances Secrets of Worship to status 4
+    -- (same gate as Mariselle; keep both so either kill path works).
+    if (player:getCurrentMission(COP) == THE_SECRETS_OF_WORSHIP and player:getVar("PromathiaStatus") == 3 and player:hasKeyItem(RELIQUIARIUM_KEY) == false) then
         player:setVar("PromathiaStatus",4);
     end
 end;
