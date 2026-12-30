@@ -1,23 +1,25 @@
 ---------------------------------------------
 --  Extremely Bad Breath
 --
---  Voidwatch (Melancholic Moira): conal AoE instant Death, ignores shadows, stunnable (prepare time) [W BG, F].
---  Row 1332 from the LSB commented-out set; anim 1076 unverified [D].
+--  Description: Instant K.O. in caster AoE (SQL: 12' radial).
+--  Notes: Misses when math.random(1,100) <= target MOD_DEATHRES (LSB ee1f794).
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
 require("scripts/globals/monstertpmoves");
+require("scripts/globals/msg");
 ---------------------------------------------
 function onMobSkillCheck(target,mob,skill)
-    if (mob:getLocalVar("VW_DEADLINE") == 0) then return 1; end
+    -- LIVE Abyssea lists need this; VW_DEADLINE gate removed (batch 18).
     return 0;
 end;
 
 function onMobWeaponSkill(target, mob, skill)
-    -- Instant death, ignores shadows; Moira-style fixed kill (no resist roll) [D]
-    local dmg = MobFinalAdjustments(target:getHP(),mob,skill,target,MOBSKILL_BREATH,MOBPARAM_EARTH,MOBPARAM_IGNORE_SHADOWS);
-    if (dmg > 0) then
-        target:setHP(0);
+    if (math.random(1, 100) <= target:getMod(MOD_DEATHRES)) then
+        skill:setMsg(msgBasic.MISS);
+        return 0;
     end
-    return dmg;
+
+    target:setHP(0);
+    return 0;
 end;
