@@ -1075,7 +1075,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1816);
 INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1817);
 INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1818);
 INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1819);
--- INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1820);
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa',254,1820);
 INSERT INTO `mob_skill_lists` VALUES ('Wanderer',255,388);
 INSERT INTO `mob_skill_lists` VALUES ('Wanderer',255,389);
 INSERT INTO `mob_skill_lists` VALUES ('Wanderer',255,390);
@@ -1246,7 +1246,7 @@ INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1816);
 INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1817);
 INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1818);
 INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1819);
--- INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1820);
+INSERT INTO `mob_skill_lists` VALUES ('BrassBorer',289,1820);
 
 INSERT INTO `mob_skill_lists` VALUES ('Claret',290,2549); -- Fluid_Toss_Claret
 INSERT INTO `mob_skill_lists` VALUES ('Claret',290,431);  -- Fluid_Spread
