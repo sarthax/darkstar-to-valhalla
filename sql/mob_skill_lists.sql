@@ -3002,7 +3002,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Vetehinen',851,2565); -- molting burst
 INSERT INTO `mob_skill_lists` VALUES ('Halimede',852,2562); -- acrid stream
 INSERT INTO `mob_skill_lists` VALUES ('Halimede',852,2563); -- rime spray
 
--- INSERT INTO `mob_skill_lists` VALUES ('Siranpa-kamuy',853,1026); -- Arbor Storm
+INSERT INTO `mob_skill_lists` VALUES ('Siranpa-kamuy',853,1026); -- Arbor Storm
 
 INSERT INTO `mob_skill_lists` VALUES ('Manananggal',854,1778); -- spinal cleave
 INSERT INTO `mob_skill_lists` VALUES ('Manananggal',854,1779); -- mangle
@@ -3065,7 +3065,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Maahes',869,3416); -- charged whisker
 
 INSERT INTO `mob_skill_lists` VALUES ('Mielikki',870,331); -- leafstorm
 INSERT INTO `mob_skill_lists` VALUES ('Mielikki',870,332); -- entangle
--- INSERT INTO `mob_skill_lists` VALUES ('Mielikki',870,1026); -- arbor storm
+INSERT INTO `mob_skill_lists` VALUES ('Mielikki',870,1026); -- arbor storm
 
 INSERT INTO `mob_skill_lists` VALUES ('Nightshade',871,2210); -- Petal_Pirouette
 -- INSERT INTO `mob_skill_lists` VALUES ('Nightshade',871,2601); -- Petalback_spin
