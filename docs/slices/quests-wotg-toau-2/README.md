@@ -2,7 +2,9 @@
 
 Ports four ≤Lv90 ToAU / WotG side quests from LSB `ee1f794`.
 
-**Restacked on upstream #319 / fork `cursor/quests-die-is-cast-c11b`** so `Qutiba.lua` and `quests.lua` extend that tip with **zero textual conflict** against #319, #234, and fork #118 (those are ancestors of #319). `Mhasbaf.lua` is untouched (#319 Arts lines kept).
+**Depends on both:**
+- upstream **#319** / fork **#237** (`cursor/quests-die-is-cast-c11b`) — PR base / stack parent
+- fork **#190** (`cursor/quests-wotg-toau-4-c11b` / Led Astray) — merged into this tip so `Aht_Urhgan_Whitegate/Zone.lua` carries Led Astray regions 7–8 + CS 809/813 **and** Such Sweet `onZoneIn` CS 956
 
 ## Quests kept
 
@@ -18,9 +20,8 @@ Ports four ≤Lv90 ToAU / WotG side quests from LSB `ee1f794`.
 | Quest | Owner |
 | --- | --- |
 | Dawn of Delectability | fork **#277** (upstreaming) |
-| Cook-a-roon, Arts and Crafts, Rock Bottom, Hammering Hearts, Flipside, Lost in Translocation, Message on the Winds, Weekly Adventurer | upstream **#319** / fork **#118** (base of this branch) |
-
-Qutiba: #319 Arts 514 block kept verbatim; Taste of Honey sits below Arts.
+| Cook-a-roon, Arts and Crafts, Rock Bottom, Hammering Hearts, Flipside, Lost in Translocation, Message on the Winds, Weekly Adventurer | upstream **#319** / fork **#118** (base) |
+| Led Astray | fork **#190** (merged dependency; not authored here) |
 
 ## ID sources
 
