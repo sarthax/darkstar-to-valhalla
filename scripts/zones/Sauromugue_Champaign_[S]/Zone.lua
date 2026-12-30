@@ -10,6 +10,9 @@ require("scripts/globals/settings");
 require("scripts/zones/Sauromugue_Champaign_[S]/TextIDs");
 require("scripts/globals/voidwalker");
 
+require("scripts/globals/keyitems");
+require("scripts/globals/missions");
+
 -----------------------------------
 -- onInitialize
 -----------------------------------
@@ -30,6 +33,18 @@ function onZoneIn(player,prevZone)
     if (prevZone == 91 and player:getQuestStatus(CRYSTAL_WAR, DOWNWARD_HELIX) == QUEST_ACCEPTED and player:getVar("DownwardHelix") == 2) then
         cs = 0x0003;
     end
+    -- WotG mission 42
+    if (player:getCurrentMission(WOTG) == FORGET_ME_NOT and player:getVar("Wotg42Status") == 2) then
+        player:completeMission(WOTG, FORGET_ME_NOT);
+        player:addMission(WOTG, PILLAR_OF_HOPE);
+        player:setVar("Wotg42Status", 0);
+        player:setVar("Wotg42Maw", 0);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT1);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT2);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT3);
+        player:delKeyItem(LARGE_MEMORY_FRAGMENT4);
+    end
+
     return cs;
 end;
 

@@ -39526,11 +39526,11 @@ INSERT INTO `mob_spawn_points` VALUES (17334536,'Cyhiraeth','Cyhiraeth',7275,-36
 INSERT INTO `mob_spawn_points` VALUES (17334537,'Cyhiraeth','Cyhiraeth',7275,-345.908,-100.617,162.945,248);
 INSERT INTO `mob_spawn_points` VALUES (17334538,'Cyhiraeth','Cyhiraeth',7275,-352.413,-100.279,121.623,146);
 INSERT INTO `mob_spawn_points` VALUES (17334539,'Amphiptere','Amphiptere',7251,-82.271,-100.426,-43.443,238);
-INSERT INTO `mob_spawn_points` VALUES (17334540,'Count_Halphas','Count Halphas',7274,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (17334541,'Dark_Demon','Dark Demon',7278,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (17334542,'Dark_Demon','Dark Demon',7278,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (17334543,'Dark_Demon','Dark Demon',7278,0,0,0,0);
-INSERT INTO `mob_spawn_points` VALUES (17334544,'Dark_Demon','Dark Demon',7278,0,0,0,0);
+INSERT INTO `mob_spawn_points` VALUES (17334540,'Count_Halphas','Count Halphas',7274,-20.189,-41.394,-213.315,12);
+INSERT INTO `mob_spawn_points` VALUES (17334541,'Dark_Demon','Dark Demon',7278,-17.114,-40.808,-220.306,107);
+INSERT INTO `mob_spawn_points` VALUES (17334542,'Dark_Demon','Dark Demon',7278,-18.286,-40.459,-222.663,171);
+INSERT INTO `mob_spawn_points` VALUES (17334543,'Dark_Demon','Dark Demon',7278,-19.509,-40.302,-223.518,196);
+INSERT INTO `mob_spawn_points` VALUES (17334544,'Dark_Demon','Dark Demon',7278,-16.621,-40.392,-222.532,156);
 INSERT INTO `mob_spawn_points` VALUES (17334545,'Shesha','Shesha',7364,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17334546,'Vasuki','Vasuki',7375,0,0,0,0);
 INSERT INTO `mob_spawn_points` VALUES (17334547,'Kaliya','Kaliya',7317,0,0,0,0);
