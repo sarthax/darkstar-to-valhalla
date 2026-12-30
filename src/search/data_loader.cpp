@@ -460,6 +460,11 @@ std::list<SearchEntity*> CDataLoader::GetLinkshellList(uint32 LinkshellID)
 }
 void CDataLoader::ExpireAHItems()
 {
+	// AH-EXP-1: each expired listing is returned by ONE InnoDB transaction (locked re-check, delivery_box insert,
+	// conditional delete, commit). A purchase or cancel that wins the row first makes the re-check fail and nothing is
+	// delivered; any failure rolls back, so the listing stays up and is retried on the next tick (never delivered twice).
+	// Both tables must be InnoDB; otherwise nothing is expired (the safe failure: listings simply stay up).
+	const uint32 ExpireBatch = 200;
 	Sql_t* sqlH2 = Sql_Malloc();
 	Sql_Connect(sqlH2, search_config.mysql_login.c_str(),
 		search_config.mysql_password.c_str(),
@@ -467,35 +472,68 @@ void CDataLoader::ExpireAHItems()
 		search_config.mysql_port,
 		search_config.mysql_database.c_str());
 
+	uint32 returned = 0, skipped = 0, failed = 0;
+	bool tablesOk = false;
+	if (Sql_Query(SqlHandle, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
+		"AND table_name IN ('auction_house', 'delivery_box') AND engine = 'InnoDB'") != SQL_ERROR &&
+		Sql_NextRow(SqlHandle) == SQL_SUCCESS)
+	{
+		tablesOk = Sql_GetUIntData(SqlHandle, 0) == 2;
+	}
+	if (!tablesOk)
+	{
+		ShowError(CL_RED"AH expiry skipped: auction_house and delivery_box must both be InnoDB for an atomic return\n" CL_RESET);
+		Sql_Free(sqlH2);
+		return;
+	}
+
 	std::string qStr = "SELECT T0.id,T0.itemid,T1.stacksize, T0.stack, T0.seller FROM auction_house T0 INNER JOIN item_basic T1 ON \
-					   		T0.itemid = T1.itemid WHERE datediff(now(),from_unixtime(date)) >=%u AND buyer_name IS NULL;";
-	int32 ret = Sql_Query(SqlHandle, qStr.c_str(), search_config.expire_days);
-	int64 expiredAuctions = Sql_NumRows(SqlHandle);
-	if (ret != SQL_ERROR &&	Sql_NumRows(SqlHandle) != 0)
+					   		T0.itemid = T1.itemid WHERE datediff(now(),from_unixtime(date)) >=%u AND buyer_name IS NULL AND sale = 0 ORDER BY T0.id LIMIT %u;";
+	int32 ret = Sql_Query(SqlHandle, qStr.c_str(), search_config.expire_days, ExpireBatch);
+	if (ret != SQL_ERROR && Sql_NumRows(SqlHandle) != 0)
 	{
 		while (Sql_NextRow(SqlHandle) == SQL_SUCCESS)
 		{
-			std::string qStr2;
-			// iterate through the expired auctions and return them to the seller
 			uint32 saleID = (uint32)Sql_GetUIntData(SqlHandle, 0);
 			uint32 itemID = (uint32)Sql_GetUIntData(SqlHandle, 1);
 			uint8  itemStack = (uint8)Sql_GetUIntData(SqlHandle, 2);
 			uint8 ahStack = (uint8)Sql_GetUIntData(SqlHandle, 3);
 			uint32 seller = (uint32)Sql_GetUIntData(SqlHandle, 4);
-			ret = Sql_Query(sqlH2, "INSERT INTO delivery_box (charid, charname, box, itemid, itemsubid, quantity, senderid, sender) VALUES "
-				"(%u, (select charname from chars where charid=%u), 1, %u, 0, %u, 0, 'AH-Jeuno');", seller, seller, itemID, ahStack == 1 ? itemStack : 1 );
-			//		ShowMessage(cC2, seller, seller, itemID);
-			if (ret != SQL_ERROR &&	Sql_NumRows(SqlHandle) != 0)
+
+			bool done = false;
+			bool stillExpired = true;
+			if (Sql_SetAutoCommit(sqlH2, false) && Sql_TransactionStart(sqlH2))
 			{
-				// delete the item from the auction house
-				int32 ret3 = Sql_Query(sqlH2, "DELETE FROM auction_house WHERE id= %u", saleID);
+				// locked re-check: the listing must still be unsold and unclaimed
+				if (Sql_Query(sqlH2, "SELECT id FROM auction_house WHERE id = %u AND buyer_name IS NULL AND sale = 0 AND "
+					"datediff(now(),from_unixtime(date)) >= %u FOR UPDATE", saleID, search_config.expire_days) != SQL_ERROR)
+				{
+					if (Sql_NextRow(sqlH2) != SQL_SUCCESS)
+						stillExpired = false; // sold, cancelled or already returned since the snapshot
+					else if (Sql_Query(sqlH2, "INSERT INTO delivery_box (charid, charname, box, itemid, itemsubid, quantity, senderid, sender) VALUES "
+						"(%u, (select charname from chars where charid=%u), 1, %u, 0, %u, 0, 'AH-Jeuno');",
+						seller, seller, itemID, ahStack == 1 ? itemStack : 1) != SQL_ERROR && Sql_AffectedRows(sqlH2) == 1 &&
+						Sql_Query(sqlH2, "DELETE FROM auction_house WHERE id = %u AND buyer_name IS NULL AND sale = 0 LIMIT 1", saleID) != SQL_ERROR &&
+						Sql_AffectedRows(sqlH2) == 1 && Sql_TransactionCommit(sqlH2))
+					{
+						done = true;
+					}
+				}
+				if (!done)
+					Sql_TransactionRollback(sqlH2);
+			}
+			Sql_SetAutoCommit(sqlH2, true);
+			if (done)
+				++returned;
+			else if (!stillExpired)
+				++skipped;
+			else
+			{
+				++failed; // rolled back: the listing stays and is retried next tick
+				ShowError(CL_RED"AH expiry: listing %u not returned this tick (rolled back)\n" CL_RESET, saleID);
 			}
 		}
 	}
-	else if (ret == SQL_ERROR)
-	{
-		//	ShowMessage(CL_RED"SQL ERROR: %s\n\n" CL_RESET, SQL_ERROR);
-	}
-	ShowMessage("Sent %u expired auction house items back to sellers\n", expiredAuctions);
+	ShowMessage("Sent %u expired auction house items back to sellers (%u skipped as no longer expired, %u rolled back)\n", returned, skipped, failed);
 	Sql_Free(sqlH2);
 }

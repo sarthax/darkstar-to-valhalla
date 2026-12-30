@@ -80,6 +80,7 @@ This file is part of DarkStar-server source code.
 #include "lua/luautils.h"
 
 #include "packets/auction_house.h"
+#include "ah_listing_rules.h"
 #include "packets/bazaar_check.h"
 #include "packets/bazaar_close.h"
 #include "packets/bazaar_confirmation.h"
@@ -2258,6 +2259,8 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
                 PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
                 break;
             }
+            PChar->m_ahAskSlot = slot;
+            PChar->m_ahAskItem = itemid;
             PItem->setCharPrice(price); // not sure setCharPrice is right
             PChar->pushPacket(new CAuctionHousePacket(action, PItem, quantity, price));
         }
@@ -2311,70 +2314,94 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     case 0x0B:
     {
         CItem* PItem = PChar->getStorage(LOC_INVENTORY)->GetItem(slot);
+        CItem* PGil = PChar->getStorage(LOC_INVENTORY)->GetItem(0);
+        const bool sellStack = quantity == 0;
 
-        if ((PItem != nullptr) &&
-            !(PItem->isSubType(ITEM_LOCKED)) &&
-            !(PItem->getFlag() & ITEM_FLAG_NOAUCTION))
+        // The listing request names a slot only (no item id), so identity is checked against the commission request.
+        ah_listing::Facts facts;
+        if (PItem != nullptr)
         {
-            if (IsPartiallyUsedChargedItem(PItem))
-            {
-                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
-                return;
-            }
-
-            uint32 auctionFee = 0;
-            if (quantity == 0)
-            {
-                if (PItem->getStackSize() == 1 || PItem->getStackSize() != PItem->getQuantity())
-                {
-                    ShowError(CL_RED"SmallPacket0x04E::AuctionHouse: Incorrect quantity of item %s\n" CL_RESET, PItem->getName());
-                    PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
-                    return;
-                }
-                auctionFee = map_config.ah_base_fee_stacks+(price*map_config.ah_tax_rate_stacks/100);
-            }
-            else
-            {
-                auctionFee = map_config.ah_base_fee_single+(price*map_config.ah_tax_rate_single/100);
-            }
-
-            auctionFee = dsp_cap(auctionFee, 0, map_config.ah_max_fee);
-
-            if (PChar->getStorage(LOC_INVENTORY)->GetItem(0)->getQuantity() < auctionFee)
-            {
-                // ShowDebug(CL_CYAN"%s Can't afford the AH fee\n" CL_RESET,PChar->GetName());
-                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Not enough gil to pay fee
-                return;
-            }
-
-            if (PChar->m_ah_history.size() >= 7)
-            {
-                // ShowDebug(CL_CYAN"%s already has 7 items on the AH\n" CL_RESET,PChar->GetName());
-                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
-                return;
-            }
-
-            const int8* fmtQuery = "INSERT INTO auction_house(itemid, stack, seller, seller_name, date, price) VALUES(%u,%u,%u,'%s',%u,%u)";
-
-            if (Sql_Query(SqlHandle,
-                fmtQuery,
-                PItem->getID(),
-                quantity == 0,
-                PChar->id,
-                PChar->GetName(),
-                (uint32)time(nullptr),
-                price) == SQL_ERROR)
-            {
-                ShowError(CL_RED"SmallPacket0x04E::AuctionHouse: Cannot insert item %s to database\n" CL_RESET, PItem->getName());
-                PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); //failed to place up
-                return;
-            }
-            charutils::UpdateItem(PChar, LOC_INVENTORY, slot, -(int32)(quantity != 0 ? 1 : PItem->getStackSize()));
-            charutils::UpdateItem(PChar, LOC_INVENTORY, 0, -auctionFee); // Deduct AH fee
-
-            PChar->pushPacket(new CAuctionHousePacket(action, 1, 0, 0)); // Merchandise put up on auction msg
-            PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
+            facts.present = true;
+            facts.slot = slot;
+            facts.currency = PItem->isType(ITEM_CURRENCY);
+            facts.locked = PItem->isSubType(ITEM_LOCKED);
+            facts.noAuction = (PItem->getFlag() & ITEM_FLAG_NOAUCTION) != 0;
+            facts.reserved = PItem->getReserve();
+            facts.quantity = PItem->getQuantity();
+            facts.stackSize = PItem->getStackSize();
+            facts.itemId = PItem->getID();
+            facts.asked = PChar->m_ahAskSlot == slot && PChar->m_ahAskItem != 0;
+            facts.askedItemId = PChar->m_ahAskItem;
         }
+        const ah_listing::Refusal refusal = ah_listing::check(facts, price, sellStack);
+        if (refusal != ah_listing::Refusal::None || IsPartiallyUsedChargedItem(PItem) || PGil == nullptr)
+        {
+            ShowDebug("SmallPacket0x04E::AuctionHouse: listing from %s slot %u refused (%d)\n", PChar->GetName(), slot, (int)refusal);
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
+            return;
+        }
+
+        const double taxed = sellStack ? map_config.ah_base_fee_stacks + (double)price * map_config.ah_tax_rate_stacks / 100
+                                       : map_config.ah_base_fee_single + (double)price * map_config.ah_tax_rate_single / 100;
+        const uint32 auctionFee = taxed >= (double)map_config.ah_max_fee ? map_config.ah_max_fee : taxed <= 0 ? 0 : (uint32)taxed;
+
+        // Count in the database: the in-memory sales list is empty until the player opens it.
+        if (Sql_Query(SqlHandle, "SELECT COUNT(*) FROM auction_house WHERE seller = %u AND sale = 0", PChar->id) == SQL_ERROR ||
+            Sql_NextRow(SqlHandle) != SQL_SUCCESS)
+        {
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0));
+            return;
+        }
+        const uint32 listed = Sql_GetUIntData(SqlHandle, 0);
+        Sql_FreeResult(SqlHandle);
+        if (listed >= 7)
+        {
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
+            return;
+        }
+
+        if (PGil->getQuantity() < auctionFee)
+        {
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Not enough gil to pay fee
+            return;
+        }
+
+        // The listing commits only after the item has really left the inventory, so no failure can leave both. char_inventory
+        // does not roll back: a crash or failed COMMIT in between loses the item (logged below), it never duplicates it.
+        const uint16 sellId = PItem->getID();
+        const uint32 sellQuantity = sellStack ? PItem->getStackSize() : 1;
+        const uint32 held = PItem->getQuantity();
+        const bool autoCommit = Sql_GetAutoCommit(SqlHandle);
+        bool listedOk = false;
+        if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
+        {
+            if (Sql_Query(SqlHandle, "INSERT INTO auction_house(itemid, stack, seller, seller_name, date, price) VALUES(%u,%u,%u,'%s',%u,%u)",
+                    sellId, sellStack, PChar->id, PChar->GetName(), (uint32)time(nullptr), price) != SQL_ERROR)
+            {
+                charutils::UpdateItem(PChar, LOC_INVENTORY, slot, -(int32)sellQuantity);
+                CItem* PLeft = PChar->getStorage(LOC_INVENTORY)->GetItem(slot);
+                if ((PLeft ? PLeft->getQuantity() : 0) == held - sellQuantity)
+                {
+                    listedOk = Sql_TransactionCommit(SqlHandle);
+                    if (!listedOk)
+                        ShowError(CL_RED"AH listing: COMMIT unresolved; %s (%u) gave up item %u x%u - verify auction_house\n" CL_RESET,
+                            PChar->GetName(), PChar->id, sellId, sellQuantity);
+                }
+            }
+            if (!listedOk)
+                Sql_TransactionRollback(SqlHandle);
+        }
+        Sql_SetAutoCommit(SqlHandle, autoCommit);
+        if (!listedOk)
+        {
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); //failed to place up
+            return;
+        }
+        PChar->m_ahAskItem = 0;
+        charutils::UpdateItem(PChar, LOC_INVENTORY, 0, -(int32)auctionFee); // Deduct AH fee
+
+        PChar->pushPacket(new CAuctionHousePacket(action, 1, 0, 0)); // Merchandise put up on auction msg
+        PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
     }
     break;
     case 0x0E:
@@ -2446,7 +2473,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
             {
-                const int8* fmtQuery = "DELETE FROM auction_house WHERE seller = %u AND itemid = %u AND stack = %u AND price = %u AND sale = 0 LIMIT 1;";
+                const int8* fmtQuery = "DELETE FROM auction_house WHERE seller = %u AND itemid = %u AND stack = %u AND price = %u AND sale = 0 AND buyer_name IS NULL LIMIT 1;";
                 int32 ret = Sql_Query(SqlHandle, fmtQuery, PChar->id, canceledItem.itemid, canceledItem.stack, canceledItem.price);
                 if (ret != SQL_ERROR && Sql_AffectedRows(SqlHandle))
                 {
