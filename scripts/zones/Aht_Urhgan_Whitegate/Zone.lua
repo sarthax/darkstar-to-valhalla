@@ -20,6 +20,9 @@ local questCommon = require("scripts/zones/Aht_Urhgan_Whitegate/npcs/lance_corpo
 
 function onInitialize(zone)
     zone:registerRegion(1,57,-1,-70,62,1,-65); -- Sets Mark for "Got It All" Quest cutscene.
+    -- The Prankster regions → LSB ee1f794 cuboids 11–12 (after region 1 to avoid adjacent-insert with #190)
+    zone:registerRegion(11,22,1.0,-100,24.5,3.0,-98); -- The Prankster CS 2
+    zone:registerRegion(12,25,-7.0,-127,30,-5.0,-123); -- The Prankster CS 3
     zone:registerRegion(2,-96,-7,121,-64,-5,137); -- Sets Mark for "Vanishing Act" Quest cutscene.
     zone:registerRegion(3,14,-7,-65,37,-2,-41); -- TOAU Mission 1 CS area
     zone:registerRegion(4,75,-3,25,90,1,59);
@@ -86,6 +89,18 @@ function onRegionEnter(player,region)
         [1] = function (x)  -- Cutscene for Got It All quest.
             if (player:getVar("gotitallCS") == 5) then
                 player:startEvent(526);
+            end
+        end,
+        [11] = function (x) -- The Prankster (LSB ee1f794)
+            if (player:getQuestStatus(AHT_URHGAN, THE_PRANKSTER) == QUEST_ACCEPTED
+                and player:getVar("Prankster_Prog") == 0) then
+                player:startEvent(2);
+            end
+        end,
+        [12] = function (x) -- The Prankster second CS
+            if (player:getQuestStatus(AHT_URHGAN, THE_PRANKSTER) == QUEST_ACCEPTED
+                and player:getVar("Prankster_Prog") == 1) then
+                player:startEvent(3);
             end
         end,
         [2] = function (x) -- CS for Vanishing Act Quest
@@ -199,6 +214,10 @@ function onEventFinish(player,csid,option)
     elseif (csid == 526) then
         player:setVar("gotitallCS",6);
         player:setPos(60,0,-71,38);
+    elseif (csid == 2) then
+        player:setVar("Prankster_Prog", 1);
+    elseif (csid == 3) then
+        player:setVar("Prankster_Prog", 2);
     elseif (csid == 3000) then
         player:addKeyItem(SUPPLIES_PACKAGE);
         player:completeMission(TOAU,LAND_OF_SACRED_SERPENTS,player);
