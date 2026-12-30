@@ -7,6 +7,7 @@
 -----------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
+require("scripts/globals/msg");
 -----------------------------------
 
 function onAbilityCheck(player, target, ability)
@@ -17,7 +18,7 @@ function onAbilityCheck(player, target, ability)
         player:hasStatusEffect(EFFECT_FINISHING_MOVE_5)) then
         return 0, 0;
     end
-    return MSGBASIC_NO_FINISHINGMOVES, 0;
+    return msgBasic.NO_FINISHINGMOVES, 0;
 end;
 
 function onUseAbility(player, target, ability)
