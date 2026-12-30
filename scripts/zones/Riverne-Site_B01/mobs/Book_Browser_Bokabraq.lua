@@ -34,7 +34,7 @@ end;
 -----------------------------------
 
 function onMobFight(mob, target)
-    if (mob:getMPP() < 30 or mob:hasStatusEffect(EFFECT_SILENCE) == true) then
+    if ((mob:getMaxMP() > 0 and math.ceil(mob:getMP() / mob:getMaxMP() * 100) or 0) < 30 or mob:hasStatusEffect(EFFECT_SILENCE) == true) then
         mob:setBehaviour(bit.band(mob:getBehaviour(), bit.bnot(BEHAVIOUR_STANDBACK)));
     end
 end;
