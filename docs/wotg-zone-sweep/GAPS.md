@@ -1,0 +1,75 @@
+# Shadowreign [S] zones: what the sweeps did not cover
+
+Read-only comparison of this branch (with both slices applied to temporary tables)
+against LandSandBoat (LSB) 6760d0759d. Counts matched by name can be off where
+the two projects spell a name differently. Nothing was live-tested.
+
+## Present already (checked, no action)
+
+- Zone lines: same count as LSB in all 26 zones.
+- Weather: every zone has rows. Zone music matches (LSB also leaves day/night unset where DSP has 0).
+- Logging, harvesting and mining points: [S] zones are wired in the DSP globals.
+
+## Mobs
+
+The slices add rows and positions. They did not add behaviour or loot.
+
+| Gap | Count |
+|---|---|
+| Spawn rows in [S] zones after both slices | 8,479 (1,635 groups) |
+| Mob groups added by the slices with no drop list | 605 of 630 |
+| All [S] spawn rows with no drop list | 2,853 |
+| Mob types with no DSP drops | 640 (122 of them NMs) |
+| ...of those, LSB has drops | 51 (10 NMs) |
+| Mob types with no LSB template of the same name | 323 of 1,573 |
+| LSB has steal / resists / immunities, not compared | 198 / 166 / 150 |
+| LSB has a spell list, DSP has none | 7 |
+| LSB mob scripts with no DSP file | 115 (17 longer than 12 code lines) |
+| NM names spawning with no DSP mob script | 137 of 298 |
+| NM pools with no skill list | 5 |
+| Spawn rows at 0,0,0, not scripted spawn type | 213 (259 before the slices) |
+
+Most missing drops have no LSB source, so they need captures or wiki data.
+The longest missing scripts include Dee Zelko the Esoteric, Suu Xicu the Cantabile,
+Draketrader Zlodgodd and Galarhigg.
+
+## Zone behaviour
+
+- Rampart gates: Batallia, Rolanberry (and Sauromugue) register trigger areas in LSB
+  that open a gate for a mounted player. DSP has none.
+- Dark Ixion: LSB drives it from onGameHour in East Ronfaure, Batallia, Karugo-Narugo,
+  Grauberg, Jugner, Rolanberry and West Sarutabaruta. DSP has no Dark Ixion script.
+- Indescript Markings: LSB moves or toggles them on the game hour (Meriphataud, Vunkerl
+  checked). DSP has the NPC scripts; whether its Zone.lua does the same is not checked.
+- Chocobo digging: LSB has tables for [S] zones; DSP's chocobo_digging.lua has none.
+
+## NPCs
+
+- 24 LSB NPC script names have no DSP file: the 8 blocked in the port, plus doors and
+  gates (`_2a5`, `_2j9`, `_2q6`, `_3t1`, `_3u3`, Corroded_Gate), `qm` points, and
+  home-city campaign NPCs (Millard_IM, Red_Canyon, Eauvague/Miliart/Saphiriance TK).
+- Default dialog: LSB lists 231 NPCs in DefaultActions.lua; 123 have a DSP script
+  file, 108 do not, so those likely say nothing when clicked. Having a file does
+  not prove the file plays the dialog.
+
+## Quests and missions (largest gap)
+
+- Crystal War quests: LSB has 47 quest files; DSP completes 16 of them. 31 missing,
+  including the Her Memories series and the nation side quests.
+- WotG missions: LSB has 54 mission files; DSP zone scripts only add or complete
+  7 WotG mission ids.
+
+## Also still open from earlier passes
+
+Container positions and loot; unpositioned mob and NPC rows; level and position
+differences; Campaign Ops (its own branch).
+
+## Suggested order
+
+1. Drop lists LSB already has (51 mob types): data only.
+2. Rampart gates and default dialog: small, self-contained Lua.
+3. Missing mob scripts and NM behaviour.
+4. Chocobo digging tables.
+5. Crystal War quests, then WotG missions: one slice per quest chain, with CSIDs
+   checked against the client DATs.
+6. Dark Ixion as its own project.
