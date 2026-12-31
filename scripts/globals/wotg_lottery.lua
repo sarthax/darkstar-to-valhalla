@@ -32,6 +32,7 @@ local WOTG_LOTTERY =
     [17150047] = { chance = 10, cooldown = 3600, ph = { 17150046 } }, -- Dyinyinga <- Scabrous_Slug
     [17150081] = { chance = 10, cooldown = 5400, ph = { 17150075 } }, -- Erle <- Death_Jacket
     [17117349] = { chance = 10, cooldown = 3600, ph = { 17117347, 17117348 } }, -- Big_Bang <- Ignis_Djinn
+    [17334356] = { chance = 10, cooldown = 3600, ph = { 17334352, 17334353 } }, -- Becut <- Gigas_Pelter
 };
 
 local WOTG_PH_TO_NM = {};

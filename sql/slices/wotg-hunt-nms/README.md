@@ -52,3 +52,11 @@ The SQL also stops ten DSP NM groups from spawning on a plain timer.
 - Immunities: petrify, terror and plague are not expressible in the pool column.
 - Missing TP move scripts: Gnole (nox_blast and four others; Voirloup, Vulkodlac), Ruszor (Scylla).
 - DSP has no hunt registry kill tracking.
+
+## Becut (added after the first 22)
+
+- Lottery from the Gigas Pelters 17334352 and 17334353 (10%, 1 hour). Shock Spikes, Enblizzard, Moribund Hack.
+- From the user: position G/H-10 upper level, placeholders, traits, move. From BG-Wiki: family and the two Aptant drops.
+- Estimates to check in game: level 83, HP 10000, damage x1.5, drop rates 15%, lottery timing, spawn point, Moribund Hack animation 2111, AoE radius, red-health floor 20%.
+- Moribund Hack is also on Pantagruel's move list, so it gains the move too.
+- Skill list ids are 1190-1194. 1160-1163 (used earlier) belong to Voidwatch NMs.
