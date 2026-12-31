@@ -8,7 +8,7 @@ something DSP or the slice already has.
 | Count | What | Action |
 |---|---|---|
 | 187 | `Apex_*` and `Locus_*` mobs in Crawlers' Nest [S]. No such name in this client's DAT files. | Leave out |
-| 5 | Eldieme Necropolis [S]: `Enkelados_Eldieme`, `Sharpshot_Luttdrutt`, `SaJho_Shieldbreaker`, `Gigass_Stalking_Sapling` (2). No matching client name. | Leave out |
+| 5 | Eldieme Necropolis [S]: `Enkelados_Eldieme`, `Sharpshot_Luttdrutt`, `SaJho_Shieldbreaker`, `Gigass_Stalking_Sapling` (2). No matching client name. Sharpshot Luttdrutt and SaJho Shieldbreaker look to be from The Voracious Resurgence (2020-2023), newer than this client ([mission list](https://ffxiclopedia.fandom.com/wiki/Category:The_Voracious_Resurgence_Missions), [Delkfutt the Great](https://ffxiclopedia.fandom.com/wiki/Delkfutt_the_Great)). | Leave out |
 
 ## NPCs (196)
 
