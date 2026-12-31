@@ -6,3 +6,5 @@ ITEM_CANNOT_BE_OBTAINED = 6382; -- You cannot obtain the item <item> come back a
            GIL_OBTAINED = 6389; -- Obtained <number> gil
        KEYITEM_OBTAINED = 6391; -- Obtained key item: <keyitem>
 COMMON_SENSE_SURVIVAL = 8877; -- new survival guide registered (client DAT, verified)
+
+LYCOPODIUM_ENTRANCED = 7056;
