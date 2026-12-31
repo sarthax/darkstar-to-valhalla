@@ -24,8 +24,9 @@ client's slot already has a position.
 
 ## Still open (not conflicts)
 
-31 client entities have no row in DSP or the slice: 28 treasure and job coffers and 3 Armoury Crates, mostly in
-Crawlers' Nest [S] and Eldieme Necropolis [S]. LandSandBoat gives no position for them; scripts normally place them.
+3,166 named client entities (mostly mobs and NPCs with no LandSandBoat position) have no row in DSP or the slice.
+Containers and system objects among them are listed in `OBJECTS.md`. (An earlier version said 31: that count wrongly
+treated entries with no position as present.)
 
 The 9 mobs skipped because DSP uses the id for an NPC stay as NPCs. Seven are allies or bosses (for example Zeid and
 Klara) to revisit when their battle is scripted; the other two (`Locus_Worker_Lugcrawler`,
