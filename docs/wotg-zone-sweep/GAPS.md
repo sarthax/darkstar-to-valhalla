@@ -20,7 +20,7 @@ The slices add rows and positions. They did not add behaviour or loot.
 | Mob groups added by the slices with no drop list | 605 of 630 |
 | All [S] spawn rows with no drop list | 2,853 |
 | Mob types with no DSP drops | 640 (122 of them NMs) |
-| ...of those, LSB has drops | 51 (10 NMs) |
+| ...of those, LSB has drops | 47 names in 62 groups (4 NM names): now in `wotg_zone_sweep_drops.sql` |
 | Mob types with no LSB template of the same name | 323 of 1,573 |
 | LSB has steal / resists / immunities, not compared | 198 / 166 / 150 |
 | LSB has a spell list, DSP has none | 7 |
@@ -67,7 +67,8 @@ differences; Campaign Ops (its own branch).
 
 ## Suggested order
 
-1. Drop lists LSB already has (51 mob types): data only.
+1. Drop lists LSB already has: done (`wotg_zone_sweep_drops.sql`, not imported). Spawn rows with
+   no drops go from 2,853 to 2,515.
 2. Rampart gates and default dialog: small, self-contained Lua.
 3. Missing mob scripts and NM behaviour.
 4. Chocobo digging tables.
