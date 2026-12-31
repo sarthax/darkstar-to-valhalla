@@ -19,3 +19,29 @@ Becut is not included (LSB has no pool for it).
 ## Test plan
 1. Import the SQL, restart the map server.
 2. In each zone, `!spawnmob <mobid>`: check model, name, level, position, TP moves and spells.
+
+## Lottery placeholders (ids match between LSB and DSP)
+| NM | Placeholder (offset from NM id) |
+|---|---|
+| Habergoass | Ba (-1) |
+| Burlibix_Brawnback | Goblin_Blastmaster (-1, +3) |
+| GrandGoule | Gargouille (-7, -6, -5) |
+| Demoiselle_Desolee | Dragonfly (+8) |
+| Vasiliceratops | Wivre (-3, -67) |
+| Voirloup | DecrepitGnole (-1) |
+| Centipedal_Centruroides | Mountain_Scolopendrid (-1) |
+| Ankabut | Huge_Spider (-4) |
+| Dyinyinga | Scabrous_Slug (-1) |
+| Erle | Death_Jacket (-6) |
+| Big_Bang | Ignis_Djinn (-2, -1) |
+| Hemodrosophila | none found |
+
+## Behaviour still to do
+- Death-only stubs in LSB: Vulkodlac, Ankabut, Peaseblossom, Hemodrosophila, Came-cruse, Scylla,
+  Prince_Orobas, Ethniu, Tethra.
+- Plain DSP Lua: lottery placeholders, add effects (Boll_Weevil, Demoiselle, Centipedal, GrandGoule,
+  Erle, Dyinyinga), stat mods, Tiffenotte/Boll_Weevil/Olgoi respawn windows.
+- Engine work: Dyinyinga's step-back distance has no DSP mob mod; its aura on a mob is untested.
+- Immunities: petrify, terror and plague are not expressible in the pool column.
+- Missing TP move scripts: Gnole (nox_blast and four others; Voirloup, Vulkodlac), Ruszor (Scylla).
+- DSP has no hunt registry kill tracking.
