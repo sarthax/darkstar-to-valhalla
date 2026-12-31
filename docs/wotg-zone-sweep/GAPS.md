@@ -41,7 +41,8 @@ Draketrader Zlodgodd and Galarhigg.
   Grauberg, Jugner, Rolanberry and West Sarutabaruta. DSP has no Dark Ixion script.
 - Indescript Markings: LSB moves or toggles them on the game hour (Meriphataud, Vunkerl
   checked). DSP has the NPC scripts; whether its Zone.lua does the same is not checked.
-- Chocobo digging: LSB has tables for [S] zones; DSP's chocobo_digging.lua has none.
+- Chocobo digging: LSB has loot tables for 14 [S] zones; no [S] Zone.lua in DSP defines
+  onChocoboDig.
 
 ## NPCs
 
