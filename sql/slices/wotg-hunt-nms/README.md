@@ -52,7 +52,7 @@ Not ported:
 - Moves: Call of the Moon (up/down), Aqua Fortis, Spiral Burst, Choke Breath, Fantod, Frog Song, Providence, Bloody Caress.
 - Dyinyinga's auras and step-back distance, Zirnitra's draw-in, pet buffs from Familiar.
 - Kirtimukha has no pet.
-- Tikbalang shares Cointeach's pool, so its casting is turned off in Lua and it keeps Cointeach's moves.
+- Scitalis's LandSandBoat resist ranks: DSP has no rank system for them.
 - Petrify, terror and plague immunity have no DSP column bit.
 - Spawn triggers for the scripted NMs. DSP has no hunt registry kill tracking.
 
@@ -69,9 +69,18 @@ Not ported:
 - 41 NMs that dropped nothing now have drop lists 4607-4647 (95 rows), covering both new slice NMs and 18 already in the base data.
 - Rates are FFXIDB TH0 where there are 30 or more kills, otherwise the LandSandBoat rate. Croque-Mitaine has no LandSandBoat loot, so its two items come from FFXIDB.
 - Where an item drops more than once per kill, the measured total is split across LandSandBoat's separate slots.
-- Tikbalang shared Cointeach's group, so it moved to a new group (32123).
+- Tikbalang shared Cointeach's group, so it moved to a new group (32123), now with its own pool.
 - The 18 base-data NMs are set by UPDATE statements: re-run this file after reimporting `mob_groups.sql` or `mob_spawn_points.sql`.
-- NMs that already had drops were then checked. Fixed: Melusine and Myradrosh (had shared generic lists, now 4648 and 4649), Zirnitra (generic amphiptere loot) and 12 rate or missing-item errors. Steal rows are unchanged.
+- NMs that already had drops were then checked. Fixed: Melusine and Myradrosh (had shared generic lists, now 4648 and 4649), Zirnitra (generic amphiptere loot, now its own list 4650) and 12 rate or missing-item errors. Steal rows are unchanged.
 - Balam-Quitz has no FFXIDB page, so only its items were checked against LandSandBoat.
 
-Pre-existing oddities, not changed: Drumskull_Zogdregg, Tikbalang and Zirnitra use another mob's pool (Ashmaker_Gotblut, Cointeach, Greater_Amphiptere), so their family and behaviour may be wrong. The dropped Lyft and similar weapons have no `item_mods` rows.
+## Stat and flag corrections (last section of the SQL file)
+
+- Levels, HP/MP, models, jobs, attack delay, immunities, aggro flags, nameplate and entity flags set from LandSandBoat. Existing immunity bits are kept.
+- Own rows instead of shared ones: Tikbalang (pool 7205, Tauri), Zirnitra (group 32124, pool 4915, loot 4650, spell list 403), Pallas (pool 7206). Cointeach, Greater_Amphiptere and the Upper Delkfutt's Tower Pallas are unchanged.
+- Drumskull Zogdregg casts Stonega III (spell list 404). Its pool is still named Ashmaker_Gotblut; no other mob uses it.
+- The untargetable entity flag (0x800) is cleared for Sarcopsylla and Zirnitra, although LandSandBoat sets it.
+- These UPDATE statements also need re-running after reimporting the base `mob_*` tables.
+- Becut has no LandSandBoat data, so its values remain estimates. LandSandBoat is the only reference here and is not proven to match retail.
+
+The dropped Lyft and similar weapons have no `item_mods` rows.

@@ -263,16 +263,6 @@ UPDATE `mob_groups` SET dropid=4648 WHERE groupid=11001 AND zoneid=81;
 DELETE FROM `mob_droplist` WHERE dropid=4649;
 INSERT INTO `mob_droplist` VALUES (4649,0,0,1000,11342,175); -- Myradrosh: restorer_cloak
 UPDATE `mob_groups` SET dropid=4649 WHERE groupid=11002 AND zoneid=81;
-DELETE FROM `mob_droplist` WHERE dropid=1552 AND droptype<>2;
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2810,1000); -- Zirnitra: vial_of_ebur_pigment
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2810,344); -- Zirnitra: vial_of_ebur_pigment
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,647,391); -- Zirnitra: chunk_of_molybdenum_ore
-INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,19236,316); -- Zirnitra: hightail_bullet
 DELETE FROM `mob_droplist` WHERE dropid=3230 AND itemid=15817 AND droptype=0;
 INSERT INTO `mob_droplist` VALUES (3230,0,0,1000,15817,410); -- Skogs_Fru: ecphoria_ring
 DELETE FROM `mob_droplist` WHERE dropid=3230 AND itemid=2506 AND droptype=0;
@@ -337,3 +327,88 @@ INSERT INTO `mob_skills` VALUES (2163,1549,'seedspray',0,11.5,2000,1500,4,0,0,0,
 INSERT INTO `mob_skills` VALUES (2164,1550,'viscid_emission',4,10.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2165,1551,'rotten_stench',1,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2166,1552,'floral_bouquet',1,10.0,2000,1500,4,0,0,0,0,0,0);
+
+-- ==== NM stat, flag and row-sharing corrections ====
+-- Tikbalang gets its own pool: Tauri family, MNK/WAR, taurus model and moves
+DELETE FROM `mob_pools` WHERE poolid=7205;
+INSERT INTO `mob_pools` VALUES (7205,'Tikbalang','Tikbalang',240,0x0000500500000000000000000000000000000000,2,1,1,380,100,0,1,1,0,2,7,0,579,131,0,0,0,1,0,240);
+UPDATE `mob_groups` SET poolid=7205 WHERE groupid=32123 AND zoneid=137; -- Tikbalang
+-- Zirnitra gets its own group and pool so Greater Amphipteres keep their stats and loot
+DELETE FROM `mob_groups` WHERE groupid=32124 AND zoneid=137;
+INSERT INTO `mob_groups` VALUES (32124,4915,137,1,0,4650,0,0,84,85,0);
+UPDATE `mob_spawn_points` SET groupid=32124 WHERE mobid=17338585; -- Zirnitra
+DELETE FROM `mob_droplist` WHERE dropid=4650;
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2810,1000); -- Zirnitra: vial_of_ebur_pigment
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2810,344); -- Zirnitra: vial_of_ebur_pigment
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,647,391); -- Zirnitra: chunk_of_molybdenum_ore
+INSERT INTO `mob_droplist` VALUES (4650,0,0,1000,19236,316); -- Zirnitra: hightail_bullet
+DELETE FROM `mob_spell_lists` WHERE spell_list_id IN (403,404);
+INSERT INTO `mob_spell_lists` VALUES ('Zirnitra',403,359,75,255); -- silencega
+INSERT INTO `mob_spell_lists` VALUES ('Drumskull_Zogdregg',404,191,1,255); -- stonega III
+UPDATE `mob_pools` SET spellList=403, hasSpellScript=0, aggro=1, mobType=mobType|2 WHERE poolid=4915; -- Zirnitra
+UPDATE `mob_pools` SET spellList=404 WHERE poolid=4653; -- Drumskull Zogdregg
+-- Pallas gets its own pool so the Upper Delkfutt Tower Pallas is unchanged
+DELETE FROM `mob_pools` WHERE poolid=7206;
+INSERT INTO `mob_pools` VALUES (7206,'Pallas','Pallas',126,0x0000830200000000000000000000000000000000,9,9,5,240,100,0,1,0,1,2,0,0,0,3,0,0,0,1,0,126);
+UPDATE `mob_groups` SET poolid=7206 WHERE groupid=3351 AND zoneid=(17117250>>12)&4095; -- Pallas
+UPDATE `mob_pools` SET modelid=0x01001D0814111421143114411451CF6100700000 WHERE poolid=5144; -- Elatha
+-- Level, HP/MP, look and flags, from LandSandBoat
+UPDATE `mob_groups` SET minLevel=77, maxLevel=77 WHERE groupid=13775 AND zoneid=164; -- Citadel_Pipistrelles
+UPDATE `mob_groups` SET minLevel=68, maxLevel=68, HP=12000 WHERE groupid=5255 AND zoneid=98; -- Coquecigrue
+UPDATE `mob_groups` SET minLevel=78, maxLevel=78 WHERE groupid=13726 AND zoneid=90; -- Croque-mitaine
+UPDATE `mob_groups` SET HP=9000 WHERE groupid=13756 AND zoneid=91; -- Delicieuse_Delphine
+UPDATE `mob_groups` SET minLevel=52, maxLevel=52 WHERE groupid=13752 AND zoneid=96; -- Emela-ntouka
+UPDATE `mob_groups` SET minLevel=90, maxLevel=90 WHERE groupid=7449 AND zoneid=137; -- Graoully
+UPDATE `mob_groups` SET minLevel=63, maxLevel=64, HP=5500 WHERE groupid=13781 AND zoneid=98; -- Herensugue
+UPDATE `mob_groups` SET minLevel=78, maxLevel=78 WHERE groupid=13817 AND zoneid=175; -- Laelaps
+UPDATE `mob_groups` SET HP=6525 WHERE groupid=4417 AND zoneid=91; -- Lamina
+UPDATE `mob_groups` SET minLevel=73, maxLevel=73 WHERE groupid=11001 AND zoneid=81; -- Melusine
+UPDATE `mob_groups` SET minLevel=72, maxLevel=72, HP=9000 WHERE groupid=5162 AND zoneid=97; -- Muq_Shabeel
+UPDATE `mob_groups` SET minLevel=53, maxLevel=53 WHERE groupid=11002 AND zoneid=81; -- Myradrosh
+UPDATE `mob_groups` SET minLevel=88, maxLevel=88, HP=11075 WHERE groupid=13727 AND zoneid=90; -- Nommo
+UPDATE `mob_groups` SET minLevel=83, maxLevel=83, HP=14000 WHERE groupid=3351 AND zoneid=83; -- Pallas
+UPDATE `mob_groups` SET minLevel=55 WHERE groupid=13751 AND zoneid=96; -- Ratatoskr
+UPDATE `mob_groups` SET minLevel=72, HP=7860, MP=7000 WHERE groupid=13722 AND zoneid=89; -- Sarcopsylla
+UPDATE `mob_groups` SET minLevel=83, maxLevel=83, HP=10800 WHERE groupid=4142 AND zoneid=89; -- Scitalis
+UPDATE `mob_groups` SET minLevel=83, maxLevel=83, HP=17000 WHERE groupid=13725 AND zoneid=90; -- Sugaar
+UPDATE `mob_groups` SET minLevel=83, maxLevel=83 WHERE groupid=32123 AND zoneid=137; -- Tikbalang
+UPDATE `mob_groups` SET minLevel=85, HP=20000, MP=20000 WHERE groupid=32124 AND zoneid=137; -- Zirnitra
+UPDATE `mob_pools` SET `immunity`=7 WHERE poolid=4697; -- Abatwa
+UPDATE `mob_pools` SET `animationsub`=8, `entityFlags`=641, `immunity`=7 WHERE poolid=5731; -- Belladonna
+UPDATE `mob_pools` SET `name_prefix`=32, `immunity`=7 WHERE poolid=5143; -- Buarainech
+UPDATE `mob_pools` SET `name_prefix`=0, `animationsub`=8, `entityFlags`=129 WHERE poolid=5546; -- Chaneque
+UPDATE `mob_pools` SET `name_prefix`=64, `animationsub`=8 WHERE poolid=5145; -- Citadel_Pipistrelles
+UPDATE `mob_pools` SET `modelid`=0x0000200100000000000000000000000000000000, `animationsub`=8, `entityFlags`=649, `immunity`=23, `aggro`=1 WHERE poolid=792; -- Coquecigrue
+UPDATE `mob_pools` SET `modelid`=0x0000280100000000000000000000000000000000, `immunity`=7, `mobType`=2 WHERE poolid=4681; -- Croque-mitaine
+UPDATE `mob_pools` SET `immunity`=39 WHERE poolid=4702; -- Delicieuse_Delphine
+UPDATE `mob_pools` SET `name_prefix`=32, `entityFlags`=153, `mobType`=2 WHERE poolid=4653; -- Drumskull
+UPDATE `mob_pools` SET `immunity`=1, `aggro`=1 WHERE poolid=1151; -- Dyinyinga
+UPDATE `mob_pools` SET `name_prefix`=32, `immunity`=7 WHERE poolid=5144; -- Elatha
+UPDATE `mob_pools` SET `name_prefix`=0, `entityFlags`=1153, `immunity`=7 WHERE poolid=4706; -- Emela-ntouka
+UPDATE `mob_pools` SET `immunity`=7, `mobType`=3 WHERE poolid=4655; -- Goblintrap
+UPDATE `mob_pools` SET `modelid`=0x0000A50100000000000000000000000000000000, `entityFlags`=131, `immunity`=23, `aggro`=1 WHERE poolid=1790; -- Graoully
+UPDATE `mob_pools` SET `name_prefix`=32, `immunity`=7 WHERE poolid=5151; -- Herensugue
+UPDATE `mob_pools` SET `name_prefix`=32, `entityFlags`=153, `immunity`=39 WHERE poolid=5725; -- Hyakinthos
+UPDATE `mob_pools` SET `name_prefix`=32, `animationsub`=8 WHERE poolid=5171; -- Judgmental_Julika
+UPDATE `mob_pools` SET `name_prefix`=32, `animationsub`=4 WHERE poolid=2251; -- Kinepikwa
+UPDATE `mob_pools` SET `name_prefix`=32, `mobType`=2 WHERE poolid=4869; -- Kotan-kor_Kamuy
+UPDATE `mob_pools` SET `name_prefix`=32, `immunity`=7 WHERE poolid=5177; -- Laelaps
+UPDATE `mob_pools` SET `animationsub`=8 WHERE poolid=2369; -- Lamina
+UPDATE `mob_pools` SET `name_prefix`=32, `immunity`=23, `mobType`=10, `true_detection`=1 WHERE poolid=4696; -- Lugh
+UPDATE `mob_pools` SET `sJob`=4, `name_prefix`=32, `animationsub`=8, `entityFlags`=537, `immunity`=23, `mobType`=2 WHERE poolid=4657; -- Melusine
+UPDATE `mob_pools` SET `modelid`=0x0000C60800000000000000000000000000000000, `animationsub`=16, `entityFlags`=131, `immunity`=7, `aggro`=1 WHERE poolid=2772; -- Muq_Shabeel
+UPDATE `mob_pools` SET `entityFlags`=129, `immunity`=23, `mobType`=3 WHERE poolid=4658; -- Myradrosh
+UPDATE `mob_pools` SET `immunity`=7, `mobType`=2 WHERE poolid=4682; -- Nommo
+UPDATE `mob_pools` SET `name_prefix`=32, `entityFlags`=157 WHERE poolid=7206; -- Pallas
+UPDATE `mob_pools` SET `name_prefix`=0, `immunity`=7 WHERE poolid=4710; -- Ramponneau
+UPDATE `mob_pools` SET `name_prefix`=32, `entityFlags`=153, `immunity`=7 WHERE poolid=4707; -- Ratatoskr
+UPDATE `mob_pools` SET `mJob`=6, `animationsub`=8, `entityFlags`=643, `true_detection`=0 WHERE poolid=4883; -- Sarcopsylla
+UPDATE `mob_pools` SET `name_prefix`=32, `mobType`=2 WHERE poolid=4680; -- Sugaar
+UPDATE `mob_pools` SET `cmbDelay`=480 WHERE poolid=4264; -- Vulkodlac
+UPDATE `mob_pools` SET `immunity`=7 WHERE poolid=5172; -- Warabouc
+UPDATE `mob_pools` SET `mJob`=3, `sJob`=3, `name_prefix`=34, `animationsub`=5, `entityFlags`=155, `immunity`=393, `links`=1, `true_detection`=1 WHERE poolid=4915; -- Zirnitra
