@@ -1,0 +1,599 @@
+zone_id,zone,name,status,nm_flag,lsb_data,kind,lsb_spawns,dsp_spawns,lsb_level,lsb_script,lsb_script_lines,dsp_script,lsb_drop_rows,dsp_drop_rows,lsb_zero_pos,dsp_zero_pos,lsb_ids,dsp_ids,discord_posts,id_held_by_in_dsp,category
+80,Southern_San_dOria_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17105022,,0,,other_named
+80,Southern_San_dOria_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17105237,,1,,other_named
+80,Southern_San_dOria_[S],Jagidbod_of_Clan_Reaper,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17105066,,0,,other_named
+80,Southern_San_dOria_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17105244,,0,,other_named
+80,Southern_San_dOria_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17105180,,0,,other_named
+80,Southern_San_dOria_[S],One-eyed_Gwajboj_S,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17105045,,0,,other_named
+81,East_Ronfaure_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17109479,,0,,other_named
+81,East_Ronfaure_[S],Ancilla_Beetle,IN_DSP_NO_SCRIPT,Y,full,,6,6,65-65,N,0,N,0,0,N,N,17109369 17109370 17109371 17109372,17109369 17109370 17109371 17109372,0,,other_named
+81,East_Ronfaure_[S],Capricornus,IN_DSP,Y,full,,1,1,82-82,Y,35,Y,1,1,Y,N,17109385,17109385,1,,voidwalker
+81,East_Ronfaure_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17109367,17109367,4,,other_named
+81,East_Ronfaure_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17109707,,1,,other_named
+81,East_Ronfaure_[S],Goblin_Picaroon,IN_DSP_NO_SCRIPT,Y,full,,5,6,56-59,N,0,N,0,4,N,N,17109359 17109360 17109361 17109362,17109358 17109359 17109360 17109361,0,,other_named
+81,East_Ronfaure_[S],Goblin_Picaroon_Large,DSP_ABSENT,Y,full,,1,0,56-59,N,0,N,0,0,N,N,17109358,,0,goblinpicaroon,other_named
+81,East_Ronfaure_[S],Goblintrap,IN_DSP_NO_SCRIPT,Y,full,,1,1,60-60,Y,14,N,1,0,N,N,17109296,17109296,0,,hunt_nm
+81,East_Ronfaure_[S],Jagidbod_of_Clan_Reaper,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,N,N,17109526,,0,,other_named
+81,East_Ronfaure_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17109714,,0,,other_named
+81,East_Ronfaure_[S],Krabkatoa,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,41,Y,N,17109383,17109383,1,,voidwalker
+81,East_Ronfaure_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17109650,,0,,other_named
+81,East_Ronfaure_[S],Melusine,IN_DSP_NO_SCRIPT,Y,full,,1,1,73-73,Y,27,N,2,1,N,N,17109147,17109147,0,,hunt_nm
+81,East_Ronfaure_[S],Myradrosh,IN_DSP_NO_SCRIPT,Y,full,,1,1,53-53,Y,28,N,1,3,N,N,17109235,17109235,0,,hunt_nm
+81,East_Ronfaure_[S],One-eyed_Gwajboj_S,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17109505,,0,,other_named
+81,East_Ronfaure_[S],Poisonhand_Gnadgad_S,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17109548,,0,,other_named
+81,East_Ronfaure_[S],Quagmire_Pugil,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17109386 17109387 17109388 17109389,17109386 17109387 17109388 17109389,1,,voidwalker
+81,East_Ronfaure_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17109357,17109357,11,,other_named
+81,East_Ronfaure_[S],Skogs_Fru,IN_DSP_NO_SCRIPT,Y,full,,1,1,60-65,Y,12,N,2,3,N,N,17109338,17109338,1,,hunt_nm
+81,East_Ronfaure_[S],Sunderclaw,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17109390 17109391 17109392 17109393,17109390 17109391 17109392 17109393,1,,voidwalker
+81,East_Ronfaure_[S],Yacumama,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17109384,17109384,0,,voidwalker
+81,East_Ronfaure_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17109382,17109382,1,,voidwalker
+82,Jugner_Forest_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17113586,17113586,0,alliedarmored,other_named
+82,Jugner_Forest_[S],Boll_Weevil,DSP_ABSENT,Y,full,,1,0,56-57,Y,32,N,1,0,N,N,17113332,,0,stagbeetle,hunt_nm
+82,Jugner_Forest_[S],Capricornus,IN_DSP,Y,full,,1,1,82-82,Y,35,Y,1,1,Y,N,17113492,17113492,1,,voidwalker
+82,Jugner_Forest_[S],CobraclawBuchz,DSP_ABSENT,N,none,,0,0,,N,0,Y,0,0,N,N,,,0,,other_named
+82,Jugner_Forest_[S],Cobraclaw_Buchzvotch,DSP_ABSENT,Y,template_only,,0,0,0-0,Y,13,N,0,0,Y,N,,,0,,other_named
+82,Jugner_Forest_[S],Cobraclaw_Buchzvotch_Large,IN_DSP_NO_SCRIPT,Y,full,battlefield,1,1,78-85,N,0,N,0,26,N,N,17113464,17113464,0,cobraclawbuchz,other_named
+82,Jugner_Forest_[S],Dark_Ixion,DSP_STUB_ROW,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17113468,17113468,4,,other_named
+82,Jugner_Forest_[S],Drumskull_Zogdregg,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-85,Y,21,N,2,0,N,N,17113381,17113381,0,drumskull,hunt_nm
+82,Jugner_Forest_[S],Eurytos,IN_DSP_NO_SCRIPT,Y,template_only,,0,1,0-0,N,0,N,0,0,Y,N,,17113814,1,,other_named
+82,Jugner_Forest_[S],FingerfilcherD,DSP_ABSENT,N,none,,0,0,,N,0,Y,0,0,N,N,,,0,,other_named
+82,Jugner_Forest_[S],Fingerfilcher_Dradzad,IN_DSP_NO_SCRIPT,N,full,,1,1,62-65,Y,12,N,0,0,N,N,17113462,17113462,0,fingerfilcherd,other_named
+82,Jugner_Forest_[S],Greater_Gnole,DSP_STUB_ROW,Y,full,,6,6,1-1,N,0,N,0,0,N,Y,17113470 17113471 17113472 17113473,17113470 17113471 17113472 17113473,0,,other_named
+82,Jugner_Forest_[S],Jagidbod_of_Clan_Reaper,DSP_STUB_ROW,Y,full,battlefield,1,1,0-0,N,0,N,0,0,N,N,17113633,17113633,0,jagidbodofcla,other_named
+82,Jugner_Forest_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,1-1,N,0,N,0,0,N,N,17113821,17113821,0,kaiserbehemoth,other_named
+82,Jugner_Forest_[S],Kholomodumo,IN_DSP,Y,full,,3,3,93-94,N,0,Y,0,0,N,N,17113826 17113827 17113828,17113826 17113827 17113828,1,,other_named
+82,Jugner_Forest_[S],Krabkatoa,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,41,Y,N,17113490,17113490,1,,voidwalker
+82,Jugner_Forest_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17113757,,0,maat,other_named
+82,Jugner_Forest_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17113612,17113612,0,oneeyedgwajbo,other_named
+82,Jugner_Forest_[S],Pixietrap,DSP_STUB_ROW,Y,full,,4,4,1-1,N,0,N,0,0,Y,Y,17113480 17113481 17113482 17113483,17113480 17113481 17113482 17113483,0,,other_named
+82,Jugner_Forest_[S],Quagmire_Pugil,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17113493 17113494 17113495 17113496,17113493 17113494 17113495 17113496,1,,voidwalker
+82,Jugner_Forest_[S],Steelbiter_Gudrud_S,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17113655,17113655,0,steelbitergudr,other_named
+82,Jugner_Forest_[S],Sunderclaw,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17113497 17113498 17113499 17113500,17113497 17113498 17113499 17113500,1,,voidwalker
+82,Jugner_Forest_[S],Voirloup,DSP_STUB_ROW,Y,full,,1,1,89-89,Y,38,N,1,0,N,Y,17113175,17113175,0,,hunt_nm
+82,Jugner_Forest_[S],Vulkodlac,DSP_STUB_ROW,Y,full,,1,1,74-78,Y,12,N,2,0,N,Y,17113463,17113463,0,,hunt_nm
+82,Jugner_Forest_[S],Yacumama,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17113491,17113491,0,,voidwalker
+82,Jugner_Forest_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17113489,17113489,1,,voidwalker
+82,Jugner_Forest_[S],Zmag_Ognjeni_Vuk,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,N,Y,17113469,17113469,0,,other_named
+83,Vunkerl_Inlet_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17117652,17117652,0,alliedarmored,other_named
+83,Vunkerl_Inlet_[S],Almops,IN_DSP_NO_SCRIPT,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17117561,17117561,0,,other_named
+83,Vunkerl_Inlet_[S],Big_Bang,DSP_STUB_ROW,Y,full,,1,1,75-75,Y,16,N,1,0,N,Y,17117349,17117349,0,,hunt_nm
+83,Vunkerl_Inlet_[S],Edonus,IN_DSP_NO_SCRIPT,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17117562,17117562,0,,other_named
+83,Vunkerl_Inlet_[S],Eurytos_Large,DSP_ABSENT,Y,full,,1,0,1-1,N,0,N,0,0,N,N,17117880,,0,eurytos,other_named
+83,Vunkerl_Inlet_[S],Gaunab,IN_DSP,Y,full,,3,3,98-99,N,0,Y,0,0,N,N,17117891 17117892 17117893,17117893 17117891 17117892,0,,other_named
+83,Vunkerl_Inlet_[S],Jagidbod_of_Clan_Reaper,DSP_STUB_ROW,Y,full,battlefield,1,1,0-0,N,0,N,0,0,N,N,17117699,17117699,0,jagidbodofcla,other_named
+83,Vunkerl_Inlet_[S],Jotunn_Ruffian,IN_DSP_NO_SCRIPT,Y,full,,6,6,1-1,N,0,N,0,0,Y,Y,17117554 17117555 17117556 17117557,17117554 17117555 17117556 17117557,0,,other_named
+83,Vunkerl_Inlet_[S],Judgmental_Julika,IN_DSP_NO_SCRIPT,Y,full,,1,1,82-82,Y,20,N,1,0,N,N,17117422,17117422,1,,hunt_nm
+83,Vunkerl_Inlet_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,1-1,N,0,N,0,0,Y,Y,17117887,17117887,0,kaiserbehemoth,other_named
+83,Vunkerl_Inlet_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17117823,,0,maat,other_named
+83,Vunkerl_Inlet_[S],Madthrasher_Zradbodd,IN_DSP_NO_SCRIPT,Y,full,,1,1,70-75,N,0,N,0,0,N,N,17117560,17117560,1,,other_named
+83,Vunkerl_Inlet_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,Y,Y,17117678,17117678,0,oneeyedgwajbo,other_named
+83,Vunkerl_Inlet_[S],Orcish_Hexspinner_past,IN_DSP_NO_SCRIPT,Y,full,,8,8,71-74,N,0,N,1,1,N,N,17117357 17117362 17117367 17117383,17117357 17117362 17117367 17117383,0,orcishhexspinner,other_named
+83,Vunkerl_Inlet_[S],Pallas,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,79,N,2,2,N,Y,17117250,17117250,2,,hunt_nm
+83,Vunkerl_Inlet_[S],Procrustes,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17117553,17117553,0,,other_named
+83,Vunkerl_Inlet_[S],Royal_Guard,IN_DSP_NO_SCRIPT,Y,full,,9,9,1-1,N,0,N,0,0,N,Y,17117568 17117569 17117570 17117571,17117568 17117569 17117570 17117571,0,,other_named
+83,Vunkerl_Inlet_[S],Three-eyed_Prozpuz_past,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,N,N,17117721,17117721,0,threeeyedproz,other_named
+83,Vunkerl_Inlet_[S],Valaineral_R_Davilles,IN_DSP_NO_SCRIPT,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17117567,17117567,0,,other_named
+83,Vunkerl_Inlet_[S],Warabouc,IN_DSP_NO_SCRIPT,Y,full,,1,1,72-73,Y,21,N,2,0,N,N,17117295,17117295,1,,hunt_nm
+84,Batallia_Downs_[S],Aither,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121715,17121715,0,,voidwalker
+84,Batallia_Downs_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17121808,,0,,other_named
+84,Batallia_Downs_[S],Beorht,IN_DSP,Y,full,,1,1,80-80,N,0,Y,0,0,Y,N,17121720,17121720,0,,other_named
+84,Batallia_Downs_[S],Beorth,DSP_ABSENT,N,script_only,,0,0,,Y,31,N,0,0,N,N,,,0,,voidwalker
+84,Batallia_Downs_[S],Burlibix_Brawnback,DSP_STUB_ROW,Y,full,,1,1,75-75,Y,16,N,1,0,N,Y,17121399,17121399,0,,hunt_nm
+84,Batallia_Downs_[S],Chaneque,IN_DSP,Y,full,,1,1,56-57,Y,24,Y,1,1,N,N,17121610,17121610,0,,hunt_nm
+84,Batallia_Downs_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17121697,17121697,4,,other_named
+84,Batallia_Downs_[S],Deorc,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121716,17121716,0,,voidwalker
+84,Batallia_Downs_[S],Dirtyhanded_Gochakzuk,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17121877,,2,,other_named
+84,Batallia_Downs_[S],Eorthe,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121717,17121717,0,,voidwalker
+84,Batallia_Downs_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,N,N,17122036,,1,,other_named
+84,Batallia_Downs_[S],Habergoass,DSP_STUB_ROW,Y,full,,1,1,64-64,Y,16,N,1,0,N,Y,17121603,17121603,0,,hunt_nm
+84,Batallia_Downs_[S],Jagidbod_of_Clan_Reaper,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,N,N,17121855,,0,,other_named
+84,Batallia_Downs_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17122043,,0,,other_named
+84,Batallia_Downs_[S],Kraken,IN_DSP_NO_SCRIPT,Y,none,,0,1,,N,0,N,0,2,N,Y,,17121285,3,,other_named
+84,Batallia_Downs_[S],Lacus,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121722,17121722,0,,voidwalker
+84,Batallia_Downs_[S],La_Velue,IN_DSP_NO_SCRIPT,Y,full,,1,1,62-67,Y,13,N,1,1,N,N,17121576,17121576,0,,hunt_nm
+84,Batallia_Downs_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17121979,,0,,other_named
+84,Batallia_Downs_[S],Menechme,DSP_ABSENT,Y,full,,1,0,150-150,N,0,N,0,0,N,N,17122047,,0,,other_named
+84,Batallia_Downs_[S],One-eyed_Gwajboj_S,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17121834,,0,,other_named
+84,Batallia_Downs_[S],Pruina,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121719,17121719,1,,voidwalker
+84,Batallia_Downs_[S],Puretos,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121718,17121718,0,,voidwalker
+84,Batallia_Downs_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,2,N,N,17121693,17121693,11,,other_named
+84,Batallia_Downs_[S],Skuld,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17121714,17121714,0,,voidwalker
+84,Batallia_Downs_[S],Taweret,IN_DSP_NO_SCRIPT,Y,full,,3,3,93-94,N,0,N,0,0,N,N,17122049 17122050 17122051,17122049 17122050 17122051,0,,other_named
+84,Batallia_Downs_[S],Thunor,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17121721,17121721,0,,voidwalker
+84,Batallia_Downs_[S],Urd,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17121713,17121713,0,,voidwalker
+84,Batallia_Downs_[S],Verthandi,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,5,Y,N,17121712,17121712,0,,voidwalker
+84,Batallia_Downs_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17121711,17121711,1,,voidwalker
+85,La_Vaule_[S],Agrios,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,12,N,3,3,N,N,17125663,17125663,0,,other_named
+85,La_Vaule_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17125777,17125777,0,alliedarmored,other_named
+85,La_Vaule_[S],All-Seeing_Onyx_Eye,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,12,N,3,3,N,N,17125661,17125661,0,allseeingonyx,other_named
+85,La_Vaule_[S],Ashmaker_Gotblut,DSP_ABSENT,N,script_only,,0,0,,Y,10,N,0,0,N,N,,,0,,other_named
+85,La_Vaule_[S],Ashmaker_Gotblut_past,IN_DSP_NO_SCRIPT,Y,full,,1,1,81-83,N,0,N,1,1,N,N,17125452,17125452,0,ashmakergotblu,other_named
+85,La_Vaule_[S],Cogtooth_Skagnogg,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,14,N,3,3,N,N,17125662,17125662,0,cogtoothskagno,other_named
+85,La_Vaule_[S],Coinbiter_Cjaknokk,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,14,N,3,3,N,N,17125654,17125654,0,coinbitercjakn,other_named
+85,La_Vaule_[S],Dirtyhanded_Gochakzuk,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17125873,17125873,2,dirtyhandedgoc,other_named
+85,La_Vaule_[S],Draketrader_Zlodgodd,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,55,N,3,3,N,N,17125655,17125655,1,draketraderzlo,other_named
+85,La_Vaule_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,N,0,N,0,0,Y,Y,17126042,17126042,1,,other_named
+85,La_Vaule_[S],Falsespinner_Bhudbrodd,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,14,N,3,3,N,N,17125664,17125664,0,falsespinnerbh,other_named
+85,La_Vaule_[S],Feeblescheme_Bhogbigg,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,14,N,3,3,N,N,17125656,17125656,0,feebleschemebh,other_named
+85,La_Vaule_[S],Galarhigg,IN_DSP_NO_SCRIPT,Y,full,battlefield,3,3,65-65,Y,53,N,0,0,N,N,17125681 17125682 17125683,17125681 17125682 17125683,0,,other_named
+85,La_Vaule_[S],Hawkeyed_Dnatbat,IN_DSP_NO_SCRIPT,Y,full,,1,1,81-81,Y,10,N,1,1,N,N,17125433,17125433,0,hawkeyeddnatba,other_named
+85,La_Vaule_[S],Jagidbod_of_Clan_Reaper,DSP_STUB_ROW,Y,full,battlefield,1,1,0-0,N,0,N,0,0,Y,Y,17125821,17125821,0,jagidbodofcla,other_named
+85,La_Vaule_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,Y,Y,17126049,17126049,0,kaiserbehemoth,other_named
+85,La_Vaule_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,N,N,17125985,,0,maat,other_named
+85,La_Vaule_[S],Morbol,IN_DSP_NO_SCRIPT,Y,full,,2,2,83-83,N,0,N,1,4,N,N,17125616 17125629,17125616 17125629,0,,other_named
+85,La_Vaule_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17125800,17125800,0,oneeyedgwajbo,other_named
+85,La_Vaule_[S],Orcish_Warlord_past,IN_DSP_NO_SCRIPT,Y,full,,18,18,78-81,N,0,N,1,2,N,N,17125475 17125482 17125491 17125497,17125475 17125482 17125491 17125497,0,orcishwarlord,other_named
+85,La_Vaule_[S],Poisonhand_Gnadgad_S,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17125843,17125843,0,poisonhandgnad,other_named
+85,La_Vaule_[S],Rugaroo,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,3,N,N,17125665,17125665,0,,other_named
+85,La_Vaule_[S],Shatterskull_Mippdapp,DSP_ABSENT,N,script_only,,0,0,,Y,10,N,0,0,N,N,,,0,,other_named
+85,La_Vaule_[S],Shatterskull_Mippdapp_LaVaule_S,IN_DSP_NO_SCRIPT,Y,full,,1,1,82-82,N,0,N,1,1,N,N,17125494,17125494,0,shatterskullmi,other_named
+85,La_Vaule_[S],Steelbiter_Gudrud,DSP_ABSENT,Y,template_only,,0,0,0-0,N,0,N,0,0,Y,N,,,1,,other_named
+85,La_Vaule_[S],Steelbiter_Gudrud_Large,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17125853,17125853,0,steelbitergudr,other_named
+85,La_Vaule_[S],Three-eyed_Prozpuz_past,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17125863,17125863,0,threeeyedproz,other_named
+87,Bastok_Markets_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17133697,,0,,other_named
+87,Bastok_Markets_[S],BiGho_Headtaker_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17133740,,0,,other_named
+87,Bastok_Markets_[S],BoDho_Hundredfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17133720,,0,,other_named
+87,Bastok_Markets_[S],DeVyu_Headhunter_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17133730,,0,,other_named
+87,Bastok_Markets_[S],DiDha_Adamantfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17133710,,0,,other_named
+87,Bastok_Markets_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17133909,,1,,other_named
+87,Bastok_Markets_[S],GoBhu_Herohunter,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17133750,,0,,other_named
+87,Bastok_Markets_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17133916,,0,,other_named
+87,Bastok_Markets_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,2,0,1-1,N,0,N,0,0,Y,N,17133852 17133924,,0,,other_named
+88,North_Gustaberg_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17138172,,0,,other_named
+88,North_Gustaberg_[S],Ankabut,DSP_STUB_ROW,Y,full,,1,1,50-53,Y,13,N,1,0,N,N,17137705,17137705,0,,hunt_nm
+88,North_Gustaberg_[S],BiGho_Headtaker_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17138218,,0,,other_named
+88,North_Gustaberg_[S],Blobdingnag,IN_DSP,Y,full,,1,1,85-85,Y,32,Y,8,41,Y,N,17138070,17138070,1,,voidwalker
+88,North_Gustaberg_[S],BoDho_Hundredfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17138198,,0,,other_named
+88,North_Gustaberg_[S],DeVyu_Headhunter_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17138208,,0,,other_named
+88,North_Gustaberg_[S],DiDha_Adamantfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17138188,,0,,other_named
+88,North_Gustaberg_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17138397,,1,,other_named
+88,North_Gustaberg_[S],Globster,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17138083 17138084 17138085 17138086,17138083 17138084 17138085 17138086,1,,voidwalker
+88,North_Gustaberg_[S],Gloomanita,IN_DSP_NO_SCRIPT,Y,full,,1,1,42-53,Y,21,N,2,3,N,N,17137821,17137821,0,,hunt_nm
+88,North_Gustaberg_[S],GoBhu_Herohunter,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17138228,,0,,other_named
+88,North_Gustaberg_[S],Goblin_Patrolman,IN_DSP_NO_SCRIPT,N,full,,2,2,56-59,Y,14,N,3,4,N,N,17137897 17137920,17137897 17137920,0,,other_named
+88,North_Gustaberg_[S],Goblin_Picaroon,IN_DSP_NO_SCRIPT,Y,full,,4,6,71-73,N,0,N,0,4,Y,N,17138043 17138044 17138045 17138047,17138042 17138043 17138044 17138045,0,,other_named
+88,North_Gustaberg_[S],Goblin_Picaroon_Large,DSP_ABSENT,Y,full,,2,0,71-73,N,0,N,0,0,N,N,17138042 17138046,,0,goblinpicaroon,other_named
+88,North_Gustaberg_[S],Ground_Guzzler,IN_DSP,Y,full,,4,4,80-80,Y,32,Y,0,0,Y,N,17138079 17138080 17138081 17138082,17138079 17138080 17138081 17138082,1,,voidwalker
+88,North_Gustaberg_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17138404,,0,,other_named
+88,North_Gustaberg_[S],Lamprey_Lord,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17138078,17138078,1,,voidwalker
+88,North_Gustaberg_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17138340,,0,,other_named
+88,North_Gustaberg_[S],Olgoi-Khorkhoi,DSP_STUB_ROW,Y,full,,1,1,53-54,Y,62,N,1,0,N,N,17137859,17137859,1,,hunt_nm
+88,North_Gustaberg_[S],Peaseblossom,DSP_STUB_ROW,Y,full,,1,1,74-74,Y,12,N,2,0,N,N,17137976,17137976,1,,hunt_nm
+88,North_Gustaberg_[S],Pixie_Impaler,IN_DSP_NO_SCRIPT,Y,full,,10,10,0-0,N,0,N,0,0,Y,Y,17138059 17138060 17138061 17138062,17138059 17138060 17138061 17138062,0,,other_named
+88,North_Gustaberg_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17138041,17138041,11,,other_named
+88,North_Gustaberg_[S],Septic_Boil,DSP_STUB_ROW,Y,full,,6,6,85-85,N,0,N,0,0,Y,Y,17138071 17138072 17138073 17138074,17138071 17138072 17138073 17138074,0,,other_named
+88,North_Gustaberg_[S],Shoggoth,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17138077,17138077,1,,voidwalker
+88,North_Gustaberg_[S],Stabnix_Skewerfinger,IN_DSP_NO_SCRIPT,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17138058,17138058,0,,other_named
+88,North_Gustaberg_[S],Time_Bomb,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17138415,,0,,other_named
+88,North_Gustaberg_[S],Ushumgal,IN_DSP,Y,full,,3,3,1-1,Y,10,Y,0,0,N,N,17138408 17138409 17138410,17138408 17138409 17138410,1,,other_named
+88,North_Gustaberg_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17138069,17138069,1,,voidwalker
+89,Grauberg_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17142213,17142213,0,alliedarmored,other_named
+89,Grauberg_[S],BiGho_Headtaker_past,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17142259,17142259,0,bighoheadtaker,other_named
+89,Grauberg_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17142239,17142239,0,,other_named
+89,Grauberg_[S],Cetus,DSP_ABSENT,Y,full,,1,0,150-150,N,0,N,0,0,N,N,17142452,,1,,other_named
+89,Grauberg_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17142112,17142112,4,,other_named
+89,Grauberg_[S],DeVyu_Headhunter_past,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17142249,17142249,0,devyuheadhunt,other_named
+89,Grauberg_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17142229,17142229,0,,other_named
+89,Grauberg_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,N,0,N,0,0,N,N,17142438,17142438,1,,other_named
+89,Grauberg_[S],GoBhu_Herohunter,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17142269,17142269,0,,other_named
+89,Grauberg_[S],Hippocentaur,IN_DSP_NO_SCRIPT,Y,full,,6,6,0-0,N,0,N,0,0,N,Y,17142114 17142115 17142116 17142117,17142114 17142115 17142116 17142117,0,,other_named
+89,Grauberg_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,N,N,17142445,17142445,0,kaiserbehemoth,other_named
+89,Grauberg_[S],Kotan-kor_Kamuy,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-80,Y,20,N,1,1,N,N,17141962,17141962,0,,hunt_nm
+89,Grauberg_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17142381,,0,maat,other_named
+89,Grauberg_[S],Migratory_Hippogryph,IN_DSP,Y,full,,1,1,45-45,Y,13,Y,0,0,N,N,17142108,17142108,0,,other_named
+89,Grauberg_[S],NoMho_Crimsonarmor_past,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17142279,17142279,0,nomhocrimson,other_named
+89,Grauberg_[S],Ocythoe,IN_DSP,Y,full,,3,3,90-95,N,0,Y,0,0,N,N,17142449 17142450 17142451,17142449 17142450 17142451,0,,other_named
+89,Grauberg_[S],Sarcopsylla,IN_DSP,Y,full,,1,1,72-72,Y,56,Y,1,0,N,N,17141872,17141872,1,,hunt_nm
+89,Grauberg_[S],Scitalis,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,38,N,3,3,N,N,17141979,17141979,0,,hunt_nm
+89,Grauberg_[S],Time_Bomb,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17142457,,0,,other_named
+89,Grauberg_[S],Vasiliceratops,DSP_STUB_ROW,Y,full,,1,1,88-89,Y,28,N,1,0,N,N,17141885,17141885,0,,hunt_nm
+90,Pashhow_Marshlands_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17146272,17146272,0,alliedarmored,other_named
+90,Pashhow_Marshlands_[S],BiGho_Headtaker_past,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,Y,Y,17146318,17146318,0,bighoheadtaker,other_named
+90,Pashhow_Marshlands_[S],Blobdingnag,IN_DSP,Y,full,,1,1,85-85,Y,32,Y,8,41,Y,N,17146170,17146170,1,,voidwalker
+90,Pashhow_Marshlands_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,Y,Y,17146298,17146298,0,,other_named
+90,Pashhow_Marshlands_[S],Croque-Mitaine,IN_DSP_NO_SCRIPT,Y,full,,1,1,78-78,Y,12,N,0,0,N,N,17145965,17145965,1,,hunt_nm
+90,Pashhow_Marshlands_[S],DeVyu_Headhunter_past,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,N,N,17146308,17146308,0,devyuheadhunter,other_named
+90,Pashhow_Marshlands_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,N,N,17146288,17146288,0,,other_named
+90,Pashhow_Marshlands_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,N,17146499,17146499,1,,other_named
+90,Pashhow_Marshlands_[S],GiGhi_Rockchopper,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17146338,17146338,0,,other_named
+90,Pashhow_Marshlands_[S],GiGhis_Peiste,DSP_STUB_ROW,N,full,,2,2,70-70,Y,10,N,0,0,N,Y,17146339 17146340,17146339 17146340,0,,other_named
+90,Pashhow_Marshlands_[S],Globster,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17146183 17146184 17146185 17146186,17146183 17146184 17146185 17146186,1,,voidwalker
+90,Pashhow_Marshlands_[S],GoBhu_Herohunter,DSP_STUB_ROW,Y,full,,1,1,60-60,N,0,N,0,0,Y,Y,17146328,17146328,0,,other_named
+90,Pashhow_Marshlands_[S],Goblin_Guerrilla,IN_DSP_NO_SCRIPT,N,full,,2,2,66-69,Y,15,N,3,4,N,N,17145878 17145918,17145878 17145918,0,,other_named
+90,Pashhow_Marshlands_[S],Groot_Slang,IN_DSP_NO_SCRIPT,N,full,,1,1,1-1,Y,10,N,0,0,Y,Y,17146151,17146151,0,,other_named
+90,Pashhow_Marshlands_[S],Ground_Guzzler,IN_DSP,Y,full,,4,4,80-80,Y,32,Y,0,0,Y,N,17146179 17146180 17146181 17146182,17146179 17146180 17146181 17146182,1,,voidwalker
+90,Pashhow_Marshlands_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,1-1,N,0,N,0,0,Y,Y,17146506,17146506,0,kaiserbehemoth,other_named
+90,Pashhow_Marshlands_[S],Kinepikwa,IN_DSP_NO_SCRIPT,Y,full,,1,1,57-79,Y,21,N,3,2,N,N,17146147,17146147,0,,hunt_nm
+90,Pashhow_Marshlands_[S],Lamprey_Lord,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17146178,17146178,1,,voidwalker
+90,Pashhow_Marshlands_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17146442,,0,maat,other_named
+90,Pashhow_Marshlands_[S],Melancholic_Moira,IN_DSP,Y,full,,3,3,92-95,N,0,Y,0,0,N,N,17146510 17146511 17146512,17146510 17146511 17146512,1,,other_named
+90,Pashhow_Marshlands_[S],Nommo,IN_DSP_NO_SCRIPT,Y,full,,1,1,88-88,Y,21,N,1,0,N,N,17146012,17146012,0,,hunt_nm
+90,Pashhow_Marshlands_[S],Ruby_Quadav_past,IN_DSP_NO_SCRIPT,Y,full,,7,7,71-74,N,0,N,2,4,N,N,17145942 17145982 17145996 17146019,17145942 17145982 17145996 17146019,0,rubyquadav,other_named
+90,Pashhow_Marshlands_[S],Septic_Boil,DSP_STUB_ROW,Y,full,,6,6,85-85,N,0,N,0,0,Y,Y,17146171 17146172 17146173 17146174,17146171 17146172 17146173 17146174,0,,other_named
+90,Pashhow_Marshlands_[S],Shoggoth,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17146177,17146177,1,,voidwalker
+90,Pashhow_Marshlands_[S],Sugaar,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,43,N,1,1,N,N,17145867,17145867,1,,hunt_nm
+90,Pashhow_Marshlands_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17146169,17146169,1,,voidwalker
+91,Rolanberry_Fields_[S],AaBho_Slashburner,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,N,N,17150329,17150329,0,aabhoslashb,other_named
+91,Rolanberry_Fields_[S],Agathos,IN_DSP_NO_SCRIPT,Y,full,,3,3,95-96,N,0,N,0,0,N,N,17150669 17150670 17150671,17150669 17150670 17150671,0,,other_named
+91,Rolanberry_Fields_[S],Aither,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150339,17150339,0,,voidwalker
+91,Rolanberry_Fields_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17150432,,0,,other_named
+91,Rolanberry_Fields_[S],Beorht,IN_DSP,Y,full,,1,1,80-80,N,0,Y,0,0,Y,N,17150344,17150344,0,,other_named
+91,Rolanberry_Fields_[S],Beorth,DSP_ABSENT,N,script_only,,0,0,,Y,31,N,0,0,N,N,,,0,,voidwalker
+91,Rolanberry_Fields_[S],BiGho_Headtaker_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17150478,,0,,other_named
+91,Rolanberry_Fields_[S],BoDho_Hundredfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17150458,,0,,other_named
+91,Rolanberry_Fields_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17150321,17150321,4,,other_named
+91,Rolanberry_Fields_[S],Delicieuse_Delphine,IN_DSP_NO_SCRIPT,Y,full,,1,1,72-73,Y,47,N,1,0,N,N,17150280,17150280,0,,hunt_nm
+91,Rolanberry_Fields_[S],Deorc,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150340,17150340,0,,voidwalker
+91,Rolanberry_Fields_[S],DeVyu_Headhunter_past,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17150468,,0,,other_named
+91,Rolanberry_Fields_[S],DiDha_Adamantfist,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,N,N,17150448,,0,,other_named
+91,Rolanberry_Fields_[S],Dyinyinga,DSP_ABSENT,Y,full,,1,0,65-68,Y,61,N,2,0,N,N,17150047,,0,,hunt_nm
+91,Rolanberry_Fields_[S],Eorthe,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150341,17150341,0,,voidwalker
+91,Rolanberry_Fields_[S],Erle,DSP_STUB_ROW,Y,full,,1,1,62-62,Y,33,N,1,0,N,Y,17150081,17150081,0,,hunt_nm
+91,Rolanberry_Fields_[S],Eurytos_Large,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17150658,,0,,other_named
+91,Rolanberry_Fields_[S],GoBhu_Herohunter,DSP_ABSENT,Y,full,,1,0,75-80,N,0,N,0,0,Y,N,17150488,,0,,other_named
+91,Rolanberry_Fields_[S],GuDho_Staggershell,DSP_ABSENT,Y,full,,1,0,67-72,N,0,N,0,0,Y,N,17150499,,0,,other_named
+91,Rolanberry_Fields_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17150665,,0,,other_named
+91,Rolanberry_Fields_[S],Lacus,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150346,17150346,0,,voidwalker
+91,Rolanberry_Fields_[S],Lamina,IN_DSP_NO_SCRIPT,Y,full,,1,1,57-58,Y,58,N,1,1,N,N,17149986,17149986,0,,hunt_nm
+91,Rolanberry_Fields_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,66-66,N,0,N,0,0,N,N,17150601,,0,,other_named
+91,Rolanberry_Fields_[S],Pruina,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150343,17150343,1,,voidwalker
+91,Rolanberry_Fields_[S],Puretos,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150342,17150342,0,,voidwalker
+91,Rolanberry_Fields_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17150317,17150317,11,,other_named
+91,Rolanberry_Fields_[S],Skuld,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17150338,17150338,0,,voidwalker
+91,Rolanberry_Fields_[S],Thunor,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17150345,17150345,0,,voidwalker
+91,Rolanberry_Fields_[S],Urd,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17150337,17150337,0,,voidwalker
+91,Rolanberry_Fields_[S],Verthandi,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,5,Y,N,17150336,17150336,0,,voidwalker
+91,Rolanberry_Fields_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17150335,17150335,1,,voidwalker
+92,Beadeaux_[S],Adaman_Quadav_past,IN_DSP_NO_SCRIPT,Y,full,,16,16,77-79,N,0,N,2,4,N,N,17154068 17154074 17154085 17154103,17154068 17154074 17154085 17154103,0,adamanquadav,other_named
+92,Beadeaux_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17154480,17154480,0,alliedarmored,other_named
+92,Beadeaux_[S],BaTho_Mercifulheart,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-81,Y,10,N,3,0,N,N,17154148,17154148,0,,other_named
+92,Beadeaux_[S],BiGho_Headtaker_past,DSP_STUB_ROW,Y,full,,1,1,69-69,N,0,N,0,0,N,Y,17154523,17154523,0,bighoheadtaker,other_named
+92,Beadeaux_[S],Blifnix_Oilycheeks,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,3,N,N,17154364,17154364,1,,other_named
+92,Beadeaux_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17154503,17154503,0,,other_named
+92,Beadeaux_[S],Bres,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,3,N,N,17154357,17154357,1,,other_named
+92,Beadeaux_[S],DaDha_Hundredmask,IN_DSP,Y,full,,1,1,80-81,Y,16,Y,1,0,N,N,17154195,17154195,0,,other_named
+92,Beadeaux_[S],DeVyu_Headhunter_past,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17154513,17154513,0,devyuheadhunter,other_named
+92,Beadeaux_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17154493,17154493,0,,other_named
+92,Beadeaux_[S],DiZho_Spongeshell,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,0,N,N,17154358,17154358,0,,other_named
+92,Beadeaux_[S],EaTho_Cruelheart,DSP_ABSENT,N,script_only,,0,0,,Y,10,N,0,0,N,N,,,0,,other_named
+92,Beadeaux_[S],EaTho_Cruelheart_past,IN_DSP_NO_SCRIPT,Y,full,,1,1,78-78,N,0,N,3,0,N,N,17154069,17154069,0,eathocruelheart,other_named
+92,Beadeaux_[S],Eurytos_Beadeaux_S,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17154745,,0,eurytos,other_named
+92,Beadeaux_[S],GaLhu_Nevermolt,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,0,N,N,17154356,17154356,0,,other_named
+92,Beadeaux_[S],GiGhi_Rockchopper,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17154563,17154563,0,,other_named
+92,Beadeaux_[S],GiGhis_Peiste,DSP_STUB_ROW,N,full,,2,2,60-64,Y,10,N,0,0,Y,Y,17154564 17154565,17154564 17154565,0,,other_named
+92,Beadeaux_[S],GoBhu_Herohunter,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,Y,17154533,17154533,0,,other_named
+92,Beadeaux_[S],GuDho_Staggershell,DSP_STUB_ROW,Y,full,,1,1,67-72,N,0,N,0,0,Y,Y,17154576,17154576,0,gudhostaggers,other_named
+92,Beadeaux_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,Y,Y,17154752,17154752,0,kaiserbehemoth,other_named
+92,Beadeaux_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,139-139,N,0,N,0,0,N,N,17154688,,0,maat,other_named
+92,Beadeaux_[S],MuNhi_Thimbletail,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,0,N,N,17154360,17154360,0,,other_named
+92,Beadeaux_[S],NoMho_Crimsonarmor_past,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17154553,17154553,0,nomhocrimson,other_named
+92,Beadeaux_[S],Observant_Zekka,IN_DSP,Y,full,,1,1,83-83,Y,11,Y,3,3,N,N,17154359,17154359,1,,other_named
+92,Beadeaux_[S],RaDha_Scarscute,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,0,N,N,17154371,17154371,0,,other_named
+92,Beadeaux_[S],Seneschal_Imp,DSP_ABSENT,N,script_only,,0,0,,Y,10,Y,0,0,N,N,,,1,,other_named
+92,Beadeaux_[S],VaGho_Bloodbasked,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,N,0,N,3,0,N,N,17154370,17154370,0,,other_named
+92,Beadeaux_[S],ZaDha_Adamantking_BS,DSP_STUB_ROW,Y,full,,6,6,0-0,N,0,N,0,0,N,N,17154372 17154377 17154382 17154387,17154372 17154377 17154382 17154387,0,zadhaadamantking,other_named
+94,Windurst_Waters_[S],Ace_of_Batons,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17162298,,0,,other_named
+94,Windurst_Waters_[S],Ace_of_Coins,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17162300,,0,,other_named
+94,Windurst_Waters_[S],Ace_of_Cups,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,N,N,17162297,,0,,other_named
+94,Windurst_Waters_[S],Ace_of_Swords,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,N,N,17162299,,0,,other_named
+94,Windurst_Waters_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17162383,,0,,other_named
+94,Windurst_Waters_[S],Eurytos,DSP_ABSENT,Y,full,,1,0,75-75,N,0,N,0,0,Y,N,17162599,,1,,other_named
+94,Windurst_Waters_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,N,N,17162606,,0,,other_named
+94,Windurst_Waters_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,2,0,1-1,N,0,N,0,0,Y,N,17162542 17162614,,0,,other_named
+94,Windurst_Waters_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17162410,,0,,other_named
+95,West_Sarutabaruta_[S],Ace_of_Batons,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17166836,17166836,0,,other_named
+95,West_Sarutabaruta_[S],Ace_of_Coins,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17166838,17166838,0,,other_named
+95,West_Sarutabaruta_[S],Ace_of_Cups,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17166835,17166835,0,,other_named
+95,West_Sarutabaruta_[S],Ace_of_Swords,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17166837,17166837,0,,other_named
+95,West_Sarutabaruta_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,Y,Y,17166873,17166873,0,alliedarmored,other_named
+95,West_Sarutabaruta_[S],Belladonna,IN_DSP_NO_SCRIPT,Y,full,,1,1,53-54,Y,20,N,1,1,N,N,17166441,17166441,0,,hunt_nm
+95,West_Sarutabaruta_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17166730,17166730,4,,other_named
+95,West_Sarutabaruta_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,Y,Y,17167102,17167102,1,,other_named
+95,West_Sarutabaruta_[S],Farruca_Fly,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17166769,17166769,2,,voidwalker
+95,West_Sarutabaruta_[S],Goblin_Picaroon,IN_DSP_NO_SCRIPT,Y,full,,5,6,57-62,N,0,N,0,0,Y,N,17166722 17166723 17166724 17166725,17166721 17166722 17166723 17166724,0,,other_named
+95,West_Sarutabaruta_[S],Goblin_Picaroon_Large,DSP_ABSENT,Y,full,,1,0,57-62,N,0,N,0,0,N,N,17166721,,0,goblinpicaroon,other_named
+95,West_Sarutabaruta_[S],Jeduah,IN_DSP_NO_SCRIPT,Y,full,,1,1,17-18,Y,12,N,2,2,N,N,17166543,17166543,0,,hunt_nm
+95,West_Sarutabaruta_[S],Jyeshtha,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17166770,17166770,2,,voidwalker
+95,West_Sarutabaruta_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17167109,17167109,0,kaiserbehemoth,other_named
+95,West_Sarutabaruta_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,70-70,N,0,N,0,0,Y,N,17167045,,0,maat,other_named
+95,West_Sarutabaruta_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17166903,,0,mooouztheswiftblade,other_named
+95,West_Sarutabaruta_[S],Orcus,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,7,40,Y,N,17166768,17166768,1,,voidwalker
+95,West_Sarutabaruta_[S],Raker_Bee,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17166775 17166776 17166777 17166778,17166775 17166776 17166777 17166778,1,,voidwalker
+95,West_Sarutabaruta_[S],Ramponneau,IN_DSP,Y,full,,1,1,47-54,Y,36,Y,1,1,N,N,17166705,17166705,0,,hunt_nm
+95,West_Sarutabaruta_[S],Rummager_Beetle,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17166771 17166772 17166773 17166774,17166771 17166772 17166773 17166774,0,,voidwalker
+95,West_Sarutabaruta_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17166720,17166720,11,,other_named
+95,West_Sarutabaruta_[S],Tiffenotte,DSP_STUB_ROW,Y,full,,1,1,72-72,Y,16,N,2,0,N,Y,17166669,17166669,0,,hunt_nm
+95,West_Sarutabaruta_[S],Vuu_Puqu_the_Beguiler_S,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17166943,17166943,0,vuupuquthebe,other_named
+95,West_Sarutabaruta_[S],Yagudo_Mendicant,DSP_ABSENT,N,script_only,,0,0,,Y,14,N,0,0,N,N,,,0,,other_named
+95,West_Sarutabaruta_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17166767,17166767,1,,voidwalker
+96,Fort_Karugo-Narugo_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,Y,Y,17170762,17170762,0,alliedarmored,other_named
+96,Fort_Karugo-Narugo_[S],Dark_Ixion,IN_DSP,Y,full,,1,1,85-85,Y,52,Y,5,0,N,N,17170649,17170649,4,,other_named
+96,Fort_Karugo-Narugo_[S],Demoiselle_Desolee,DSP_STUB_ROW,Y,full,,1,1,83-84,Y,28,N,1,0,N,Y,17170569,17170569,0,,hunt_nm
+96,Fort_Karugo-Narugo_[S],Emela-ntouka,IN_DSP_NO_SCRIPT,Y,full,,1,1,52-52,Y,44,N,1,0,N,N,17170594,17170594,1,,hunt_nm
+96,Fort_Karugo-Narugo_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17170993,17170993,1,,other_named
+96,Fort_Karugo-Narugo_[S],Honey_Fly,IN_DSP_NO_SCRIPT,Y,full,,6,6,1-1,N,0,N,0,0,Y,Y,17170651 17170652 17170653 17170654,17170651 17170652 17170653 17170654,0,,other_named
+96,Fort_Karugo-Narugo_[S],Kaiser_Behemoth_A,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,Y,Y,17171000,17171000,0,kaiserbehemoth,other_named
+96,Fort_Karugo-Narugo_[S],Kalasutrax,IN_DSP,Y,full,,3,3,96-98,N,0,Y,0,0,N,N,17171004 17171005 17171006,17171004 17171005 17171006,0,,other_named
+96,Fort_Karugo-Narugo_[S],Kirtimukha,IN_DSP_NO_SCRIPT,Y,full,,1,1,65-65,Y,16,N,3,3,N,N,17170499,17170499,0,,hunt_nm
+96,Fort_Karugo-Narugo_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,70-70,N,0,N,0,0,Y,N,17170936,,0,maat,other_named
+96,Fort_Karugo-Narugo_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17170792,,0,mooouztheswiftblade,other_named
+96,Fort_Karugo-Narugo_[S],Ratatoskr,IN_DSP_NO_SCRIPT,Y,full,,1,1,55-58,Y,13,N,1,0,N,N,17170475,17170475,0,,hunt_nm
+96,Fort_Karugo-Narugo_[S],Tartalo,IN_DSP_NO_SCRIPT,Y,full,,2,2,1-1,N,0,N,0,0,N,Y,17170660 17170661,17170660 17170661,0,,other_named
+96,Fort_Karugo-Narugo_[S],Yuu_Mjuu_the_Awakened,DSP_STUB_ROW,Y,full,,1,1,69-69,N,0,N,0,0,N,Y,17170832,17170832,0,yuumjuutheaw,other_named
+97,Meriphataud_Mountains_[S],Akupara,IN_DSP,Y,full,,3,3,92-95,N,0,Y,0,0,N,N,17175250 17175251 17175252,17175251 17175252 17175250,2,,other_named
+97,Meriphataud_Mountains_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,Y,Y,17175008,17175008,0,alliedarmored,other_named
+97,Meriphataud_Mountains_[S],Bloodlapper,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-80,Y,20,N,2,2,N,N,17174889,17174889,1,,hunt_nm
+97,Meriphataud_Mountains_[S],Brummbar,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17174893,17174893,0,,other_named
+97,Meriphataud_Mountains_[S],Brummer,IN_DSP_NO_SCRIPT,Y,full,,6,6,1-1,N,0,N,0,0,Y,Y,17174894 17174895 17174896 17174897,17174894 17174895 17174896 17174897,0,,other_named
+97,Meriphataud_Mountains_[S],Centipedal_Centruroides,DSP_STUB_ROW,Y,full,,1,1,81-83,Y,22,N,1,0,N,Y,17174709,17174709,0,,hunt_nm
+97,Meriphataud_Mountains_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,N,17175239,17175239,1,,other_named
+97,Meriphataud_Mountains_[S],Farruca_Fly,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17174908,17174908,2,,voidwalker
+97,Meriphataud_Mountains_[S],Hemodrosophila,DSP_STUB_ROW,Y,full,,1,1,0-0,Y,12,N,1,0,N,Y,17174682,17174682,0,,hunt_nm
+97,Meriphataud_Mountains_[S],Jyeshtha,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17174909,17174909,2,,voidwalker
+97,Meriphataud_Mountains_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,70-70,N,0,N,0,0,N,N,17175246,17175246,0,kaiserbehemoth,other_named
+97,Meriphataud_Mountains_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,70-70,N,0,N,0,0,Y,N,17175182,,0,maat,other_named
+97,Meriphataud_Mountains_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17175038,,0,mooouztheswiftblade,other_named
+97,Meriphataud_Mountains_[S],Muq_Shabeel,IN_DSP_NO_SCRIPT,Y,full,,1,1,72-72,Y,12,N,2,0,N,Y,17174561,17174561,1,,hunt_nm
+97,Meriphataud_Mountains_[S],Orcus,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,7,40,Y,N,17174907,17174907,1,,voidwalker
+97,Meriphataud_Mountains_[S],Raker_Bee,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17174914 17174915 17174916 17174917,17174914 17174915 17174916 17174917,1,,voidwalker
+97,Meriphataud_Mountains_[S],Rummager_Beetle,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17174910 17174911 17174912 17174913,17174910 17174911 17174912 17174913,0,,voidwalker
+97,Meriphataud_Mountains_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17174888,17174888,11,,other_named
+97,Meriphataud_Mountains_[S],Yagudo_Prioress,IN_DSP_NO_SCRIPT,N,full,,2,2,76-79,Y,14,N,2,3,N,N,17174530 17174537,17174530 17174537,0,,other_named
+97,Meriphataud_Mountains_[S],Yagudos_Elemental,IN_DSP_NO_SCRIPT,N,full,,2,2,71-73,Y,21,N,0,0,N,N,17174531 17174538,17174531 17174538,0,,other_named
+97,Meriphataud_Mountains_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17174906,17174906,1,,voidwalker
+98,Sauromugue_Champaign_[S],Aither,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178925,17178925,0,,voidwalker
+98,Sauromugue_Champaign_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17179023,17179023,0,alliedarmored,other_named
+98,Sauromugue_Champaign_[S],Balam-Quitz,IN_DSP_NO_SCRIPT,Y,full,,1,1,69-75,Y,12,N,3,3,N,N,17178803,17178803,0,,hunt_nm
+98,Sauromugue_Champaign_[S],Beorht,IN_DSP,Y,full,,1,1,80-80,N,0,Y,0,0,Y,N,17178930,17178930,0,,other_named
+98,Sauromugue_Champaign_[S],Beorth,DSP_ABSENT,N,script_only,,0,0,,Y,31,N,0,0,N,N,,,0,,voidwalker
+98,Sauromugue_Champaign_[S],Cinderwing,IN_DSP_NO_SCRIPT,Y,full,,4,4,1-1,N,0,N,0,0,Y,Y,17178913 17178914 17178915 17178916,17178913 17178914 17178915 17178916,0,,other_named
+98,Sauromugue_Champaign_[S],Coquecigrue,IN_DSP_NO_SCRIPT,Y,full,,1,1,68-68,Y,34,N,1,1,N,Y,17178689,17178689,1,,hunt_nm
+98,Sauromugue_Champaign_[S],Deorc,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178926,17178926,0,,voidwalker
+98,Sauromugue_Champaign_[S],Eorthe,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178927,17178927,0,,voidwalker
+98,Sauromugue_Champaign_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,N,17179252,17179252,1,,other_named
+98,Sauromugue_Champaign_[S],Gorebeak,IN_DSP_NO_SCRIPT,Y,full,,4,4,1-1,N,0,N,0,0,Y,Y,17178917 17178918 17178919 17178920,17178917 17178918 17178919 17178920,0,,other_named
+98,Sauromugue_Champaign_[S],Gugalanna,IN_DSP_NO_SCRIPT,Y,full,,3,3,92-94,N,0,N,0,0,N,N,17179263 17179264 17179265,17179265 17179263 17179264,1,,other_named
+98,Sauromugue_Champaign_[S],Herensugue,IN_DSP_NO_SCRIPT,Y,full,,1,1,63-64,Y,21,N,1,0,N,N,17178763,17178763,0,,hunt_nm
+98,Sauromugue_Champaign_[S],Hyakinthos,IN_DSP_NO_SCRIPT,Y,full,,1,1,58-59,Y,33,N,1,1,N,N,17178885,17178885,0,,hunt_nm
+98,Sauromugue_Champaign_[S],Iqi-Balam,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17178905,17178905,0,,other_named
+98,Sauromugue_Champaign_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,1-1,N,0,N,0,0,Y,Y,17179259,17179259,0,kaiserbehemoth,other_named
+98,Sauromugue_Champaign_[S],Lacus,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178932,17178932,0,,voidwalker
+98,Sauromugue_Champaign_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17179195,,0,maat,other_named
+98,Sauromugue_Champaign_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,N,N,17179053,,0,mooouztheswiftblade,other_named
+98,Sauromugue_Champaign_[S],Pruina,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178929,17178929,1,,voidwalker
+98,Sauromugue_Champaign_[S],Puretos,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178928,17178928,0,,voidwalker
+98,Sauromugue_Champaign_[S],Sandworm,IN_DSP,Y,full,,1,1,85-85,Y,13,Y,0,0,N,N,17178901,17178901,11,,other_named
+98,Sauromugue_Champaign_[S],Skuld,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17178924,17178924,0,,voidwalker
+98,Sauromugue_Champaign_[S],Tabar_Beak,DSP_ABSENT,N,script_only,,0,0,,Y,18,N,0,0,N,N,,,0,,other_named
+98,Sauromugue_Champaign_[S],Thunor,IN_DSP,Y,full,,1,1,80-80,Y,31,Y,0,0,Y,N,17178931,17178931,0,,voidwalker
+98,Sauromugue_Champaign_[S],Time_Bomb,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17179269,,0,,other_named
+98,Sauromugue_Champaign_[S],Urd,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17178923,17178923,0,,voidwalker
+98,Sauromugue_Champaign_[S],Verthandi,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,5,Y,N,17178922,17178922,0,,voidwalker
+98,Sauromugue_Champaign_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17178921,17178921,1,,voidwalker
+99,Castle_Oztroja_[S],Aa_Xalmo_the_Savage,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-84,Y,17,N,1,1,N,N,17182843,17182843,1,,other_named
+99,Castle_Oztroja_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17183160,17183160,0,alliedarmored,other_named
+99,Castle_Oztroja_[S],Asterion,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-85,Y,33,N,3,3,N,N,17183037,17183037,1,,other_named
+99,Castle_Oztroja_[S],Dee_Zelko_the_Esoteric,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,41,N,3,3,N,N,17183031,17183031,1,,other_named
+99,Castle_Oztroja_[S],Duu_Masa_the_Onecut,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-80,Y,25,N,2,1,N,Y,17182790,17182790,0,,other_named
+99,Castle_Oztroja_[S],Duu_Nazo_the_Spryfooted,IN_DSP_NO_SCRIPT,Y,full,,4,4,83-83,Y,14,N,0,0,N,N,17183043 17183044 17183045 17183046,17183043 17183044 17183045 17183046,0,,other_named
+99,Castle_Oztroja_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,N,0,N,0,0,Y,Y,17183432,17183435,1,ancientroyalknight,other_named
+99,Castle_Oztroja_[S],Fleshgnasher,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-85,Y,18,N,3,3,N,N,17183034,17183034,1,,other_named
+99,Castle_Oztroja_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,60-60,N,0,N,0,0,Y,N,17183439,,0,poroggoservant,other_named
+99,Castle_Oztroja_[S],Loo_Kutto_the_Pensive,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,32,N,3,3,N,N,17183033,17183033,0,,other_named
+99,Castle_Oztroja_[S],Maa_Illmu_the_Bestower,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,25,N,3,3,N,N,17183036,17183036,0,,other_named
+99,Castle_Oztroja_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17183375,,0,dalzakk,other_named
+99,Castle_Oztroja_[S],Marquis_Forneus,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-85,Y,18,N,3,3,N,N,17183032,17183032,1,,other_named
+99,Castle_Oztroja_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17183187,,0,divinetemplar,other_named
+99,Castle_Oztroja_[S],Odontotyrannus,IN_DSP_NO_SCRIPT,Y,full,fished,1,1,52-52,N,0,N,0,0,Y,Y,17182721,17182721,0,,other_named
+99,Castle_Oztroja_[S],Suu_Xicu_the_Cantabile,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,90,N,3,3,N,N,17183038,17183038,1,,other_named
+99,Castle_Oztroja_[S],Tzee_Xicu_the_Manifest,DSP_STUB_ROW,Y,full,,6,6,0-0,N,0,N,0,0,N,N,17183062 17183068 17183074 17183443,17183062 17183068 17183074 17183447,1,ferreouscoffin tzeexicuselemental,other_named
+99,Castle_Oztroja_[S],Vee_Ladu_the_Titterer,IN_DSP_NO_SCRIPT,Y,full,,1,5,83-83,Y,26,N,3,3,N,N,17183035,17183035 17183039 17183040 17183041,1,,other_named
+99,Castle_Oztroja_[S],Vee_Ladu_the_Titterer_2,DSP_ABSENT,Y,full,,4,0,83-83,N,0,N,0,0,N,N,17183039 17183040 17183041 17183042,,0,veeladuthetitterer,other_named
+99,Castle_Oztroja_[S],Vuu_Puqu_the_Beguiler_S,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17183227,,0,pleniluneronin,other_named
+99,Castle_Oztroja_[S],Yuu_Mjuu_the_Awakened,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17183237,,0,divineinspirer,other_named
+99,Castle_Oztroja_[S],Zhuu_Buxu_the_Silent,DSP_ABSENT,N,script_only,,0,0,,Y,10,N,0,0,N,N,,,1,,other_named
+99,Castle_Oztroja_[S],Zhuu_Buxu_the_Silent_COS,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-84,N,0,N,2,34,N,Y,17182813,17182813,0,zhuubuxuthesilent,other_named
+136,Beaucedine_Glacier_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17334674,17334674,0,alliedarmored,other_named
+136,Beaucedine_Glacier_[S],Amphiptere,IN_DSP,Y,full,,3,3,82-84,Y,10,Y,3,5,N,N,17334337 17334380 17334539,17334337 17334380 17334539,2,,other_named
+136,Beaucedine_Glacier_[S],Astika,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17334548,17334548,0,,other_named
+136,Beaucedine_Glacier_[S],Becut,DSP_STUB_ROW,N,script_only,,0,1,,Y,12,N,0,0,N,Y,,17334356,0,,hunt_nm
+136,Beaucedine_Glacier_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17334717,17334717,0,bodhohundredf,other_named
+136,Beaucedine_Glacier_[S],Came-cruse,DSP_STUB_ROW,Y,full,,1,1,82-82,Y,12,N,2,0,N,Y,17334523,17334523,0,,hunt_nm
+136,Beaucedine_Glacier_[S],Count_Halphas,IN_DSP_NO_SCRIPT,N,full,,1,1,1-1,Y,35,N,0,0,N,Y,17334540,17334540,0,,other_named
+136,Beaucedine_Glacier_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17334707,17334707,0,didhaadamantf,other_named
+136,Beaucedine_Glacier_[S],Erebus,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17334553,17334553,0,,voidwalker
+136,Beaucedine_Glacier_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17334910,17334910,1,,other_named
+136,Beaucedine_Glacier_[S],Feuerunke,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17334552,17334552,0,,voidwalker
+136,Beaucedine_Glacier_[S],Frost_Bomb,DSP_ABSENT,Y,full,,4,0,0-0,N,0,N,0,0,Y,N,17334925 17334926 17334927 17334928,,0,,other_named
+136,Beaucedine_Glacier_[S],Gjenganger,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17334554 17334555 17334556 17334557,17334554 17334555 17334556 17334557,1,,voidwalker
+136,Beaucedine_Glacier_[S],Gorehound,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17334558 17334559 17334560 17334561,17334558 17334559 17334560 17334561,1,,voidwalker
+136,Beaucedine_Glacier_[S],GrandGoule,DSP_STUB_ROW,Y,full,,1,1,83-83,Y,20,N,1,0,N,Y,17334482,17334482,0,,hunt_nm
+136,Beaucedine_Glacier_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,0-0,N,0,N,0,0,N,Y,17334917,17334917,0,kaiserbehemoth,other_named
+136,Beaucedine_Glacier_[S],Kaliya,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17334547,17334547,0,,other_named
+136,Beaucedine_Glacier_[S],Lord_Ruthven,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,41,Y,N,17334551,17334551,0,,voidwalker
+136,Beaucedine_Glacier_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,N,N,17334853,,0,maat,other_named
+136,Beaucedine_Glacier_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17334741,,0,mooouztheswiftblade,other_named
+136,Beaucedine_Glacier_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,70-70,N,0,N,0,0,N,Y,17334697,17334697,0,oneeyedgwajbo,other_named
+136,Beaucedine_Glacier_[S],Orcish_Bloodletter,DSP_STUB_ROW,Y,full,,1,1,150-150,N,0,N,0,0,N,Y,17334549,17334549,1,,other_named
+136,Beaucedine_Glacier_[S],Scylla,DSP_STUB_ROW,Y,full,,1,1,85-85,Y,14,N,8,0,N,Y,17334336,17334336,1,,hunt_nm
+136,Beaucedine_Glacier_[S],Shesha,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17334545,17334545,0,,other_named
+136,Beaucedine_Glacier_[S],Time_Bomb,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17334930,,0,,other_named
+136,Beaucedine_Glacier_[S],Vasuki,IN_DSP_NO_SCRIPT,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17334546,17334546,0,,other_named
+136,Beaucedine_Glacier_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17334550,17334550,1,,voidwalker
+137,Xarcabard_[S],Adjudicator_Demon,IN_DSP_NO_SCRIPT,N,full,,2,2,82-83,Y,14,N,4,4,N,N,17338447 17338484,17338447 17338484,0,,other_named
+137,Xarcabard_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17338720,17338720,0,alliedarmored,other_named
+137,Xarcabard_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17338763,17338763,0,bodhohundredf,other_named
+137,Xarcabard_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,Y,Y,17338753,17338753,0,didhaadamantf,other_named
+137,Xarcabard_[S],Erebus,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17338599,17338599,0,,voidwalker
+137,Xarcabard_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17338956,17338956,1,,other_named
+137,Xarcabard_[S],Feuerunke,IN_DSP,Y,full,,1,1,82-82,Y,33,Y,1,1,Y,N,17338598,17338598,0,,voidwalker
+137,Xarcabard_[S],Frost_Bomb,DSP_ABSENT,Y,full,,4,0,0-0,N,0,N,0,0,Y,N,17338970 17338971 17338972 17338973,,0,,other_named
+137,Xarcabard_[S],Gjenganger,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17338600 17338601 17338602 17338603,17338600 17338601 17338602 17338603,1,,voidwalker
+137,Xarcabard_[S],Gorehound,IN_DSP,Y,full,,4,4,80-80,Y,31,Y,0,0,Y,N,17338604 17338605 17338606 17338607,17338604 17338605 17338606 17338607,1,,voidwalker
+137,Xarcabard_[S],Graoully,IN_DSP_NO_SCRIPT,Y,full,,1,1,90-90,Y,26,N,1,1,N,N,17338386,17338386,0,,hunt_nm
+137,Xarcabard_[S],Greater_Amphiptere,IN_DSP,Y,full,,3,3,83-85,Y,10,Y,5,3,N,N,17338586 17338587 17338588,17338586 17338587 17338588,2,,other_named
+137,Xarcabard_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,1-1,N,0,N,0,0,Y,Y,17338963,17338963,0,kaiserbehemoth,other_named
+137,Xarcabard_[S],Lord_Ruthven,IN_DSP,Y,full,,1,1,85-85,Y,34,Y,8,41,Y,N,17338597,17338597,0,,voidwalker
+137,Xarcabard_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,N,N,17338899,,0,maat,other_named
+137,Xarcabard_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17338787,,0,mooouztheswiftblade,other_named
+137,Xarcabard_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,1-1,N,0,N,0,0,N,Y,17338743,17338743,0,oneeyedgwajbo,other_named
+137,Xarcabard_[S],Prince_Orobas,DSP_STUB_ROW,Y,full,,1,1,87-87,Y,12,N,1,0,N,Y,17338462,17338462,0,,hunt_nm
+137,Xarcabard_[S],Tikbalang,IN_DSP_NO_SCRIPT,Y,full,,1,1,83-83,Y,12,N,1,0,N,N,17338559,17338559,2,,hunt_nm
+137,Xarcabard_[S],Time_Bomb,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17338975,,0,,other_named
+137,Xarcabard_[S],Yilbegan,IN_DSP,Y,full,battlefield,1,1,90-92,Y,34,Y,8,41,Y,N,17338596,17338596,1,,voidwalker
+137,Xarcabard_[S],Zirnitra,IN_DSP_NO_SCRIPT,Y,full,,1,1,85-85,Y,45,N,9,3,N,N,17338585,17338585,2,,hunt_nm
+138,Castle_Zvahl_Baileys_[S],Adaman_Quadav_past,IN_DSP_NO_SCRIPT,Y,full,,3,3,77-79,N,0,N,2,3,N,N,17342554 17342562 17342572,17342554 17342562 17342572,0,adamanquadav,other_named
+138,Castle_Zvahl_Baileys_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17342842,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],BiGho_Headtaker_past,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17342882,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],DeVyu_Headhunter_past,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17342876,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Eurytos,DSP_ABSENT,Y,template_only,,0,0,0-0,N,0,N,0,0,Y,N,,,1,,other_named
+138,Castle_Zvahl_Baileys_[S],Eurytos_Small,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17343071,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],GoBhu_Herohunter,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17342888,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Jagidbod_of_Clan_Reaper,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17342862,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17343078,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,N,N,17343014,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Orcish_Warlord_CZBS,IN_DSP_NO_SCRIPT,Y,full,,2,2,76-78,N,0,N,1,1,N,N,17342542 17342553,17342542 17342553,0,orcishwarlord,other_named
+138,Castle_Zvahl_Baileys_[S],Shadowguard_Demon,DSP_ABSENT,Y,full,,2,0,80-80,N,0,N,0,0,N,N,17342608 17342612,,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Yagudo_Knight_Templar,IN_DSP_NO_SCRIPT,N,full,battlefield,2,2,77-79,Y,12,N,1,4,N,N,17342558 17342567,17342558 17342567,0,,other_named
+138,Castle_Zvahl_Baileys_[S],Zvahl_Fortalice,DSP_ABSENT,Y,full,,8,0,0-0,N,0,N,0,0,N,N,17342729 17342730 17342731 17342732,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Adjudicator_Demon,IN_DSP_NO_SCRIPT,N,full,,2,2,82-83,Y,14,N,4,0,N,N,17412277 17412286,17412277 17412286,0,,other_named
+155,Castle_Zvahl_Keep_[S],Allied_Armored_Belfry,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17412403,,0,,other_named
+155,Castle_Zvahl_Keep_[S],BiGho_Headtaker_past,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17412443,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Demon_Condemner,IN_DSP_NO_SCRIPT,N,template_only,,0,2,0-0,Y,14,N,2,0,Y,N,,17412267 17412274,0,,other_named
+155,Castle_Zvahl_Keep_[S],DeVyu_Headhunter_past,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17412437,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Eurytos,DSP_ABSENT,Y,template_only,,0,0,0-0,N,0,N,0,0,Y,N,,,1,,other_named
+155,Castle_Zvahl_Keep_[S],Eurytos_Small,DSP_ABSENT,Y,full,,1,0,66-66,N,0,N,0,0,N,N,17412632,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Gargouille_Warden,DSP_ABSENT,Y,full,,1,0,80-80,N,0,N,0,0,N,N,17412643,,0,,other_named
+155,Castle_Zvahl_Keep_[S],GoBhu_Herohunter,DSP_ABSENT,Y,full,,1,0,0-0,N,0,N,0,0,Y,N,17412449,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Jagidbod_of_Clan_Reaper,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,N,N,17412423,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Kaiser_Behemoth_S,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17412639,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,0-0,N,0,N,0,0,Y,N,17412575,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Shadowbreath,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17412513,,0,,other_named
+155,Castle_Zvahl_Keep_[S],Shadowguard_Demon,DSP_STUB_ROW,Y,full,,3,3,80-80,N,0,N,0,0,N,N,17412227 17412237 17412245,17412227 17412237 17412245,0,,other_named
+155,Castle_Zvahl_Keep_[S],Titanotaur,IN_DSP_NO_SCRIPT,N,full,,2,2,83-83,Y,27,N,2,0,N,N,17412279 17412280,17412279 17412280,0,,other_named
+155,Castle_Zvahl_Keep_[S],Varkolak,IN_DSP_NO_SCRIPT,Y,full,,3,3,89-89,N,0,N,0,0,N,N,17412231 17412241 17412251,17412231 17412241 17412251,0,,other_named
+155,Castle_Zvahl_Keep_[S],Zvahl_Fortalice,IN_DSP_NO_SCRIPT,Y,full,,8,8,82-82,N,0,N,0,0,N,N,17412290 17412291 17412292 17412293,17412290 17412291 17412292 17412293,0,,other_named
+156,Throne_Room_[S],Marquis_Amon_past,IN_DSP_NO_SCRIPT,Y,full,battlefield,3,1,77-79,N,0,N,0,0,N,N,17416215 17416218 17416221,17416215,0,marquisamon,other_named
+156,Throne_Room_[S],Zeid,IN_DSP_NO_SCRIPT,Y,full,battlefield,3,1,75-75,N,0,N,0,0,N,N,17416216 17416219 17416222,17416216,3,,other_named
+164,Garlaige_Citadel_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17449132,17449132,0,alliedarmored,other_named
+164,Garlaige_Citadel_[S],Buarainech,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-81,Y,12,N,8,0,N,N,17449017,17449017,1,,hunt_nm
+164,Garlaige_Citadel_[S],Citadel_Pipistrelles,IN_DSP_NO_SCRIPT,Y,full,,1,1,77-77,Y,12,N,2,0,N,N,17448990,17448990,0,,hunt_nm
+164,Garlaige_Citadel_[S],Elatha,IN_DSP_NO_SCRIPT,Y,full,,1,1,80-81,Y,12,N,8,0,N,N,17449008,17449008,1,,hunt_nm
+164,Garlaige_Citadel_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,N,0,N,0,0,Y,Y,17449363,17449363,1,,other_named
+164,Garlaige_Citadel_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,Y,Y,17449370,17449370,0,kaiserbehemoth,other_named
+164,Garlaige_Citadel_[S],Laidly_Lauren,IN_DSP_NO_SCRIPT,Y,none,,0,1,,N,0,N,0,0,N,N,,17449375,0,,other_named
+164,Garlaige_Citadel_[S],Laidly_Laurence,IN_DSP_NO_SCRIPT,Y,full,,3,3,91-93,N,0,N,0,0,N,N,17449374 17449375 17449376,17449570 17449571 17449572,0,laidlylauren,other_named
+164,Garlaige_Citadel_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17449306,,0,maat,other_named
+164,Garlaige_Citadel_[S],Moo_Ouzi_the_SwiftbladeS,DSP_ABSENT,Y,full,,1,0,70-70,N,0,N,0,0,N,N,17449162,,0,mooouztheswiftblade,other_named
+164,Garlaige_Citadel_[S],Wildfire,IN_DSP_NO_SCRIPT,Y,full,,6,6,0-0,N,0,N,0,0,N,Y,17449033 17449034 17449035 17449036,17449033 17449034 17449035 17449036,0,,other_named
+171,Crawlers_Nest_[S],Abatwa,IN_DSP_NO_SCRIPT,Y,full,,1,1,78-81,Y,12,N,2,0,N,N,17477675,17477675,0,,hunt_nm
+171,Crawlers_Nest_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17477821,17477821,0,alliedarmored,other_named
+171,Crawlers_Nest_[S],Apex_Blazer_Elytra,DSP_ABSENT,Y,full,battlefield,15,0,134-136,N,0,N,0,0,N,N,17478148 17478154 17478162 17478168,,0,,other_named
+171,Crawlers_Nest_[S],Apex_Helm_Elytra,DSP_ABSENT,Y,full,battlefield,12,0,136-138,N,0,N,0,0,N,N,17478246 17478247 17478248 17478249,,0,,other_named
+171,Crawlers_Nest_[S],Apex_Mycelar,DSP_ABSENT,Y,full,,25,0,136-138,N,0,N,0,0,N,N,17478107 17478110 17478111 17478115,,0,,other_named
+171,Crawlers_Nest_[S],Apex_Nest_Elytra,DSP_ABSENT,Y,full,battlefield,2,0,133-134,N,0,N,0,0,N,N,17478128 17478136,,0,,other_named
+171,Crawlers_Nest_[S],BiGho_Headtaker_past,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,Y,17477867,17477867,0,bighoheadtaker,other_named
+171,Crawlers_Nest_[S],BoDho_Hundredfist,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17477847,17477847,0,,other_named
+171,Crawlers_Nest_[S],DeVyu_Headhunter_past,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17477857,17477857,0,devyuheadhunter,other_named
+171,Crawlers_Nest_[S],DiDha_Adamantfist,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17477837,17477837,0,,other_named
+171,Crawlers_Nest_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,N,0,N,0,0,Y,Y,17478046,17478046,1,,other_named
+171,Crawlers_Nest_[S],GoBhu_Herohunter,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,N,N,17477877,17477877,0,,other_named
+171,Crawlers_Nest_[S],Goldcap,IN_DSP_NO_SCRIPT,Y,full,,1,1,0-0,N,0,N,0,0,Y,Y,17477729,17477729,0,,other_named
+171,Crawlers_Nest_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,Y,Y,17478053,17478053,0,kaiserbehemoth,other_named
+171,Crawlers_Nest_[S],Kalos_Eunomia,IN_DSP_NO_SCRIPT,Y,full,,3,1,97-98,N,0,N,0,0,N,N,17478058 17478060 17478062,17478058,0,,other_named
+171,Crawlers_Nest_[S],Locus_Blazer_Elytra,DSP_ABSENT,Y,full,battlefield,13,0,134-136,N,0,N,0,0,N,N,17478150 17478158 17478165 17478170,,0,,other_named
+171,Crawlers_Nest_[S],Locus_Nest_Elytra,DSP_ABSENT,Y,full,battlefield,4,0,132-134,N,0,N,0,0,N,N,17478124 17478132 17478140 17478144,,0,,other_named
+171,Crawlers_Nest_[S],Lugh,IN_DSP_NO_SCRIPT,Y,full,called,1,1,80-82,Y,12,N,8,0,N,N,17477708,17477708,2,,hunt_nm
+171,Crawlers_Nest_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17477989,,0,maat,other_named
+171,Crawlers_Nest_[S],Morille_Mortelle,IN_DSP,Y,full,,1,1,82-83,Y,26,Y,1,1,N,N,17477640,17477640,0,,hunt_nm
+171,Crawlers_Nest_[S],Nympha_Eunomia,IN_DSP_NO_SCRIPT,Y,full,,3,3,95-96,N,0,N,0,0,N,N,17478057 17478059 17478061,17478057 17478059 17478061,0,,other_named
+171,Crawlers_Nest_[S],Witch_Hazel,DSP_ABSENT,N,none,,0,0,,N,0,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Abenzio,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494590,17494590,0,,other_named
+175,The_Eldieme_Necropolis_[S],Achtelle,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494565,17494565,2,,other_named
+175,The_Eldieme_Necropolis_[S],Alfons,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494564,17494564,0,,other_named
+175,The_Eldieme_Necropolis_[S],Allied_Armored_Belfry,DSP_STUB_ROW,Y,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494371,17494371,0,alliedarmored,other_named
+175,The_Eldieme_Necropolis_[S],Allied_Belfry,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494364,17494364,0,,other_named
+175,The_Eldieme_Necropolis_[S],Alpha_Gnole_Anders,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494428,17494428,1,alphagnoleand,other_named
+175,The_Eldieme_Necropolis_[S],Anderss_Guard,DSP_STUB_ROW,N,full,,2,2,60-64,Y,8,Y,0,0,Y,Y,17494429 17494430,17494429 17494430,0,,other_named
+175,The_Eldieme_Necropolis_[S],Areuhat,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494573,17494573,1,,other_named
+175,The_Eldieme_Necropolis_[S],Ashmea_B_Greinner,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494306,17494306,0,,other_named
+175,The_Eldieme_Necropolis_[S],Auroral_Alicorn,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494609,17494609,1,,other_named
+175,The_Eldieme_Necropolis_[S],Azima,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494544,17494544,0,,other_named
+175,The_Eldieme_Necropolis_[S],Azo,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,Y,17494554,17494554,0,,other_named
+175,The_Eldieme_Necropolis_[S],Babban_Ny_Mheillea,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494589,17494589,3,babbannymheil,other_named
+175,The_Eldieme_Necropolis_[S],Battlemaster_Vatgit,DSP_STUB_ROW,N,full,,1,1,65-65,Y,8,Y,0,0,N,N,17494440,17494440,0,battlemasterva,other_named
+175,The_Eldieme_Necropolis_[S],Boodlix,DSP_STUB_ROW,N,full,event,1,1,75-80,Y,8,Y,0,0,Y,Y,17494575,17494575,0,,other_named
+175,The_Eldieme_Necropolis_[S],Bravo,DSP_STUB_ROW,N,script_only,,0,1,,Y,8,Y,0,0,N,N,,17494566,0,,other_named
+175,The_Eldieme_Necropolis_[S],Bryher,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494591,17494591,0,,other_named
+175,The_Eldieme_Necropolis_[S],Camlin,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494592,17494592,0,,other_named
+175,The_Eldieme_Necropolis_[S],Choh_Moui,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494545,17494545,1,,other_named
+175,The_Eldieme_Necropolis_[S],Confederate_Belfry,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,Y,Y,17494468,17494468,0,confederatebel,other_named
+175,The_Eldieme_Necropolis_[S],Conqueror_Bakgodek,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,N,Y,17494387,17494387,0,conquerorbakgo,other_named
+175,The_Eldieme_Necropolis_[S],Dalzakk,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494539,17494539,1,,other_named
+175,The_Eldieme_Necropolis_[S],Darach,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494593,17494593,0,,other_named
+175,The_Eldieme_Necropolis_[S],Deathlord_Rojgnoj,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,Y,Y,17494407,17494407,1,deathlordrojgn,other_named
+175,The_Eldieme_Necropolis_[S],Degenhard,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494543,17494543,0,,other_named
+175,The_Eldieme_Necropolis_[S],Dhoul,IN_DSP,Y,full,,6,6,0-0,Y,8,Y,0,0,Y,Y,17494280 17494281 17494282 17494283,17494280 17494281 17494282 17494283,0,,other_named
+175,The_Eldieme_Necropolis_[S],Duskraven,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494567,17494567,1,,other_named
+175,The_Eldieme_Necropolis_[S],Earth_Elemental,IN_DSP,N,full,,2,2,70-75,Y,8,Y,3,3,N,N,17494273 17494274,17494273 17494274,2,,other_named
+175,The_Eldieme_Necropolis_[S],Ellylldan,IN_DSP,Y,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494279,17494279,0,,other_named
+175,The_Eldieme_Necropolis_[S],Enkelados_Eldieme,DSP_ABSENT,Y,full,,1,0,139-139,N,0,N,0,0,N,N,17494613,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Ethniu,DSP_STUB_ROW,Y,full,,1,1,80-80,Y,12,N,8,0,N,Y,17494093,17494093,1,,hunt_nm
+175,The_Eldieme_Necropolis_[S],Eurytos,DSP_STUB_ROW,Y,full,,1,1,75-75,Y,8,Y,0,0,Y,Y,17494599,17494599,1,,other_named
+175,The_Eldieme_Necropolis_[S],Febrenard_C_Brunnaut,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,N,Y,17494336,17494336,0,,other_named
+175,The_Eldieme_Necropolis_[S],Feldrautte_I_Rouhent,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,N,N,17494316,17494316,0,,other_named
+175,The_Eldieme_Necropolis_[S],Ferreous_Coffin,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494607,17494607,2,,other_named
+175,The_Eldieme_Necropolis_[S],Five_Moons,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Fortification,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,2,,other_named
+175,The_Eldieme_Necropolis_[S],Gigas_Mercenary,DSP_STUB_ROW,N,full,,2,2,60-60,Y,8,Y,0,0,Y,Y,17494600 17494601,17494600 17494601,0,,other_named
+175,The_Eldieme_Necropolis_[S],Giltine,IN_DSP_NO_SCRIPT,Y,full,,3,3,94-95,N,0,N,0,0,N,N,17494610 17494611 17494612,17494610 17494612 17494611,0,,other_named
+175,The_Eldieme_Necropolis_[S],Goblin_Mine,IN_DSP,N,full,,1,1,58-58,Y,8,Y,0,0,N,N,17494108,17494108,0,,other_named
+175,The_Eldieme_Necropolis_[S],Goblin_Pioneer,IN_DSP,N,full,,1,1,62-64,Y,8,Y,2,3,N,N,17494107,17494107,0,,other_named
+175,The_Eldieme_Necropolis_[S],Ice_Elemental,IN_DSP,N,full,,1,1,72-75,Y,8,Y,3,3,N,N,17494275,17494275,0,,other_named
+175,The_Eldieme_Necropolis_[S],Jagidbod_of_Clan_Reaper,DSP_STUB_ROW,Y,full,battlefield,1,1,0-0,Y,8,Y,0,0,N,Y,17494418,17494418,0,jagidbodofcla,other_named
+175,The_Eldieme_Necropolis_[S],Jagidbods_Warmachine,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,N,Y,17494417,17494417,0,jagidbodswarm,other_named
+175,The_Eldieme_Necropolis_[S],Jajaro,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,N,17494558,17494558,0,,other_named
+175,The_Eldieme_Necropolis_[S],Kaiser_Behemoth,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Kaiser_Behemoth_S,DSP_STUB_ROW,Y,full,battlefield,1,1,60-60,N,0,N,0,0,Y,Y,17494606,17494606,0,kaiserbehemoth,other_named
+175,The_Eldieme_Necropolis_[S],Kilhwch,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494563,17494563,1,,other_named
+175,The_Eldieme_Necropolis_[S],Laelaps,IN_DSP_NO_SCRIPT,Y,full,,1,1,78-78,Y,12,N,2,0,N,N,17494135,17494135,0,,hunt_nm
+175,The_Eldieme_Necropolis_[S],Leonoyne,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,N,N,17494296,17494296,2,,other_named
+175,The_Eldieme_Necropolis_[S],Lerren,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,N,17494557,17494557,0,,other_named
+175,The_Eldieme_Necropolis_[S],Lewenhart,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494608,17494608,2,,other_named
+175,The_Eldieme_Necropolis_[S],Lost_Soul,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Maat,DSP_STUB_ROW,N,script_only,,0,1,,Y,8,Y,0,0,N,Y,,17494542,2,,other_named
+175,The_Eldieme_Necropolis_[S],Maat_campaign,DSP_ABSENT,Y,full,battlefield,1,0,1-1,N,0,N,0,0,Y,N,17494542,,0,maat,other_named
+175,The_Eldieme_Necropolis_[S],Momowa,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,N,17494561,17494561,0,,other_named
+175,The_Eldieme_Necropolis_[S],Nicolaus,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Odzmanouk,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494574,17494574,0,,other_named
+175,The_Eldieme_Necropolis_[S],Oggbi,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494540,17494540,1,,other_named
+175,The_Eldieme_Necropolis_[S],One-eyed_Gwajboj,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,1,,other_named
+175,The_Eldieme_Necropolis_[S],One-eyed_Gwajboj_S,DSP_STUB_ROW,Y,full,,1,1,75-80,N,0,N,0,0,Y,Y,17494397,17494397,0,oneeyedgwajbo,other_named
+175,The_Eldieme_Necropolis_[S],Orcish_Brawler,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Orcish_Guard,IN_DSP,N,full,,2,2,60-60,Y,8,Y,0,0,Y,Y,17494277 17494278,17494277 17494278,0,,other_named
+175,The_Eldieme_Necropolis_[S],Orcish_Transporter,IN_DSP,N,full,,1,1,60-60,Y,8,Y,0,0,Y,Y,17494276,17494276,0,,other_named
+175,The_Eldieme_Necropolis_[S],Orcish_Trooper,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Orcish_Turret,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,Y,Y,17494475,17494475,1,,other_named
+175,The_Eldieme_Necropolis_[S],Papako,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,N,17494560,17494560,0,,other_named
+175,The_Eldieme_Necropolis_[S],Popochu,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,N,N,17494559,17494559,0,,other_named
+175,The_Eldieme_Necropolis_[S],Poroggo_Prince,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494602,17494602,0,,other_named
+175,The_Eldieme_Necropolis_[S],Raigegue_R_dOraguille,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494594,17494594,0,raigeguerdor,other_named
+175,The_Eldieme_Necropolis_[S],Rainemard,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494541,17494541,4,,other_named
+175,The_Eldieme_Necropolis_[S],Revenant,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Rikoh_Wahcondalo,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494532,17494532,0,rikohwahcondal,other_named
+175,The_Eldieme_Necropolis_[S],Rongo-Nango,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494556,17494556,2,,other_named
+175,The_Eldieme_Necropolis_[S],SaJho_Shieldbreaker,DSP_ABSENT,Y,full,,1,0,139-139,N,0,N,0,0,N,N,17494618,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Shadoweye,DSP_STUB_ROW,N,full,,1,1,75-80,Y,8,Y,0,0,Y,Y,17494518,17494518,0,,other_named
+175,The_Eldieme_Necropolis_[S],Shadowfang,DSP_STUB_ROW,N,full,event,1,1,75-80,Y,8,Y,0,0,Y,Y,17494508,17494508,0,,other_named
+175,The_Eldieme_Necropolis_[S],Shadowhand,DSP_STUB_ROW,N,full,event,1,1,75-80,Y,8,Y,0,0,Y,Y,17494498,17494498,0,,other_named
+175,The_Eldieme_Necropolis_[S],Shadowhorn,DSP_STUB_ROW,N,full,event,1,1,75-80,Y,8,Y,0,0,Y,Y,17494488,17494488,0,,other_named
+175,The_Eldieme_Necropolis_[S],Sharpshot_Luttdrutt,DSP_ABSENT,Y,full,,1,0,139-139,N,0,N,0,0,N,N,17494617,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Tethra,DSP_STUB_ROW,Y,full,,1,1,80-80,Y,12,N,8,0,N,Y,17494213,17494213,1,,hunt_nm
+175,The_Eldieme_Necropolis_[S],Titania,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494579,17494579,1,,other_named
+175,The_Eldieme_Necropolis_[S],Ulbrecht,DSP_ABSENT,N,none,,0,0,,N,0,Y,0,0,N,N,,,0,,other_named
+175,The_Eldieme_Necropolis_[S],Ulla,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494562,17494562,1,,other_named
+175,The_Eldieme_Necropolis_[S],Vahi,DSP_STUB_ROW,N,full,,1,1,1-1,Y,8,Y,0,0,Y,Y,17494555,17494555,0,,other_named
+175,The_Eldieme_Necropolis_[S],Valaineral_R_Davilles,DSP_STUB_ROW,N,full,,1,1,0-0,Y,8,Y,0,0,Y,Y,17494286,17494286,0,,other_named
+175,The_Eldieme_Necropolis_[S],Volker,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,1,,other_named
+175,The_Eldieme_Necropolis_[S],Yrvaulair_S_Cousseraux,DSP_STUB_ROW,N,full,,1,1,70-70,Y,8,Y,0,0,N,Y,17494326,17494326,0,,other_named
+175,The_Eldieme_Necropolis_[S],Zeid,DSP_ABSENT,N,script_only,,0,0,,Y,8,Y,0,0,N,N,,,3,,other_named

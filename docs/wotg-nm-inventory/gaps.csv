@@ -1,0 +1,94 @@
+name,zone,mobid,category,detail,severity,how_to_resolve
+ALL,all,,Not tested,Nothing has been run in game; the SQL has not been imported into any database,High,Run the tester handoff
+ALL,all,,Position,No coordinate has been checked with !checknav,High,!checknav x y z at each NM
+ALL,all,,Source,"LandSandBoat is the main reference and is not proven to match retail (levels, HP, resists, rates)",Medium,Spot check against wiki / JP wiki / captures
+ALL,all,,Not ported,"Moves: Call of the Moon, Aqua Fortis, Spiral Burst, Choke Breath, Fantod, Frog Song, Providence, Bloody Caress",Medium,Write mobskill scripts
+ALL,all,,Not ported,Pet buffs from Familiar; petrify/terror/plague immunity (no DSP column bit),Low,Needs engine work
+ALL,all,,Missing system,DSP has no hunt registry kill tracking,Medium,Separate feature
+ALL,all,,Unverified,tools/check_mob_ids.py has not been run on this branch,Medium,Run it
+Goblintrap,East_Ronfaure_[S],17109296,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Melusine,East_Ronfaure_[S],17109147,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Myradrosh,East_Ronfaure_[S],17109235,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Skogs_Fru,East_Ronfaure_[S],17109338,TP move,Skill 2182 spiral_burst has no row or script,Medium,Write mobskill script
+Drumskull_Zogdregg,Jugner_Forest_[S],17113381,Unconfirmed,Stonega III spell list built from LSB; pool is still named Ashmaker_Gotblut,Low,Watch the cast in game
+Voirloup,Jugner_Forest_[S],17113175,Item stats,Dropped equipment lyft_sainti (18771) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Vulkodlac,Jugner_Forest_[S],17113463,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Vulkodlac,Jugner_Forest_[S],17113463,TP move,Skill 2171 call_of_the_moon_up has no row or script,Medium,Write mobskill script
+Vulkodlac,Jugner_Forest_[S],17113463,TP move,Skill 2172 call_of_the_moon_down has no row or script,Medium,Write mobskill script
+Vulkodlac,Jugner_Forest_[S],17113463,TP move,Skill 2173 plenilune_embrace_up has no row or script,Medium,Write mobskill script
+Vulkodlac,Jugner_Forest_[S],17113463,TP move,Skill 2174 plenilune_embrace_down has no row or script,Medium,Write mobskill script
+Vulkodlac,Jugner_Forest_[S],17113463,Script,No mob script scripts/zones/Jugner_Forest_[S]/mobs/Vulkodlac.lua,Medium,Write script or confirm no special behaviour
+Pallas,Vunkerl_Inlet_[S],17117250,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Chaneque,Batallia_Downs_[S],17121610,Item stats,Dropped equipment birdbanes (18767) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+La_Velue,Batallia_Downs_[S],17121576,Item stats,Dropped equipment amakura (18445) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Ankabut,North_Gustaberg_[S],17137705,Substitute,Uses DSP Spider skill list (LSB's list points at a commented-out skill),Low,Confirm TP moves
+Olgoi-Khorkhoi,North_Gustaberg_[S],17137859,Item stats,Dropped equipment poppet_katars (18768) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Peaseblossom,North_Gustaberg_[S],17137976,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Peaseblossom,North_Gustaberg_[S],17137976,Script,No mob script scripts/zones/North_Gustaberg_[S]/mobs/Peaseblossom.lua,Medium,Write script or confirm no special behaviour
+Sarcopsylla,Grauberg_[S],17141872,TP move,Skill list 64 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Sarcopsylla,Grauberg_[S],17141872,Unconfirmed,Untargetable flag cleared although LSB sets it,Low,Check the mob can be targeted
+Scitalis,Grauberg_[S],17141979,Not ported,LSB resist ranks (DSP has no rank system),Low,Approximate with resist mods
+Vasiliceratops,Grauberg_[S],17141885,Item stats,Dropped equipment lyft_voulge (18508) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Vasiliceratops,Grauberg_[S],17141885,Unconfirmed,Keeps the position DSP already had,Low,Compare with retail position
+Croque-Mitaine,Pashhow_Marshlands_[S],17145965,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Croque-Mitaine,Pashhow_Marshlands_[S],17145965,Script,No mob script scripts/zones/Pashhow_Marshlands_[S]/mobs/Croque-mitaine.lua,Medium,Write script or confirm no special behaviour
+Croque-Mitaine,Pashhow_Marshlands_[S],17145965,Unconfirmed,Loot comes from FFXIDB only (LSB has none),Low,Cross-check a wiki
+Kinepikwa,Pashhow_Marshlands_[S],17146147,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Kinepikwa,Pashhow_Marshlands_[S],17146147,TP move,Skill 2152 aqua_fortis has no row or script,Medium,Write mobskill script
+Nommo,Pashhow_Marshlands_[S],17146012,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Nommo,Pashhow_Marshlands_[S],17146012,Item stats,Dropped equipment lyft_lance (19306) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Sugaar,Pashhow_Marshlands_[S],17145867,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Sugaar,Pashhow_Marshlands_[S],17145867,TP move,Skill 2152 aqua_fortis has no row or script,Medium,Write mobskill script
+Delicieuse_Delphine,Rolanberry_Fields_[S],17150280,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Dyinyinga,Rolanberry_Fields_[S],17150047,Not ported,Auras and step-back distance,Medium,Needs new Lua / bindings
+Erle,Rolanberry_Fields_[S],17150081,TP move,Skill list 0 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Emela-ntouka,Fort_Karugo-Narugo_[S],17170594,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Kirtimukha,Fort_Karugo-Narugo_[S],17170499,TP move,Skill 2169  has no row or script,Medium,Write mobskill script
+Kirtimukha,Fort_Karugo-Narugo_[S],17170499,Item stats,Dropped equipment kogitsunemaru (18428) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Kirtimukha,Fort_Karugo-Narugo_[S],17170499,Not ported,Has no pet,Medium,Add pet rows and pet logic
+Ratatoskr,Fort_Karugo-Narugo_[S],17170475,Verify,"Popped by the lottery script, but the spawn row says scripted (128) instead of lottery (32)",Low,Confirm the placeholder can pop it
+Bloodlapper,Meriphataud_Mountains_[S],17174889,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Centipedal_Centruroides,Meriphataud_Mountains_[S],17174709,Item stats,Dropped equipment lyft_tabar (17970) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Hemodrosophila,Meriphataud_Mountains_[S],17174682,Script,No mob script scripts/zones/Meriphataud_Mountains_[S]/mobs/Hemodrosophila.lua,Medium,Write script or confirm no special behaviour
+Hemodrosophila,Meriphataud_Mountains_[S],17174682,Estimate,Level 79-82 borrowed from nearby Gnats (LSB has 0),High,Check in-game /check or wiki
+Hemodrosophila,Meriphataud_Mountains_[S],17174682,Unknown,No lottery placeholder known and no spawn trigger,High,Find placeholder on wiki / JP wiki / captures
+Muq_Shabeel,Meriphataud_Mountains_[S],17174561,TP move,Skill list 0 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Muq_Shabeel,Meriphataud_Mountains_[S],17174561,Script,No mob script scripts/zones/Meriphataud_Mountains_[S]/mobs/Muq_Shabeel.lua,Medium,Write script or confirm no special behaviour
+Balam-Quitz,Sauromugue_Champaign_[S],17178803,Unconfirmed,No FFXIDB page; drop rates are LSB only,Low,Find rates
+Coquecigrue,Sauromugue_Champaign_[S],17178689,TP move,Skill list 0 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Becut,Beaucedine_Glacier_[S],17334356,Estimate,"Level 83, HP 10000, damage x1.5, 15% drop rates, spawn point, 10%/1h lottery timing",High,Confirm in retail capture or wiki
+Becut,Beaucedine_Glacier_[S],17334356,Estimate,"Moribund Hack animation 2111, AoE radius, red-health floor 20%",Medium,Watch the move in game; compare with a capture
+Becut,Beaucedine_Glacier_[S],17334356,Data source,"No LandSandBoat data. Family/Aptant drops from BG-Wiki, traits from owner",Medium,Find a second source
+Came-cruse,Beaucedine_Glacier_[S],17334523,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Came-cruse,Beaucedine_Glacier_[S],17334523,TP move,Skill list 0 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Came-cruse,Beaucedine_Glacier_[S],17334523,Script,No mob script scripts/zones/Beaucedine_Glacier_[S]/mobs/Came-cruse.lua,Medium,Write script or confirm no special behaviour
+GrandGoule,Beaucedine_Glacier_[S],17334482,Item stats,Dropped equipment unshomaru (18453) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Scylla,Beaucedine_Glacier_[S],17334336,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Scylla,Beaucedine_Glacier_[S],17334336,Script,No mob script scripts/zones/Beaucedine_Glacier_[S]/mobs/Scylla.lua,Medium,Write script or confirm no special behaviour
+Scylla,Beaucedine_Glacier_[S],17334336,Item stats,Dropped equipment papilio_kirpan (19126) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Graoully,Xarcabard_[S],17338386,TP move,Skill list 0 is empty (mob has no TP moves unless a script gives them),Medium,Confirm retail moves
+Graoully,Xarcabard_[S],17338386,Item stats,Dropped equipment lyft_scimitar (17766) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Prince_Orobas,Xarcabard_[S],17338462,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Prince_Orobas,Xarcabard_[S],17338462,Script,No mob script scripts/zones/Xarcabard_[S]/mobs/Prince_Orobas.lua,Medium,Write script or confirm no special behaviour
+Prince_Orobas,Xarcabard_[S],17338462,Item stats,Dropped equipment lyft_claymore (19161) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Tikbalang,Xarcabard_[S],17338559,Item stats,Dropped equipment lyft_pole (18609) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Zirnitra,Xarcabard_[S],17338585,Not ported,Draw-in,Medium,Implement draw-in
+Zirnitra,Xarcabard_[S],17338585,Unconfirmed,Untargetable flag cleared although LSB sets it,Low,Check the mob can be targeted and behaves normally
+Buarainech,Garlaige_Citadel_[S],17449017,Script,No mob script scripts/zones/Garlaige_Citadel_[S]/mobs/Buarainech.lua,Medium,Write script or confirm no special behaviour
+Buarainech,Garlaige_Citadel_[S],17449017,Item stats,Dropped equipment blunt_lance (19307) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Citadel_Pipistrelles,Garlaige_Citadel_[S],17448990,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Citadel_Pipistrelles,Garlaige_Citadel_[S],17448990,Script,No mob script scripts/zones/Garlaige_Citadel_[S]/mobs/Citadel_Pipistrelles.lua,Medium,Write script or confirm no special behaviour
+Elatha,Garlaige_Citadel_[S],17449008,Script,No mob script scripts/zones/Garlaige_Citadel_[S]/mobs/Elatha.lua,Medium,Write script or confirm no special behaviour
+Elatha,Garlaige_Citadel_[S],17449008,Item stats,Dropped equipment dull_claymore (19162) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Abatwa,Crawlers_Nest_[S],17477675,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Abatwa,Crawlers_Nest_[S],17477675,Script,No mob script scripts/zones/Crawlers_Nest_[S]/mobs/Abatwa.lua,Medium,Write script or confirm no special behaviour
+Lugh,Crawlers_Nest_[S],17477708,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Lugh,Crawlers_Nest_[S],17477708,Script,No mob script scripts/zones/Crawlers_Nest_[S]/mobs/Lugh.lua,Medium,Write script or confirm no special behaviour
+Lugh,Crawlers_Nest_[S],17477708,Item stats,Dropped equipment chipped_scimitar (17767) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Ethniu,The_Eldieme_Necropolis_[S],17494093,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Ethniu,The_Eldieme_Necropolis_[S],17494093,Script,No mob script scripts/zones/The_Eldieme_Necropolis_[S]/mobs/Ethniu.lua,Medium,Write script or confirm no special behaviour
+Ethniu,The_Eldieme_Necropolis_[S],17494093,Item stats,Dropped equipment edgeless_knife (19128) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses
+Laelaps,The_Eldieme_Necropolis_[S],17494135,Script,No mob script scripts/zones/The_Eldieme_Necropolis_[S]/mobs/Laelaps.lua,Medium,Write script or confirm no special behaviour
+Tethra,The_Eldieme_Necropolis_[S],17494213,Missing spawn trigger,spawntype 128 and nothing calls it; only !spawnmob works,High,"Find retail trigger (??? item, quest, hunt registry) and write it"
+Tethra,The_Eldieme_Necropolis_[S],17494213,Script,No mob script scripts/zones/The_Eldieme_Necropolis_[S]/mobs/Tethra.lua,Medium,Write script or confirm no special behaviour
+Tethra,The_Eldieme_Necropolis_[S],17494213,Item stats,Dropped equipment cracked_staff (18617) has no item_mods rows,Low,Verify item stats; add item_mods if it should have bonuses

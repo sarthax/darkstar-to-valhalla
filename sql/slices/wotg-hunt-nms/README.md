@@ -4,7 +4,7 @@ Definitions, positions, loot and behaviour, mostly from LandSandBoat. Not yet te
 
 `wotg_hunt_nms.sql` adds 22 NMs (20 new pools, 22 groups, 22 spawn rows) and positions Pallas,
 Muq_Shabeel and Coquecigrue. It replaces the Stag Beetle at mob id 17113332 with Boll Weevil.
-Becut is not included (LSB has no pool for it).
+Becut was added afterwards without LandSandBoat data (see its section below).
 
 ## Spawning
 - Timed (spawns on its own): Boll_Weevil, Olgoi-Khorkhoi, Tiffenotte.
