@@ -1,6 +1,6 @@
 # Wings of the Goddess hunt NMs
 
-Definitions and positions only, from LandSandBoat. No drops, no behaviour Lua. Not yet tested in game.
+Definitions and positions only, from LandSandBoat. Includes loot (below); most have no behaviour Lua. Not yet tested in game.
 
 `wotg_hunt_nms.sql` adds 22 NMs (20 new pools, 22 groups, 22 spawn rows) and positions Pallas,
 Muq_Shabeel and Coquecigrue. It replaces the Stag Beetle at mob id 17113332 with Boll Weevil.
@@ -60,3 +60,14 @@ The SQL also stops ten DSP NM groups from spawning on a plain timer.
 - Estimates to check in game: level 83, HP 10000, damage x1.5, drop rates 15%, lottery timing, spawn point, Moribund Hack animation 2111, AoE radius, red-health floor 20%.
 - Moribund Hack is also on Pantagruel's move list, so it gains the move too.
 - Skill list ids are 1190-1194. 1160-1163 (used earlier) belong to Voidwatch NMs.
+
+## Loot
+
+- 41 NMs that dropped nothing now have drop lists 4607-4647 (95 rows), covering both new slice NMs and 18 already in the base data.
+- Rates are FFXIDB TH0 where there are 30 or more kills, otherwise the LandSandBoat rate. Croque-Mitaine has no LandSandBoat loot, so its two items come from FFXIDB.
+- Where an item drops more than once per kill, the measured total is split across LandSandBoat's separate slots.
+- Tikbalang shared Cointeach's group, so it moved to a new group (32123).
+- The 18 base-data NMs are set by UPDATE statements: re-run this file after reimporting `mob_groups.sql` or `mob_spawn_points.sql`.
+- NMs that already had drops were not changed.
+
+Pre-existing oddities, not changed: Drumskull_Zogdregg, Tikbalang and Zirnitra use another mob's pool (Ashmaker_Gotblut, Cointeach, Greater_Amphiptere), so their family and behaviour may be wrong. The dropped Lyft and similar weapons have no `item_mods` rows.

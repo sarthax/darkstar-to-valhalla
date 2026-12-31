@@ -37,28 +37,28 @@ INSERT INTO `mob_pools` VALUES (6885,'Ethniu','Ethniu',115,0x01001D0702110221023
 INSERT INTO `mob_pools` VALUES (6886,'Tethra','Tethra',115,0x01001D0505110521053105410551CE6100700000,4,16,11,240,100,0,1,1,1,2,6150,32,0,541,8,0,2,0,0,115);
 
 DELETE FROM `mob_groups` WHERE groupid IN (32100,32101,32102,32103,32104,32105,32106,32107,32108,32109,32110,32111,32112,32113,32114,32115,32116,32117,32118,32119,32120,32121);
-INSERT INTO `mob_groups` VALUES (32100,5846,82,5400,0,0,0,0,56,57,0);
-INSERT INTO `mob_groups` VALUES (32101,6760,82,0,32,0,0,0,89,89,0);
-INSERT INTO `mob_groups` VALUES (32102,4264,82,0,128,0,0,0,74,78,0);
-INSERT INTO `mob_groups` VALUES (32103,5876,83,0,32,0,0,0,75,75,0);
-INSERT INTO `mob_groups` VALUES (32104,5759,84,0,32,0,0,0,75,75,0);
-INSERT INTO `mob_groups` VALUES (32105,5760,84,0,32,0,8000,0,64,64,0);
-INSERT INTO `mob_groups` VALUES (32106,5844,88,0,32,0,0,0,50,53,0);
-INSERT INTO `mob_groups` VALUES (32107,5870,88,5400,0,0,4500,5000,53,54,0);
-INSERT INTO `mob_groups` VALUES (32108,5871,88,0,128,0,0,0,74,74,0);
-INSERT INTO `mob_groups` VALUES (32109,7073,89,0,32,0,18750,0,88,89,0);
-INSERT INTO `mob_groups` VALUES (32110,1151,91,0,32,0,7700,0,65,68,0);
-INSERT INTO `mob_groups` VALUES (32111,6822,91,0,32,0,6200,0,62,62,0);
-INSERT INTO `mob_groups` VALUES (32112,6733,95,7200,0,0,0,0,72,72,0);
-INSERT INTO `mob_groups` VALUES (32113,5766,96,0,32,0,20000,0,83,84,0);
-INSERT INTO `mob_groups` VALUES (32114,5772,97,0,32,0,9500,0,81,83,0);
-INSERT INTO `mob_groups` VALUES (32115,6825,97,0,32,0,0,0,79,82,0); -- level is an ESTIMATE
-INSERT INTO `mob_groups` VALUES (32116,6858,136,0,128,0,10000,0,82,82,0);
-INSERT INTO `mob_groups` VALUES (32117,5761,136,0,32,0,10000,0,83,83,0);
-INSERT INTO `mob_groups` VALUES (32118,6857,136,0,128,0,0,0,85,85,0);
-INSERT INTO `mob_groups` VALUES (32119,7136,137,0,128,0,0,0,87,87,0);
-INSERT INTO `mob_groups` VALUES (32120,6885,175,0,128,0,0,0,80,80,0);
-INSERT INTO `mob_groups` VALUES (32121,6886,175,0,128,0,0,0,80,80,0);
+INSERT INTO `mob_groups` VALUES (32100,5846,82,5400,0,4608,0,0,56,57,0);
+INSERT INTO `mob_groups` VALUES (32101,6760,82,0,32,4610,0,0,89,89,0);
+INSERT INTO `mob_groups` VALUES (32102,4264,82,0,128,4611,0,0,74,78,0);
+INSERT INTO `mob_groups` VALUES (32103,5876,83,0,32,4612,0,0,75,75,0);
+INSERT INTO `mob_groups` VALUES (32104,5759,84,0,32,4615,0,0,75,75,0);
+INSERT INTO `mob_groups` VALUES (32105,5760,84,0,32,4616,8000,0,64,64,0);
+INSERT INTO `mob_groups` VALUES (32106,5844,88,0,32,4617,0,0,50,53,0);
+INSERT INTO `mob_groups` VALUES (32107,5870,88,5400,0,4618,4500,5000,53,54,0);
+INSERT INTO `mob_groups` VALUES (32108,5871,88,0,128,4619,0,0,74,74,0);
+INSERT INTO `mob_groups` VALUES (32109,7073,89,0,32,4621,18750,0,88,89,0);
+INSERT INTO `mob_groups` VALUES (32110,1151,91,0,32,4625,7700,0,65,68,0);
+INSERT INTO `mob_groups` VALUES (32111,6822,91,0,32,4626,6200,0,62,62,0);
+INSERT INTO `mob_groups` VALUES (32112,6733,95,7200,0,4627,0,0,72,72,0);
+INSERT INTO `mob_groups` VALUES (32113,5766,96,0,32,4628,20000,0,83,84,0);
+INSERT INTO `mob_groups` VALUES (32114,5772,97,0,32,4631,9500,0,81,83,0);
+INSERT INTO `mob_groups` VALUES (32115,6825,97,0,32,4632,0,0,79,82,0); -- level is an ESTIMATE
+INSERT INTO `mob_groups` VALUES (32116,6858,136,0,128,4635,10000,0,82,82,0);
+INSERT INTO `mob_groups` VALUES (32117,5761,136,0,32,4647,10000,0,83,83,0);
+INSERT INTO `mob_groups` VALUES (32118,6857,136,0,128,4636,0,0,85,85,0);
+INSERT INTO `mob_groups` VALUES (32119,7136,137,0,128,4637,0,0,87,87,0);
+INSERT INTO `mob_groups` VALUES (32120,6885,175,0,128,4644,0,0,80,80,0);
+INSERT INTO `mob_groups` VALUES (32121,6886,175,0,128,4646,0,0,80,80,0);
 
 DELETE FROM `mob_spawn_points` WHERE mobid IN (17113332,17113175,17113463,17117349,17121399,17121603,17137705,17137859,17137976,17141885,17150047,17150081,17166669,17170569,17174709,17174682,17334523,17334482,17334336,17338462,17494093,17494213);
 INSERT INTO `mob_spawn_points` VALUES (17113332,'Boll_Weevil','Boll Weevil',32100,444.051,-0.373,-154.413,138);
@@ -130,3 +130,125 @@ DELETE FROM `mob_groups` WHERE groupid = 32122;
 INSERT INTO `mob_groups` VALUES (32122,7204,136,0,32,4606,10000,0,83,83,0);
 DELETE FROM `mob_spawn_points` WHERE mobid = 17334356;
 INSERT INTO `mob_spawn_points` VALUES (17334356,'Becut','Becut',32122,-118.000,-19.800,-338.000,0);
+
+-- Loot (dropid 4607-4647). Rates: FFXIDB TH0 where 30+ kills, otherwise LandSandBoat.
+DELETE FROM `mob_droplist` WHERE dropid IN (4607,4608,4609,4610,4611,4612,4613,4614,4615,4616,4617,4618,4619,4620,4621,4622,4623,4624,4625,4626,4627,4628,4629,4630,4631,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647);
+INSERT INTO `mob_droplist` VALUES (4607,0,0,1000,16036,120); -- Goblintrap: wilhelms_earring
+INSERT INTO `mob_droplist` VALUES (4608,0,0,1000,15852,159); -- Boll_Weevil: nasatyas_ring
+INSERT INTO `mob_droplist` VALUES (4609,0,0,1000,2822,100); -- Drumskull_Zogdregg: aptant_of_secan
+INSERT INTO `mob_droplist` VALUES (4609,0,0,1000,2820,100); -- Drumskull_Zogdregg: aptant_of_geoc
+INSERT INTO `mob_droplist` VALUES (4610,0,0,1000,18771,91); -- Voirloup: lyft_sainti
+INSERT INTO `mob_droplist` VALUES (4611,0,0,1000,2521,240); -- Vulkodlac: gnole_claw
+INSERT INTO `mob_droplist` VALUES (4611,0,0,1000,15915,150); -- Vulkodlac: sothic_rope
+INSERT INTO `mob_droplist` VALUES (4612,0,0,1000,2814,100); -- Big_Bang: aptant_of_bellum
+INSERT INTO `mob_droplist` VALUES (4613,0,0,1000,19124,198); -- Judgmental_Julika: creve-coeur
+INSERT INTO `mob_droplist` VALUES (4614,0,0,1000,2812,130); -- Warabouc: aptant_of_aecus
+INSERT INTO `mob_droplist` VALUES (4614,0,0,1000,2820,179); -- Warabouc: aptant_of_geoc
+INSERT INTO `mob_droplist` VALUES (4615,0,0,1000,15854,100); -- Burlibix_Brawnback: sortie_ring
+INSERT INTO `mob_droplist` VALUES (4616,0,0,1000,11405,100); -- Habergoass: kyoshu_kyahan
+INSERT INTO `mob_droplist` VALUES (4617,0,0,1000,19277,120); -- Ankabut: tsugumi
+INSERT INTO `mob_droplist` VALUES (4618,0,0,1000,18768,124); -- Olgoi-Khorkhoi: poppet_katars
+INSERT INTO `mob_droplist` VALUES (4619,0,0,1000,2808,164); -- Peaseblossom: vial_of_ebon_pigment
+INSERT INTO `mob_droplist` VALUES (4619,0,0,1000,2809,130); -- Peaseblossom: vial_of_furia_pigment
+INSERT INTO `mob_droplist` VALUES (4620,0,0,1000,11408,70); -- Sarcopsylla: moranas_pigaches
+INSERT INTO `mob_droplist` VALUES (4621,0,0,1000,18508,100); -- Vasiliceratops: lyft_voulge
+INSERT INTO `mob_droplist` VALUES (4622,0,0,1000,2821,153); -- Croque-Mitaine: aptant_of_haelan
+INSERT INTO `mob_droplist` VALUES (4622,0,0,1000,2816,119); -- Croque-Mitaine: aptant_of_tachus
+INSERT INTO `mob_droplist` VALUES (4623,0,0,1000,19306,100); -- Nommo: lyft_lance
+INSERT INTO `mob_droplist` VALUES (4624,0,0,1000,11406,100); -- Delicieuse_Delphine: stimulus_sabots
+INSERT INTO `mob_droplist` VALUES (4625,0,0,1000,15759,273); -- Dyinyinga: mahant_sandals
+INSERT INTO `mob_droplist` VALUES (4625,0,0,1000,2509,23); -- Dyinyinga: slug_eye
+INSERT INTO `mob_droplist` VALUES (4626,0,0,1000,19122,145); -- Erle: coursers_pugio
+INSERT INTO `mob_droplist` VALUES (4627,0,0,1000,2808,185); -- Tiffenotte: vial_of_ebon_pigment
+INSERT INTO `mob_droplist` VALUES (4627,0,0,1000,2809,108); -- Tiffenotte: vial_of_furia_pigment
+INSERT INTO `mob_droplist` VALUES (4628,0,0,1000,2814,100); -- Demoiselle_Desolee: aptant_of_bellum
+INSERT INTO `mob_droplist` VALUES (4629,0,0,1000,19120,197); -- Emela-ntouka: avis
+INSERT INTO `mob_droplist` VALUES (4630,0,0,1000,2837,114); -- Ratatoskr: ratatoskr_pelt
+INSERT INTO `mob_droplist` VALUES (4631,0,0,1000,17970,100); -- Centipedal_Centruroides: lyft_tabar
+INSERT INTO `mob_droplist` VALUES (4632,0,0,1000,18608,100); -- Hemodrosophila: atesh_pole
+INSERT INTO `mob_droplist` VALUES (4633,0,0,1000,2819,312); -- Muq_Shabeel: aptant_of_fyrst
+INSERT INTO `mob_droplist` VALUES (4633,0,0,1000,2821,241); -- Muq_Shabeel: aptant_of_haelan
+INSERT INTO `mob_droplist` VALUES (4634,0,0,1000,2828,229); -- Herensugue: herensugue_skin
+INSERT INTO `mob_droplist` VALUES (4635,0,0,1000,2819,100); -- Came-cruse: aptant_of_fyrst
+INSERT INTO `mob_droplist` VALUES (4635,0,0,1000,2822,100); -- Came-cruse: aptant_of_secan
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,2810,1000); -- Scylla: vial_of_ebur_pigment
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,2755,416); -- Scylla: ruszor_hide
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,2755,416); -- Scylla: ruszor_hide
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,2824,528); -- Scylla: square_of_shagreen
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,2824,528); -- Scylla: square_of_shagreen
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,1311,213); -- Scylla: piece_of_oxblood
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,1312,34); -- Scylla: piece_of_angel_skin
+INSERT INTO `mob_droplist` VALUES (4636,0,0,1000,19126,191); -- Scylla: papilio_kirpan
+INSERT INTO `mob_droplist` VALUES (4637,0,0,1000,19161,100); -- Prince_Orobas: lyft_claymore
+INSERT INTO `mob_droplist` VALUES (4638,0,0,1000,18609,76); -- Tikbalang: lyft_pole
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,2858,1000); -- Buarainech: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,2858,608); -- Buarainech: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,2858,608); -- Buarainech: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,2275,560); -- Buarainech: scintillant_ingot
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,747,112); -- Buarainech: orichalcum_ingot
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,2859,526); -- Buarainech: chunk_of_cobalt_ore
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,19307,448); -- Buarainech: blunt_lance
+INSERT INTO `mob_droplist` VALUES (4639,0,0,1000,11411,216); -- Buarainech: shrewd_pumps
+INSERT INTO `mob_droplist` VALUES (4640,0,0,1000,2818,152); -- Citadel_Pipistrelles: aptant_of_ishis
+INSERT INTO `mob_droplist` VALUES (4640,0,0,1000,2814,81); -- Citadel_Pipistrelles: aptant_of_bellum
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,2858,1000); -- Elatha: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,2858,598); -- Elatha: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,2858,598); -- Elatha: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,2275,443); -- Elatha: scintillant_ingot
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,747,82); -- Elatha: orichalcum_ingot
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,2859,563); -- Elatha: chunk_of_cobalt_ore
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,19162,519); -- Elatha: dull_claymore
+INSERT INTO `mob_droplist` VALUES (4641,0,0,1000,15057,272); -- Elatha: brictas_cuffs
+INSERT INTO `mob_droplist` VALUES (4642,0,0,1000,2818,177); -- Abatwa: aptant_of_ishis
+INSERT INTO `mob_droplist` VALUES (4642,0,0,1000,2822,127); -- Abatwa: aptant_of_secan
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,2858,1000); -- Lugh: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,2858,727); -- Lugh: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,2858,727); -- Lugh: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,2275,546); -- Lugh: scintillant_ingot
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,747,86); -- Lugh: orichalcum_ingot
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,2859,572); -- Lugh: chunk_of_cobalt_ore
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,17767,513); -- Lugh: chipped_scimitar
+INSERT INTO `mob_droplist` VALUES (4643,0,0,1000,11410,250); -- Lugh: setantas_ledelsens
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,2858,1000); -- Ethniu: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,2858,614); -- Ethniu: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,2858,614); -- Ethniu: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,2275,531); -- Ethniu: scintillant_ingot
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,747,117); -- Ethniu: orichalcum_ingot
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,2859,510); -- Ethniu: chunk_of_cobalt_ore
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,19128,517); -- Ethniu: edgeless_knife
+INSERT INTO `mob_droplist` VALUES (4644,0,0,1000,16376,241); -- Ethniu: bahram_cuisses
+INSERT INTO `mob_droplist` VALUES (4645,0,0,1000,2813,59); -- Laelaps: aptant_of_durus
+INSERT INTO `mob_droplist` VALUES (4645,0,0,1000,2821,118); -- Laelaps: aptant_of_haelan
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,2858,1000); -- Tethra: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,2858,554); -- Tethra: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,2858,554); -- Tethra: wolfram_steel_ingot
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,2275,401); -- Tethra: scintillant_ingot
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,747,108); -- Tethra: orichalcum_ingot
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,2859,534); -- Tethra: chunk_of_cobalt_ore
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,18617,408); -- Tethra: cracked_staff
+INSERT INTO `mob_droplist` VALUES (4646,0,0,1000,16302,191); -- Tethra: bloodbead_gorget
+INSERT INTO `mob_droplist` VALUES (4647,0,0,1000,18453,100); -- GrandGoule: unshomaru
+
+-- Loot for NMs that already exist in the base data. Re-run after a base mob_groups reimport.
+UPDATE `mob_groups` SET dropid=4607 WHERE groupid=11003 AND zoneid=81; -- Goblintrap
+UPDATE `mob_groups` SET dropid=4609 WHERE groupid=10988 AND zoneid=82; -- Drumskull_Zogdregg
+UPDATE `mob_groups` SET dropid=4613 WHERE groupid=13812 AND zoneid=83; -- Judgmental_Julika
+UPDATE `mob_groups` SET dropid=4614 WHERE groupid=13813 AND zoneid=83; -- Warabouc
+UPDATE `mob_groups` SET dropid=4620 WHERE groupid=13722 AND zoneid=89; -- Sarcopsylla
+UPDATE `mob_groups` SET dropid=4622 WHERE groupid=13726 AND zoneid=90; -- Croque-Mitaine
+UPDATE `mob_groups` SET dropid=4623 WHERE groupid=13727 AND zoneid=90; -- Nommo
+UPDATE `mob_groups` SET dropid=4624 WHERE groupid=13756 AND zoneid=91; -- Delicieuse_Delphine
+UPDATE `mob_groups` SET dropid=4629 WHERE groupid=13752 AND zoneid=96; -- Emela-ntouka
+UPDATE `mob_groups` SET dropid=4630 WHERE groupid=13751 AND zoneid=96; -- Ratatoskr
+UPDATE `mob_groups` SET dropid=4633 WHERE groupid=5162 AND zoneid=97; -- Muq_Shabeel
+UPDATE `mob_groups` SET dropid=4634 WHERE groupid=13781 AND zoneid=98; -- Herensugue
+-- Tikbalang shares Cointeach's group (7409) in the base data; give it its own so Cointeach keeps no drops.
+DELETE FROM `mob_groups` WHERE groupid=32123 AND zoneid=137;
+INSERT INTO `mob_groups` VALUES (32123,763,137,1,0,4638,0,0,79,80,0);
+UPDATE `mob_spawn_points` SET groupid=32123 WHERE mobid=17338559;
+UPDATE `mob_groups` SET dropid=4639 WHERE groupid=13773 AND zoneid=164; -- Buarainech
+UPDATE `mob_groups` SET dropid=4640 WHERE groupid=13775 AND zoneid=164; -- Citadel_Pipistrelles
+UPDATE `mob_groups` SET dropid=4641 WHERE groupid=13774 AND zoneid=164; -- Elatha
+UPDATE `mob_groups` SET dropid=4642 WHERE groupid=13761 AND zoneid=171; -- Abatwa
+UPDATE `mob_groups` SET dropid=4643 WHERE groupid=13762 AND zoneid=171; -- Lugh
+UPDATE `mob_groups` SET dropid=4645 WHERE groupid=13817 AND zoneid=175; -- Laelaps
