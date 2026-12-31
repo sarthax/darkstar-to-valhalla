@@ -57,6 +57,9 @@ Your job is to hand it a small, correct, reviewable branch. Read this whole file
 - Merge commits only; no squash, no rebase of published branches.
 - If a push returns HTTP 408, retry with `git -c http.postBuffer=1048576000 push valhalla <branch>`.
 
+## Porting from LandSandBoat
+Before bringing any content over from LSB, read and follow `docs/porting/LSB_PORTING_CHECKLIST.md`.
+
 ## What you cannot do (so don't pretend)
 You have no live server, no MariaDB, no client DATs and no navmesh. You cannot verify an id, a coordinate, a dialog string or that a cutscene plays. Write code that is correct by construction from sourced data, and put everything unverifiable in the PR's **Local test checklist** with the exact expected result. Claude Code runs it.
 
