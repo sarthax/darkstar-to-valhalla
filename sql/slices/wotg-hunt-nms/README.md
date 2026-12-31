@@ -1,6 +1,6 @@
 # Wings of the Goddess hunt NMs
 
-Definitions and positions only, from LandSandBoat. Includes loot (below); most have no behaviour Lua. Not yet tested in game.
+Definitions, positions, loot and behaviour, mostly from LandSandBoat. Not yet tested in game.
 
 `wotg_hunt_nms.sql` adds 22 NMs (20 new pools, 22 groups, 22 spawn rows) and positions Pallas,
 Muq_Shabeel and Coquecigrue. It replaces the Stag Beetle at mob id 17113332 with Boll Weevil.
@@ -43,15 +43,18 @@ the ones above with a placeholder plus the other [S] lottery NMs already in DSP.
 Morille_Mortelle keep their existing DSP scripts; Hemodrosophila has no placeholder in LSB.
 The SQL also stops ten DSP NM groups from spawning on a plain timer.
 
-## Behaviour still to do
-- Death-only stubs in LSB: Vulkodlac, Ankabut, Peaseblossom, Hemodrosophila, Came-cruse, Scylla,
-  Prince_Orobas, Ethniu, Tethra.
-- Plain DSP Lua: add effects (Boll_Weevil, Demoiselle, Centipedal, GrandGoule,
-  Erle, Dyinyinga), stat mods, Tiffenotte/Boll_Weevil/Olgoi respawn windows.
-- Engine work: Dyinyinga's step-back distance has no DSP mob mod; its aura on a mob is untested.
-- Immunities: petrify, terror and plague are not expressible in the pool column.
-- Missing TP move scripts: Gnole (nox_blast and four others; Voirloup, Vulkodlac), Ruszor (Scylla).
-- DSP has no hunt registry kill tracking.
+## Behaviour
+- Mob scripts carry the LandSandBoat add effects, stat mods, TP-move and spell choices. Shared add-effect helpers are in `scripts/globals/wotg_nm.lua`.
+- Added the missing mob skill scripts, Rafflesia skills 2163-2166, skill lists 1195-1197, spell list 402 (Melusine), and pool immunity/spell fixes.
+- Death-only stubs in LandSandBoat, so nothing to port: Vulkodlac, Ankabut, Peaseblossom, Hemodrosophila, Came-cruse, Scylla, Prince_Orobas, Ethniu, Tethra.
+
+Not ported:
+- Moves: Call of the Moon (up/down), Aqua Fortis, Spiral Burst, Choke Breath, Fantod, Frog Song, Providence, Bloody Caress.
+- Dyinyinga's auras and step-back distance, Zirnitra's draw-in, pet buffs from Familiar.
+- Kirtimukha has no pet.
+- Tikbalang shares Cointeach's pool, so its casting is turned off in Lua and it keeps Cointeach's moves.
+- Petrify, terror and plague immunity have no DSP column bit.
+- Spawn triggers for the scripted NMs. DSP has no hunt registry kill tracking.
 
 ## Becut (added after the first 22)
 

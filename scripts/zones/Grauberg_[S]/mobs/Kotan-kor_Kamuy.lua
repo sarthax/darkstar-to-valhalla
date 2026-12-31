@@ -2,7 +2,17 @@
 -- Area: Grauberg [S]
 --    NM: Kotan-kor_Kamuy
 -----------------------------------
+require("scripts/globals/status");
+require("scripts/globals/wotg_nm");
 require("scripts/globals/wotg_lottery");
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
+end;
+
+function onAdditionalEffect(mob, target, damage)
+    return wotgAddStatus(mob, target, 20, EFFECT_STUN, ELE_THUNDER, SUBEFFECT_STUN, 1, 0, 5);
+end;
 
 function onMobDeath(mob, player, isKiller)
 end;

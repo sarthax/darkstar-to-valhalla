@@ -7,6 +7,14 @@ require("scripts/globals/status");
 require("scripts/globals/msg");
 
 -----------------------------------
+-- onMobInitialize
+-----------------------------------
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
+end;
+
+-----------------------------------
 -- onMobDeath
 -----------------------------------
 

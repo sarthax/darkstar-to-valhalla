@@ -2,7 +2,17 @@
 -- Area: Pashhow Marshlands [S]
 --    NM: Nommo
 -----------------------------------
+require("scripts/globals/status");
+require("scripts/globals/wotg_nm");
 require("scripts/globals/wotg_lottery");
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_ADD_EFFECT, mob:getShortID());
+end;
+
+function onAdditionalEffect(mob, target, damage)
+    return wotgAddStatus(mob, target, 10, EFFECT_AMNESIA, ELE_FIRE, SUBEFFECT_AMNESIA, 1, 0, 30);
+end;
 
 function onMobDeath(mob, player, isKiller)
 end;

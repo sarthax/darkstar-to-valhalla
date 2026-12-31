@@ -1,4 +1,4 @@
--- Wings of the Goddess hunt NMs: pools, groups, spawn points. No drops, no behaviour Lua.
+-- Wings of the Goddess hunt NMs: pools, groups, spawn points. Pools, spawns, drops and behaviour data.
 -- Data from LandSandBoat sql/ dumps. Safe to re-run.
 
 DELETE FROM `mob_skill_lists` WHERE skill_list_id IN (1190,1191,1192,1193);
@@ -17,24 +17,24 @@ INSERT INTO `mob_spell_lists` VALUES ('Olgoi-Khorkhoi',401,189,1,255);
 DELETE FROM `mob_pools` WHERE poolid IN (5846,6760,5876,5759,5760,5844,5870,5871,7073,6822,6733,5766,5772,6825,6858,5761,6857,7136,6885,6886);
 INSERT INTO `mob_pools` VALUES (5846,'Boll_Weevil','Boll_Weevil',49,0x0000980100000000000000000000000000000000,1,1,8,240,100,0,1,0,1,2,0,0,244,129,0,0,0,0,0,49);
 INSERT INTO `mob_pools` VALUES (6760,'Voirloup','Voirloup',132,0x0000F10700000000000000000000000000000000,2,2,1,360,100,0,1,0,1,2,15,0,0,131,5,0,0,0,0,132);
-INSERT INTO `mob_pools` VALUES (5876,'Big_Bang','Big_Bang',82,0x0000C40800000000000000000000000000000000,1,1,11,240,100,0,1,0,0,2,6150,0,0,131,0,0,0,0,0,1190);
-INSERT INTO `mob_pools` VALUES (5759,'Burlibix_Brawnback','Burlibix_Brawnback',133,0x0000FC0100000000000000000000000000000000,1,1,2,240,100,0,1,0,1,2,6150,32,0,155,0,0,0,0,0,981);
-INSERT INTO `mob_pools` VALUES (5760,'Habergoass','Habergoass',55,0x0000BC0100000000000000000000000000000000,1,1,2,240,100,0,0,0,1,2,6150,0,0,129,0,0,0,0,0,55);
+INSERT INTO `mob_pools` VALUES (5876,'Big_Bang','Big_Bang',82,0x0000C40800000000000000000000000000000000,1,1,11,240,100,0,1,0,0,2,7,0,0,131,0,0,0,0,0,1190);
+INSERT INTO `mob_pools` VALUES (5759,'Burlibix_Brawnback','Burlibix_Brawnback',133,0x0000FC0100000000000000000000000000000000,1,1,2,240,100,0,1,0,1,2,7,32,0,155,0,0,0,0,0,981);
+INSERT INTO `mob_pools` VALUES (5760,'Habergoass','Habergoass',55,0x0000BC0100000000000000000000000000000000,1,1,2,240,100,0,0,0,1,2,7,0,0,129,0,0,0,0,0,55);
 INSERT INTO `mob_pools` VALUES (5844,'Ankabut','Ankabut',235,0x0000360100000000000000000000000000000000,1,1,7,240,100,0,0,0,1,2,0,0,1,1153,0,0,0,0,0,235);
 INSERT INTO `mob_pools` VALUES (5870,'Olgoi-Khorkhoi','Olgoi-Khorkhoi',258,0x0000A80100000000000000000000000000000000,4,5,7,240,100,0,0,0,1,2,23,32,0,1177,0,0,401,0,64,1192);
-INSERT INTO `mob_pools` VALUES (5871,'Peaseblossom','Peaseblossom',195,0x0000EE0700000000000000000000000000000000,4,5,7,240,100,0,0,0,0,2,6166,32,0,537,8,0,2,0,0,195);
+INSERT INTO `mob_pools` VALUES (5871,'Peaseblossom','Peaseblossom',195,0x0000EE0700000000000000000000000000000000,4,5,7,240,100,0,0,0,0,2,23,32,0,537,8,0,2,0,0,195);
 INSERT INTO `mob_pools` VALUES (7073,'Vasiliceratops','Vasiliceratops',257,0x0000B90800000000000000000000000000000000,1,1,5,240,100,1024,0,0,0,2,7,0,7,131,0,0,0,0,0,1193);
-INSERT INTO `mob_pools` VALUES (6822,'Erle','Erle',48,0x0000100100000000000000000000000000000000,1,4,2,240,100,0,0,0,1,2,6166,32,0,1689,8,0,400,0,0,0);
-INSERT INTO `mob_pools` VALUES (6733,'Tiffenotte','Tiffenotte',195,0x0000EE0700000000000000000000000000000000,3,3,0,240,100,0,0,0,0,2,6150,0,0,513,8,0,1,0,0,195);
-INSERT INTO `mob_pools` VALUES (5766,'Demoiselle_Desolee','Demoiselle_Desolee',113,0x0000C00100000000000000000000000000000000,1,1,8,240,100,0,0,0,1,2,6150,32,0,643,0,0,0,0,0,1191);
-INSERT INTO `mob_pools` VALUES (5772,'Centipedal_Centruroides','Centipedal_Centruroides',217,0x0000C30800000000000000000000000000000000,1,1,7,240,100,0,1,0,1,2,6150,0,0,0,0,0,0,0,0,217);
+INSERT INTO `mob_pools` VALUES (6822,'Erle','Erle',48,0x0000100100000000000000000000000000000000,1,4,2,240,100,0,0,0,1,2,23,32,0,1689,8,0,400,0,0,0);
+INSERT INTO `mob_pools` VALUES (6733,'Tiffenotte','Tiffenotte',195,0x0000EE0700000000000000000000000000000000,3,3,0,240,100,0,0,0,0,2,7,0,0,513,8,0,1,0,0,195);
+INSERT INTO `mob_pools` VALUES (5766,'Demoiselle_Desolee','Demoiselle_Desolee',113,0x0000C00100000000000000000000000000000000,1,1,8,240,100,0,0,0,1,2,7,32,0,643,0,0,0,0,0,1191);
+INSERT INTO `mob_pools` VALUES (5772,'Centipedal_Centruroides','Centipedal_Centruroides',217,0x0000C30800000000000000000000000000000000,1,1,7,240,100,0,1,0,1,2,7,0,0,0,0,0,0,0,0,217);
 INSERT INTO `mob_pools` VALUES (6825,'Hemodrosophila','Hemodrosophila',131,0x0000DC0700000000000000000000000000000000,4,4,3,240,100,0,1,0,0,2,0,0,0,1667,8,0,2,0,0,131);
-INSERT INTO `mob_pools` VALUES (6858,'Came-cruse','Came-cruse',91,0x0000310700000000000000000000000000000000,4,1,11,240,100,0,1,0,0,2,6150,0,0,643,16,0,2,0,0,0);
-INSERT INTO `mob_pools` VALUES (5761,'GrandGoule','GrandGoule',118,0x0000B10800000000000000000000000000000000,1,1,3,240,100,0,1,0,0,2,6150,0,0,0,0,0,0,0,0,118);
-INSERT INTO `mob_pools` VALUES (6857,'Scylla','Scylla',211,0x0000AF0800000000000000000000000000000000,5,1,6,240,100,0,1,1,1,2,6150,32,0,663,12,0,0,0,0,211);
+INSERT INTO `mob_pools` VALUES (6858,'Came-cruse','Came-cruse',91,0x0000310700000000000000000000000000000000,4,1,11,240,100,0,1,0,0,2,7,0,0,643,16,0,2,0,0,0);
+INSERT INTO `mob_pools` VALUES (5761,'GrandGoule','GrandGoule',118,0x0000B10800000000000000000000000000000000,1,1,3,240,100,0,1,0,0,2,7,0,0,0,0,0,0,0,0,118);
+INSERT INTO `mob_pools` VALUES (6857,'Scylla','Scylla',211,0x0000AF0800000000000000000000000000000000,5,1,6,240,100,0,1,1,1,2,7,32,0,663,12,0,0,0,0,211);
 INSERT INTO `mob_pools` VALUES (7136,'Prince_Orobas','Prince_Orobas',169,0x0000AC0800000000000000000000000000000000,1,1,4,240,100,0,1,1,1,2,0,32,0,139,0,0,0,0,0,169);
-INSERT INTO `mob_pools` VALUES (6885,'Ethniu','Ethniu',115,0x01001D0702110221023102410251CB61CB710000,16,4,11,240,100,0,1,1,1,2,6150,32,0,1565,8,0,2,0,0,115);
-INSERT INTO `mob_pools` VALUES (6886,'Tethra','Tethra',115,0x01001D0505110521053105410551CE6100700000,4,16,11,240,100,0,1,1,1,2,6150,32,0,541,8,0,2,0,0,115);
+INSERT INTO `mob_pools` VALUES (6885,'Ethniu','Ethniu',115,0x01001D0702110221023102410251CB61CB710000,16,4,11,240,100,0,1,1,1,2,7,32,0,1565,8,0,2,0,0,115);
+INSERT INTO `mob_pools` VALUES (6886,'Tethra','Tethra',115,0x01001D0505110521053105410551CE6100700000,4,16,11,240,100,0,1,1,1,2,7,32,0,541,8,0,2,0,0,115);
 
 DELETE FROM `mob_groups` WHERE groupid IN (32100,32101,32102,32103,32104,32105,32106,32107,32108,32109,32110,32111,32112,32113,32114,32115,32116,32117,32118,32119,32120,32121);
 INSERT INTO `mob_groups` VALUES (32100,5846,82,5400,0,4608,0,0,56,57,0);
@@ -299,3 +299,41 @@ DELETE FROM `mob_droplist` WHERE dropid=330 AND itemid=15013 AND droptype=0;
 INSERT INTO `mob_droplist` VALUES (330,0,0,1000,15013,519); -- Bloodlapper: vicious_mufflers
 DELETE FROM `mob_droplist` WHERE dropid=4583 AND itemid=11497 AND droptype=0;
 INSERT INTO `mob_droplist` VALUES (4583,0,0,1000,11497,333); -- Morille_Mortelle: spurrer_beret
+
+-- Behaviour data: immunities, spell lists, single-move TP lists, Rafflesia skills
+DELETE FROM `mob_skill_lists` WHERE skill_list_id IN (1195,1196,1197);
+INSERT INTO `mob_skill_lists` VALUES ('Voirloup',1195,2175);
+INSERT INTO `mob_skill_lists` VALUES ('Delicieuse_Delphine',1196,316);
+INSERT INTO `mob_skill_lists` VALUES ('Lamina',1197,2210);
+UPDATE `mob_pools` SET skill_list_id = 1195 WHERE poolid = 6760; -- Voirloup
+UPDATE `mob_pools` SET skill_list_id = 1196 WHERE poolid = 4702; -- Delicieuse Delphine
+UPDATE `mob_pools` SET skill_list_id = 1197 WHERE poolid = 2369; -- Lamina
+UPDATE `mob_pools` SET immunity = 23 WHERE poolid = 4883; -- Sarcopsylla
+UPDATE `mob_pools` SET immunity = 147 WHERE poolid = 3501; -- Scitalis
+UPDATE `mob_pools` SET immunity = 87 WHERE poolid = 4680; -- Sugaar
+UPDATE `mob_pools` SET immunity = 7 WHERE poolid = 2369; -- Lamina
+UPDATE `mob_pools` SET immunity = 16 WHERE poolid = 4653; -- Drumskull
+UPDATE `mob_pools` SET immunity = 17 WHERE poolid = 1790; -- Graoully
+DELETE FROM `mob_spell_lists` WHERE spell_list_id = 402;
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,58,4,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,101,22,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,149,17,41);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,150,42,63);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,151,64,73);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,152,74,88);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,153,89,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,179,32,56);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,180,57,70);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,181,71,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,206,50,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,236,22,50);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,250,20,255);
+INSERT INTO `mob_spell_lists` VALUES ('Melusine',402,258,7,255);
+UPDATE `mob_pools` SET mJob = 4, spellList = 402 WHERE poolid = 4657; -- Melusine
+UPDATE `mob_pools` SET spellList = 207 WHERE poolid = 792; -- Coquecigrue
+-- lists 207 and 806 already name these; the rows were commented out in mob_skills
+DELETE FROM `mob_skills` WHERE mob_skill_id IN (2163,2164,2165,2166);
+INSERT INTO `mob_skills` VALUES (2163,1549,'seedspray',0,11.5,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2164,1550,'viscid_emission',4,10.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2165,1551,'rotten_stench',1,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2166,1552,'floral_bouquet',1,10.0,2000,1500,4,0,0,0,0,0,0);
