@@ -97,3 +97,15 @@ INSERT INTO `nm_spawn_points` VALUES (17137859,2,306.609,-27.978,1076.948);
 INSERT INTO `nm_spawn_points` VALUES (17137859,3,309.911,-28.852,1073.993);
 INSERT INTO `nm_spawn_points` VALUES (17137859,4,313.410,-30.970,1058.780);
 INSERT INTO `nm_spawn_points` VALUES (17137859,5,321.457,-30.000,1078.293);
+
+-- lottery NMs that were on a plain timer: spawn only through their placeholder
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 3083 AND zoneid = 81; -- Skogs_Fru (was 0/3960)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 10988 AND zoneid = 82; -- Drumskull (was 0/10000)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 3473 AND zoneid = 84; -- LaVelue (was 0/86400)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 3925 AND zoneid = 88; -- Gloomanita (was 0/7200)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 13723 AND zoneid = 89; -- Kotan-kor_Kamuy (was 0/7200)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 4142 AND zoneid = 89; -- Scitalis (was 0/3960)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 4850 AND zoneid = 95; -- Jeduah (was 0/3960)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 5006 AND zoneid = 96; -- Kirtimukha (was 0/14400)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 5242 AND zoneid = 98; -- Balam-Quitz (was 0/3960)
+UPDATE `mob_groups` SET spawntype = 32, respawntime = 0 WHERE groupid = 7449 AND zoneid = 137; -- Graoully (was 0/0)

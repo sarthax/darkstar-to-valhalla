@@ -8,7 +8,7 @@ Becut is not included (LSB has no pool for it).
 
 ## Spawning
 - Timed (spawns on its own): Boll_Weevil, Olgoi-Khorkhoi, Tiffenotte.
-- Lottery (needs a placeholder script): the other spawntype 32 rows.
+- Lottery (through a placeholder, see below): the other spawntype 32 rows except Hemodrosophila.
 - Scripted (no spawn trigger yet): the spawntype 128 rows.
 
 ## Estimates and choices
@@ -19,13 +19,14 @@ Becut is not included (LSB has no pool for it).
 ## Test plan
 1. Import the SQL, restart the map server.
 2. In each zone, `!spawnmob <mobid>`: check model, name, level, position, TP moves and spells.
+3. Lottery: kill a placeholder until the NM spawns, kill the NM, check the placeholder returns.
 
 ## Lottery placeholders (ids match between LSB and DSP)
 | NM | Placeholder (offset from NM id) |
 |---|---|
 | Habergoass | Ba (-1) |
 | Burlibix_Brawnback | Goblin_Blastmaster (-1, +3) |
-| GrandGoule | Gargouille (-7, -6, -5) |
+| Grand_Goule | Gargouille (-7, -6, -5) |
 | Demoiselle_Desolee | Dragonfly (+8) |
 | Vasiliceratops | Wivre (-3, -67) |
 | Voirloup | DecrepitGnole (-1) |
@@ -36,10 +37,16 @@ Becut is not included (LSB has no pool for it).
 | Big_Bang | Ignis_Djinn (-2, -1) |
 | Hemodrosophila | none found |
 
+## Lottery scripts
+`scripts/globals/wotg_lottery.lua` holds placeholder ids, chance and cooldown (from LSB) for 27 NMs:
+the ones above with a placeholder plus the other [S] lottery NMs already in DSP. Ramponneau and
+Morille_Mortelle keep their existing DSP scripts; Hemodrosophila has no placeholder in LSB.
+The SQL also stops ten DSP NM groups from spawning on a plain timer.
+
 ## Behaviour still to do
 - Death-only stubs in LSB: Vulkodlac, Ankabut, Peaseblossom, Hemodrosophila, Came-cruse, Scylla,
   Prince_Orobas, Ethniu, Tethra.
-- Plain DSP Lua: lottery placeholders, add effects (Boll_Weevil, Demoiselle, Centipedal, GrandGoule,
+- Plain DSP Lua: add effects (Boll_Weevil, Demoiselle, Centipedal, GrandGoule,
   Erle, Dyinyinga), stat mods, Tiffenotte/Boll_Weevil/Olgoi respawn windows.
 - Engine work: Dyinyinga's step-back distance has no DSP mob mod; its aura on a mob is untested.
 - Immunities: petrify, terror and plague are not expressible in the pool column.
