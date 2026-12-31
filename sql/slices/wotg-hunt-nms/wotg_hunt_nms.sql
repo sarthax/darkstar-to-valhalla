@@ -252,3 +252,50 @@ UPDATE `mob_groups` SET dropid=4641 WHERE groupid=13774 AND zoneid=164; -- Elath
 UPDATE `mob_groups` SET dropid=4642 WHERE groupid=13761 AND zoneid=171; -- Abatwa
 UPDATE `mob_groups` SET dropid=4643 WHERE groupid=13762 AND zoneid=171; -- Lugh
 UPDATE `mob_groups` SET dropid=4645 WHERE groupid=13817 AND zoneid=175; -- Laelaps
+
+-- Corrections to NMs that already had drops. Steal rows (droptype 2) are left alone.
+-- Melusine used drop list 2797, shared with other mobs.
+DELETE FROM `mob_droplist` WHERE dropid=4648;
+INSERT INTO `mob_droplist` VALUES (4648,0,0,1000,2808,100); -- Melusine: vial_of_ebon_pigment
+INSERT INTO `mob_droplist` VALUES (4648,0,0,1000,2809,100); -- Melusine: vial_of_furia_pigment
+UPDATE `mob_groups` SET dropid=4648 WHERE groupid=11001 AND zoneid=81;
+-- Myradrosh used drop list 560, shared with other mobs.
+DELETE FROM `mob_droplist` WHERE dropid=4649;
+INSERT INTO `mob_droplist` VALUES (4649,0,0,1000,11342,175); -- Myradrosh: restorer_cloak
+UPDATE `mob_groups` SET dropid=4649 WHERE groupid=11002 AND zoneid=81;
+DELETE FROM `mob_droplist` WHERE dropid=1552 AND droptype<>2;
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2810,1000); -- Zirnitra: vial_of_ebur_pigment
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2810,344); -- Zirnitra: vial_of_ebur_pigment
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2750,719); -- Zirnitra: amphiptere_hide
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,2823,584); -- Zirnitra: iridium_ingot
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,647,391); -- Zirnitra: chunk_of_molybdenum_ore
+INSERT INTO `mob_droplist` VALUES (1552,0,0,1000,19236,316); -- Zirnitra: hightail_bullet
+DELETE FROM `mob_droplist` WHERE dropid=3230 AND itemid=15817 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (3230,0,0,1000,15817,410); -- Skogs_Fru: ecphoria_ring
+DELETE FROM `mob_droplist` WHERE dropid=3230 AND itemid=2506 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (3230,0,0,1000,2506,590); -- Skogs_Fru: ladybug_wing
+DELETE FROM `mob_droplist` WHERE dropid=2736 AND itemid=16173 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (2736,0,0,1000,16173,453); -- Pallas: pallass_shield
+DELETE FROM `mob_droplist` WHERE dropid=4557 AND itemid=18767 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (4557,0,0,1000,18767,154); -- Chaneque: birdbanes
+DELETE FROM `mob_droplist` WHERE dropid=2034 AND itemid=18445 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (2034,0,0,1000,18445,269); -- La_Velue: amakura
+DELETE FROM `mob_droplist` WHERE dropid=1187 AND itemid=17959 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (1187,0,0,1000,17959,172); -- Gloomanita: viperine_pick
+DELETE FROM `mob_droplist` WHERE dropid=1932 AND itemid=2524 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (1932,0,0,1000,2524,492); -- Kinepikwa: peiste_stinger
+DELETE FROM `mob_droplist` WHERE dropid=1932 AND itemid=2523 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (1932,0,0,1000,2523,33); -- Kinepikwa: peiste_skin
+DELETE FROM `mob_droplist` WHERE dropid=4565 AND itemid=15851 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (4565,0,0,1000,15851,77); -- Lamina: kushas_ring
+DELETE FROM `mob_droplist` WHERE dropid=1941 AND itemid=2513 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (1941,0,0,1000,2513,145); -- Kirtimukha: rafflesia_vine
+DELETE FROM `mob_droplist` WHERE dropid=1941 AND itemid=18428 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (1941,0,0,1000,18428,226); -- Kirtimukha: kogitsunemaru
+DELETE FROM `mob_droplist` WHERE dropid=330 AND itemid=15013 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (330,0,0,1000,15013,519); -- Bloodlapper: vicious_mufflers
+DELETE FROM `mob_droplist` WHERE dropid=4583 AND itemid=11497 AND droptype=0;
+INSERT INTO `mob_droplist` VALUES (4583,0,0,1000,11497,333); -- Morille_Mortelle: spurrer_beret

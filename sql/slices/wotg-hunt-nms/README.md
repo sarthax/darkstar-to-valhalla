@@ -68,6 +68,7 @@ The SQL also stops ten DSP NM groups from spawning on a plain timer.
 - Where an item drops more than once per kill, the measured total is split across LandSandBoat's separate slots.
 - Tikbalang shared Cointeach's group, so it moved to a new group (32123).
 - The 18 base-data NMs are set by UPDATE statements: re-run this file after reimporting `mob_groups.sql` or `mob_spawn_points.sql`.
-- NMs that already had drops were not changed.
+- NMs that already had drops were then checked. Fixed: Melusine and Myradrosh (had shared generic lists, now 4648 and 4649), Zirnitra (generic amphiptere loot) and 12 rate or missing-item errors. Steal rows are unchanged.
+- Balam-Quitz has no FFXIDB page, so only its items were checked against LandSandBoat.
 
 Pre-existing oddities, not changed: Drumskull_Zogdregg, Tikbalang and Zirnitra use another mob's pool (Ashmaker_Gotblut, Cointeach, Greater_Amphiptere), so their family and behaviour may be wrong. The dropped Lyft and similar weapons have no `item_mods` rows.
