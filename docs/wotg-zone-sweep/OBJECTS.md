@@ -5,7 +5,7 @@ the `wotg-zone-sweep` slice has it.
 
 | Kind | In client | Have row | Have position | Note |
 |---|---|---|---|---|
-| Job coffers (Adder, Bison, Coyote, Dhole, Eland) | 375 | 150 | 150 | No script in DSP or LandSandBoat |
+| Coffers named Adder, Bison, Coyote, Dhole, Eland | 375 | 150 | 150 | No script in DSP or LandSandBoat |
 | Treasure chests and coffers | 45 | 24 | 24 | No script in either; `treasure.lua` has no [S] entry |
 | Armoury Crates | 21 | 18 | 7 | Placed by battle or event scripts |
 | `???` points | 218 | 196 | 97 | Quest and pop points; each needs its own script |

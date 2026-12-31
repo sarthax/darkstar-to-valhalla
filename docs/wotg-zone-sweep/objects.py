@@ -8,7 +8,7 @@ sql = open('sql/slices/wotg-zone-sweep/wotg_zone_sweep.sql', encoding='utf-8').r
 added = {int(i) for i in re.findall(r'INSERT INTO `(?:npc_list|mob_spawn_points)` VALUES \((\d+),', sql)}
 moved = {r['id'] for r in npcs if r['action'] == 'ADD_POSITION'}
 
-KINDS = [('job coffer', r'^(adder|bison|coyote|dhole|eland) coffer$'), ('treasure chest or coffer', r'^treasure (chest|coffer)$'),
+KINDS = [('named coffer', r'^(adder|bison|coyote|dhole|eland) coffer$'), ('treasure chest or coffer', r'^treasure (chest|coffer)$'),
          ('armoury crate', r'armoury crate'), ('casket', r'casket'), ('??? point', r'^\?\?\?$'),
          ('system object', r'planar rift|riftworn pyxis|survival guide|home point|waypoint|cavernous maw|field manual|grounds tome')]
 def kind(n): return next((k for k, p in KINDS if re.search(p, n.strip().lower())), None)
