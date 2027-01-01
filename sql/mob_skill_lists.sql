@@ -2983,7 +2983,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Myrmecoleon',847,2516); -- gravitic horn
 
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,437); -- death ray
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,438); -- hex eye
--- INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,439); -- petro gaze
+INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,439); -- petro_gaze LSB ee1f794
 INSERT INTO `mob_skill_lists` VALUES ('Ophanim',848,440); -- cartharsis
 
 INSERT INTO `mob_skill_lists` VALUES ('Tefenet',849,652); -- blaster
@@ -3014,14 +3014,14 @@ INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,277); -- venom spr
 INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,279); -- mandibular bite
 -- INSERT INTO `mob_skill_lists` VALUES ('Aggressor_Antlion',855,2517); -- quake blast
 
--- INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze
+INSERT INTO `mob_skill_lists` VALUES ('Amun',856,439); -- Petro Gaze (LSB ee1f794)
 INSERT INTO `mob_skill_lists` VALUES ('Amun',856,440); -- Catharsis
 
 -- Berstuk
 INSERT INTO `mob_skill_lists` VALUES ('Berstuk',857,2185); -- corrosive_ooze
 
 -- The incinerate script needs adjustment.. Max HP of NM (30k) and regular mob (way less), and is breath dmg..
--- INSERT INTO `mob_skill_lists` VALUES ('Blazing_Eruca',858,1791); -- incinerate
+INSERT INTO `mob_skill_lists` VALUES ('Blazing_Eruca',858,1791); -- incinerate LSB ee1f794
 
 INSERT INTO `mob_skill_lists` VALUES ('Drekavac',859,472); -- grave reel
 
