@@ -66,7 +66,7 @@ INSERT INTO `mob_spawn_points` VALUES (17113175,'Voirloup','Voirloup',32101,-197
 INSERT INTO `mob_spawn_points` VALUES (17113463,'Vulkodlac','Vulkodlac',32102,10.949,-12.659,-510.149,99);
 INSERT INTO `mob_spawn_points` VALUES (17117349,'Big_Bang','Big Bang',32103,-442.500,-48.000,-314.300,60);
 INSERT INTO `mob_spawn_points` VALUES (17121399,'Burlibix_Brawnback','Burlibix Brawnback',32104,-152.000,-9.200,464.000,60);
-INSERT INTO `mob_spawn_points` VALUES (17121603,'Habergoass','Habergoass',32105,137.000,8.500,-472.000,60);
+INSERT INTO `mob_spawn_points` VALUES (17121603,'Habergoass','Habergoass',32105,137.000,4.400,-472.000,60);
 INSERT INTO `mob_spawn_points` VALUES (17137705,'Ankabut','Ankabut',32106,678.599,-10.219,532.811,9);
 INSERT INTO `mob_spawn_points` VALUES (17137859,'Olgoi-Khorkhoi','Olgoi-Khorkhoi',32107,284.162,-20.243,1055.865,5);
 INSERT INTO `mob_spawn_points` VALUES (17137976,'Peaseblossom','Peaseblossom',32108,-420.585,44.885,32.210,94);
@@ -91,11 +91,11 @@ UPDATE `mob_spawn_points` SET pos_x=51.000, pos_y=32.000, pos_z=279.000, pos_rot
 
 -- Olgoi-Khorkhoi alternate spawn points (used once a script calls UpdateNMSpawnPoint)
 DELETE FROM `nm_spawn_points` WHERE mobid = 17137859;
-INSERT INTO `nm_spawn_points` VALUES (17137859,0,318.836,-30.032,1059.678);
+INSERT INTO `nm_spawn_points` VALUES (17137859,0,318.836,-27.978,1059.678);
 INSERT INTO `nm_spawn_points` VALUES (17137859,1,325.058,-30.335,1070.703);
 INSERT INTO `nm_spawn_points` VALUES (17137859,2,306.609,-27.978,1076.948);
 INSERT INTO `nm_spawn_points` VALUES (17137859,3,309.911,-28.852,1073.993);
-INSERT INTO `nm_spawn_points` VALUES (17137859,4,313.410,-30.970,1058.780);
+INSERT INTO `nm_spawn_points` VALUES (17137859,4,313.410,-27.503,1058.780);
 INSERT INTO `nm_spawn_points` VALUES (17137859,5,321.457,-30.000,1078.293);
 
 -- lottery NMs that were on a plain timer: spawn only through their placeholder
