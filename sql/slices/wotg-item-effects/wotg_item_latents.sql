@@ -32,3 +32,11 @@ DELETE FROM `item_latents` WHERE itemId=19126 AND modId=25 AND latentId=6 AND la
 INSERT INTO `item_latents` VALUES(19126,25,5,6,1000);
 DELETE FROM `item_latents` WHERE itemId=19126 AND modId=366 AND latentId=6 AND latentParam=1000;
 INSERT INTO `item_latents` VALUES(19126,366,6,6,1000);
+
+-- Louhi's Mask: Daytime: ranged damage taken -3% (the physical half already has a row)
+DELETE FROM `item_latents` WHERE itemId=11474 AND modId=164 AND latentId=26 AND latentParam=0;
+INSERT INTO `item_latents` VALUES(11474,164,-3,26,0);
+
+-- Nasatya's Ring: ranged damage taken -1% (not a latent; the physical half already has a row)
+DELETE FROM `item_mods` WHERE itemId=15852 AND modId=164;
+INSERT INTO `item_mods` VALUES(15852,164,-1);
