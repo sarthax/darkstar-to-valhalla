@@ -82,3 +82,10 @@ steal row in place; one shared list is copied (4856) for the [S] group.
 
 Both are generated (`docs/wotg-zone-sweep/gen_dropfix.py`, `gen_steal.py`) and tested on temporary tables
 only. Not checked in game.
+
+## Status immunities (`wotg_zone_sweep_immunity.sql`)
+
+    SOURCE wotg_zone_sweep_immunity.sql;
+
+LandSandBoat status immunities for 14 mob pools used only in [S] zones that had none. Pools shared with
+other zones and pools that already had immunities were left alone. Safe to run again. Not checked in game.
