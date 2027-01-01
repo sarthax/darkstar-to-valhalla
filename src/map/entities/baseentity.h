@@ -216,6 +216,7 @@ public:
     look_t			mainlook;			// only used if mob use changeSkin() or player /lockstyle
     location_t		loc;				// местоположение сущности
     uint8			animation;			// анимация
+    bool            isMounted() const { return animation == ANIMATION_CHOCOBO || animation == ANIMATION_MOUNT; }
     uint8			animationsub;		// дополнительный параметры анимации
     uint8			speed;				// скорость передвижения
     uint8			speedsub;			// подолнительный параметр скорости передвижения

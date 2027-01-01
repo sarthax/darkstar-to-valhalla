@@ -94,6 +94,7 @@
 #include "../utils/instanceutils.h"
 #include "../utils/itemutils.h"
 #include "../utils/mountutils.h"
+#include "../packets/char_mounts.h"
 #include "../guild.h"
 #include "../utils/guildutils.h"
 #include "../utils/puppetutils.h"
@@ -2525,6 +2526,8 @@ inline int32 CLuaBaseEntity::addKeyItem(lua_State *L)
 
     charutils::addKeyItem(PChar, KeyItemID);
     PChar->pushPacket(new CKeyItemsPacket(PChar, (KEYS_TABLE)(KeyItemID >> 9)));
+    if ((KeyItemID >> 9) == (mountutils::FIRST_MOUNT_KEYITEM >> 9))
+        PChar->pushPacket(new CCharMountsPacket(PChar));
 
     charutils::SaveKeyItems(PChar);
     return 0;
@@ -2545,6 +2548,8 @@ inline int32 CLuaBaseEntity::delKeyItem(lua_State *L)
 
     charutils::delKeyItem(PChar, KeyItemID);
     PChar->pushPacket(new CKeyItemsPacket(PChar, (KEYS_TABLE)(KeyItemID >> 9)));
+    if ((KeyItemID >> 9) == (mountutils::FIRST_MOUNT_KEYITEM >> 9))
+        PChar->pushPacket(new CCharMountsPacket(PChar));
 
     charutils::SaveKeyItems(PChar);
     return 0;
@@ -5278,7 +5283,7 @@ inline int32 CLuaBaseEntity::canUseChocobo(lua_State *L)
     DSP_DEBUG_BREAK_IF(m_PBaseEntity == nullptr);
     DSP_DEBUG_BREAK_IF(m_PBaseEntity->objtype != TYPE_PC);
 
-    if (m_PBaseEntity->animation == ANIMATION_CHOCOBO || !charutils::hasKeyItem((CCharEntity*)m_PBaseEntity, 138)) //keyitem CHOCOBO_LICENSE
+    if (m_PBaseEntity->isMounted() || !charutils::hasKeyItem((CCharEntity*)m_PBaseEntity, 138)) //keyitem CHOCOBO_LICENSE
     {
         lua_pushinteger(L, 445);
         return 1;

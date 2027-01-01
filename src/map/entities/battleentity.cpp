@@ -197,7 +197,7 @@ int32 CBattleEntity::GetMaxMP()
 
 uint8 CBattleEntity::GetSpeed()
 {
-    if (animation == ANIMATION_CHOCOBO)
+    if (isMounted())
     {
         // A registered (personal) chocobo rides at its own speed. Stored speed is relative to the rental speed of 2 * 40
         // (LandSandBoat MOUNT_SPEED 80, sent to the client halved); 0 means registered before speeds were stored.

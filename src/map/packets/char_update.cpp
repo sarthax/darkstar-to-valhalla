@@ -30,6 +30,7 @@
 
 #include "../entities/charentity.h"
 #include "../utils/itemutils.h"
+#include "../utils/mountutils.h"
 #include "../vana_time.h"
 #include "../status_effect_container.h"
 
@@ -63,6 +64,9 @@ CCharUpdatePacket::CCharUpdatePacket(CCharEntity* PChar)
         WBUFB(data, (0x38)) |= 0x08; // New player ?
 
     WBUFB(data, (0x29)) = PChar->GetGender() + (PChar->look.size > 0 ? PChar->look.size * 8 : 2); // +  управляем ростом: 0x02 - 0; 0x08 - 1; 0x10 - 2;
+    const auto mount = mountutils::packetDefinition(PChar);
+    WBUFB(data, (0x29)) |= mount.chocoboIndex << 5;
+    WBUFB(data, (0x5B)) = mount.mountId;
     WBUFB(data, (0x2C)) = PChar->GetSpeed();
     WBUFW(data, (0x2E)) |= PChar->speedsub << 1;
     WBUFB(data, (0x30)) = PChar->animation;

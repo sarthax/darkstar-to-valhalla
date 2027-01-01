@@ -49,6 +49,7 @@ This file is part of DarkStar-server source code.
 #include "utils/puppetutils.h"
 #include "utils/fishingutils.h"
 #include "utils/itemutils.h"
+#include "utils/mountutils.h"
 #include "utils/gardenutils.h"
 #include "items/item_flowerpot.h"
 #include "utils/jailutils.h"
@@ -99,7 +100,6 @@ This file is part of DarkStar-server source code.
 #include "packets/char_health.h"
 #include "packets/char_recast.h"
 #include "packets/char_mounts.h"
-#include "utils/mountutils.h"
 #include "packets/char_skills.h"
 #include "packets/char_spells.h"
 #include "packets/char_stats.h"
@@ -857,7 +857,7 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     {
         uint8 MountID = RBUFB(data, (0x0C));
 
-        if (MountID > 3108 - 3072) // LSB bound: mount key items 3072..3108
+        if (MountID > mountutils::LAST_MOUNT_KEYITEM - mountutils::FIRST_MOUNT_KEYITEM) // newest mount this client has
             return;
 
         if (PChar->animation != ANIMATION_NONE || PChar->StatusEffectContainer->HasPreventActionEffect())
@@ -872,7 +872,7 @@ void SmallPacket0x01A(map_session_data_t* session, CCharEntity* PChar, CBasicPac
         {
             PChar->pushPacket(new CMessageBasicPacket(PChar, PChar, 20, 0, 773));
         }
-        else if (charutils::hasKeyItem(PChar, 3072 + MountID))
+        else if (charutils::hasKeyItem(PChar, mountutils::FIRST_MOUNT_KEYITEM + MountID))
         {
             if (PChar->PRecastContainer->HasRecast(RECAST_ABILITY, 256, 60))
             {

@@ -24,6 +24,8 @@
 #define _MOUNTUTILS_H
 
 #include "../../common/cbasetypes.h"
+#include "../entities/charentity.h"
+#include "../status_effect_container.h"
 
 // Packed appearance/speed/time word for a personal (raised) chocobo.
 // Bit layout is from LandSandBoat and is NOT yet verified against this client build (CLIENT_VER 30170905_5);
@@ -58,5 +60,43 @@ static_assert(sizeof(ChocoboCustomProperties) == sizeof(uint32), "ChocoboCustomP
 
 // StatusEffect subpower of EFFECT_MOUNTED marking a ride on the player's registered chocobo (LandSandBoat value).
 constexpr uint16 kPersonalChocoboFlag = 0x40;
+
+// EFFECT_MOUNTED power is the mount id: 0 is the chocobo, every other mount is (key item - 3072) + 1.
+// This client has key items 3072..3097, so ids 0 and 2..26.
+namespace mountutils
+{
+    const uint16 FIRST_MOUNT_KEYITEM = 3072;
+    const uint16 LAST_MOUNT_KEYITEM  = 3097;
+
+    struct MountPacketDefinition
+    {
+        uint8  mountId;      // 0x037 byte 0x5B, 0x00D bits 4-11 of the word at 0x44
+        uint8  chocoboIndex; // 3 bit field: 0x037 byte 0x29 and 0x00D byte 0x20, bits 5-7
+        uint32 look;         // 0x00D chocobo appearance word at 0x34
+    };
+
+    inline MountPacketDefinition packetDefinition(CCharEntity* PChar)
+    {
+        CStatusEffect* PMounted = PChar->StatusEffectContainer->GetStatusEffect(EFFECT_MOUNTED);
+        if (!PMounted)
+        {
+            return { 0, 0, 0 };
+        }
+
+        const uint8 mountId = (uint8)PMounted->GetPower();
+        if (mountId != 0)
+        {
+            return { mountId, (uint8)((mountId % 8) + 1), 0 };
+        }
+
+        if ((PMounted->GetSubPower() & kPersonalChocoboFlag) && PChar->m_chocoboUserData.fieldChocobo != 0)
+        {
+            return { 0, 2, PChar->m_chocoboUserData.fieldChocobo };
+        }
+
+        // Rental chocobo word (decodes as black, large talons, full tail); checked by decoding a captured word.
+        return { 0, 1, 0x010CA248 };
+    }
+}
 
 #endif
