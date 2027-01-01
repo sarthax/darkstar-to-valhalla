@@ -103,4 +103,5 @@ LandSandBoat's species (cockatrice, dragon, coeurl). Import after the hunt NM sl
     SOURCE wotg_zone_sweep_mobskills.sql;
 
 Adds the four `mob_skills` rows (Seedspray, Viscid Emission, Rotten Stench, Floral Bouquet) that the base
-data leaves commented out. The Lua scripts already exist. Check the animations in game.
+data leaves commented out. The Lua scripts already exist. Check the animations in game. Rafflesias outside the
+[S] zones use the same skill list, so they get the moves too.
