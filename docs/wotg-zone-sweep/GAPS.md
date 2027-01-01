@@ -78,6 +78,8 @@ differences; Campaign Ops (its own branch).
 
 ## NMs still without a drop list (checked 2026-12-31)
 
+Wiki research result: see [LOOT_RESEARCH.md](LOOT_RESEARCH.md). No droplist SQL added (no rates published).
+
 83 names. There is no further loot data to import for them.
 
 | Group | Names | Note |
