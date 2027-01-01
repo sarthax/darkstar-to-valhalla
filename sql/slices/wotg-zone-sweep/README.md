@@ -65,11 +65,13 @@ LandSandBoat loot for 62 mob groups (47 mob names, 4 of them NMs) that had no dr
 - Dark Ixion's horn and tail drop every time here. DSP has no script for the fight yet.
 - Land Pugil in zone 82 points at drop list 2020, which has no rows: left alone.
 
-## Drop list repair (`wotg_zone_sweep_dropfix.sql`) and steal items (`wotg_zone_sweep_steal.sql`)
+## Drop list repair (`wotg_zone_sweep_dropfix.sql`), other names (`_dropnames.sql`) and steal (`_steal.sql`)
 
-Import in this order after `wotg_zone_sweep_drops.sql`, map server stopped. Both are safe to run again.
+Import in this order after `wotg_zone_sweep_drops.sql`, map server stopped. All are safe to run again, but
+run the steal file again after re-running either of the others.
 
     SOURCE wotg_zone_sweep_dropfix.sql;
+    SOURCE wotg_zone_sweep_dropnames.sql;
     SOURCE wotg_zone_sweep_steal.sql;
 
 **dropfix:** ten mob groups in Grauberg [S] came from the base data pointing at drop list 1 (Dynamis
@@ -84,10 +86,6 @@ Both are generated (`docs/wotg-zone-sweep/gen_dropfix.py`, `gen_steal.py`) and t
 only. Not checked in game.
 
 ## Loot filed under another name (`wotg_zone_sweep_dropnames.sql`)
-
-Import after the steal file, map server stopped. Safe to run again.
-
-    SOURCE wotg_zone_sweep_dropnames.sql;
 
 The first drop import matched mobs to LandSandBoat by name, so 18 groups whose LSB template is named
 differently (Wivre / Wivre_past) got no loot. This file adds lists 4857-4870 for them and removes

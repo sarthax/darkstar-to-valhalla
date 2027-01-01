@@ -17,10 +17,12 @@ has been imported.
 
 Nothing here was overwritten: DSP already has data and it differs from LandSandBoat.
 
-Steal items that differ (DSP / LSB): group 91 Silver_Quadav 748 / 748, 2531; 92 Gold_Quadav 2531 / 751;
-92 Vajra_Quadav 751, 4409 / 751; 99 Immolatory_Pugil 864, 868 / 864; 138 Yagudo_Sentinel_past 749 / 751;
-155 Yagudo_Conductor_past 749, 4537, 4538 / 751; 155 Yagudo_Flagellant_past 748 / 751; 155 Yagudo_Nokizaru
-750 / 751; 171 Silver_Quadav 748 / 748, 2531. Land_Pugil has no steal list.
+Steal items that differ (DSP / LSB): 81 Enchanted_Bones 751 / 880; 83 Orcish_Footsoldier 749 / 751; 90 and 91
+Silver_Quadav 748 / 748, 2531; 92 Gold_Quadav 2531 / 751; 92 Star_Ruby_Quadav 2531 / 751, 2531; 92
+Vajra_Quadav 751, 4409 / 751; 95 Yagudo_Persecutor 656 / 748; 99 Immolatory_Pugil 864, 868 / 864; 138 Adaman
+and Ancient_Quadav 748 / 2531; 138 Gold and Iron_Quadav 749 / 2531; 138 Yagudo_Sentinel_past 749 / 751; 155
+Orcish_Farkiller 750 / 751. `gen_steal.py` prints the full list. Blood_Soul, Land_Pugil, Pug_Pugil and
+River_Crab have no drop list to put a steal item in.
 
 Drop lists with no item in common with LandSandBoat (after the slices are imported). Most of the Yagudo
 ones look like base data that only has Bottled Pixie:
@@ -46,7 +48,6 @@ ones look like base data that only has Bottled Pixie:
 - Sarcopsylla uses drop list 64, which is empty.
 - Grauberg Chigoe: LandSandBoat has two versions with different loot.
 - NMs with no loot data anywhere: see the last table in [GAPS.md](GAPS.md).
-- Names that differ between the two projects were handled for drop lists and immunities, not for steal items.
 
 ## Status immunities
 
