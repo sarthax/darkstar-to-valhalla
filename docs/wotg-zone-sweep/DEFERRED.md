@@ -57,8 +57,8 @@ ones look like base data that only has Bottled Pixie:
 
 ## Mob skills
 
-- Soothing Aroma (2169): DSP has the script, LandSandBoat has no animation id, and the commented base row's
-  1913 is unverified. Raskovnik and Kirtimukha skill lists already refer to it.
+- Soothing Aroma (2169): now added with animation 1554 from a retail capture of Raskovnik. Single target and
+  range 7 are unconfirmed (LandSandBoat has no row). Check in game whether it should charm an area.
 - LandSandBoat has no script for aqua_fortis, spiral_burst, call_of_the_moon_up, plenilune_embrace_up.
 - Galarhigg breaths: the vulture skills 624-627 are commented out in the base data.
 

@@ -14,3 +14,9 @@ INSERT IGNORE INTO `mob_skills` VALUES (2167,1553,'bloody_caress',0,10.0,2000,15
 INSERT IGNORE INTO `mob_skill_lists` VALUES ('Rafflesia',207,2167);
 INSERT IGNORE INTO `mob_skill_lists` VALUES ('Raskovnik',805,2167);
 INSERT IGNORE INTO `mob_skill_lists` VALUES ('Kirtimukha',806,2167);
+
+-- Soothing Aroma (charm; script: scripts/globals/mobskills/soothing_aroma.lua). The Raskovnik and
+-- Kirtimukha lists already name 2169, only this row was missing. Id and animation 1554 are from a retail
+-- capture of Raskovnik (Discord post 2021-06-26). LandSandBoat has no row for it; single target and range
+-- 7 are the values of the commented-out base row and are NOT confirmed.
+INSERT IGNORE INTO `mob_skills` VALUES (2169,1554,'soothing_aroma',0,7.0,2000,1500,4,0,0,0,0,0,0);

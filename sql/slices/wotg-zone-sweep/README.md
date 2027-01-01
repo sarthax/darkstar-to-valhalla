@@ -116,7 +116,8 @@ data leaves commented out. The Lua scripts already exist. Check the animations i
 [S] zones use the same skill list, so they get the moves too.
 
 It also adds Bloody Caress (2167, three-hit HP drain, ported from LandSandBoat) to the Rafflesia, Raskovnik and
-Kirtimukha lists. Soothing Aroma (2169) is still missing: LandSandBoat gives no animation id for it.
+Kirtimukha lists. It adds Soothing Aroma (2169, charm) as well, which the Raskovnik and Kirtimukha lists already
+name: animation 1554 is from a retail capture; single target and range 7 are unconfirmed.
 
 ## Spawn type, respawn and level fixes (`wotg_zone_sweep_spawnfix.sql`)
 
