@@ -5,6 +5,10 @@ Scans every local branch (+ working tree) for rows defining those ids, deduped b
   * ID COLLISION  - the same (table, id) defined by two different files with different row text
   * WIDE DELETE   - a `DELETE ... BETWEEN a AND b` / `IN (...)` that covers ids the same file never inserts
   * DB CLASH      - (--db) live row for an id exists with a different name/pool than the file's row
+  * DROPLIST IN USE - (--db) the file deletes a whole drop list whose live rows belong to other mob groups
+
+Run --db against the database you are about to import into (--conf): a list that is free in one
+database can be in use in another.
 
 Usage (from the dsp-branches root):
   py -3 tools/check_sql_id_collisions.py --file sql/slices/foo/all.sql [--db]   # gate a new/changed file
@@ -66,15 +70,49 @@ def collect():
     return out
 
 
-def live_rows():
+WHOLE_DROP = re.compile(r"^\s*DELETE\s+FROM\s+`?mob_droplist`?\s+WHERE\s+`?dropid`?\s*(?:=\s*(\d+)|IN\s*\(([\d,\s]+)\))\s*;", re.I)
+SET_DROP = re.compile(r"^\s*UPDATE\s+`?mob_groups`?\s+SET\s+`?dropid`?\s*=\s*(\d+)\s+WHERE\s+`?groupid`?\s*=\s*(\d+)", re.I)
+
+
+def droplist_in_use(text, cur):
+    """Lists the file wipes entirely that live groups use and the file does not assign to them."""
+    wiped, mine = set(), set()
+    for line in text.splitlines():
+        m = WHOLE_DROP.match(line)
+        if m:
+            wiped.update(int(x) for x in (m.group(1) or m.group(2)).split(","))
+        m = SET_DROP.match(line)
+        if m:
+            mine.add((int(m.group(2)), int(m.group(1))))
+        m = ROW.match(line)
+        if m and m.group(1).lower() == "mob_groups":
+            f = re.findall(r"'[^']*'|[^,]+", m.group(3))
+            mine.add((int(m.group(2)), int(f[4])))
+    out = []
+    for i in sorted(wiped):
+        cur.execute("select count(*) from mob_droplist where dropid=%s", (i,))
+        if not cur.fetchone()[0]:
+            continue
+        cur.execute("select g.groupid, coalesce(p.name, '?') from mob_groups g left join mob_pools p using (poolid) where g.dropid=%s", (i,))
+        users = cur.fetchall()
+        others = sorted({str(n) for g, n in users if (g, i) not in mine})
+        if others or not users:
+            out.append((i, others))
+    return out
+
+
+def live_cursor(conf):
     import mysql.connector
     c = {}
-    for l in open("conf/map_darkstar.conf"):
+    for l in open(conf):
         m = re.match(r"\s*mysql_(\w+):\s*(\S+)", l)
         if m:
             c[m.group(1)] = m.group(2)
     cn = mysql.connector.connect(host=c["host"], port=int(c["port"]), user=c["login"], password=c["password"], database=c["database"])
-    cur = cn.cursor()
+    return cn, cn.cursor()  # the caller must keep cn alive or the cursor disconnects
+
+
+def live_rows(cur):
     res = {}
     cur.execute("select poolid,name from mob_pools"); res["mob_pools"] = dict(cur.fetchall())
     cur.execute("select groupid,poolid from mob_groups"); res["mob_groups"] = dict(cur.fetchall())
@@ -90,6 +128,7 @@ def norm(table, rest):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file"); ap.add_argument("--all", action="store_true"); ap.add_argument("--db", action="store_true")
+    ap.add_argument("--conf", default="conf/map_darkstar.conf", help="map server config naming the database to check")
     a = ap.parse_args()
     if not (a.file or a.all):
         ap.error("give --file PATH or --all")
@@ -112,8 +151,13 @@ def main():
             continue
         for br, rows, dels in vers:
             mine = {(t, i) for t, i, _ in rows}
+            # ids the file only edits item by item (`dropid=N AND itemid=...`): overriding the base file is intended
+            edited = set()
+            if os.path.exists(path):
+                txt = open(path, encoding="utf-8-sig", errors="ignore").read()
+                edited = {int(x) for x in re.findall(r"DELETE FROM `?mob_droplist`? WHERE `?dropid`?\s*=\s*(\d+)\s+AND\b", txt, re.I)}
             for t, i, rest in rows:
-                others = {p: s for p, s in defs[(t, i)].items() if p != path and not (a.all and p in BASE)}
+                others = {p: s for p, s in defs[(t, i)].items() if p != path and not (p in BASE and (a.all or (t == "mob_droplist" and i in edited)))}
                 for p, s in others.items():
                     if t == "mob_droplist" or re.sub(r"\s+", "", rest) not in s:
                         print(f"ID COLLISION {t} {i}: {path} [{br}] vs {p}"); bad += 1; break
@@ -122,7 +166,13 @@ def main():
                 if extra:
                     print(f"WIDE DELETE {t} {lo}-{hi} in {path} [{br}] also covers ids owned elsewhere: {sorted(extra)[:8]}"); bad += 1
     if a.db:
-        live = live_rows()
+        cn, cur = live_cursor(a.conf)
+        live = live_rows(cur)
+        for path in target:
+            if path in BASE or not os.path.exists(path):
+                continue
+            for i, users in droplist_in_use(open(path, encoding="utf-8-sig", errors="ignore").read(), cur):
+                print(f"DROPLIST IN USE {i}: {path} deletes it; live users: {', '.join(users[:5]) or 'none (rows with no group)'}"); bad += 1
         for path, vers in target.items():
             for br, rows, _ in vers:
                 for t, i, rest in rows:

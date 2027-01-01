@@ -93,3 +93,16 @@ command you ran. Watch the log for Lua errors on spawn, fight, death and despawn
 Return the filled `test_results.csv`, plus a short summary: what works, what fails (worst first),
 and any value you confirmed for an entry in `gaps.csv` with its source. Do not include
 credentials or personal information. Do not push fixes to this branch without the owner's OK.
+
+## Before importing
+
+Run this from the repository root, pointing at the config of the database you will import into.
+Stop if it reports anything: a slice that deletes a drop list another mob uses destroys that loot.
+
+```
+py -3 tools/check_sql_id_collisions.py --file sql/slices/wotg-hunt-nms/wotg_hunt_nms.sql --db --conf conf/map_darkstar.conf
+```
+
+The first version of this slice used drop lists 4606-4650, which were already in use on a test
+database. They are now 4769-4813. **A database that imported the first version cannot be repaired
+by importing this one**: restore `mob_droplist` from a backup first.
