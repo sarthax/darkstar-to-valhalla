@@ -58,11 +58,22 @@ for z, zname in zones.items():
     if not os.path.exists(path):
         print('no LSB file', path)
         continue
-    for n, t in (yaml.load(open(path, encoding='utf-8'), Loader=L).get('templates') or {}).items():
+    y = yaml.load(open(path, encoding='utf-8'), Loader=L)
+    for n, t in (y.get('templates') or {}).items():
         a = (t or {}).get('attributes') or {}
         got = set((a.get('resists') or {}).get('immune_status') or [])
         bits = sum(BITS.get(s, 0) for s in got) | (1 if {'light_sleep', 'dark_sleep'} <= got else 0)
         lsb[(z, N(n))] = bits
+
+    # a mob LSB files under another template name (Wivre -> Wivre_past): follow the spawn entries
+    alias = {}
+    for sp in (y.get('spawns') or {}).values():
+        if sp.get('script') and sp.get('template'):
+            alias.setdefault(N(sp['script']), set()).add(N(sp['template']))
+    for script, found in alias.items():
+        bits = {lsb[(z, t)] for t in found if (z, t) in lsb}
+        if (z, script) not in lsb and len(bits) == 1:
+            lsb[(z, script)] = bits.pop()
 
 pools = {}
 for pool, name, immunity, z in q("select p.poolid,p.name,p.immunity,g.zoneid from tmp_mob_pools p "

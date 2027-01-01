@@ -49,9 +49,9 @@ Draketrader Zlodgodd and Galarhigg.
 - 24 LSB NPC script names have no DSP file: the 8 blocked in the port, plus doors and
   gates (`_2a5`, `_2j9`, `_2q6`, `_3t1`, `_3u3`, Corroded_Gate), `qm` points, and
   home-city campaign NPCs (Millard_IM, Red_Canyon, Eauvague/Miliart/Saphiriance TK).
-- Default dialog: LSB lists 231 NPCs in DefaultActions.lua; 123 have a DSP script
-  file, 108 do not, so those likely say nothing when clicked. Having a file does
-  not prove the file plays the dialog.
+- Default dialog: LSB lists 231 NPCs in DefaultActions.lua and 108 had no DSP script. 61 scripts were added
+  (`gen_defaultdialog.py`); 25 entries could not be confirmed (see [DEFERRED.md](DEFERRED.md)). Having a
+  file does not prove it plays the dialog.
 
 ## Quests and missions (largest gap)
 
@@ -68,8 +68,8 @@ differences; Campaign Ops (its own branch).
 ## Suggested order
 
 1. Drop lists LSB already has: done (`wotg_zone_sweep_drops.sql`, not imported). Spawn rows with
-   no drops go from 2,853 to 2,515.
-2. Rampart gates and default dialog: small, self-contained Lua.
+   no drops go from 2,853 to 2,515; `wotg_zone_sweep_dropnames.sql` then adds loot for 18 more groups.
+2. Rampart gates: small, self-contained Lua. Default dialog is done where it could be confirmed.
 3. Missing mob scripts and NM behaviour.
 4. Chocobo digging tables.
 5. Crystal War quests, then WotG missions: one slice per quest chain, with CSIDs
