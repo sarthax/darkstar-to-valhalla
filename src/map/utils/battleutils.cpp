@@ -2455,10 +2455,12 @@ namespace battleutils
         }
 
         if (isCritical) {
-            cRatio += 1;
+            cRatio += 1.0f;
+            cRatio = dsp_cap(cRatio, 0.0f, (PAttacker->objtype == TYPE_MOB) ? ratioCap : 3.0f);
         }
-
-        cRatio = dsp_cap(cRatio, 0, ratioCap);
+        else {
+            cRatio = dsp_cap(cRatio, 0.0f, ratioCap);
+        }
 
         if ((0 <= cRatio) && (cRatio < 0.5)) {
             cRatioMax = cRatio + 0.5f;
@@ -2486,13 +2488,13 @@ namespace battleutils
             cRatioMin = 0;
         }
         else if ((0.38 <= cRatio) && (cRatio <= 1.25)) {
-            cRatioMin = cRatio * (float)(1176 / 1024) - (float)(448 / 1024);
+            cRatioMin = cRatio * (1176.0f / 1024.0f) - (448.0f / 1024.0f);
         }
         else if ((1.25 < cRatio) && (cRatio <= 1.51)) {
             cRatioMin = 1;
         }
         else if ((1.51 < cRatio) && (cRatio <= 2.44)) {
-            cRatioMin = cRatio * (float)(1176 / 1024) - (float)(775 / 1024);
+            cRatioMin = cRatio * (1176.0f / 1024.0f) - (775.0f / 1024.0f);
         }
         else {
             cRatioMin = cRatio - 0.375;
