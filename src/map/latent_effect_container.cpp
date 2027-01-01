@@ -430,46 +430,15 @@ void CLatentEffectContainer::CheckLatentsHours()
 ************************************************************************/
 void CLatentEffectContainer::CheckLatentsPartyMembers(uint8 members)
 {
-    // todo: fix this
-    ProcessLatentEffects([this, members](CLatentEffect* latentEffect)
+    // Evaluate through ProcessLatentEffect so a party change gives the same result as every other
+    // check (stacked rows are cumulative) and a member whose party is already cleared is handled.
+    ProcessLatentEffects([this](CLatentEffect* latentEffect)
     {
         switch (latentEffect->GetConditionsID())
         {
         case LATENT_PARTY_MEMBERS:
-            if (latentEffect->GetConditionsValue() <= members)
-            {
-                latentEffect->Activate();
-            }
-            else
-            {
-                latentEffect->Deactivate();
-            }
         case LATENT_PARTY_MEMBERS_IN_ZONE:
-            if (latentEffect->GetConditionsValue() <= members)
-            {
-                auto inZone = 0;
-                for (auto m = 0; m < members; ++m)
-                {
-                    auto PMember = (CCharEntity*)m_POwner->PParty->members.at(m);
-                    if (PMember->getZone() == m_POwner->getZone())
-                    {
-                        inZone++;
-                    }
-                }
-
-                if (inZone == latentEffect->GetConditionsValue())
-                {
-                    latentEffect->Activate();
-                }
-                else
-                {
-                    latentEffect->Deactivate();
-                }
-            }
-            else
-            {
-                latentEffect->Deactivate();
-            }
+            ProcessLatentEffect(latentEffect);
             break;
         default:
             break;
