@@ -139,3 +139,9 @@ Import after `wotg_zone_sweep_spawnfix.sql`, map server stopped. Safe to run aga
 Beadeaux [S] that had none: job special use, respawn windows, and the simple stat behaviours from
 LandSandBoat. Zirnitra now gets its first appearance from the Xarcabard [S] zone script. The parts that were
 not ported are listed in `docs/wotg-zone-sweep/DEFERRED.md`.
+
+## Beastmaster pets (`wotg_zone_sweep_pets.sql`)
+
+Six masters that LandSandBoat gives a pet and DSP did not, so the placed pet never appeared. Import after
+`wotg_zone_sweep.sql`; restart the map server. Behaviour added without an import: Pallas's Tiger paralyses
+on hit, and the Cobraclaw Buchzvotch and Fingerfilcher Dradzad quest pops despawn after five idle minutes.

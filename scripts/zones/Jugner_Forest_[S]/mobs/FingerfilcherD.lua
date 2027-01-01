@@ -7,6 +7,10 @@ require("scripts/globals/titles");
 require("scripts/globals/status");
 
 
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_IDLE_DESPAWN, 300);
+end;
+
 -----------------------------------
 -- onMobEngaged Action
 -----------------------------------
