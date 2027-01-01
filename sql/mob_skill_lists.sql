@@ -717,12 +717,15 @@ INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1731);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1732);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1733);
 INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1734);
--- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1735);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1735); -- javelin_throw LSB ee1f794
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1736);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1737); -- vorpal_blade: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1738);
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1839); -- rushing_slash: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840);
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',176,1840); -- rushing_stab: LSB mamool_ja
 -- INSERT INTO `mob_skill_lists` VALUES ('MamoolJaKnight',433,?);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,300);
 INSERT INTO `mob_skill_lists` VALUES ('Mandragora',178,301);
