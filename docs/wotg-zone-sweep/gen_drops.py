@@ -13,6 +13,7 @@ LSB = os.environ.get('LSB_DIR', 'D:/Claude/landsandboat-latest')
 CONF = os.environ.get('DSP_CONF', 'D:/Claude/dsp-branches/conf/map_darkstar.conf')
 EARLIER = ['sql/slices/wotg-hunt-nms/wotg_hunt_nms.sql', 'sql/slices/wotg-zone-sweep/wotg_zone_sweep.sql']
 OUT = 'sql/slices/wotg-zone-sweep/wotg_zone_sweep_drops.sql'
+FLOOR = 4814                                   # test servers use lists up to 4768; hunt NMs take 4769-4813
 MAX_DROPID = 5000                              # itemutils.h: lists at or above this never load
 L = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
 txt = lambda v: v.decode('utf-8', 'replace') if isinstance(v, (bytes, bytearray)) else (v or '')
@@ -102,7 +103,7 @@ groups = q("""select distinct g.zoneid,g.groupid,p.name,p.mobType,g.dropid
 
 lists, updates, dangling = {}, [], []
 used = {r[0] for r in q('select distinct dropid from tmp_mob_droplist')} | {r[0] for r in q('select distinct dropid from tmp_mob_groups')}
-free = (i for i in range(max(used & set(range(MAX_DROPID))) + 1, MAX_DROPID))
+free = (i for i in range(max(FLOOR, max(used & set(range(MAX_DROPID))) + 1), MAX_DROPID))
 for z, gid, pool, mobtype, dropid in groups:
     loot = templates.get((z, N(txt(pool))), {}).get('loot')
     rows = rows_of(loot) if loot else ()

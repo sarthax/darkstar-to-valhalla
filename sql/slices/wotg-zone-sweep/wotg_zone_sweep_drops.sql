@@ -3,249 +3,249 @@
 -- with the map server stopped. Re-run it after a base mob_groups or mob_droplist reimport.
 -- Rates are LandSandBoat's; none are verified in game.
 
-DELETE FROM `mob_droplist` WHERE dropid IN (4651,4652,4653,4654,4655,4656,4657,4658,4659,4660,4661,4662,4663,4664,4665,4666,4667,4668,4669,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4683,4684,4685,4686);
--- 4651: Dark_Ixion
-INSERT INTO `mob_droplist` VALUES (4651,0,0,1000,19107,240); -- azoth
-INSERT INTO `mob_droplist` VALUES (4651,0,0,1000,16242,240); -- ixion_cape
-INSERT INTO `mob_droplist` VALUES (4651,0,0,1000,11289,240); -- ixion_cloak
-INSERT INTO `mob_droplist` VALUES (4651,0,0,1000,2654,1000); -- dark_ixion_horn
-INSERT INTO `mob_droplist` VALUES (4651,0,0,1000,2655,1000); -- dark_ixion_tail
--- 4652: Forest_Leech
-INSERT INTO `mob_droplist` VALUES (4652,0,0,1000,924,100); -- vial_of_fiend_blood
-INSERT INTO `mob_droplist` VALUES (4652,0,0,1000,930,10); -- vial_of_beastman_blood
-INSERT INTO `mob_droplist` VALUES (4652,4,0,1000,924,0); -- vial_of_fiend_blood
-INSERT INTO `mob_droplist` VALUES (4652,4,0,1000,930,0); -- vial_of_beastman_blood
-INSERT INTO `mob_droplist` VALUES (4652,4,0,1000,2014,0); -- vial_of_bird_blood
--- 4653: Ajattara
-INSERT INTO `mob_droplist` VALUES (4653,0,0,1000,1124,50); -- wyvern_wing
-INSERT INTO `mob_droplist` VALUES (4653,0,0,1000,1122,100); -- wyvern_skin
-INSERT INTO `mob_droplist` VALUES (4653,4,0,1000,866,0); -- handful_of_wyvern_scales
--- 4654: Brasscap
-INSERT INTO `mob_droplist` VALUES (4654,0,0,1000,5680,10); -- agaricus_mushroom
-INSERT INTO `mob_droplist` VALUES (4654,2,0,1000,4373,0); -- woozyshroom
-INSERT INTO `mob_droplist` VALUES (4654,4,0,1000,4373,0); -- woozyshroom
-INSERT INTO `mob_droplist` VALUES (4654,4,0,1000,4374,0); -- sleepshroom
-INSERT INTO `mob_droplist` VALUES (4654,4,0,1000,4375,0); -- danceshroom
-INSERT INTO `mob_droplist` VALUES (4654,4,0,1000,5680,0); -- agaricus_mushroom
--- 4655: Goblin_Blastmaster, Goblin_Corpsman
-INSERT INTO `mob_droplist` VALUES (4655,0,0,1000,511,50); -- goblin_mask
-INSERT INTO `mob_droplist` VALUES (4655,0,0,1000,510,10); -- goblin_armor
-INSERT INTO `mob_droplist` VALUES (4655,2,0,1000,748,0); -- gold_beastcoin
-INSERT INTO `mob_droplist` VALUES (4655,4,0,1000,4458,0); -- loaf_of_goblin_bread
-INSERT INTO `mob_droplist` VALUES (4655,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
-INSERT INTO `mob_droplist` VALUES (4655,4,0,1000,4465,0); -- bowl_of_goblin_stew
-INSERT INTO `mob_droplist` VALUES (4655,4,0,1000,4543,0); -- goblin_mushpot
--- 4656: Goblin_Freesword
-INSERT INTO `mob_droplist` VALUES (4656,0,0,1000,508,50); -- goblin_helm
-INSERT INTO `mob_droplist` VALUES (4656,0,0,1000,507,10); -- goblin_mail
-INSERT INTO `mob_droplist` VALUES (4656,2,0,1000,748,0); -- gold_beastcoin
-INSERT INTO `mob_droplist` VALUES (4656,4,0,1000,4458,0); -- loaf_of_goblin_bread
-INSERT INTO `mob_droplist` VALUES (4656,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
-INSERT INTO `mob_droplist` VALUES (4656,4,0,1000,4465,0); -- bowl_of_goblin_stew
-INSERT INTO `mob_droplist` VALUES (4656,4,0,1000,4543,0); -- goblin_mushpot
--- 4657: Goblin_Pioneer
-INSERT INTO `mob_droplist` VALUES (4657,0,0,1000,2542,50); -- goblin_mess_tin
-INSERT INTO `mob_droplist` VALUES (4657,0,0,1000,2543,50); -- goblin_weel
-INSERT INTO `mob_droplist` VALUES (4657,2,0,1000,748,0); -- gold_beastcoin
-INSERT INTO `mob_droplist` VALUES (4657,4,0,1000,4458,0); -- loaf_of_goblin_bread
-INSERT INTO `mob_droplist` VALUES (4657,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
-INSERT INTO `mob_droplist` VALUES (4657,4,0,1000,4465,0); -- bowl_of_goblin_stew
-INSERT INTO `mob_droplist` VALUES (4657,4,0,1000,4543,0); -- goblin_mushpot
--- 4658: Grauberg_Hippogryph
-INSERT INTO `mob_droplist` VALUES (4658,0,0,1000,1690,50); -- hippogryph_tailfeather
-INSERT INTO `mob_droplist` VALUES (4658,0,0,1000,1690,50); -- hippogryph_tailfeather
-INSERT INTO `mob_droplist` VALUES (4658,0,0,1000,1690,50); -- hippogryph_tailfeather
-INSERT INTO `mob_droplist` VALUES (4658,0,0,1000,1619,50); -- hippogryph_feather
-INSERT INTO `mob_droplist` VALUES (4658,4,0,1000,1619,0); -- hippogryph_feather
-INSERT INTO `mob_droplist` VALUES (4658,4,0,1000,1690,0); -- hippogryph_tailfeather
--- 4659: Heliodor_Quadav
-INSERT INTO `mob_droplist` VALUES (4659,0,0,1000,4866,10); -- scroll_of_bind
-INSERT INTO `mob_droplist` VALUES (4659,0,0,1000,4862,10); -- scroll_of_blind
-INSERT INTO `mob_droplist` VALUES (4659,2,0,1000,2531,0); -- shard_of_obsidian
-INSERT INTO `mob_droplist` VALUES (4659,4,0,1000,4409,0); -- hard-boiled_egg
-INSERT INTO `mob_droplist` VALUES (4659,4,0,1000,4552,0); -- serving_of_herb_crawler_eggs
--- 4660: Knotty_Treant
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,923,150); -- dryad_root
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,918,100); -- sprig_of_mistletoe
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,4448,50); -- puffball
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,700,5); -- mahogany_log
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,702,2); -- ebony_log
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,701,2); -- rosewood_log
-INSERT INTO `mob_droplist` VALUES (4660,0,0,1000,703,1); -- petrified_log
-INSERT INTO `mob_droplist` VALUES (4660,4,0,1000,573,0); -- bag_of_vegetable_seeds
-INSERT INTO `mob_droplist` VALUES (4660,4,0,1000,953,0); -- treant_bulb
-INSERT INTO `mob_droplist` VALUES (4660,4,0,1000,2235,0); -- bag_of_wildgrass_seeds
--- 4661: Peiste
-INSERT INTO `mob_droplist` VALUES (4661,0,0,1000,2524,50); -- peiste_stinger
-INSERT INTO `mob_droplist` VALUES (4661,0,0,1000,2523,10); -- peiste_skin
--- 4662: Pixie
-INSERT INTO `mob_droplist` VALUES (4662,0,0,1000,19210,100); -- pinch_of_stygian_ash
--- 4663: Sidhe
-INSERT INTO `mob_droplist` VALUES (4663,0,0,1000,19210,10); -- pinch_of_stygian_ash
--- 4664: Silver_Quadav
-INSERT INTO `mob_droplist` VALUES (4664,0,0,1000,2531,100); -- shard_of_obsidian
-INSERT INTO `mob_droplist` VALUES (4664,0,0,1000,2525,50); -- bottled_pixie
-INSERT INTO `mob_droplist` VALUES (4664,2,0,1000,748,0); -- gold_beastcoin
-INSERT INTO `mob_droplist` VALUES (4664,2,0,1000,2531,0); -- shard_of_obsidian
-INSERT INTO `mob_droplist` VALUES (4664,4,0,1000,4409,0); -- hard-boiled_egg
-INSERT INTO `mob_droplist` VALUES (4664,4,0,1000,4552,0); -- serving_of_herb_crawler_eggs
--- 4665: Thunder_Elemental
-INSERT INTO `mob_droplist` VALUES (4665,0,0,1000,4108,1000); -- lightning_cluster
-INSERT INTO `mob_droplist` VALUES (4665,0,0,1000,4108,150); -- lightning_cluster
-INSERT INTO `mob_droplist` VALUES (4665,0,0,1000,4108,150); -- lightning_cluster
--- 4666: Ba_Tho_Mercifulheart
-INSERT INTO `mob_droplist` VALUES (4666,0,0,1000,18947,100); -- molioness_sickle
-INSERT INTO `mob_droplist` VALUES (4666,0,0,1000,2504,50); -- heavy_quadav_chestplate
-INSERT INTO `mob_droplist` VALUES (4666,0,0,1000,2505,50); -- heavy_quadav_backplate
--- 4667: Da_Dha_Hundredmask
-INSERT INTO `mob_droplist` VALUES (4667,0,0,1000,15014,100); -- patricians_cuffs
--- 4668: Di_Zho_Spongeshell
-INSERT INTO `mob_droplist` VALUES (4668,0,0,1000,2688,1000); -- shakudo_letterbox
-INSERT INTO `mob_droplist` VALUES (4668,0,0,1000,19156,100); -- balisarde
-INSERT INTO `mob_droplist` VALUES (4668,0,0,1000,15830,100); -- patriots_ring
--- 4669: Edible_Slug
-INSERT INTO `mob_droplist` VALUES (4669,0,0,1000,2509,10); -- slug_eye
-INSERT INTO `mob_droplist` VALUES (4669,4,0,1000,2509,0); -- slug_eye
--- 4670: Ga_Lhu_Nevermolt
-INSERT INTO `mob_droplist` VALUES (4670,0,0,1000,2686,1000); -- bronze_letterbox
-INSERT INTO `mob_droplist` VALUES (4670,0,0,1000,17756,100); -- sinfender
-INSERT INTO `mob_droplist` VALUES (4670,0,0,1000,16181,100); -- terror_shield
--- 4671: Mu_Nhi_Thimbletail
-INSERT INTO `mob_droplist` VALUES (4671,0,0,1000,2690,1000); -- pig_iron_letterbox
-INSERT INTO `mob_droplist` VALUES (4671,0,0,1000,19112,100); -- farseer
-INSERT INTO `mob_droplist` VALUES (4671,0,0,1000,15924,100); -- demagogues_sash
--- 4672: Pitchy_Pudding
-INSERT INTO `mob_droplist` VALUES (4672,0,0,1000,2175,150); -- chunk_of_flan_meat
--- 4673: Ra_Dha_Scarscute
-INSERT INTO `mob_droplist` VALUES (4673,0,0,1000,2693,1000); -- wrought_iron_letterbox
-INSERT INTO `mob_droplist` VALUES (4673,0,0,1000,17962,100); -- fleetwing
-INSERT INTO `mob_droplist` VALUES (4673,0,0,1000,11474,100); -- louhis_mask
--- 4674: Va_Gho_Bloodbasked
-INSERT INTO `mob_droplist` VALUES (4674,0,0,1000,2692,1000); -- cast_iron_letterbox
-INSERT INTO `mob_droplist` VALUES (4674,0,0,1000,19271,100); -- osoraku
-INSERT INTO `mob_droplist` VALUES (4674,0,0,1000,16354,100); -- malagigis_trousers
--- 4675: Toad
-INSERT INTO `mob_droplist` VALUES (4675,4,0,1000,2334,0); -- poroggo_hat
--- 4676: Demon_Befouler, Demon_Condemner, Demon_Corrupter, Demon_Entomber, Demon_Justiciar, Demon_Magus, Demon_Warrior
-INSERT INTO `mob_droplist` VALUES (4676,0,0,1000,902,100); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4676,0,0,1000,2825,10); -- square_of_cambric
-INSERT INTO `mob_droplist` VALUES (4676,4,0,1000,902,0); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4676,4,0,1000,886,0); -- demon_skull
--- 4677: Errand_imp
-INSERT INTO `mob_droplist` VALUES (4677,0,0,1000,2163,150); -- imp_wing
-INSERT INTO `mob_droplist` VALUES (4677,0,0,1000,2157,50); -- imp_horn
-INSERT INTO `mob_droplist` VALUES (4677,4,0,1000,2163,0); -- imp_wing
--- 4678: Ogler
-INSERT INTO `mob_droplist` VALUES (4678,0,0,1000,921,150); -- bottle_of_ahriman_tears
-INSERT INTO `mob_droplist` VALUES (4678,0,0,1000,557,100); -- ahriman_lens
-INSERT INTO `mob_droplist` VALUES (4678,0,0,1000,935,50); -- ahriman_wing
-INSERT INTO `mob_droplist` VALUES (4678,2,0,1000,921,0); -- bottle_of_ahriman_tears
-INSERT INTO `mob_droplist` VALUES (4678,4,0,1000,921,0); -- bottle_of_ahriman_tears
-INSERT INTO `mob_droplist` VALUES (4678,4,0,1000,935,0); -- ahriman_wing
--- 4679: Inferno_Demon, Soulsearer_Demon
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,902,100); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,886,50); -- demon_skull
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,2825,50); -- square_of_cambric
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,4754,50); -- scroll_of_fire_iii
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,4783,50); -- scroll_of_firaga_ii
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,4784,10); -- scroll_of_firaga_iii
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,4755,10); -- scroll_of_fire_iv
-INSERT INTO `mob_droplist` VALUES (4679,0,0,1000,4812,5); -- scroll_of_flare
-INSERT INTO `mob_droplist` VALUES (4679,4,0,1000,902,0); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4679,4,0,1000,886,0); -- demon_skull
--- 4680: Adjudicator_Demon
-INSERT INTO `mob_droplist` VALUES (4680,0,0,1000,902,100); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4680,0,0,1000,2825,50); -- square_of_cambric
-INSERT INTO `mob_droplist` VALUES (4680,0,0,1000,886,50); -- demon_skull
-INSERT INTO `mob_droplist` VALUES (4680,0,0,1000,4897,10); -- ice_spirit_pact
-INSERT INTO `mob_droplist` VALUES (4680,4,0,1000,902,0); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4680,4,0,1000,886,0); -- demon_skull
--- 4681: Berserker_Demon
-INSERT INTO `mob_droplist` VALUES (4681,0,0,1000,902,100); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4681,0,0,1000,2825,50); -- square_of_cambric
-INSERT INTO `mob_droplist` VALUES (4681,0,0,1000,886,50); -- demon_skull
-INSERT INTO `mob_droplist` VALUES (4681,4,0,1000,902,0); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4681,4,0,1000,886,0); -- demon_skull
--- 4682: Dark_Elemental
-INSERT INTO `mob_droplist` VALUES (4682,0,0,1000,4111,1000); -- dark_cluster
-INSERT INTO `mob_droplist` VALUES (4682,0,0,1000,4111,150); -- dark_cluster
-INSERT INTO `mob_droplist` VALUES (4682,0,0,1000,4111,150); -- dark_cluster
--- 4683: Eclipse_Demon
-INSERT INTO `mob_droplist` VALUES (4683,0,0,1000,2825,50); -- square_of_cambric
-INSERT INTO `mob_droplist` VALUES (4683,0,0,1000,902,100); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4683,0,0,1000,886,50); -- demon_skull
-INSERT INTO `mob_droplist` VALUES (4683,0,0,1000,4875,10); -- scroll_of_absorb-dex
-INSERT INTO `mob_droplist` VALUES (4683,4,0,1000,902,0); -- demon_horn
-INSERT INTO `mob_droplist` VALUES (4683,4,0,1000,886,0); -- demon_skull
--- 4684: Ice_Elemental
-INSERT INTO `mob_droplist` VALUES (4684,0,0,1000,4105,1000); -- ice_cluster
-INSERT INTO `mob_droplist` VALUES (4684,0,0,1000,4105,150); -- ice_cluster
-INSERT INTO `mob_droplist` VALUES (4684,0,0,1000,4105,150); -- ice_cluster
--- 4685: Keep_Imp
-INSERT INTO `mob_droplist` VALUES (4685,0,0,1000,2157,10); -- imp_horn
-INSERT INTO `mob_droplist` VALUES (4685,4,0,1000,2163,0); -- imp_wing
--- 4686: Eastern_Spriggan, Northern_Spriggan, Southern_Spriggan, Western_Spriggan
-INSERT INTO `mob_droplist` VALUES (4686,0,0,1000,940,10); -- revival_tree_root
+DELETE FROM `mob_droplist` WHERE dropid IN (4814,4815,4816,4817,4818,4819,4820,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830,4831,4832,4833,4834,4835,4836,4837,4838,4839,4840,4841,4842,4843,4844,4845,4846,4847,4848,4849);
+-- 4814: Dark_Ixion
+INSERT INTO `mob_droplist` VALUES (4814,0,0,1000,19107,240); -- azoth
+INSERT INTO `mob_droplist` VALUES (4814,0,0,1000,16242,240); -- ixion_cape
+INSERT INTO `mob_droplist` VALUES (4814,0,0,1000,11289,240); -- ixion_cloak
+INSERT INTO `mob_droplist` VALUES (4814,0,0,1000,2654,1000); -- dark_ixion_horn
+INSERT INTO `mob_droplist` VALUES (4814,0,0,1000,2655,1000); -- dark_ixion_tail
+-- 4815: Forest_Leech
+INSERT INTO `mob_droplist` VALUES (4815,0,0,1000,924,100); -- vial_of_fiend_blood
+INSERT INTO `mob_droplist` VALUES (4815,0,0,1000,930,10); -- vial_of_beastman_blood
+INSERT INTO `mob_droplist` VALUES (4815,4,0,1000,924,0); -- vial_of_fiend_blood
+INSERT INTO `mob_droplist` VALUES (4815,4,0,1000,930,0); -- vial_of_beastman_blood
+INSERT INTO `mob_droplist` VALUES (4815,4,0,1000,2014,0); -- vial_of_bird_blood
+-- 4816: Ajattara
+INSERT INTO `mob_droplist` VALUES (4816,0,0,1000,1124,50); -- wyvern_wing
+INSERT INTO `mob_droplist` VALUES (4816,0,0,1000,1122,100); -- wyvern_skin
+INSERT INTO `mob_droplist` VALUES (4816,4,0,1000,866,0); -- handful_of_wyvern_scales
+-- 4817: Brasscap
+INSERT INTO `mob_droplist` VALUES (4817,0,0,1000,5680,10); -- agaricus_mushroom
+INSERT INTO `mob_droplist` VALUES (4817,2,0,1000,4373,0); -- woozyshroom
+INSERT INTO `mob_droplist` VALUES (4817,4,0,1000,4373,0); -- woozyshroom
+INSERT INTO `mob_droplist` VALUES (4817,4,0,1000,4374,0); -- sleepshroom
+INSERT INTO `mob_droplist` VALUES (4817,4,0,1000,4375,0); -- danceshroom
+INSERT INTO `mob_droplist` VALUES (4817,4,0,1000,5680,0); -- agaricus_mushroom
+-- 4818: Goblin_Blastmaster, Goblin_Corpsman
+INSERT INTO `mob_droplist` VALUES (4818,0,0,1000,511,50); -- goblin_mask
+INSERT INTO `mob_droplist` VALUES (4818,0,0,1000,510,10); -- goblin_armor
+INSERT INTO `mob_droplist` VALUES (4818,2,0,1000,748,0); -- gold_beastcoin
+INSERT INTO `mob_droplist` VALUES (4818,4,0,1000,4458,0); -- loaf_of_goblin_bread
+INSERT INTO `mob_droplist` VALUES (4818,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
+INSERT INTO `mob_droplist` VALUES (4818,4,0,1000,4465,0); -- bowl_of_goblin_stew
+INSERT INTO `mob_droplist` VALUES (4818,4,0,1000,4543,0); -- goblin_mushpot
+-- 4819: Goblin_Freesword
+INSERT INTO `mob_droplist` VALUES (4819,0,0,1000,508,50); -- goblin_helm
+INSERT INTO `mob_droplist` VALUES (4819,0,0,1000,507,10); -- goblin_mail
+INSERT INTO `mob_droplist` VALUES (4819,2,0,1000,748,0); -- gold_beastcoin
+INSERT INTO `mob_droplist` VALUES (4819,4,0,1000,4458,0); -- loaf_of_goblin_bread
+INSERT INTO `mob_droplist` VALUES (4819,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
+INSERT INTO `mob_droplist` VALUES (4819,4,0,1000,4465,0); -- bowl_of_goblin_stew
+INSERT INTO `mob_droplist` VALUES (4819,4,0,1000,4543,0); -- goblin_mushpot
+-- 4820: Goblin_Pioneer
+INSERT INTO `mob_droplist` VALUES (4820,0,0,1000,2542,50); -- goblin_mess_tin
+INSERT INTO `mob_droplist` VALUES (4820,0,0,1000,2543,50); -- goblin_weel
+INSERT INTO `mob_droplist` VALUES (4820,2,0,1000,748,0); -- gold_beastcoin
+INSERT INTO `mob_droplist` VALUES (4820,4,0,1000,4458,0); -- loaf_of_goblin_bread
+INSERT INTO `mob_droplist` VALUES (4820,4,0,1000,4495,0); -- chunk_of_goblin_chocolate
+INSERT INTO `mob_droplist` VALUES (4820,4,0,1000,4465,0); -- bowl_of_goblin_stew
+INSERT INTO `mob_droplist` VALUES (4820,4,0,1000,4543,0); -- goblin_mushpot
+-- 4821: Grauberg_Hippogryph
+INSERT INTO `mob_droplist` VALUES (4821,0,0,1000,1690,50); -- hippogryph_tailfeather
+INSERT INTO `mob_droplist` VALUES (4821,0,0,1000,1690,50); -- hippogryph_tailfeather
+INSERT INTO `mob_droplist` VALUES (4821,0,0,1000,1690,50); -- hippogryph_tailfeather
+INSERT INTO `mob_droplist` VALUES (4821,0,0,1000,1619,50); -- hippogryph_feather
+INSERT INTO `mob_droplist` VALUES (4821,4,0,1000,1619,0); -- hippogryph_feather
+INSERT INTO `mob_droplist` VALUES (4821,4,0,1000,1690,0); -- hippogryph_tailfeather
+-- 4822: Heliodor_Quadav
+INSERT INTO `mob_droplist` VALUES (4822,0,0,1000,4866,10); -- scroll_of_bind
+INSERT INTO `mob_droplist` VALUES (4822,0,0,1000,4862,10); -- scroll_of_blind
+INSERT INTO `mob_droplist` VALUES (4822,2,0,1000,2531,0); -- shard_of_obsidian
+INSERT INTO `mob_droplist` VALUES (4822,4,0,1000,4409,0); -- hard-boiled_egg
+INSERT INTO `mob_droplist` VALUES (4822,4,0,1000,4552,0); -- serving_of_herb_crawler_eggs
+-- 4823: Knotty_Treant
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,923,150); -- dryad_root
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,918,100); -- sprig_of_mistletoe
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,4448,50); -- puffball
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,700,5); -- mahogany_log
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,702,2); -- ebony_log
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,701,2); -- rosewood_log
+INSERT INTO `mob_droplist` VALUES (4823,0,0,1000,703,1); -- petrified_log
+INSERT INTO `mob_droplist` VALUES (4823,4,0,1000,573,0); -- bag_of_vegetable_seeds
+INSERT INTO `mob_droplist` VALUES (4823,4,0,1000,953,0); -- treant_bulb
+INSERT INTO `mob_droplist` VALUES (4823,4,0,1000,2235,0); -- bag_of_wildgrass_seeds
+-- 4824: Peiste
+INSERT INTO `mob_droplist` VALUES (4824,0,0,1000,2524,50); -- peiste_stinger
+INSERT INTO `mob_droplist` VALUES (4824,0,0,1000,2523,10); -- peiste_skin
+-- 4825: Pixie
+INSERT INTO `mob_droplist` VALUES (4825,0,0,1000,19210,100); -- pinch_of_stygian_ash
+-- 4826: Sidhe
+INSERT INTO `mob_droplist` VALUES (4826,0,0,1000,19210,10); -- pinch_of_stygian_ash
+-- 4827: Silver_Quadav
+INSERT INTO `mob_droplist` VALUES (4827,0,0,1000,2531,100); -- shard_of_obsidian
+INSERT INTO `mob_droplist` VALUES (4827,0,0,1000,2525,50); -- bottled_pixie
+INSERT INTO `mob_droplist` VALUES (4827,2,0,1000,748,0); -- gold_beastcoin
+INSERT INTO `mob_droplist` VALUES (4827,2,0,1000,2531,0); -- shard_of_obsidian
+INSERT INTO `mob_droplist` VALUES (4827,4,0,1000,4409,0); -- hard-boiled_egg
+INSERT INTO `mob_droplist` VALUES (4827,4,0,1000,4552,0); -- serving_of_herb_crawler_eggs
+-- 4828: Thunder_Elemental
+INSERT INTO `mob_droplist` VALUES (4828,0,0,1000,4108,1000); -- lightning_cluster
+INSERT INTO `mob_droplist` VALUES (4828,0,0,1000,4108,150); -- lightning_cluster
+INSERT INTO `mob_droplist` VALUES (4828,0,0,1000,4108,150); -- lightning_cluster
+-- 4829: Ba_Tho_Mercifulheart
+INSERT INTO `mob_droplist` VALUES (4829,0,0,1000,18947,100); -- molioness_sickle
+INSERT INTO `mob_droplist` VALUES (4829,0,0,1000,2504,50); -- heavy_quadav_chestplate
+INSERT INTO `mob_droplist` VALUES (4829,0,0,1000,2505,50); -- heavy_quadav_backplate
+-- 4830: Da_Dha_Hundredmask
+INSERT INTO `mob_droplist` VALUES (4830,0,0,1000,15014,100); -- patricians_cuffs
+-- 4831: Di_Zho_Spongeshell
+INSERT INTO `mob_droplist` VALUES (4831,0,0,1000,2688,1000); -- shakudo_letterbox
+INSERT INTO `mob_droplist` VALUES (4831,0,0,1000,19156,100); -- balisarde
+INSERT INTO `mob_droplist` VALUES (4831,0,0,1000,15830,100); -- patriots_ring
+-- 4832: Edible_Slug
+INSERT INTO `mob_droplist` VALUES (4832,0,0,1000,2509,10); -- slug_eye
+INSERT INTO `mob_droplist` VALUES (4832,4,0,1000,2509,0); -- slug_eye
+-- 4833: Ga_Lhu_Nevermolt
+INSERT INTO `mob_droplist` VALUES (4833,0,0,1000,2686,1000); -- bronze_letterbox
+INSERT INTO `mob_droplist` VALUES (4833,0,0,1000,17756,100); -- sinfender
+INSERT INTO `mob_droplist` VALUES (4833,0,0,1000,16181,100); -- terror_shield
+-- 4834: Mu_Nhi_Thimbletail
+INSERT INTO `mob_droplist` VALUES (4834,0,0,1000,2690,1000); -- pig_iron_letterbox
+INSERT INTO `mob_droplist` VALUES (4834,0,0,1000,19112,100); -- farseer
+INSERT INTO `mob_droplist` VALUES (4834,0,0,1000,15924,100); -- demagogues_sash
+-- 4835: Pitchy_Pudding
+INSERT INTO `mob_droplist` VALUES (4835,0,0,1000,2175,150); -- chunk_of_flan_meat
+-- 4836: Ra_Dha_Scarscute
+INSERT INTO `mob_droplist` VALUES (4836,0,0,1000,2693,1000); -- wrought_iron_letterbox
+INSERT INTO `mob_droplist` VALUES (4836,0,0,1000,17962,100); -- fleetwing
+INSERT INTO `mob_droplist` VALUES (4836,0,0,1000,11474,100); -- louhis_mask
+-- 4837: Va_Gho_Bloodbasked
+INSERT INTO `mob_droplist` VALUES (4837,0,0,1000,2692,1000); -- cast_iron_letterbox
+INSERT INTO `mob_droplist` VALUES (4837,0,0,1000,19271,100); -- osoraku
+INSERT INTO `mob_droplist` VALUES (4837,0,0,1000,16354,100); -- malagigis_trousers
+-- 4838: Toad
+INSERT INTO `mob_droplist` VALUES (4838,4,0,1000,2334,0); -- poroggo_hat
+-- 4839: Demon_Befouler, Demon_Condemner, Demon_Corrupter, Demon_Entomber, Demon_Justiciar, Demon_Magus, Demon_Warrior
+INSERT INTO `mob_droplist` VALUES (4839,0,0,1000,902,100); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4839,0,0,1000,2825,10); -- square_of_cambric
+INSERT INTO `mob_droplist` VALUES (4839,4,0,1000,902,0); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4839,4,0,1000,886,0); -- demon_skull
+-- 4840: Errand_imp
+INSERT INTO `mob_droplist` VALUES (4840,0,0,1000,2163,150); -- imp_wing
+INSERT INTO `mob_droplist` VALUES (4840,0,0,1000,2157,50); -- imp_horn
+INSERT INTO `mob_droplist` VALUES (4840,4,0,1000,2163,0); -- imp_wing
+-- 4841: Ogler
+INSERT INTO `mob_droplist` VALUES (4841,0,0,1000,921,150); -- bottle_of_ahriman_tears
+INSERT INTO `mob_droplist` VALUES (4841,0,0,1000,557,100); -- ahriman_lens
+INSERT INTO `mob_droplist` VALUES (4841,0,0,1000,935,50); -- ahriman_wing
+INSERT INTO `mob_droplist` VALUES (4841,2,0,1000,921,0); -- bottle_of_ahriman_tears
+INSERT INTO `mob_droplist` VALUES (4841,4,0,1000,921,0); -- bottle_of_ahriman_tears
+INSERT INTO `mob_droplist` VALUES (4841,4,0,1000,935,0); -- ahriman_wing
+-- 4842: Inferno_Demon, Soulsearer_Demon
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,902,100); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,886,50); -- demon_skull
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,2825,50); -- square_of_cambric
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,4754,50); -- scroll_of_fire_iii
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,4783,50); -- scroll_of_firaga_ii
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,4784,10); -- scroll_of_firaga_iii
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,4755,10); -- scroll_of_fire_iv
+INSERT INTO `mob_droplist` VALUES (4842,0,0,1000,4812,5); -- scroll_of_flare
+INSERT INTO `mob_droplist` VALUES (4842,4,0,1000,902,0); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4842,4,0,1000,886,0); -- demon_skull
+-- 4843: Adjudicator_Demon
+INSERT INTO `mob_droplist` VALUES (4843,0,0,1000,902,100); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4843,0,0,1000,2825,50); -- square_of_cambric
+INSERT INTO `mob_droplist` VALUES (4843,0,0,1000,886,50); -- demon_skull
+INSERT INTO `mob_droplist` VALUES (4843,0,0,1000,4897,10); -- ice_spirit_pact
+INSERT INTO `mob_droplist` VALUES (4843,4,0,1000,902,0); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4843,4,0,1000,886,0); -- demon_skull
+-- 4844: Berserker_Demon
+INSERT INTO `mob_droplist` VALUES (4844,0,0,1000,902,100); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4844,0,0,1000,2825,50); -- square_of_cambric
+INSERT INTO `mob_droplist` VALUES (4844,0,0,1000,886,50); -- demon_skull
+INSERT INTO `mob_droplist` VALUES (4844,4,0,1000,902,0); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4844,4,0,1000,886,0); -- demon_skull
+-- 4845: Dark_Elemental
+INSERT INTO `mob_droplist` VALUES (4845,0,0,1000,4111,1000); -- dark_cluster
+INSERT INTO `mob_droplist` VALUES (4845,0,0,1000,4111,150); -- dark_cluster
+INSERT INTO `mob_droplist` VALUES (4845,0,0,1000,4111,150); -- dark_cluster
+-- 4846: Eclipse_Demon
+INSERT INTO `mob_droplist` VALUES (4846,0,0,1000,2825,50); -- square_of_cambric
+INSERT INTO `mob_droplist` VALUES (4846,0,0,1000,902,100); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4846,0,0,1000,886,50); -- demon_skull
+INSERT INTO `mob_droplist` VALUES (4846,0,0,1000,4875,10); -- scroll_of_absorb-dex
+INSERT INTO `mob_droplist` VALUES (4846,4,0,1000,902,0); -- demon_horn
+INSERT INTO `mob_droplist` VALUES (4846,4,0,1000,886,0); -- demon_skull
+-- 4847: Ice_Elemental
+INSERT INTO `mob_droplist` VALUES (4847,0,0,1000,4105,1000); -- ice_cluster
+INSERT INTO `mob_droplist` VALUES (4847,0,0,1000,4105,150); -- ice_cluster
+INSERT INTO `mob_droplist` VALUES (4847,0,0,1000,4105,150); -- ice_cluster
+-- 4848: Keep_Imp
+INSERT INTO `mob_droplist` VALUES (4848,0,0,1000,2157,10); -- imp_horn
+INSERT INTO `mob_droplist` VALUES (4848,4,0,1000,2163,0); -- imp_wing
+-- 4849: Eastern_Spriggan, Northern_Spriggan, Southern_Spriggan, Western_Spriggan
+INSERT INTO `mob_droplist` VALUES (4849,0,0,1000,940,10); -- revival_tree_root
 
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=2987 AND zoneid=81; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=19035 AND zoneid=82; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4652 WHERE groupid=3142 AND zoneid=82; -- Forest_Leech
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=3432 AND zoneid=84; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4653 WHERE groupid=10980 AND zoneid=89; -- Ajattara
-UPDATE `mob_groups` SET dropid=4654 WHERE groupid=4049 AND zoneid=89; -- Brasscap
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=4063 AND zoneid=89; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4655 WHERE groupid=4083 AND zoneid=89; -- Goblin_Blastmaster
-UPDATE `mob_groups` SET dropid=4655 WHERE groupid=4084 AND zoneid=89; -- Goblin_Corpsman
-UPDATE `mob_groups` SET dropid=4656 WHERE groupid=4085 AND zoneid=89; -- Goblin_Freesword
-UPDATE `mob_groups` SET dropid=4657 WHERE groupid=4088 AND zoneid=89; -- Goblin_Pioneer
-UPDATE `mob_groups` SET dropid=4658 WHERE groupid=4091 AND zoneid=89; -- Grauberg_Hippogryph
-UPDATE `mob_groups` SET dropid=4659 WHERE groupid=4093 AND zoneid=89; -- Heliodor_Quadav
-UPDATE `mob_groups` SET dropid=4660 WHERE groupid=4102 AND zoneid=89; -- Knotty_Treant
-UPDATE `mob_groups` SET dropid=4661 WHERE groupid=4123 AND zoneid=89; -- Peiste
-UPDATE `mob_groups` SET dropid=4662 WHERE groupid=4124 AND zoneid=89; -- Pixie
-UPDATE `mob_groups` SET dropid=4663 WHERE groupid=4152 AND zoneid=89; -- Sidhe
-UPDATE `mob_groups` SET dropid=4664 WHERE groupid=4154 AND zoneid=89; -- Silver_Quadav
-UPDATE `mob_groups` SET dropid=4665 WHERE groupid=4157 AND zoneid=89; -- Thunder_Elemental
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=4366 AND zoneid=91; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4666 WHERE groupid=4499 AND zoneid=92; -- Ba_Tho_Mercifulheart
-UPDATE `mob_groups` SET dropid=4667 WHERE groupid=4519 AND zoneid=92; -- Da_Dha_Hundredmask
-UPDATE `mob_groups` SET dropid=4668 WHERE groupid=4525 AND zoneid=92; -- Di_Zho_Spongeshell
-UPDATE `mob_groups` SET dropid=4669 WHERE groupid=4531 AND zoneid=92; -- Edible_Slug
-UPDATE `mob_groups` SET dropid=4670 WHERE groupid=4543 AND zoneid=92; -- Ga_Lhu_Nevermolt
-UPDATE `mob_groups` SET dropid=4671 WHERE groupid=4572 AND zoneid=92; -- Mu_Nhi_Thimbletail
-UPDATE `mob_groups` SET dropid=4672 WHERE groupid=4582 AND zoneid=92; -- Pitchy_Pudding
-UPDATE `mob_groups` SET dropid=4673 WHERE groupid=4591 AND zoneid=92; -- Ra_Dha_Scarscute
-UPDATE `mob_groups` SET dropid=4674 WHERE groupid=4612 AND zoneid=92; -- Va_Gho_Bloodbasked
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=4817 AND zoneid=95; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4675 WHERE groupid=4912 AND zoneid=95; -- Toad
-UPDATE `mob_groups` SET dropid=4651 WHERE groupid=4969 AND zoneid=96; -- Dark_Ixion
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=7577 AND zoneid=138; -- Demon_Befouler
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10874 AND zoneid=138; -- Demon_Condemner
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10872 AND zoneid=138; -- Demon_Corrupter
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10873 AND zoneid=138; -- Demon_Entomber
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=7578 AND zoneid=138; -- Demon_Justiciar
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=7581 AND zoneid=138; -- Demon_Warrior
-UPDATE `mob_groups` SET dropid=4677 WHERE groupid=10869 AND zoneid=138; -- Errand_imp
-UPDATE `mob_groups` SET dropid=4678 WHERE groupid=7636 AND zoneid=138; -- Ogler
-UPDATE `mob_groups` SET dropid=4679 WHERE groupid=10875 AND zoneid=138; -- Soulsearer_Demon
-UPDATE `mob_groups` SET dropid=4680 WHERE groupid=8186 AND zoneid=155; -- Adjudicator_Demon
-UPDATE `mob_groups` SET dropid=4681 WHERE groupid=8203 AND zoneid=155; -- Berserker_Demon
-UPDATE `mob_groups` SET dropid=4681 WHERE groupid=19536 AND zoneid=155; -- Berserker_Demon
-UPDATE `mob_groups` SET dropid=4682 WHERE groupid=8218 AND zoneid=155; -- Dark_Elemental
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=8222 AND zoneid=155; -- Demon_Befouler
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10889 AND zoneid=155; -- Demon_Condemner
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10888 AND zoneid=155; -- Demon_Corrupter
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=10887 AND zoneid=155; -- Demon_Entomber
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=8223 AND zoneid=155; -- Demon_Justiciar
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=8224 AND zoneid=155; -- Demon_Magus
-UPDATE `mob_groups` SET dropid=4676 WHERE groupid=8226 AND zoneid=155; -- Demon_Warrior
-UPDATE `mob_groups` SET dropid=4683 WHERE groupid=8233 AND zoneid=155; -- Eclipse_Demon
-UPDATE `mob_groups` SET dropid=4677 WHERE groupid=10880 AND zoneid=155; -- Errand_imp
-UPDATE `mob_groups` SET dropid=4684 WHERE groupid=8249 AND zoneid=155; -- Ice_Elemental
-UPDATE `mob_groups` SET dropid=4679 WHERE groupid=8250 AND zoneid=155; -- Inferno_Demon
-UPDATE `mob_groups` SET dropid=4685 WHERE groupid=10882 AND zoneid=155; -- Keep_Imp
-UPDATE `mob_groups` SET dropid=4678 WHERE groupid=8277 AND zoneid=155; -- Ogler
-UPDATE `mob_groups` SET dropid=4686 WHERE groupid=9089 AND zoneid=175; -- Eastern_Spriggan
-UPDATE `mob_groups` SET dropid=4686 WHERE groupid=9129 AND zoneid=175; -- Northern_Spriggan
-UPDATE `mob_groups` SET dropid=4686 WHERE groupid=9167 AND zoneid=175; -- Southern_Spriggan
-UPDATE `mob_groups` SET dropid=4686 WHERE groupid=9178 AND zoneid=175; -- Western_Spriggan
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=2987 AND zoneid=81; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=19035 AND zoneid=82; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4815 WHERE groupid=3142 AND zoneid=82; -- Forest_Leech
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=3432 AND zoneid=84; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4816 WHERE groupid=10980 AND zoneid=89; -- Ajattara
+UPDATE `mob_groups` SET dropid=4817 WHERE groupid=4049 AND zoneid=89; -- Brasscap
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=4063 AND zoneid=89; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4818 WHERE groupid=4083 AND zoneid=89; -- Goblin_Blastmaster
+UPDATE `mob_groups` SET dropid=4818 WHERE groupid=4084 AND zoneid=89; -- Goblin_Corpsman
+UPDATE `mob_groups` SET dropid=4819 WHERE groupid=4085 AND zoneid=89; -- Goblin_Freesword
+UPDATE `mob_groups` SET dropid=4820 WHERE groupid=4088 AND zoneid=89; -- Goblin_Pioneer
+UPDATE `mob_groups` SET dropid=4821 WHERE groupid=4091 AND zoneid=89; -- Grauberg_Hippogryph
+UPDATE `mob_groups` SET dropid=4822 WHERE groupid=4093 AND zoneid=89; -- Heliodor_Quadav
+UPDATE `mob_groups` SET dropid=4823 WHERE groupid=4102 AND zoneid=89; -- Knotty_Treant
+UPDATE `mob_groups` SET dropid=4824 WHERE groupid=4123 AND zoneid=89; -- Peiste
+UPDATE `mob_groups` SET dropid=4825 WHERE groupid=4124 AND zoneid=89; -- Pixie
+UPDATE `mob_groups` SET dropid=4826 WHERE groupid=4152 AND zoneid=89; -- Sidhe
+UPDATE `mob_groups` SET dropid=4827 WHERE groupid=4154 AND zoneid=89; -- Silver_Quadav
+UPDATE `mob_groups` SET dropid=4828 WHERE groupid=4157 AND zoneid=89; -- Thunder_Elemental
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=4366 AND zoneid=91; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4829 WHERE groupid=4499 AND zoneid=92; -- Ba_Tho_Mercifulheart
+UPDATE `mob_groups` SET dropid=4830 WHERE groupid=4519 AND zoneid=92; -- Da_Dha_Hundredmask
+UPDATE `mob_groups` SET dropid=4831 WHERE groupid=4525 AND zoneid=92; -- Di_Zho_Spongeshell
+UPDATE `mob_groups` SET dropid=4832 WHERE groupid=4531 AND zoneid=92; -- Edible_Slug
+UPDATE `mob_groups` SET dropid=4833 WHERE groupid=4543 AND zoneid=92; -- Ga_Lhu_Nevermolt
+UPDATE `mob_groups` SET dropid=4834 WHERE groupid=4572 AND zoneid=92; -- Mu_Nhi_Thimbletail
+UPDATE `mob_groups` SET dropid=4835 WHERE groupid=4582 AND zoneid=92; -- Pitchy_Pudding
+UPDATE `mob_groups` SET dropid=4836 WHERE groupid=4591 AND zoneid=92; -- Ra_Dha_Scarscute
+UPDATE `mob_groups` SET dropid=4837 WHERE groupid=4612 AND zoneid=92; -- Va_Gho_Bloodbasked
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=4817 AND zoneid=95; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4838 WHERE groupid=4912 AND zoneid=95; -- Toad
+UPDATE `mob_groups` SET dropid=4814 WHERE groupid=4969 AND zoneid=96; -- Dark_Ixion
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=7577 AND zoneid=138; -- Demon_Befouler
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10874 AND zoneid=138; -- Demon_Condemner
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10872 AND zoneid=138; -- Demon_Corrupter
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10873 AND zoneid=138; -- Demon_Entomber
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=7578 AND zoneid=138; -- Demon_Justiciar
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=7581 AND zoneid=138; -- Demon_Warrior
+UPDATE `mob_groups` SET dropid=4840 WHERE groupid=10869 AND zoneid=138; -- Errand_imp
+UPDATE `mob_groups` SET dropid=4841 WHERE groupid=7636 AND zoneid=138; -- Ogler
+UPDATE `mob_groups` SET dropid=4842 WHERE groupid=10875 AND zoneid=138; -- Soulsearer_Demon
+UPDATE `mob_groups` SET dropid=4843 WHERE groupid=8186 AND zoneid=155; -- Adjudicator_Demon
+UPDATE `mob_groups` SET dropid=4844 WHERE groupid=8203 AND zoneid=155; -- Berserker_Demon
+UPDATE `mob_groups` SET dropid=4844 WHERE groupid=19536 AND zoneid=155; -- Berserker_Demon
+UPDATE `mob_groups` SET dropid=4845 WHERE groupid=8218 AND zoneid=155; -- Dark_Elemental
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=8222 AND zoneid=155; -- Demon_Befouler
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10889 AND zoneid=155; -- Demon_Condemner
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10888 AND zoneid=155; -- Demon_Corrupter
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=10887 AND zoneid=155; -- Demon_Entomber
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=8223 AND zoneid=155; -- Demon_Justiciar
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=8224 AND zoneid=155; -- Demon_Magus
+UPDATE `mob_groups` SET dropid=4839 WHERE groupid=8226 AND zoneid=155; -- Demon_Warrior
+UPDATE `mob_groups` SET dropid=4846 WHERE groupid=8233 AND zoneid=155; -- Eclipse_Demon
+UPDATE `mob_groups` SET dropid=4840 WHERE groupid=10880 AND zoneid=155; -- Errand_imp
+UPDATE `mob_groups` SET dropid=4847 WHERE groupid=8249 AND zoneid=155; -- Ice_Elemental
+UPDATE `mob_groups` SET dropid=4842 WHERE groupid=8250 AND zoneid=155; -- Inferno_Demon
+UPDATE `mob_groups` SET dropid=4848 WHERE groupid=10882 AND zoneid=155; -- Keep_Imp
+UPDATE `mob_groups` SET dropid=4841 WHERE groupid=8277 AND zoneid=155; -- Ogler
+UPDATE `mob_groups` SET dropid=4849 WHERE groupid=9089 AND zoneid=175; -- Eastern_Spriggan
+UPDATE `mob_groups` SET dropid=4849 WHERE groupid=9129 AND zoneid=175; -- Northern_Spriggan
+UPDATE `mob_groups` SET dropid=4849 WHERE groupid=9167 AND zoneid=175; -- Southern_Spriggan
+UPDATE `mob_groups` SET dropid=4849 WHERE groupid=9178 AND zoneid=175; -- Western_Spriggan
