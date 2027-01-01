@@ -40,3 +40,11 @@ INSERT INTO `item_latents` VALUES(11474,164,-3,26,0);
 -- Nasatya's Ring: ranged damage taken -1% (not a latent; the physical half already has a row)
 DELETE FROM `item_mods` WHERE itemId=15852 AND modId=164;
 INSERT INTO `item_mods` VALUES(15852,164,-1);
+
+-- Terror Shield: Allied Tags active: damage taken -10% (needs the latent_effect.cpp change)
+DELETE FROM `item_latents` WHERE itemId=16181 AND modId=160 AND latentId=13 AND latentParam=267;
+INSERT INTO `item_latents` VALUES(16181,160,-10,13,267);
+
+-- Sirius Axe: remove old rows that used modId 160 (damage taken) for weapon damage. The correct rows
+-- (modId 366) already exist. Without this, the rebuilt server would raise the wielder's damage taken.
+DELETE FROM `item_latents` WHERE itemId=17952 AND modId=160;
