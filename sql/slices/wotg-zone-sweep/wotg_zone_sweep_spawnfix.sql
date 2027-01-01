@@ -33,7 +33,7 @@ UPDATE `mob_groups` SET respawntime=7200 WHERE groupid=5255 AND zoneid=98 AND re
 -- Castle_Oztroja_[S]
 UPDATE `mob_groups` SET respawntime=960, minLevel=80, maxLevel=84 WHERE groupid=5381 AND zoneid=99 AND respawntime=0 AND minLevel=0 AND maxLevel=0; -- Aa_Xalmo_the_Savage: respawn 960, level 80-84
 UPDATE `mob_groups` SET minLevel=83, maxLevel=83 WHERE groupid=5414 AND zoneid=99 AND minLevel=0 AND maxLevel=0; -- Dee_Zelko_the_Esoteric: level 83-83
-UPDATE `mob_groups` SET spawntype=128, minLevel=80, maxLevel=80 WHERE groupid=5428 AND zoneid=99 AND spawntype=0 AND minLevel=0 AND maxLevel=0; -- Duu_Masa_the_Onecut: scripted spawn, level 80-80 (newly placed)
+UPDATE `mob_groups` SET minLevel=80, maxLevel=80 WHERE groupid=5428 AND zoneid=99 AND minLevel=0 AND maxLevel=0; -- Duu_Masa_the_Onecut: level 80-80 (newly placed)
 UPDATE `mob_groups` SET minLevel=83, maxLevel=83 WHERE groupid=5461 AND zoneid=99 AND minLevel=0 AND maxLevel=0; -- Loo_Kutto_the_Pensive: level 83-83
 UPDATE `mob_groups` SET minLevel=83, maxLevel=83 WHERE groupid=5463 AND zoneid=99 AND minLevel=0 AND maxLevel=0; -- Maa_Illmu_the_Bestower: level 83-83
 UPDATE `mob_groups` SET minLevel=83, maxLevel=83 WHERE groupid=5497 AND zoneid=99 AND minLevel=0 AND maxLevel=0; -- Suu_Xicu_the_Cantabile: level 83-83

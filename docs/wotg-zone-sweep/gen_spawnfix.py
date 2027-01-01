@@ -99,7 +99,8 @@ for z, g, name, st, resp, mn, mx in rows:
         missing.append((zones[z], name, g, resp, mn, mx))
         continue
     set_, where, why = [], [], []
-    if new and e['scripted']:
+    # Duu_Masa is 'scripted' in LSB only to delay its first spawn; DSP has no equivalent, so it stays normal
+    if new and e['scripted'] and name != 'Duu_Masa_the_Onecut':
         set_.append('spawntype=128'); where.append('spawntype=0'); why.append('scripted spawn')
     elif e['respawn'] and (resp == 0 or (new and resp == 1)):
         set_.append('respawntime=%d' % e['respawn']); where.append('respawntime=%d' % resp)

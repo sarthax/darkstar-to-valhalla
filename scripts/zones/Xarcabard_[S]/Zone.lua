@@ -16,6 +16,11 @@ require("scripts/globals/voidwalker");
 
 function onInitialize(zone)
     voidwalker.zoneOnInit(zone);
+    -- Zirnitra is scripted; first appearance 4-5 hours after server start
+    local zirnitra = GetMobByID(17338585); -- nil until the zone sweep SQL is imported
+    if (zirnitra ~= nil) then
+        zirnitra:setRespawnTime(math.random(14400, 18000));
+    end;
 end;
 
 -----------------------------------

@@ -33,6 +33,12 @@ local WOTG_LOTTERY =
     [17150081] = { chance = 10, cooldown = 5400, ph = { 17150075 } }, -- Erle <- Death_Jacket
     [17117349] = { chance = 10, cooldown = 3600, ph = { 17117347, 17117348 } }, -- Big_Bang <- Ignis_Djinn
     [17334356] = { chance = 10, cooldown = 3600, ph = { 17334352, 17334353 } }, -- Becut <- Gigas_Pelter
+    [17154069] = { chance = 15, cooldown = 7200, ph = { 17154068 } }, -- Ea_Tho_Cruelheart <- Adaman_Quadav
+    [17154148] = { chance = 15, cooldown = 7200, ph = { 17154147 } }, -- Ba_Tho_Mercifulheart <- Adaman_Quadav
+    [17182813] = { chance = 15, cooldown = 7200, ph = { 17182812 } }, -- Zhuu_Buxu_the_Silent <- Yagudo_Sentinel
+    [17182843] = { chance = 15, cooldown = 7200, ph = { 17182838 } }, -- Aa_Xalmo_the_Savage <- Yagudo_Sentinel
+    [17125433] = { chance = 15, cooldown = 3600, ph = { 17125431 } }, -- HawkeyedDnatba <- OrcishBowshoot
+    [17125452] = { chance = 15, cooldown = 3600, ph = { 17125450 } }, -- AshmakerGotblu <- OrcishAugur
 };
 
 local WOTG_PH_TO_NM = {};
