@@ -97,3 +97,10 @@ other zones and pools that already had immunities were left alone. Safe to run a
 Coquecigrue, Graoully and Muq Shabeel have mob family 0 in the base data. No such family exists and the
 zone loader joins on it, so **they never spawn** until this is imported. Families and move lists follow
 LandSandBoat's species (cockatrice, dragon, coeurl). Import after the hunt NM slice. Safe to run again.
+
+## Rafflesia family TP moves (`wotg_zone_sweep_mobskills.sql`)
+
+    SOURCE wotg_zone_sweep_mobskills.sql;
+
+Adds the four `mob_skills` rows (Seedspray, Viscid Emission, Rotten Stench, Floral Bouquet) that the base
+data leaves commented out. The Lua scripts already exist. Check the animations in game.
