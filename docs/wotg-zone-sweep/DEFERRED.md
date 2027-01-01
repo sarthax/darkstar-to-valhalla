@@ -1,8 +1,8 @@
 # WotG [S] zones: deferred items
 
 Written 2026-12-31. Things left undone because they need a decision, an in-game check, engine work or data
-that could not be confirmed. Nothing on the WotG branches has been tested in game, and none of the new SQL
-has been imported.
+that could not be confirmed. Nothing on the WotG branches has been tested in game. The SQL was imported into
+the local database on 2026-12-31.
 
 ## Items
 
@@ -93,5 +93,5 @@ initial-spawn delays.
 
 ## Larger pieces of work
 
-Hunt system (absent), rampart gates, Dark Ixion, chocobo digging, Crystal War quests and WotG missions.
+Hunt system (absent), Dark Ixion, chocobo digging, Crystal War quests and WotG missions.
 Positions cannot be checked with `!checknav` offline.

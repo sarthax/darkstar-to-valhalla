@@ -36,7 +36,7 @@ Draketrader Zlodgodd and Galarhigg.
 ## Zone behaviour
 
 - Rampart gates: Batallia, Rolanberry (and Sauromugue) register trigger areas in LSB
-  that open a gate for a mounted player. DSP has none.
+  that open a gate for a mounted player. Ported to the three DSP Zone.lua files; not tested in game.
 - Dark Ixion: LSB drives it from onGameHour in East Ronfaure, Batallia, Karugo-Narugo,
   Grauberg, Jugner, Rolanberry and West Sarutabaruta. DSP has no Dark Ixion script.
 - Indescript Markings: LSB moves or toggles them on the game hour (Meriphataud, Vunkerl
@@ -69,7 +69,7 @@ differences; Campaign Ops (its own branch).
 
 1. Drop lists LSB already has: done (`wotg_zone_sweep_drops.sql`, not imported). Spawn rows with
    no drops go from 2,853 to 2,515; `wotg_zone_sweep_dropnames.sql` then adds loot for 18 more groups.
-2. Rampart gates: small, self-contained Lua. Default dialog is done where it could be confirmed.
+2. Rampart gates: done, untested. Default dialog is done where it could be confirmed.
 3. Missing mob scripts and NM behaviour.
 4. Chocobo digging tables.
 5. Crystal War quests, then WotG missions: one slice per quest chain, with CSIDs

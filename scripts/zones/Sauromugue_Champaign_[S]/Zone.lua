@@ -7,14 +7,26 @@ package.loaded["scripts/zones/Sauromugue_Champaign_[S]/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/globals/settings");
+require("scripts/globals/status");
 require("scripts/zones/Sauromugue_Champaign_[S]/TextIDs");
 require("scripts/globals/voidwalker");
+
+-- Rampart gates, opened for a mounted player. Region id = index.
+local rampartGates =
+{
+    [1] = 17179322,
+    [2] = 17179323,
+    [3] = 17179324,
+};
 
 -----------------------------------
 -- onInitialize
 -----------------------------------
 
 function onInitialize(zone)
+    zone:registerRegion(1, -358, 15, 334, 0, 0, 0);
+    zone:registerRegion(2, 39, 15, 180, 0, 0, 0);
+    zone:registerRegion(3, -48, 15, -48, 0, 0, 0);
     voidwalker.zoneOnInit(zone);
 end;
 
@@ -38,6 +50,10 @@ end;
 -----------------------------------
 
 function onRegionEnter(player,region)
+    local gate = rampartGates[region:GetRegionID()];
+    if (gate and player:hasStatusEffect(EFFECT_MOUNTED)) then
+        GetNPCByID(gate):openDoor(9);
+    end
 end;
 
 -----------------------------------
