@@ -64,3 +64,21 @@ LandSandBoat loot for 62 mob groups (47 mob names, 4 of them NMs) that had no dr
 - DSP rolls each row on its own, so a "one of these items" entry is split into separate chances.
 - Dark Ixion's horn and tail drop every time here. DSP has no script for the fight yet.
 - Land Pugil in zone 82 points at drop list 2020, which has no rows: left alone.
+
+## Drop list repair (`wotg_zone_sweep_dropfix.sql`) and steal items (`wotg_zone_sweep_steal.sql`)
+
+Import in this order after `wotg_zone_sweep_drops.sql`, map server stopped. Both are safe to run again.
+
+    SOURCE wotg_zone_sweep_dropfix.sql;
+    SOURCE wotg_zone_sweep_steal.sql;
+
+**dropfix:** ten mob groups in Grauberg [S] came from the base data pointing at drop list 1 (Dynamis
+currency) or 4 (Absolute Virtue's items), so ordinary crabs, pugils, wolves and skeletons would drop them.
+Six get new lists with LandSandBoat loot (4850-4855); four get no list, because LandSandBoat has no loot
+or does not know the mob. Lists 1 and 4 themselves are unchanged.
+
+**steal:** ten mob groups had a drop list without the steal item LandSandBoat gives them. Nine lists get a
+steal row in place; one shared list is copied (4856) for the [S] group.
+
+Both are generated (`docs/wotg-zone-sweep/gen_dropfix.py`, `gen_steal.py`) and tested on temporary tables
+only. Not checked in game.
