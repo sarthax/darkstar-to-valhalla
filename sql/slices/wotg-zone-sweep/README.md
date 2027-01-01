@@ -89,3 +89,11 @@ only. Not checked in game.
 
 LandSandBoat status immunities for 14 mob pools used only in [S] zones that had none. Pools shared with
 other zones and pools that already had immunities were left alone. Safe to run again. Not checked in game.
+
+## Missing mob family (`wotg_zone_sweep_family.sql`)
+
+    SOURCE wotg_zone_sweep_family.sql;
+
+Coquecigrue, Graoully and Muq Shabeel have mob family 0 in the base data. No such family exists and the
+zone loader joins on it, so **they never spawn** until this is imported. Families and move lists follow
+LandSandBoat's species (cockatrice, dragon, coeurl). Import after the hunt NM slice. Safe to run again.
