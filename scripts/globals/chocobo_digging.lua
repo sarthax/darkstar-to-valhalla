@@ -77,7 +77,7 @@ end;
 
 local function canDig(player)
     local rank = math.floor(getDigSkill(player) / 100);
-    local zoneReady = player:getLocalVar('[DIG]ZoneInTime') + utils.clamp(60 - rank * 5, 10, 60);
+    local zoneReady = player:getVar('[DIG]ZoneInTime') + utils.clamp(60 - rank * 5, 10, 60);
     local digReady  = player:getLocalVar('[DIG]LastDigTime') + utils.clamp(15 - rank * 5, 3, 16);
 
     return os.time() >= math.max(zoneReady, digReady);
@@ -154,9 +154,9 @@ local function movedSinceLastDig(player)
     return dx * dx + dz * dz >= MIN_MOVE * MIN_MOVE;
 end;
 
--- Called from a zone's onZoneIn.
+-- Called from a zone's onZoneIn. A char var, because the server clears local vars after onZoneIn.
 function chocoboDigZoneIn(player)
-    player:setLocalVar('[DIG]ZoneInTime', os.time());
+    player:setVar('[DIG]ZoneInTime', os.time());
 end;
 
 -- messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED } of the calling zone

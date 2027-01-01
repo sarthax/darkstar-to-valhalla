@@ -1,6 +1,6 @@
 # Chocobo digging
 
-Branch: `feature/chocobo-digging`, cut from `main`. Slice 1 is written and passes an offline simulation; **not tested on a live server**.
+Branch: `feature/chocobo-digging`, cut from `main`. Slice 1 is written and passes an offline simulation and a headless live run (see below); the Gysahl Greens packet path is not tested.
 
 ## How it was built before this branch
 
@@ -26,11 +26,18 @@ Done:
 - Dig skill is stored in char var `[DIG]Skill` (tenths). `char_skills` does not restore the
   working value for skill 59 after relog, so only the rank is mirrored there.
 
-Live checks still needed (Gysahl Greens on a chocobo):
-- Dig right after zoning waits; after a minute it works; messages read correctly
-  (include Carpenters Landing).
+Headless live run (2027-01-01, West Sarutabaruta, through a temporary GM command that calls
+the zone's `onChocoboDig`):
+- Found and fixed: the zone delay never applied, because the server clears local vars right
+  after `onZoneIn`. `[DIG]ZoneInTime` is now a char var.
+- Passed: wait right after zoning, dig after a minute, wait right after a dig, finds,
+  100-find daily limit, skill-up (99 to 111) with rank 1 mirrored to `char_skills`, and
+  skill, rank and count surviving a relog. Find rate was 45 of 300 digs with the move check reset.
+
+Still to check with a real client (Gysahl Greens on a chocobo):
+- Greens are consumed and the dig animation plays.
+- Messages read correctly (include Carpenters Landing).
 - Digging twice on one spot finds nothing.
-- Skill and rank survive a relog (`[DIG]Skill` in `char_vars`).
 
 Not ported: personal-chocobo abilities (burrow, bore, treasure finder, stats), Egg Helm and
 the skill-up chat message.
