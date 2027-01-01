@@ -1,8 +1,12 @@
 -----------------------------------
 -- Chocobo digging
 -- Rules follow LandSandBoat's chocobo_digging/logic.lua. Loot is in chocobo_digging_data.lua.
--- Not ported yet: personal (raised) chocobo stats and abilities, so BURROW and BORE
--- entries are in the data but never rolled.
+-- A registered (raised) chocobo, ridden with the Chocobo Whistle, adds:
+--   endurance   more digs before fatigue
+--   receptivity better odds on rare items
+--   discernment a chance to leave the Gysahl Greens
+--   abilities   Burrow and Bore roll their own layers, Treasure Finder retries an empty dig
+-- LSB's digging gear mods and its greens / skill-up chat messages are not ported.
 -----------------------------------
 package.loaded["scripts/globals/chocobo_digging_data"] = nil;
 
@@ -14,6 +18,12 @@ require("scripts/globals/chocobo_digging_data");
 local FATIGUE_LIMIT = 100;    -- successful digs per Japanese day
 local MIN_MOVE      = 5;      -- yalms required between digs
 local POS_BIAS      = 100000; -- local vars are unsigned
+
+local GYSAHL_GREENS   = 4545;
+local PERSONAL_FLAG   = 0x40; -- mounted effect subpower set by the Chocobo Whistle
+local BURROW          = 3;
+local BORE            = 4;
+local TREASURE_FINDER = 6;
 
 local oreZones =
 {
@@ -102,14 +112,49 @@ local function moonRoll(multiplier)
     return utils.clamp(math.floor(math.random(1, 1000) * multiplier), 1, 1000);
 end;
 
-local function rollLayer(player, zoneData, layer)
+-- nil for a rental
+local function personalChocobo(player)
+    local mount = player:getStatusEffect(EFFECT_MOUNTED);
+
+    if (mount == nil or mount:getPower() ~= 0 or math.floor(mount:getSubPower() / PERSONAL_FLAG) % 2 == 0 or
+        player:getFieldChocobo() == nil) then
+        return nil;
+    end
+
+    local data = player:getChocoboUserData();
+
+    return {
+        endurance   = data.registeredEndurance,
+        discernment = data.registeredDiscernment,
+        receptivity = data.registeredReceptivity,
+        abilities   = { data.registeredAbility1, data.registeredAbility2 },
+    };
+end;
+
+local function hasAbility(chocobo, ability)
+    return chocobo ~= nil and (chocobo.abilities[1] == ability or chocobo.abilities[2] == ability);
+end;
+
+local function statRank(value)
+    return math.min(7, math.floor(value / 32));
+end;
+
+local function rollLayer(player, zoneData, layer, chocobo)
     local pool       = {};
     local moon       = VanadielMoonPhase();
     local multiplier = 1.5 - math.abs(moon - 50) / 50;
     local rank       = math.floor(getDigSkill(player) / 100);
 
+    local rare = 1 + (chocobo and statRank(chocobo.receptivity) * 0.05 or 0);
+
     for _, entry in ipairs(zoneData[layer] or {}) do
-        if (moonRoll(multiplier) <= entry[2] and rank >= entry[3]) then
+        local rate = entry[2];
+
+        if (rate < 100) then
+            rate = math.floor(rate * rare);
+        end
+
+        if (moonRoll(multiplier) <= rate and rank >= entry[3]) then
             table.insert(pool, entry[1]);
         end
     end
@@ -166,9 +211,16 @@ function chocoboDig(player, precheck, messageArray)
     end
 
     local zoneData = CHOCOBO_DIG_DATA[player:getZoneID()];
+    local chocobo  = personalChocobo(player);
     local digCount = getDigCount(player);
-    local tired    = DIG_FATIGUE ~= 0 and digCount >= FATIGUE_LIMIT;
-    local moved    = movedSinceLastDig(player);
+    local limit    = FATIGUE_LIMIT;
+
+    if (chocobo) then
+        limit = limit + math.min(math.floor(chocobo.endurance / 2), 100);
+    end
+
+    local tired = DIG_FATIGUE ~= 0 and digCount >= limit;
+    local moved = movedSinceLastDig(player);
 
     player:setLocalVar('[DIG]LastDigTime', os.time());
 
@@ -177,27 +229,59 @@ function chocoboDig(player, precheck, messageArray)
         player:setLocalVar('[DIG]LastZ', math.floor(player:getZPos() + POS_BIAS));
     end
 
-    local itemId = 0;
-
-    if (zoneData and moved and not tired) then
-        itemId = rollLayer(player, zoneData, CHOCOBO_DIG_LAYER.TREASURE);
-
-        if (itemId == 0) then
-            itemId = rollLayer(player, zoneData, CHOCOBO_DIG_LAYER.REGULAR);
-        end
-    end
-
-    if (itemId == 0) then
+    if (not (zoneData and moved and not tired)) then
         player:messageText(player, messageArray[2]);
         return true;
     end
 
-    trySkillUp(player);
+    -- the server has already taken the greens, so hand them back
+    if (chocobo and math.random(1, 100) <= (statRank(chocobo.discernment) - 1) * 5) then
+        player:addItem(GYSAHL_GREENS, true);
+    end
 
-    if (player:addItem(itemId)) then
-        player:messageSpecial(messageArray[3], itemId);
-    else
-        player:messageSpecial(messageArray[1], itemId);
+    local found = 0;
+
+    local function obtain(itemId)
+        if (itemId == 0) then
+            return false;
+        end
+
+        found = found + 1;
+        trySkillUp(player);
+
+        if (player:addItem(itemId)) then
+            player:messageSpecial(messageArray[3], itemId);
+        else
+            player:messageSpecial(messageArray[1], itemId);
+        end
+
+        return true;
+    end;
+
+    local function dig(layer)
+        return obtain(rollLayer(player, zoneData, layer, chocobo));
+    end;
+
+    -- a treasure find replaces the other layers
+    if (not dig(CHOCOBO_DIG_LAYER.TREASURE)) then
+        dig(CHOCOBO_DIG_LAYER.REGULAR);
+
+        if (hasAbility(chocobo, BURROW)) then
+            dig(CHOCOBO_DIG_LAYER.BURROW);
+        end
+
+        if (hasAbility(chocobo, BORE)) then
+            dig(CHOCOBO_DIG_LAYER.BORE);
+        end
+
+        if (found == 0 and hasAbility(chocobo, TREASURE_FINDER)) then
+            dig(CHOCOBO_DIG_LAYER.REGULAR);
+        end
+    end
+
+    if (found == 0) then
+        player:messageText(player, messageArray[2]);
+        return true;
     end
 
     player:setVar('[DIG]DigDay', jstDay());

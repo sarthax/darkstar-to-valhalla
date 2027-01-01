@@ -39,8 +39,36 @@ Still to check with a real client (Gysahl Greens on a chocobo):
 - Messages read correctly (include Carpenters Landing).
 - Digging twice on one spot finds nothing.
 
-Not ported: personal-chocobo abilities (burrow, bore, treasure finder, stats), Egg Helm and
-the skill-up chat message.
+Not ported: LSB's digging gear mods (rare ability, skill-up, fatigue bypass), Egg Helm, and the
+greens-kept and skill-up chat messages (no verified text ids for the greens message).
+
+## Slice 3: raised chocobo
+
+Applies only on a Chocobo Whistle mount (mounted subpower 0x40). Ranks are `floor(value / 32)`.
+
+| Stat or ability | Effect |
+|---|---|
+| Endurance | daily limit +`value / 2`, up to +100 |
+| Receptivity | items with weight under 100 get +5% weight per rank |
+| Discernment | `(rank - 1) * 5`% chance to get the Gysahl Greens back |
+| Burrow, Bore | roll their own layer in addition to the regular one |
+| Treasure Finder | rolls the regular layer again if nothing was found |
+
+The server takes the greens before the script runs, so "keep greens" is an `addItem` refund.
+It needs a free slot.
+
+Headless live run (2027-01-01, West Sarutabaruta, real `registerChocobo` and whistle script,
+item adds intercepted so the bag did not fill):
+
+| Setup | Finds per 2000 digs | Burrow-only / Bore-only | Greens back | Daily limit |
+|---|---|---|---|---|
+| Rental | 159 | 0 / 0 | 0 | 100 |
+| Raised, nothing registered | 121 | 0 / 0 | 0 | 100 |
+| Endurance 200, discernment and receptivity 255, Burrow + Bore | 1126 | 272 / 660 | 598 | 200 |
+| Treasure Finder | 227 | 0 / 0 | 0 | 100 |
+
+Still to check with a real client: a dig with a whistle-summoned chocobo, two items from one
+dig, and the greens refund showing in the bag.
 
 Re-run: `py gen_data.py <lsb> <dsp>`, `py test_digging.py <dsp> <lua51_64.dll>`.
 `convert_zones.py` was a one-off.
