@@ -1,222 +1,207 @@
--- chocobo_digging.lua
+-----------------------------------
+-- Chocobo digging
+-- Rules follow LandSandBoat's chocobo_digging/logic.lua. Loot is in chocobo_digging_data.lua.
+-- Not ported yet: personal (raised) chocobo stats and abilities, so BURROW and BORE
+-- entries are in the data but never rolled.
+-----------------------------------
+package.loaded["scripts/globals/chocobo_digging_data"] = nil;
 
 require("scripts/globals/status");
 require("scripts/globals/utils");
 require("scripts/globals/settings");
+require("scripts/globals/chocobo_digging_data");
 
------------------------------------
--- DIG REQUIREMENTS
------------------------------------
-DIGREQ_NONE     = 0;
-DIGREQ_BURROW   = 1;
-DIGREQ_BORE     = 2;
-DIGREQ_MODIFIER = 4;
-DIGREQ_NIGHT    = 8;
+local FATIGUE_LIMIT = 100;    -- successful digs per Japanese day
+local MIN_MOVE      = 5;      -- yalms required between digs
+local POS_BIAS      = 100000; -- local vars are unsigned
 
-local DIGABILITY_BURROW = 1;
-local DIGABILITY_BORE   = 2;
+local oreZones =
+{
+    [102] = true, -- La_Theine_Plateau
+    [104] = true, -- Jugner_Forest
+    [105] = true, -- Batallia_Downs
+    [108] = true, -- Konschtat_Highlands
+    [109] = true, -- Pashhow_Marshlands
+    [110] = true, -- Rolanberry_Fields
+    [117] = true, -- Tahrongi_Canyon
+    [119] = true, -- Meriphataud_Mountains
+    [120] = true, -- Sauromugue_Champaign
+};
+
+-- weather id -> crystal or cluster
+local weatherItems =
+{
+    [4]  = 4096, [5]  = 4104, -- fire
+    [6]  = 4101, [7]  = 4109, -- water
+    [8]  = 4099, [9]  = 4107, -- earth
+    [10] = 4098, [11] = 4106, -- wind
+    [12] = 4097, [13] = 4105, -- ice
+    [14] = 4100, [15] = 4108, -- lightning
+    [16] = 4102, [17] = 4110, -- light
+    [18] = 4103, [19] = 4111, -- dark
+};
+
+-- VanadielDayElement() -> { colored rock, elemental ore }
+local dayItems =
+{
+    [0] = {  769, 1255 }, -- fire
+    [1] = {  771, 1258 }, -- earth
+    [2] = {  770, 1260 }, -- water
+    [3] = {  772, 1257 }, -- wind
+    [4] = {  773, 1256 }, -- ice
+    [5] = {  774, 1259 }, -- lightning
+    [6] = {  776, 1261 }, -- light
+    [7] = {  775, 1262 }, -- dark
+};
+
+-- JST has no daylight saving, so the day number is a fixed offset from UTC.
+local function jstDay()
+    return math.floor((os.time() + 32400) / 86400);
+end;
+
+-- Digging skill is kept in tenths (0-1000); the rank is also mirrored to char_skills.
+local function getDigSkill(player)
+    local skill = player:getVar('[DIG]Skill');
+    if (skill == 0) then
+        skill = player:getSkillRank(SKILL_DIG) * 100; -- carry over an existing rank
+    end
+    return skill;
+end;
+
+local function getDigCount(player)
+    if (player:getVar('[DIG]DigDay') ~= jstDay()) then
+        return 0;
+    end
+    return player:getVar('[DIG]DigCount');
+end;
 
 local function canDig(player)
+    local rank = math.floor(getDigSkill(player) / 100);
+    local zoneReady = player:getLocalVar('[DIG]ZoneInTime') + utils.clamp(60 - rank * 5, 10, 60);
+    local digReady  = player:getLocalVar('[DIG]LastDigTime') + utils.clamp(15 - rank * 5, 3, 16);
 
-    local DigCount = player:getVar('[DIG]DigCount');
-    local LastDigTime = player:getLocalVar('[DIG]LastDigTime');
-    local ZoneItemsDug = GetServerVariable('[DIG]ZONE'..player:getZoneID()..'_ITEMS');
-    local ZoneInTime = player:getLocalVar('[DIG]ZoneInTime');
-    local CurrentTime = os.time(os.date('!*t'));
+    return os.time() >= math.max(zoneReady, digReady);
+end;
 
-    local SkillRank = player:getSkillRank(SKILL_DIG);
+local function trySkillUp(player)
+    local skill = getDigSkill(player);
+    local rank  = math.floor(skill / 100);
 
-    -- base delay -5 for each rank
-    local DigDelay = 16 - (SkillRank * 5);
-    local AreaDigDelay = 60 - (SkillRank * 5);
+    if (skill < 1000 and math.random(1, 100) <= 15) then
+        skill = skill + 1;
+        player:setVar('[DIG]Skill', skill);
 
-    -- neither player nor zone have reached their dig limit
+        if (math.floor(skill / 100) > rank) then
+            player:setSkillRank(SKILL_DIG, math.floor(skill / 100));
+        end
+    end
+end;
 
-    if ((DigCount < 100 and ZoneItemsDug < 20) or DIG_FATIGUE == 0 ) then
-        -- pesky delays
-        if ((ZoneInTime <= AreaDigDelay + CurrentTime) and (LastDigTime + DigDelay <= CurrentTime)) then
-            return true;
+-- moon 50 makes finds harder, new and full moon make them easier
+local function moonRoll(multiplier)
+    return utils.clamp(math.floor(math.random(1, 1000) * multiplier), 1, 1000);
+end;
+
+local function rollLayer(player, zoneData, layer)
+    local pool       = {};
+    local moon       = VanadielMoonPhase();
+    local multiplier = 1.5 - math.abs(moon - 50) / 50;
+    local rank       = math.floor(getDigSkill(player) / 100);
+
+    for _, entry in ipairs(zoneData[layer] or {}) do
+        if (moonRoll(multiplier) <= entry[2] and rank >= entry[3]) then
+            table.insert(pool, entry[1]);
         end
     end
 
-    return false;
-end;
+    -- only zones with a regular table get crystals, rocks and ores
+    if (layer == CHOCOBO_DIG_LAYER.REGULAR and zoneData[layer]) then
+        local weather = player:getWeather();
+        local day     = dayItems[VanadielDayElement()];
 
+        if (moonRoll(multiplier) <= 100 and weatherItems[weather]) then
+            table.insert(pool, weatherItems[weather]);
+        end
 
-local function calculateSkillUp(player)
+        if (moonRoll(multiplier) <= 50 and rank >= 3) then
+            table.insert(pool, day[1]);
+        end
 
-    -- 59 cause we're gonna use SKILL_DIG for burrow/bore
-    local SkillRank = player:getSkillRank(SKILL_DIG);
-    local MaxSkill = (SkillRank + 1) * 100;
-    local RealSkill = player:getSkillLevel(SKILL_DIG);
-
-    local SkillIncrement = 1;
-
-    -- this probably needs correcting
-    local SkillUpChance = math.random(0, 100);
-
-    -- make sure our skill isn't capped
-    if (RealSkill < MaxSkill) then
-        -- can we skill up?
-        if (SkillUpChance <= 15) then
-            if ((SkillIncrement + RealSkill) > MaxSkill) then
-                SkillIncrement = MaxSkill - RealSkill;
-            end
-
-            -- skill up!
-            player:setSkillLevel(SKILL_DIG, RealSkill + SkillIncrement);
-
-            -- gotta update the skill rank and push packet
-            for i = 0, 10, 1 do
-                if (SkillRank == i and RealSkill >= ((SkillRank * 100) + 100)) then
-                    player:setSkillRank(SKILL_DIG, SkillRank + 1);
-                end
-            end
-
-            if ((RealSkill / 10) < ((RealSkill + SkillIncrement) / 10)) then
-               -- todo: get this working correctly (apparently the lua binding updates RealSkills and WorkingSkills)
-               player:setSkillLevel(SKILL_DIG, player:getSkillLevel(SKILL_DIG) + 0x20);
-            end
+        if (moonRoll(multiplier) <= 100 and rank >= 6 and oreZones[player:getZoneID()] and
+            weatherItems[weather] and moon >= 7 and moon <= 21) then
+            table.insert(pool, day[2]);
         end
     end
 
-end;
-
-
-function updatePlayerDigCount(player, increment)
-
-    local CurrentTime = os.time(os.date('!*t'));
-
-    if (increment == 0) then
-        player:setVar('[DIG]DigCount', 0);
-    else
-        local DigCount = player:getVar('[DIG]DigCount');
-        player:setVar('[DIG]DigCount', DigCount + increment);
+    if (#pool == 0) then
+        return 0;
     end
 
-        player:setLocalVar('[DIG]LastDigTime', CurrentTime);
+    return pool[math.random(1, #pool)];
 end;
 
+local function movedSinceLastDig(player)
+    local x = player:getLocalVar('[DIG]LastX');
+    local z = player:getLocalVar('[DIG]LastZ');
 
-function updateZoneDigCount(zone, increment)
-
-    local ZoneDigCount = GetServerVariable('[DIG]ZONE'..zone..'_ITEMS');
-
-    -- 0 means we wanna wipe (probably only gonna happen onGameDay or something)
-    if (increment == 0) then
-        SetServerVariable('[DIG]ZONE'..zone..'ITEMS', 0);
-    else
-        SetServerVariable('[DIG]ZONE'..zone..'ITEMS', ZoneDigCount + increment);
+    if (x == 0) then
+        return true;
     end
+
+    local dx = player:getXPos() - (x - POS_BIAS);
+    local dz = player:getZPos() - (z - POS_BIAS);
+
+    return dx * dx + dz * dz >= MIN_MOVE * MIN_MOVE;
 end;
 
+-- Called from a zone's onZoneIn.
+function chocoboDigZoneIn(player)
+    player:setLocalVar('[DIG]ZoneInTime', os.time());
+end;
 
-function chocoboDig(player, itemMap, precheck, messageArray)
-
-    -- make sure the player can dig before going any further
-    -- (and also cause i need a return before core can go any further with this)
+-- messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED } of the calling zone
+function chocoboDig(player, precheck, messageArray)
     if (precheck) then
         return canDig(player);
-    else
+    end
 
-        local DigCount = player:getVar('[DIG]DigCount');
-        local Chance = math.random(0, 100);
+    local zoneData = CHOCOBO_DIG_DATA[player:getZoneID()];
+    local digCount = getDigCount(player);
+    local tired    = DIG_FATIGUE ~= 0 and digCount >= FATIGUE_LIMIT;
+    local moved    = movedSinceLastDig(player);
 
-        if (Chance <= 15) then
-            player:messageText(player, messageArray[2]);
-            calculateSkillUp(player);
-        else
-            -- recalculate chance to compare with item abundance
-            Chance = math.random(0, 100);
+    player:setLocalVar('[DIG]LastDigTime', os.time());
 
-            -- select a random item
-            local RandomItem = itemMap[math.random(1, #itemMap)];
-            local RItemAbundance = RandomItem[2];
+    if (moved) then
+        player:setLocalVar('[DIG]LastX', math.floor(player:getXPos() + POS_BIAS));
+        player:setLocalVar('[DIG]LastZ', math.floor(player:getZPos() + POS_BIAS));
+    end
 
-            local ItemID = 0;
-            local weather = player:getWeather();
-            local moon = VanadielMoonPhase();
-            local day = VanadielDayElement();
-           
-            -- item and DIG_ABUNDANCE_BONUS 3 digits, dont wanna get left out
-            Chance = Chance * 100;
+    local itemId = 0;
 
-            -- We need to check for moon phase, too. 45-60% results in a much lower dig chance than the rest of the phases
+    if (zoneData and moved and not tired) then
+        itemId = rollLayer(player, zoneData, CHOCOBO_DIG_LAYER.TREASURE);
 
-            if (moon >= 45 and moon <=60) then
-              Chance = Chance * .5;
-            end
-
-            if (Chance < (RItemAbundance + DIG_ABUNDANCE_BONUS)) then
-
-                local RItemID = RandomItem[1];
-                local RItemReq = RandomItem[3];
-
-                -- rank 1 is burrow, rank 2 is bore (see DIGABILITY at the top of the file)
-                local DigAbility = player:getSkillRank(SKILL_DIG);
-
-                local Mod = player:getMod(MOD_EGGHELM);
-
-                if ((RItemReq == DIGREQ_NONE) or (RItemReq == DIGREQ_BURROW and DigAbility == DIGABILITY_BURROW) or (RItemReq == DIGREQ_BORE and DigAbility == DIGABILITY_BORE) or (RItemReq == DIGREQ_MODIFIER and Mod == 1) or (RItemReq == DIGREQ_NIGHT and VanadielTOTD() == TIME_NIGHT)) then
-                    ItemID = RItemID;
-                else
-                    ItemID = 0;
-                end
-
-                -- Let's see if the item should be obtained in this zone with this weather
-    local crystalMap = {
-            0, -- fire crystal
-            8, -- fire cluster
-            5, -- water crystal
-            13, -- water cluster
-            3, -- earth crystal
-            11, -- earth cluster
-            2, -- wind crystal
-            10, -- wind cluster
-            1, -- ice crystal
-            9, -- ice cluster
-            4, -- lightning crystal
-            12, -- lightning cluster
-            6, -- light crystal
-            14, -- light cluster
-            7, -- dark crystal
-            15, -- dark cluster
-    };
-                if (weather >= 4 and ItemID == 4096) then
-                  ItemID = ItemID + crystalMap[weather-3];
-                end
-    local oreMap = {
-            0, -- fire ore
-            3, -- earth ore
-            5, -- water ore
-            2, -- wind ore
-            1, -- ice ore
-            4, -- lightning ore
-            6, -- light ore
-            7, -- dark ore
-    };
-                -- If the item is an elemental ore, we need to check if the requirements are met
-                if (ItemID == 1255 and weather > 1 and (moon >= 10 and moon <= 40) and SkillRank >= 7) then
-                ItemID = ItemID + oreMap[day+1];
-                end
-
-            -- make sure we have a valid item
-            if (ItemID ~= 0) then
-                -- make sure we have enough room for the item
-                if (player:addItem(ItemID)) then
-                player:messageSpecial(ITEM_OBTAINED, ItemID);
-                else
-                player:messageSpecial(DIG_THROW_AWAY, ItemID);
-                end
-            else
-                -- beat the dig chance, but not the item chance
-                player:messageText(player, messageArray[2], false);
-            end
-
+        if (itemId == 0) then
+            itemId = rollLayer(player, zoneData, CHOCOBO_DIG_LAYER.REGULAR);
         end
-        calculateSkillUp(player);
-        updatePlayerDigCount(player, 1);
     end
+
+    if (itemId == 0) then
+        player:messageText(player, messageArray[2]);
+        return true;
+    end
+
+    trySkillUp(player);
+
+    if (player:addItem(itemId)) then
+        player:messageSpecial(messageArray[3], itemId);
+    else
+        player:messageSpecial(messageArray[1], itemId);
+    end
+
+    player:setVar('[DIG]DigDay', jstDay());
+    player:setVar('[DIG]DigCount', digCount + 1);
+
     return true;
-    end
 end;

@@ -9,6 +9,10 @@ FULL_INVENTORY_AFTER_TRADE = 6386; -- You cannot obtain the #. Try trading again
             ITEMS_OBTAINED = 6397; -- You obtain
     FISHING_MESSAGE_OFFSET = 7268; -- You can't fish here.
 
+-- Chocobo digging (client DAT, same offset as FISHING_MESSAGE_OFFSET)
+DIG_THROW_AWAY = 7281; -- You dig up <item>, but your inventory is full.
+  FIND_NOTHING = 7283; -- You dig and you dig, but find nothing.
+
 -- Other dialog
 NOTHING_OUT_OF_ORDINARY = 6400; -- There is nothing out of the ordinary here.
 

@@ -1,20 +1,42 @@
 # Chocobo digging
 
-Branch: `feature/chocobo-digging`, cut from `main`. Scoping only, no code yet.
+Branch: `feature/chocobo-digging`, cut from `main`. Slice 1 is written and passes an offline simulation; **not tested on a live server**.
 
-## How it is built today
+## How it was built before this branch
 
 - DSP: `scripts/globals/chocobo_digging.lua` holds the logic. 26 zones each keep their own
   `itemMap` of `{ itemid, abundance, requirement }` and an `onChocoboDig` in `Zone.lua`.
 - LSB: one central `scripts/globals/hobbies/chocobo_digging/data.lua` plus `logic.lua`.
   Each zone has up to four layers: TREASURE, REGULAR, BURROW, BORE.
 
-## Problems seen in the DSP logic (read from code, not tested)
+## Problems seen in the old DSP logic (read from code, not tested)
 
 - The zone-entry delay in `canDig` is effectively never enforced; the dig delay goes negative with rank.
 - The zone dig counter writes `...ITEMS` and reads `..._ITEMS`, and `chocoboDig` never calls it.
 - `SkillRank` is used in the ore condition but not defined in `chocoboDig`.
 - No reset of the player dig count was found.
+
+## Where slice 1 stopped
+
+Done:
+- `chocobo_digging_data.lua` (generated, 649 entries, 26 zones) replaces the per-zone tables.
+- `chocobo_digging.lua` rewritten: zone and dig delays, 100 finds per Japanese day, must move
+  5 yalms, moon, weather crystals and clusters, day rocks and ores, dig skill.
+- Carpenters Landing was missing its two digging message ids; added.
+- Dig skill is stored in char var `[DIG]Skill` (tenths). `char_skills` does not restore the
+  working value for skill 59 after relog, so only the rank is mirrored there.
+
+Live checks still needed (Gysahl Greens on a chocobo):
+- Dig right after zoning waits; after a minute it works; messages read correctly
+  (include Carpenters Landing).
+- Digging twice on one spot finds nothing.
+- Skill and rank survive a relog (`[DIG]Skill` in `char_vars`).
+
+Not ported: personal-chocobo abilities (burrow, bore, treasure finder, stats), Egg Helm and
+the skill-up chat message.
+
+Re-run: `py gen_data.py <lsb> <dsp>`, `py test_digging.py <dsp> <lua51_64.dll>`.
+`convert_zones.py` was a one-off.
 
 ## Proposed slices
 
