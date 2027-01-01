@@ -106,6 +106,9 @@ Adds the four `mob_skills` rows (Seedspray, Viscid Emission, Rotten Stench, Flor
 data leaves commented out. The Lua scripts already exist. Check the animations in game. Rafflesias outside the
 [S] zones use the same skill list, so they get the moves too.
 
+It also adds Bloody Caress (2167, three-hit HP drain, ported from LandSandBoat) to the Rafflesia, Raskovnik and
+Kirtimukha lists. Soothing Aroma (2169) is still missing: LandSandBoat gives no animation id for it.
+
 ## Spawn type, respawn and level fixes (`wotg_zone_sweep_spawnfix.sql`)
 
     SOURCE wotg_zone_sweep_spawnfix.sql;
