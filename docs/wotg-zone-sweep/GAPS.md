@@ -75,3 +75,20 @@ differences; Campaign Ops (its own branch).
 5. Crystal War quests, then WotG missions: one slice per quest chain, with CSIDs
    checked against the client DATs.
 6. Dark Ixion as its own project.
+
+## NMs still without a drop list (checked 2026-12-31)
+
+83 names. There is no further loot data to import for them.
+
+| Group | Names | Note |
+| --- | --- | --- |
+| Voidwalker | 16 | The Voidwalker slice gives drop lists only to some NMs |
+| Voidwatch | 17 | Loot comes from the Riftworn Pyxis, not `mob_droplist` |
+| Mission or quest (Zeid, Migratory Hippogryph) | 2 | |
+| Sandworm and other NMs | 48 | No rates found |
+
+Sources checked:
+
+- FFXIDB: 106 pages exist for these names and zones; every one lists zero drops.
+- Mission toolkit wiki database: no usable rates for the last group. Bi'Gho Headtaker's page names Plantbane or
+  Power Crossbow with no rate and no clear version of the NM. Kalos Eunomia's page lists items with empty rates.
