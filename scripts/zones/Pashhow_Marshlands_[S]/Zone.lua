@@ -7,10 +7,20 @@ package.loaded["scripts/zones/Pashhow_Marshlands_[S]/TextIDs"] = nil;
 -----------------------------------
 
 require("scripts/zones/Pashhow_Marshlands_[S]/TextIDs");
+require("scripts/globals/chocobo_digging");
 require("scripts/globals/settings");
 require("scripts/globals/weather");
 require("scripts/globals/status");
 require("scripts/globals/voidwalker");
+
+-----------------------------------
+-- onChocoboDig
+-----------------------------------
+local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
+
+function onChocoboDig(player, precheck)
+    return chocoboDig(player, precheck, messageArray);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -25,6 +35,7 @@ end;
 -----------------------------------
 
 function onZoneIn(player,prevZone)
+    chocoboDigZoneIn(player);
     local cs = -1;
     if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         player:setPos(547.841,23.192,696.323,134);

@@ -95,3 +95,20 @@ Re-run: `py gen_data.py <lsb> <dsp>`, `py test_digging.py <dsp> <lua51_64.dll>`.
 Uleguerand Range, Attohwa Chasm, Lufaise Meadows, Misareaux Coast, Caedarva Mire, Beaucedine,
 Xarcabard, Cape Teriggan, Qufim, Behemoth's Dominion, Valley of Sorrows and the Adoulin zones
 are commented out of LSB's zone list.
+
+## Slice 4: the other 32 zones (2027-01-01)
+
+Digging now covers 58 zones. `add_zones.py` added the hook to every zone on the BG wiki digging
+category that lacked it (12 present-day, 13 [S], 7 Adoulin).
+
+- LSB leaves these zones off because it has no regular table for them ([S], Adoulin, Uleguerand,
+  Attohwa, Lufaise, Misareaux: "enable them once their regular tables exist"). Regular tables
+  here come from `bgwiki_regular.json`.
+- Wiki rarity tiers are **estimates** as weights per 1000: VC 240, C 150, U 100, R 50, VR 10,
+  SR 5. All have minimum rank 0. Skipped: Conquest Points and Elemental Ore (not items; ores
+  have their own roll).
+- The dig message ids come from the client DATs. The old 26 zones had stale ids (mostly 2 low,
+  so the wrong lines were shown); they are fixed too.
+- 20 zones did not allow chocobos. `zone_flags.sql` sets `MISC_CHOCOBO`, which also allows
+  riding and mounts there. Run it against the live database and restart the map server.
+- Not tested in game.

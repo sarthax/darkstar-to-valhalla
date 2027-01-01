@@ -34,6 +34,6 @@ SIGN_5 = 7393; -- West: Mhaura Northwest: Tahrongi Canyon
 CONQUEST_BASE = 7082; -- Tallying conquest results...
 
 --chocobo digging
-DIG_THROW_AWAY = 7260; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING = 7262; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7262; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7264; -- You dig and you dig, but find nothing.
 COMMON_SENSE_SURVIVAL = 12307; -- new survival guide registered (client DAT, verified)

@@ -19,8 +19,8 @@ PLACE_HYDROGAUGE = 7340; -- You set the # in the glowing trench.
  ENIGMATIC_LIGHT = 7341; -- is giving off an enigmatic light.
 
  -- chocobo digging
-DIG_THROW_AWAY = 7060; -- You dig up ?Possible Special Code: 01??Possible Special Code: 01??Possible Special Code: 01? ?Possible Special Code: 01??Possible Special Code: 05?$?BAD CHAR: 8280??BAD CHAR: 80??BAD CHAR: 80?, but your inventory is full.
-FIND_NOTHING = 7062; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7062; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7064; -- You dig and you dig, but find nothing.
 
 
 -- Mercenary rank promotions / Assault backport additions (2026-09-13) -- confirmed absent from

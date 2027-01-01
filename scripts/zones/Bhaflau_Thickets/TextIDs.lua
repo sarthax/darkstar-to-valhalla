@@ -19,8 +19,8 @@ NOTHING_HAPPENS = 7568; -- Nothing happens...
 RESPONSE = 7327; -- There is no response...
 
 --chocobo digging
-DIG_THROW_AWAY = 7060; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING = 7062; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7062; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7064; -- You dig and you dig, but find nothing.
 
 -- Mercenary rank promotions / Assault backport additions (2026-09-13) -- confirmed absent from
 -- this file natively (grep-verified codebase-wide), needed by npcs/{Warhorse_Hoofprint,

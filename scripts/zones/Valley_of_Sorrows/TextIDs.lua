@@ -19,3 +19,7 @@ FULL_INVENTORY_AFTER_TRADE = 6386; -- You cannot obtain the <item>. Try trading 
 -- conquest Base
 CONQUEST_BASE = 7047; -- Tallying conquest results...
 COMMON_SENSE_SURVIVAL = 10803; -- new survival guide registered (client DAT, verified)
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7221; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7223; -- You dig and you dig, but find nothing.

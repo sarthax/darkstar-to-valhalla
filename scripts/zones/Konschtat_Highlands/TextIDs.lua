@@ -24,6 +24,6 @@ TELEPOINT_HAS_BEEN_SHATTERED = 7474; -- The telepoint has been shattered into a 
 CONQUEST_BASE = 7047; -- Tallying conquest results...
 
 --chocobo digging
-DIG_THROW_AWAY = 7223; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING = 7225; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7225; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7227; -- You dig and you dig, but find nothing.
 COMMON_SENSE_SURVIVAL = 11903; -- new survival guide registered (client DAT, verified)

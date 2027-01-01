@@ -24,3 +24,7 @@ UNUSUAL_ARRANGEMENT_OF_BRANCHES = 7873; -- There is an unusual arrangement of br
 -- conquest Base
 CONQUEST_BASE = 0;
 COMMON_SENSE_SURVIVAL = 12767; -- new survival guide registered (client DAT, verified)
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7243; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7245; -- You dig and you dig, but find nothing.

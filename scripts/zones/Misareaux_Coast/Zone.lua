@@ -8,6 +8,16 @@ package.loaded["scripts/zones/Misareaux_Coast/TextIDs"] = nil;
 
 require("scripts/globals/settings");
 require("scripts/zones/Misareaux_Coast/TextIDs");
+require("scripts/globals/chocobo_digging");
+
+-----------------------------------
+-- onChocoboDig
+-----------------------------------
+local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
+
+function onChocoboDig(player, precheck)
+    return chocoboDig(player, precheck, messageArray);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -34,6 +44,7 @@ end;
 -----------------------------------
 
 function onZoneIn(player,prevZone)
+    chocoboDigZoneIn(player);
     local cs = -1;
     if ((player:getXPos() == 0) and (player:getYPos() == 0) and (player:getZPos() == 0)) then
         player:setPos(567.624,-20,280.775,120);

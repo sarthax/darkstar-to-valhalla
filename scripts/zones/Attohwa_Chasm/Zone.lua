@@ -9,6 +9,16 @@ package.loaded["scripts/zones/Attohwa_Chasm/TextIDs"] = nil;
 require("scripts/globals/settings");
 require("scripts/globals/zone");
 require("scripts/zones/Attohwa_Chasm/TextIDs");
+require("scripts/globals/chocobo_digging");
+
+-----------------------------------
+-- onChocoboDig
+-----------------------------------
+local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
+
+function onChocoboDig(player, precheck)
+    return chocoboDig(player, precheck, messageArray);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -56,6 +66,7 @@ end;
 -----------------------------------
 
 function onZoneIn(player,prevZone)
+    chocoboDigZoneIn(player);
     local cs = -1;
     if (player:getXPos() == 0 and player:getYPos() == 0 and player:getZPos() == 0) then
         player:setPos(-194.487,-13.766,338.704,141);

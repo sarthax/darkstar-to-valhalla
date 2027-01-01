@@ -18,3 +18,7 @@ LOGGING_IS_POSSIBLE_HERE = 7599; -- Logging is possible here if you have
 -- conquest Base
 CONQUEST_BASE = 7169; -- Tallying conquest results...
 COMMON_SENSE_SURVIVAL = 8635; -- new survival guide registered (client DAT, verified)
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7084; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7086; -- You dig and you dig, but find nothing.

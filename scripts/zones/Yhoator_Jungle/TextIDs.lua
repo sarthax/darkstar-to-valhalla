@@ -25,6 +25,6 @@ TREE_CHECK = 7675; -- The hole in this tree is filled with a sweet-smelling liqu
 CONQUEST_BASE = 7047; -- Tallying conquest results...
 
 -- chocobo digging
-DIG_THROW_AWAY = 7561; -- You dig up ?Possible Special Code: 01??Possible Special Code: 01??Possible Special Code: 01? ?Possible Special Code: 01??Possible Special Code: 05?$?BAD CHAR: 8280??BAD CHAR: 80??BAD CHAR: 80?, but your inventory is full.
-FIND_NOTHING = 7563; -- You dig and you dig, but find nothing.?Prompt?
+DIG_THROW_AWAY = 7563; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7565; -- You dig and you dig, but find nothing.
 COMMON_SENSE_SURVIVAL = 11116; -- new survival guide registered (client DAT, verified)

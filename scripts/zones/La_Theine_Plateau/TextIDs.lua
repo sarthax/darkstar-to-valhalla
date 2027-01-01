@@ -37,8 +37,8 @@ ALREADY_HAVE_ALL_FRAGS = 7583; -- You have obtained all of the fragments. You mu
 CONQUEST_BASE = 7047; -- Tallying conquest results...
 
 --chocobo digging
-DIG_THROW_AWAY = 7223; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING =  7225; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7225; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7227; -- You dig and you dig, but find nothing.
 
 -- FallenEgg
 BROKEN_EGG = 7817; -- There is a broken egg on the ground here. Perhaps there is a nest in the boughs of this tree.

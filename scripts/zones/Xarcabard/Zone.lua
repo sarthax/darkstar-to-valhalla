@@ -6,12 +6,23 @@
 package.loaded[ "scripts/zones/Xarcabard/TextIDs"] = nil;
 -----------------------------------
 
+package.loaded["scripts/zones/Xarcabard/TextIDs"] = nil;
 require("scripts/zones/Xarcabard/TextIDs");
+require("scripts/globals/chocobo_digging");
 require("scripts/globals/icanheararainbow");
 require("scripts/globals/keyitems");
 require("scripts/globals/zone");
 require("scripts/globals/conquest");
 require("scripts/globals/voidwalker");
+
+-----------------------------------
+-- onChocoboDig
+-----------------------------------
+local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
+
+function onChocoboDig(player, precheck)
+    return chocoboDig(player, precheck, messageArray);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -29,6 +40,7 @@ end;
 -----------------------------------
 
 function onZoneIn( player, prevZone)
+    chocoboDigZoneIn(player);
     require("scripts/globals/mog_tablets");
     MOG_TABLET.onZoneIn(player);
     local cs = -1;

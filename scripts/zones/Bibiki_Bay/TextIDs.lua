@@ -38,6 +38,6 @@ YOUR_CLAMMING_CAPACITY = 7258; -- Your clamming capacity has increased toponzes!
   SOMETHING_JUMPS_INTO = 7261; -- Something jumps into your bucket and breaks through the bottom! All your shellfish are washed back into the sea...
   
 --chocobo digging
-DIG_THROW_AWAY = 7275; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING = 7277; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7277; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7279; -- You dig and you dig, but find nothing.
 COMMON_SENSE_SURVIVAL = 8637; -- new survival guide registered (client DAT, verified)

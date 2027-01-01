@@ -27,3 +27,7 @@ NOTHING_OUT_OF_ORDINARY = 6413; -- There is nothing out of the ordinary here.
 CONQUEST_BASE = 7060; -- Tallying conquest results...
 
 COMMON_SENSE_SURVIVAL = 11528; -- new survival guide registered (client DAT, verified)
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7260; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7262; -- You dig and you dig, but find nothing.

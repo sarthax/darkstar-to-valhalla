@@ -13,3 +13,7 @@ NOTHING_OUT_OF_ORDINARY = 6413; -- There is nothing out of the ordinary here.
 
 -- conquest Base
 CONQUEST_BASE = 7060; -- Tallying conquest results...
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7234; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7236; -- You dig and you dig, but find nothing.

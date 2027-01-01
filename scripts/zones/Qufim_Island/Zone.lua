@@ -11,6 +11,16 @@ require("scripts/globals/quests");
 require("scripts/globals/zone");
 require("scripts/globals/conquest");
 require("scripts/zones/Qufim_Island/TextIDs");
+require("scripts/globals/chocobo_digging");
+
+-----------------------------------
+-- onChocoboDig
+-----------------------------------
+local messageArray = { DIG_THROW_AWAY, FIND_NOTHING, ITEM_OBTAINED };
+
+function onChocoboDig(player, precheck)
+    return chocoboDig(player, precheck, messageArray);
+end;
 
 -----------------------------------
 -- onInitialize
@@ -39,6 +49,7 @@ end;
 -----------------------------------
 
 function onZoneIn(player,prevZone)
+    chocoboDigZoneIn(player);
     require("scripts/globals/mog_tablets");
     MOG_TABLET.onZoneIn(player);
     local cs = -1;

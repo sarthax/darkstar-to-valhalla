@@ -24,5 +24,5 @@ MONSTER_TRACKS_FRESH = 7399; -- You see fresh monster tracks on the ground.
 CONQUEST_BASE = 7069; -- Tallying conquest results...
 
 --chocobo digging
-DIG_THROW_AWAY = 7241; -- You dig up$, but your inventory is full. You regretfully throw the # away.
-FIND_NOTHING = 7243; -- You dig and you dig, but find nothing.
+DIG_THROW_AWAY = 7243; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7245; -- You dig and you dig, but find nothing.

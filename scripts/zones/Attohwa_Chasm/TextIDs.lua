@@ -18,3 +18,7 @@ OCCASIONAL_LUMPS = 7341; -- Occasionally lumps arise in the ground here, then se
 
 -- conquest Base
 CONQUEST_BASE = 7047; -- Tallying conquest results...
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7228; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7230; -- You dig and you dig, but find nothing.

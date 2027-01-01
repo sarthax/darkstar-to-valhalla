@@ -16,3 +16,7 @@ LOGGING_IS_POSSIBLE_HERE = 7669; -- Logging is possible here if you have
 -- Other Texts
 ITEM_DELIVERY_DIALOG = 8108; -- Deliveries! We're open for business!
 COMMON_SENSE_SURVIVAL = 9187; -- new survival guide registered (client DAT, verified)
+
+-- chocobo digging (client DAT)
+DIG_THROW_AWAY = 7062; -- You dig up <item>, but your inventory is full.
+FIND_NOTHING = 7064; -- You dig and you dig, but find nothing.
